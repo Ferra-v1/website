@@ -551,6 +551,7 @@ canvas.dotbot{display:block;width:100%}
    On a band: words and figures white; chart marks switch to light tints (--on-1 white, --on-2 cobalt tint, --on-3 light sky), so auctions stay distinct from listings; buttons white with cobalt words, the outlined one clear with a white line; links white.
    Inside a band --c is white, so anything drawn in var(--c) turns white by itself; a button keeps its own cobalt words below. */
 .band-c{background:#2847ce}.band-n{background:#1e339b}   /* wave 1: navy is not a ground (tokens.json); the old navy band paints cobalt deep */
+.band-n.band-nv{background:#0C2338}   /* round 2 (Praj, 2026-11-29): the navy flood, never right above the navy footer */
 :is(.band-c,.band-n){color:#fff;--on-1:#fff;--on-2:#AEBCF0;--on-3:#fff;--c:#fff;--ink:#fff;--ink2:#EEF1FC;--grey:#E1E7FA;--muted:#E1E7FA;--cap:#E1E7FA;--hgrey:#E1E7FA;--line:rgba(255,255,255,.3);--line2:rgba(255,255,255,.45);--line3:rgba(255,255,255,.55);--mark:#AEBCF0;--cat:#D4DEFF;--ans:#fff;--ans-d:#fff;--sale:#fff;--alt:rgba(255,255,255,.08)}
 .band-n{--on-2:#AEBCF0;--mark:#AEBCF0}
 :is(.band-c,.band-n) :where(h1,h2,h3,h4,p,li,dt,dd,figcaption,small,span,b,strong,em,label){color:inherit}
@@ -638,3 +639,6 @@ canvas.dotbot{display:block;width:100%}
 @media (max-width:600px){.foot2 .fcols{display:block;column-count:2;column-gap:var(--gut)}.foot2 .fcols div{display:contents}.foot2 .fcols a{display:block;margin-bottom:14px;break-inside:avoid}.foot2 .f2-stage{--bh:76px}.foot2 .f2-bot:nth-child(4){display:none}.foot2 .flegal{flex-direction:column;gap:8px}}
 
 .foot2 a:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+
+/* Praj 2026-11-29: one colour per heading; the grey second half of two-tone headlines is gone everywhere */
+.page :is(h1,h2,h3) :is(.hg,.tt-g,.h-h1g,.pp-tg,.tg,.vr-tg){color:inherit!important}

@@ -128,7 +128,7 @@
 .rl-s>span::before,.rl-c::before{content:attr(data-n)}
 @media (prefers-reduced-motion:reduce){.rl-s{transition:none}}
 /* 1: on the cloud cards, the white product slice runs off the card's right edge and foot, a window into a bigger tool */
-.h-shot .h-in{align-items:flex-start;justify-content:flex-start;padding:26px 0 0 26px}
-.h-shot .h-in>*{width:calc(100% + 12px);max-width:none;flex:none;margin:0}
+.h-shot .h-in{align-items:center;justify-content:center;padding:26px}   /* Praj 2026-11-29: the white panel floats inside the cloud with even margins, never cut off at an edge */
+.h-shot .h-in>*{width:100%;max-width:none;flex:none;margin:0}
 @media (max-width:900px){.h-hero{--fe:132px}.h-hero .h-arm .h-bcv{height:min(100cqh,400px)}}
 @media (max-width:900px) and (min-width:600px){.h-hero .h-arm .h-bcv{height:min(100cqh,560px)}}

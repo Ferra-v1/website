@@ -288,3 +288,5 @@ svg.ck-n{display:none!important}
 .gd-ckb{padding:24px 0}.gd-ckb canvas.dotbot{width:100%}
 
 .gd-ix a:focus-visible{outline:2px solid var(--cobalt);outline-offset:6px;border-radius:var(--r-card)}
+
+@media (max-width:700px){.gd-clc{aspect-ratio:auto;padding:28px 5%}.gd-sp{position:relative;left:auto;right:auto;top:auto;transform:none;width:auto}}   /* the panel never runs past its cloud on a phone */
