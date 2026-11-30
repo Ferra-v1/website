@@ -11,11 +11,22 @@
   const stage = $('.h-mfs'), box = $('.h-mfb'), hero = $('.h-hero'), rowCv = sec.querySelector('.h-bcv[data-loop="hero-arm-loop"]'), cv = $('.h-mcv'), ctx = cv.getContext('2d'), heads = $$('.h-mft'), hstack = $('.h-mfh'), axis = $('.h-max'), panel = $('.h-mp'), tip = $('.h-tip');
   const xls = $$('.h-xl'), yls = $$('.h-yl'), yt = $('.h-yt');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  // Round 3 (Praj, 2026-11-29): the film plays on a full-bleed cobalt band (.h-mfb.band-c, assets/site.css?v=e4268a68fe). On it the marks are light tints: the arm white with a cobalt-tint trim, listings the
+  // Round 3 (Praj, 2026-11-29): the film plays on a full-bleed cobalt band (.h-mfb.band-c, assets/site.css?v=7a27e8813c). On it the marks are light tints: the arm white with a cobalt-tint trim, listings the
   // cobalt tint, the arms like yours white, auction sales white squares (a different shape, so they stay apart from listings), your robot's ring light sky. Other marks dim by fading, not by colour.
   // wave 1 (Praj, 2026-11-29: no full-width colour): on the white page (LIGHT, the section is no longer a band) every mark is true cobalt, faint listings by transparency, auction sales navy squares, words ink
-  const LIGHT = !sec.classList.contains('band-c'), COB = '#2847ce', DEEP = LIGHT ? '#2847ce' : '#1e339b', ARM = LIGHT ? '#2847ce' : '#ffffff', TRIM = ARM,   /* the arm's trim matches the hero's (assets/p-home-hero.css --bot2), so the hand over shows no change of colour */ LIST = LIGHT ? '#2847ce' : '#AEBCF0', BRIGHT = LIGHT ? '#2847ce' : '#ffffff', AUC = LIGHT ? '#0C2338' : '#ffffff', SKY = '#ffffff', MARKC = LIGHT ? '#2847ce' : '#ffffff', INKC = LIGHT ? '#0B1630' : '#ffffff', GROUND = LIGHT ? '#ffffff' : '#2847ce',
-  RING_AGE = +sec.dataset.age, RING_ASK = +sec.dataset.ask, YOURS = sec.dataset.yours || 'Yours', LO = 1000, HI = 125000;
+  // round 2 (Praj, 2026-11-29 8:31pm: "wouldn't be opposed if this had some sort of flood"): the stage is a cobalt flood again (.h-mfb.band-c.band-wide) while the hero above it may stay light; on the flood the marks
+  // carry the secondary colours' line shades by meaning: listings (asking prices) violet #E3D6FE, auction sales fuchsia #FCBCD4 squares, the arms like yours and the trend line white
+  // round 2e (Praj, 2026-11-30: "mix it up; why is the whole page one flooded colour"; TASTE.md, McKinsey's blue): the film's ground changes beat by beat. Four layers (.h-gl) rise into the stage
+  // with the scroll, each edge moving exactly with the page (no fade, so nothing reads as a cut): beat 1 the soft cobalt cloud, beat 2 a deep-to-bright cobalt band, beat 3 the light cobalt tint,
+  // beat 4 the cobalt band again with the four prices on a white card. The canvas draws each band of the stage in that ground's palette: on light grounds listings violet, auctions fuchsia, the arm and
+  // the arms like yours cobalt; on the blue, listings and auctions in their light line shades, the arm, the arms like yours and the trend line white.
+  const CO = false, NV = false, FB = false, COB = '#2847ce';
+  const PAL = { light: { LIGHT: true, DEEP: '#2847ce', ARM: '#2847ce', TRIM: '#2847ce', LIST: '#2847ce', BRIGHT: '#0C2338', AUC: '#CB1379', MARKC: '#0C2338', INKC: '#0B1630' },   /* Praj 2:19am: charts lean navy and cobalt, one accent (auctions) */
+                dark: { LIGHT: false, DEEP: '#1e339b', ARM: '#ffffff', TRIM: '#CFE6FF', LIST: '#CFE6FF',   /* Praj 2:28am: no lavender on the blue, a clean sky blue */ BRIGHT: '#ffffff', AUC: '#FCBCD4', MARKC: '#ffffff', INKC: '#ffffff' } };
+  const GRD = [null, { pal: 'light', g: '#C9D6F7' }, { pal: 'dark', g: '#173a7a' }, { pal: 'light', g: '#EEF2FC' }, { pal: 'dark', g: '#173a7a' }];
+  let LIGHT = true, DEEP = '#2847ce', ARM = '#2847ce', TRIM = '#2847ce', LIST = '#7C03D9', BRIGHT = '#2847ce', AUC = '#CB1379', MARKC = '#2847ce', INKC = '#0B1630', GROUND = '#C9D6F7';
+  const SKY = '#ffffff', setPal = k => { const q = PAL[GRD[k].pal]; ({ LIGHT, DEEP, ARM, TRIM, LIST, BRIGHT, AUC, MARKC, INKC } = q); GROUND = GRD[k].g; };
+  const RING_AGE = +sec.dataset.age, RING_ASK = +sec.dataset.ask, YOURS = sec.dataset.yours || 'Yours', LO = 1000, HI = 125000;
   const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, seg = (s, a, b) => clamp((s - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
   const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out3 = t => 1 - Math.pow(1 - t, 3), in2 = t => t * t;
   const barG = q => (1 - Math.cos(Math.PI * seg(q, .1, 1))) / 2;   // the four bars grow over the whole of beat 4, easing in and out
@@ -27,13 +38,13 @@
   // the Factory arm from the row: it grows out of its place in the row into the stage (g), finishing its work cycle on the pose it breaks from, and beat 1's heading arrives (the second half of w0).
   // Beat 1 is then the arm breaking and drifting, the last 70% of the old beat 1 (its first 30% was the growth, which now happens here).
   let U = .65, T = {}, END = 3, S0 = 0;
-  const buildT = () => { const SW = .2, HOLD = .33, A = .72, U1 = .7 * U, o = A + U1; T = { g: [S0, A - .05], w0: [.1, .32], wh: [.41, .53], b1: [A, o], w1: [o, o + SW], b2: [o + SW, o + SW + U], w2: [o + SW + U, o + 2 * SW + U], b3: [o + 2 * SW + U, o + 2 * SW + 2 * U], w3: [o + 2 * SW + 2 * U, o + 3 * SW + 2 * U], b4: [o + 3 * SW + 2 * U, o + 3 * SW + 3 * U] };
+  const buildT = () => { const SW = .2, HOLD = .33, A = .72, U1 = .7 * U, o = A + U1; T = { g: [Math.max(S0, .42), A - .05],   /* round 2e: the arm rides up with the hero, then grows once the hero's words have mostly gone */ w0: [.02, 1.1], wh: [.92, 1], b1: [A, o], w1: [o, o + SW], b2: [o + SW, o + SW + U], w2: [o + SW + U, o + 2 * SW + U], b3: [o + 2 * SW + U, o + 2 * SW + 2 * U], w3: [o + 2 * SW + 2 * U, o + 3 * SW + 2 * U], b4: [o + 3 * SW + 2 * U, o + 3 * SW + 3 * U] };
     T.ax = [T.b2[1] - .1, T.b2[1]]; END = T.b4[1] + HOLD; };
 
   // ---------------------------------------------------------------- data, fetched after the page has loaded (rule 11)
   let D = null, A = null, N = 0, NA = 0, ready = false;
   const load = (src, cb) => { const s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = () => {}; document.head.appendChild(s); };
-  const fetchAll = () => { let got = 0; const one = () => { if (++got < 2) return; D = window.FERRA_FILM; A = window.FERRA_ARM; if (!D || !A) return; prep(); ready = true; layout(); }; load('assets/h-film-data.js?v=429b0221f5', one); load('assets/h-arm.js?v=19a6c7bf8f', one); };
+  const fetchAll = () => { let got = 0; const one = () => { if (++got < 2) return; D = window.FERRA_FILM; A = window.FERRA_ARM; if (!D || !A) return; prep(); ready = true; sec.classList.add('h-ready'); layout(); };   /* round 2b: the still arm (.h-mpo) gives way to the canvas */ load('assets/h-film-data.js?v=429b0221f5', one); load('assets/h-arm.js?v=19a6c7bf8f', one); };
   if (document.readyState === 'complete') setTimeout(fetchAll, 60); else addEventListener('load', () => setTimeout(fetchAll, 60), { once: true });
 
   // per listing (j < N) and per auction (N + i): where it sits on the arm, in the field, on the chart, its size there, and whether it matches the ringed robot
@@ -63,16 +74,16 @@
   const curPanel = () => sec.querySelector('.h-mpp:not([hidden])');
   // the words' own extent (a range, not the box, which fills its grid cell) and each bar at its full length (offsetWidth ignores the scaleX the scroll puts on it)
   const ink = el => { const g = document.createRange(); g.selectNodeContents(el); const a = g.getBoundingClientRect(), b = box.getBoundingClientRect(); return { l: a.left - b.left, r: a.right - b.left }; };
-  const layoutBars = () => { const p = curPanel(); if (!p) return; bars = [...p.querySelectorAll('.h-mr')].map(r => { const el = r.querySelector('.h-mbar'), b = rel(el); return { el, l: b.l, y: b.t + b.h / 2, w: el.offsetWidth, h: b.h, f: +el.style.getPropertyValue('--f'), dtR: ink(r.querySelector('dt')).r, ddL: ink(r.querySelector('dd')).l }; }); };
+  const layoutBars = () => { const p = curPanel(); if (!p) return; bars = [...p.querySelectorAll('.h-mr')].map(r => { const el = r.querySelector('.h-mbar'), b = rel(el); return { el, dd: r.querySelector('dd'), l: b.l, y: b.t + b.h / 2, w: el.offsetWidth, h: b.h, f: +el.style.getPropertyValue('--f'), dtR: ink(r.querySelector('dt')).r, ddL: ink(r.querySelector('dd')).l }; }); };
   function layout() {
-    W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; phone = W <= 720; U = phone ? .55 : .65; secTop = sec.getBoundingClientRect().top + scrollY; S0 = -secTop / H; buildT();
-    sec.style.height = reduce ? '' : Math.round(END * H + H) + 'px';
+    W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; phone = W <= 720; U = phone ? .55 : .65; const hH = rowCv ? 0 : hero.offsetHeight; secTop = sec.getBoundingClientRect().top + scrollY + hH; S0 = rowCv ? -secTop / H : -.6; buildT();
+    sec.style.height = reduce ? '' : Math.round(hH + END * H + H) + 'px';   /* round 2b: with no arm in the hero, the hero stands in the flow above the stage, and the stage's time starts when it pins */
     dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     const inn = $('.h-mfw'), cs = getComputedStyle(inn); gL = parseFloat(cs.paddingLeft) || 20; gR = W - (parseFloat(cs.paddingRight) || 20);
-    hb = rel(hstack).b;
+    hb = rel(hstack).b; setStrip();
     // the four prices stand at the foot of the stage; the chart fills what is between them and the headings
     // wave 1: on a wide screen the four prices stand beside the chart, in the grid's last five columns, as its key; on narrower screens under it
-    const xh0 = xls[0].offsetHeight, gg0 = phone ? 16 : 24, cw0 = (gR - gL - 11 * gg0) / 12, side = !phone && W >= 1000 && !reduce; sec.classList.toggle('h-side', side);
+    const xh0 = xls[0].offsetHeight, gg0 = phone ? 16 : 24, cw0 = (gR - gL - 11 * gg0) / 12, side = false;   /* round 2 (Praj, 2026-11-29: "this should probably go under the graph"): the four prices always stand under the chart */ sec.classList.toggle('h-side', side);
     if (side) { panel.style.left = Math.round(gL + 7 * (cw0 + gg0)) + 'px'; panel.style.right = Math.round(W - gR) + 'px'; } else { panel.style.left = panel.style.right = ''; }
     const padB = phone ? 24 : 44; panel.style.top = Math.round(side ? (hb + 60 + H - 44 - xh0 - 12) / 2 - panel.offsetHeight / 2 : H - padB - panel.offsetHeight) + 'px'; const pTop = rel(panel).t;
     layoutBars();
@@ -112,7 +123,7 @@
       // the loose field: spread over the picture area, a little denser toward the middle
       const u = rnd(), v = rnd(), a = u * 6.2832, rr = Math.pow(v, .62);
       L.fx[j] = lerp(fx0, fx1, .5 + Math.cos(a) * rr * .5); L.fy[j] = lerp(fy0, fy1, .5 + Math.sin(a) * rr * .5);
-      C = CB; L.bx[j] = X(L.age[j]); L.by[j] = Y(L.usd[j]); C = CS; L.sx2[j] = X(L.age[j]); L.sy2[j] = Y(L.usd[j]); L.rc[j] = L.on[j] ? (phone ? 2 : 2.6) : 0;
+      C = CB; L.bx[j] = X(L.age[j]); L.by[j] = Y(L.usd[j]); C = CS; L.sx2[j] = X(L.age[j]); L.sy2[j] = Y(L.usd[j]); L.rc[j] = L.on[j] ? (phone ? 2.6 : 3.4) : 0;
       // the flight to the chart runs young to old, a little loose
       L.st[j] = L.age[j] / 30 * .26 + hash(j + 3) * .1; }
     C = lerpC(comp); chartAt(comp);
@@ -145,25 +156,25 @@
     // in each swap the old heading leaves in the first half and the new one arrives in the second, so two headings never share the spot
     const [w1, w2, w3, ax, w0, wh] = shown, ws = [w1, w2, w3];
     // the h1, its line and button leave in the first swap (w0); the band then comes in with the scroll, and beat 1's heading arrives in its own swap (wh) once the band is most of the way in
-    { const o = reduce || flat ? 0 : io3(seg(w0, 0, .5)); setOp(hero, 1 - o); if (CO) { const hf = (reduce || flat ? 1 : 1 - seg(s, .02, .22)).toFixed(3);   /* wave 1: the floor stays whole at the top of the page and through the first scroll, then dissolves as the arm grows */ if (hero._hf !== hf) { hero._hf = hf; hero.style.setProperty('--hf', hf); } }   /* the cobalt hero's floor and the arm's shadow dissolve over the scroll before the stage pins, while the arm still stands on them, so the arm the film takes over never comes loose from its floor */ const live = o < .5; if (hero._live !== live) { hero._live = live; hero.style.pointerEvents = live ? '' : 'none'; }
+    { const o = 0; setOp(hero, 1)   /* round 2e: the hero is not faded any more; it scrolls away with the page over the stage's matching cloud, so nothing on screen changes but by the scroll (jump) */; if (CO) { const hf = (reduce || flat ? 1 : 1 - seg(s, .02, .22)).toFixed(3);   /* wave 1: the floor stays whole at the top of the page and through the first scroll, then dissolves as the arm grows */ if (hero._hf !== hf) { hero._hf = hf; hero.style.setProperty('--hf', hf); } }   /* the cobalt hero's floor and the arm's shadow dissolve over the scroll before the stage pins, while the arm still stands on them, so the arm the film takes over never comes loose from its floor */ const live = s < S0 + 1.05; if (hero._live !== live) { hero._live = live; hero.style.pointerEvents = live ? '' : 'none'; }
       // the cobalt band arrives as the hero leaves (round 3). It follows the scroll exactly, evenly over the first half screen (a light change that size spread over less would read as a cut),
       // and beat 1's white heading only arrives once the band is most of the way in, so it always reads
       // the band sweeps up from the foot of the screen, 1.8 times as fast as the page scrolls, and covers the stage after 55% of a screen; a moving edge, never a fade
-      const bt = reduce || flat || CO || LIGHT ? 0 : Math.round(H * clamp(1 - BAND_K * (s - S0))); if (bt !== bandTop) { bandTop = bt; dirty = true; if (mbg) mbg.style.transform = `translate3d(0,${bt}px,0)`; }
-      setOp(box, reduce || flat || s > S0 + .002 ? 1 : 0);
+      const bt = 0; if (bt !== bandTop) { bandTop = bt; dirty = true; if (mbg) mbg.style.transform = `translate3d(0,${bt}px,0)`; }
+      setOp(box, 1);   /* round 2e: the stage's cloud is the hero's ground from the first paint */ { const cvOn = reduce || flat || s > S0 + .002; if (cv._on !== cvOn) { cv._on = cvOn; cv.style.visibility = cvOn ? '' : 'hidden'; } }   /* the film's canvas has nothing to show until the page moves, so it never stands as an empty box (smooth rules 9, 10) */
       // once the hero has gone the stage takes the pointer (the hero's button sits under it while it is live)
       const own = !reduce && !flat && !live; if (box._own !== own) { box._own = own; box.style.pointerEvents = own ? 'auto' : ''; } }
     heads.forEach((h, i) => { const inA = i ? seg(ws[i - 1], .5, 1) : reduce ? 0 : wh, outA = i < 3 ? seg(ws[i], 0, .5) : 0; setOp(h, reduce ? (i === 3 ? 1 : 0) : inA * (1 - outA), reduce ? 0 : (1 - out3(inA)) * 14 - in2(outA) * 14); });
-    const k = reduce ? 1 : io3(seg(w3, 0, .5)); if (k !== comp) { setComp(k); chartAt(k); }
-    const pa = reduce ? 1 : seg(w3, .5, 1); setOp(axis, reduce ? 1 : ax); setOp(panel, pa, reduce ? 0 : (1 - out3(pa)) * 14);
-    const live = reduce || w3 > .75; if (panel._live !== live) { panel._live = live; panel.style.pointerEvents = live ? '' : 'none'; }
+    const w3r = seg(s, ...T.w3), k = reduce ? 1 : io3(seg(w3r, 0, .5));   /* round 2e: the chart's move and the price card follow the scroll exactly (the word swap alone settles on its own), so a stop shows the same frame going down and coming back */ if (k !== comp) { setComp(k); chartAt(k); }
+    const pa = reduce ? 1 : seg(w3r, .5, 1); setOp(axis, reduce ? 1 : ax); setOp(panel, pa, reduce ? 0 : (1 - out3(pa)) * 14);
+    const live = reduce || w3r > .75; if (panel._live !== live) { panel._live = live; panel.style.pointerEvents = live ? '' : 'none'; }
     return moving; }
   addEventListener('scroll', () => { const y = scrollY; if (y !== lastY) { const d = y > lastY ? 1 : -1; if (d !== dir) latch.fill(null); dir = d; } lastY = y; idle = false; clearTimeout(idleT); idleT = setTimeout(() => { idle = true; kick(); }, 100); if (tipOn) hideTip(); kick(); }, { passive: true });
 
   // ---------------------------------------------------------------- the hand over of the Factory arm. Off the top of the page the film draws it and the row's own canvas hides; back at the top the row
   // draws it again, picking its loop up on the frame the film showed. SEAT is the pose the film's listing seats were cut from (assets/h-arm.js)
-  let took = -1, y0r = 0; const SEAT = 84, BAND_K = 1.8, mbg = $('.h-mbg'), CO = sec.classList.contains('band-c');   /* CO: the whole section is the cobalt band, hero included (round 3), so the band is in from the start and the arm is white throughout */
-  const take = s => { const rb = rowCv && rowCv._row; if (!rb || !rb.frames || reduce || flat) return false;
+  let took = -1, y0r = 0; const SEAT = 84, BAND_K = 1.8, mbg = $('.h-mbg');   /* CO: the whole section is the cobalt band, hero included (round 3), so the band is in from the start and the arm is white throughout */
+  const take = s => { const rb = rowCv && rowCv._row; if (!rb || !rb.frames || reduce || flat) { const row = rowCv && rowCv.closest('.h-row'); if (row) row.classList.toggle('h-took', !reduce && !flat && s > S0 + .004); return false; }   /* round 2c: no loop yet (or light mode): the hero's still arm hides as the film's own arm grows from its place */
     if (s > S0 + .004) { if (took < 0) { took = rb.f; y0r = 0; rb.hold = true; rowCv.style.visibility = 'hidden'; rowCv.closest('.h-row').classList.add('h-took'); } return true; }
     if (took >= 0) { rb.resumeAt(took); rb.hold = false; rowCv.style.visibility = ''; rowCv.closest('.h-row').classList.remove('h-took'); took = -1; } return false; };
   const drawF = (p, ox, oy) => { for (let part = 0; part < 2; part++) { const path = new Path2D(); for (let i = 0; i < F.n; i++) { if (F.acc[i] !== part) continue; dot(path, ox + F.x[i] * p, oy + F.y[i] * p, Math.max(.45, p * .44 * F.s[i])); } ctx.fillStyle = part ? tC : aC; ctx.fill(path); } };
@@ -175,8 +186,32 @@
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, bt); ctx.clip(); aC = COB; tC = DEEP; fn(); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.rect(0, bt, W, H - bt); ctx.clip(); aC = ARM; tC = TRIM; fn(); ctx.restore(); };
   const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+  // the ground edges in stage pixels: layer k's top edge rises from the stage's foot to its top over one stage height of scroll, timed to pass the headings in the middle of the word swap before beat k
+  const GD = 1, gEdge = (s, k) => { if (!T.w1) return H; const w = [null, null, T.w1, T.w2, T.w3][k], mid = (w[0] + w[1]) / 2, top = hBox.t + hBox.h / 2,   /* the edge passes the headings' top in the middle of the swap, so the new heading only ever shows on its own ground */ sk = mid - GD * (1 - top / H); return Math.round(H * clamp(1 - (s - sk) / GD)); };   /* an edge crosses the stage in 0.6 of a stage height of scroll, so each beat has a whole ground of its own for most of its run; the jump check allows an edge this fast (under 8% of the frame's light per 10vh) */
+  const glay = [...sec.querySelectorAll('.h-gl i')], strip = sec.querySelector('.h-gs');
+  // the headings sit on a strip across the stage's top that takes the ground of the beat whose heading is showing; it switches while both headings are out of sight, in the middle of the
+  // swap (or at the swap's end when a stop finishes it), so a heading never has two grounds behind it. The edges reach the strip's foot at the same moment
+  let stripH = 0, stripK = 0;
+  let hBox = { t: 0, b: 0, h: 0 };   // the headings' own extent in the stage, measured once per layout (no reads while scrolling)
+  const setStrip = () => { const rs = heads.map(rel); hBox = { t: Math.min(...rs.map(q => q.t)) - 14, b: Math.max(...rs.map(q => q.b)) + 14 }; hBox.h = hBox.b - hBox.t; };
+  let gE = [0, 0, 0, 0, 0];
+  const grounds = s => { for (let k = 2; k <= 4; k++) { const e = reduce ? 0 : gEdge(s, k); if (e !== gE[k]) { gE[k] = e; const el = glay[k - 1]; if (el) el.style.transform = `translate3d(0,${e}px,0)`; dirty = true; } }
+    // labels set in the page (axis, its title) take the ink or white of the ground they sit on
+    const ws = [shown[0], shown[1], shown[2]], hk = 1 + ws.reduce((n, v) => n + (v >= .5 ? 1 : 0), 0);
+    const at = y => { let k = 1; for (let i = 2; i <= 4; i++) if (gE[i] <= y) k = i; return k; };
+    // each heading takes the tone of the ground at its middle; while an edge passes through its box it dims with the scroll, so it never shows across two grounds
+    { const r = hBox, mid = r.t + r.h / 2, lt = PAL[GRD[at(mid)].pal].LIGHT; let dimH = 1; for (let k = 2; k <= 4; k++) { const e = gE[k], out = e < r.t ? r.t - e : e > r.b ? e - r.b : 0; dimH = Math.min(dimH, clamp(out / 24)); }   /* hidden while an edge is anywhere across the headings, back over 24px of scroll */
+      for (const h of heads) { if (h._lt !== lt) { h._lt = lt; h.classList.toggle('h-lt', lt); } } const d = dimH.toFixed(3); if (hstack._d !== d) { hstack._d = d; hstack.style.opacity = d; } }
+    for (const el of [...xls, ...yls, yt]) { const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(el.style.transform || ''); const y0 = m ? +m[2] : 0, hh = el.offsetHeight, y = y0 + hh / 2, lt = PAL[GRD[at(y)].pal].LIGHT; if (el._lt !== lt) { el._lt = lt; el.classList.toggle('h-lt', lt); }
+      let v = 1; for (let k = 2; k <= 4; k++) { const e = gE[k]; if (e > y0 - 10 && e < y0 + hh + 10) v = 0; } if (el._v2 !== v) { el._v2 = v; el.style.visibility = v ? '' : 'hidden'; } } };   /* a label an edge is passing through steps out for that moment */
   function paint(s) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    // the stage in bands, one per ground on screen, each drawn in its own palette
+    const cuts = [[0, 1]]; for (let k = 2; k <= 4; k++) if (gE[k] < H) { while (cuts.length && cuts[cuts.length - 1][0] >= gE[k]) cuts.pop(); cuts.push([Math.max(0, gE[k]), k]); }
+    for (let i = 0; i < cuts.length; i++) { const y0 = cuts[i][0], y1 = i + 1 < cuts.length ? cuts[i + 1][0] : H; if (y1 <= y0) continue;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, y0, W, y1 - y0); ctx.clip(); setPal(cuts[i][1]); body(s); ctx.restore(); }
+    setPal(1); }
+  function body(s) {
     const q1 = .3 + .7 * seg(s, ...T.b1), q2 = seg(s, ...T.b2), q3 = seg(s, ...T.b3), q4 = seg(s, ...T.b4);
     const brk = seg(q1, .3, .68), drift = seg(q1, .62, 1), lit = io3(seg(q3, .15, .95)),   /* wave 1: the arms like yours brighten across the whole beat, so the scroll always changes the picture (evenpace; the ring's ties used to fill the second half) */ dim = lerp(1, .55, seg(q2, .55, .95)) * lerp(1, .6, lit), gBar = reduce ? 1 : barG(q4);
     // the chart's own white ground and baseline, from the flight onto it: its two ends stand on the page grid
@@ -199,6 +234,10 @@
     // the row's loop has not arrived yet (a slow network): the film's own arm grows from the row's place instead, centred in the row's canvas and standing on its floor
     else if (brk <= 0 && !tk && gw > 0 && rowCv) { const rc = rowCv.getBoundingClientRect(), bb = box.getBoundingClientRect(), p0 = rc.height / +rowCv.dataset.rows, p = lerp(p0, arm.p, gw);
       drawF(p, lerp(rc.left - bb.left + rc.width / 2 - 55.5 * p0, arm.x, gw), lerp((v => Math.max(Math.min(y0r || (y0r = v), hb + 24), v))(rc.bottom - bb.top - 118 * p0), arm.y, gw)); }
+    // round 2b: no arm in the hero (Linear's hero has no picture): the arm assembles on the stage as it scrolls in, every dot drawing in from a little way out, growing and brightening with the scroll
+    else if (brk <= 0 && !rowCv && gw > 0) { const p = arm.p, cx0 = arm.x + 55.5 * p, cy0 = arm.y + 63 * p, sp = 1 + .4 * (1 - gw); ctx.globalAlpha = gw;
+      for (let part = 0; part < 2; part++) { const path = new Path2D(); for (let i = 0; i < F.n; i++) { if (F.acc[i] !== part) continue; dot(path, cx0 + (arm.x + F.x[i] * p - cx0) * sp, cy0 + (arm.y + F.y[i] * p - cy0) * sp, Math.max(.45, p * .44 * F.s[i] * (.4 + .6 * gw))); } ctx.fillStyle = part ? tC : aC; ctx.fill(path); }
+      ctx.globalAlpha = 1; }
     else if (brk > 0 && brk < 1) { const p = arm.p, ox = arm.x, oy = arm.y;
       for (let part = 0; part < 2; part++) { const path = new Path2D(); let any = false;
         for (let i = 0; i < F.n; i++) { if (F.acc[i] !== part) continue; let x = ox + F.x[i] * p, y = oy + F.y[i] * p, r = Math.max(.45, p * .44 * F.s[i]);
@@ -231,9 +270,9 @@
     if (nBr) { ctx.fillStyle = BRIGHT; ctx.fill(brP); }
     // 3. the arms like yours: a soft band over the ages within two years of yours opens out from your point across the beat (the design system's ScatterBand), so every bit of scroll moves the picture
     if (q3 > 0) { const g = io3(seg(q3, .08, .92)) * (1 - seg(q4, 0, .2)); if (g > 0) { const x0 = X(Math.max(0, RING_AGE - 2)), x1 = X(Math.min(30, RING_AGE + 2)), cx = ring.x, cy = ring.y;
-      ctx.globalAlpha = LIGHT ? .16 : .14; ctx.fillStyle = LIGHT ? COB : '#ffffff'; ctx.fillRect(cx - (cx - x0) * g, cy - (cy - C.t) * g, (x1 - x0) * g, (C.b - C.t) * g); ctx.globalAlpha = 1; } }
+      ctx.globalAlpha = LIGHT ? .2 : .2; ctx.fillStyle = LIGHT ? COB : '#ffffff'; ctx.fillRect(cx - (cx - x0) * g, cy - (cy - C.t) * g, (x1 - x0) * g, (C.b - C.t) * g); ctx.globalAlpha = 1; } }
     // the typical asking line over the dots, once they have landed, until the pour
-    { const a = seg(q2, .7, 1) * (1 - seg(q4, 0, .2)); if (a > 0 && TREND.length) { ctx.globalAlpha = a; ctx.strokeStyle = MARKC; ctx.lineWidth = phone ? 1.75 : 2.25; ctx.lineJoin = 'round'; ctx.beginPath(); let on = false;
+    { const a = seg(q2, .7, 1) * (1 - seg(q4, 0, .2)); if (a > 0 && TREND.length) { ctx.globalAlpha = a; ctx.strokeStyle = MARKC; ctx.lineWidth = phone ? 2.75 : 3.75; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); let on = false;
       for (let g = 0; g <= 30; g++) { const v = TREND[g]; if (v === null) { on = false; continue; } const x = X(g), y = Y(v); if (!on) { ctx.moveTo(x, y); on = true; } else ctx.lineTo(x, y); } ctx.stroke(); ctx.globalAlpha = 1; } }
     // 3. yours: a small white dot on the KR 210 from 2020 and a thin leader line up to its label, which sits on a plate of the ground so no dot or line crosses it (no ring, no halo)
     if (q3 > 0) { const k = io3(seg(q3, 0, .45)) * (1 - seg(q4, 0, .15)); if (k > 0) {
@@ -244,14 +283,16 @@
       ctx.fillStyle = GROUND; ctx.fillRect(lx - 6, ly - 12, tw + 12, 24); ctx.fillStyle = INKC; ctx.textBaseline = 'middle'; ctx.fillText(txt, lx, ly + 1); ctx.textBaseline = 'alphabetic'; ctx.fillStyle = MARKC;
       ctx.beginPath(); ctx.arc(ring.x, ring.y, phone ? 3 : 3.6, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1; } }
     // 4. the bars grow from the left, with their figures already beside them
-    const g = gBar.toFixed(4); if (g !== paint._g) { paint._g = g; bars.forEach(b => { b.el.style.transform = `scaleX(${g})`; }); }
+    const g = gBar.toFixed(4); if (g !== paint._g) { paint._g = g; growBars(g); }
   }
+  // the four bars grow from the left and their figures count up with them, landing on the price page's own figure (round 2e: figures that count)
+  const growBars = g => bars.forEach(b => { b.el.style.transform = `scaleX(${g})`; if (!b.dd) return; if (!b.dd.dataset.v) b.dd.dataset.v = b.dd.textContent.replace(/[^\d]/g, ''); const bv = +b.dd.dataset.v, v = +g >= 1 ? bv : Math.round(bv * g / 100) * 100, t = +g < .02 ? '' : '$' + v.toLocaleString('en-US');   /* no row of $0 before the bars start */ if (b.dd._t !== t) { b.dd._t = t; b.dd.textContent = t; } });
   function frame(now) { raf = 0; if (flat) return; const dt = Math.min(64, now - lastNow || 16); lastNow = now; const s = reduce ? END : rawS();
-    let busy = words(s, dt);
+    let busy = words(s, dt); grounds(ready && sv !== null ? clamp(sv, -1.2, END + .2) : s);
     if (ready) { if (sv === null || reduce) sv = s; else { sv += (s - sv) * (1 - Math.exp(-dt / 60)); if (Math.abs(s - sv) < .0004) sv = s; else busy = true; }
       // only the stretch around the stage needs a picture; repaint only when the scroll moved it
       const vs = clamp(sv, -1.2, END + .2); if (on && (vs !== painted || dirty)) { painted = vs; dirty = false; paint(vs); } }
-    else { const g = (reduce ? 1 : barG(seg(s, ...T.b4))).toFixed(4); if (g !== paint._g) { paint._g = g; bars.forEach(b => { b.el.style.transform = `scaleX(${g})`; }); } }   // the bars follow the scroll even before the dots have arrived
+    else { const g = (reduce ? 1 : barG(seg(s, ...T.b4))).toFixed(4); if (g !== paint._g) { paint._g = g; growBars(g); } }   // the bars follow the scroll even before the dots have arrived
     if (busy && on) raf = requestAnimationFrame(frame); }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) { dirty = true; kick(); } }, { rootMargin: '200px 0px' }).observe(sec);

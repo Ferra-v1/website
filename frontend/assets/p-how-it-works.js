@@ -150,7 +150,7 @@
 // of the screen) to 1 (its top 40% of a screen up), so each is finished and readable well before the middle. Reduced motion leaves --p at 1.
 (() => { const els = [...document.querySelectorAll('[data-snap],[data-merge]')]; if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let raf = 0; const last = new Map();
-  const tick = () => { raf = 0; const vh = innerHeight; for (const el of els) { const r = el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) continue; const v = Math.round(Math.max(0, Math.min(1, (vh - r.top) / (vh * .6))) * 200) / 200; if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--p', v); } } };
+  const tick = () => { raf = 0; const vh = innerHeight; for (const el of els) { const r = el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) continue; const v = Math.round(Math.max(0, Math.min(1, el.closest('.hw-hero') ? 1 : (vh - r.top) / (vh * .6))) * 200) / 200;   /* round 2: in the first screen's window the listings stand lined up, the answer read, at rest (the scattered state overlapped on a tablet) */ if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--p', v); } } };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true }); let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; ask(); }); tick(); })();
 

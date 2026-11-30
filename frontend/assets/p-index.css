@@ -1,4 +1,4 @@
-/* Robot Index page (pages/robot_index.py, assets/p-index.js?v=623249344e): the opening and the lookup. The sections under them are assets/p-index-show.css.
+/* Robot Index page (pages/robot_index.py, assets/p-index.js?v=bc8401594e): the opening and the lookup. The sections under them are assets/p-index-show.css.
    2026-11-29 (Praj): the page's pixel and cell look is gone. White and fog grounds, cobalt first, Inter figures, the site's own dot robots in true cobalt (assets/dotbot.js,
    data-tone="cobalt"), and plain charts: small solid dots of one size, one thin leader to a label. Signal orange is no longer used on this page. */
 
@@ -66,7 +66,7 @@ h1 .tt-g{color:var(--grey)}
 /* wave 2 elements 2 and 15 (2026-11-29): the first reading as a giant outlined figure on a deep fuchsia card, beside the monthly readings rail (real readings solid cobalt,
    the months to come as empty dashed slots) */
 .rs-rail .rr-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;margin-top:clamp(28px,3vw,40px)}
-.rr-deep{grid-column:1 / 6;position:relative;overflow:hidden;height:clamp(300px,26vw,360px);border-radius:12px;padding:clamp(24px,2.6vw,32px);background-color:var(--fuchsia);background-image:linear-gradient(160deg,var(--fuchsia) 0%,var(--fuchsia-d) 100%);color:#fff}
+.rr-deep{grid-column:1 / 6;position:relative;overflow:hidden;height:clamp(300px,26vw,360px);border-radius:12px;padding:clamp(24px,2.6vw,32px);background-color:var(--fuchsia);background-image:none;color:#fff}
 .rr-deep h3{margin:0;max-width:14em;color:#fff;position:relative;z-index:1}
 .rr-dp{margin:8px 0 0;font:400 var(--t-small)/1.4 var(--sans);color:#fff;position:relative;z-index:1}
 .rr-dg{position:absolute;left:12px;bottom:-60px;width:640px;height:330px}
@@ -81,3 +81,53 @@ h1 .tt-g{color:var(--grey)}
 .rr-dg{display:block}
 .rr-dg{left:0;width:100%}
 @media (max-width:900px){.rr-dg{left:0;width:100%}}
+
+/* ================================================================ round 2 (Praj, 2026-11-29 8:31pm, design-loop/site-redo-2026-11-29/ROUND-2-SPEC.md): the Robot Index is the fuchsia page.
+   The hero is one deep fuchsia card (fuchsia into its own deep, no glow) holding the heading in white and every price as a dot: auction sales white, asking prices the fuchsia
+   line shade. assets/p-index.js reads the chart's colours from the --ri-* properties below. */
+.ri-open{padding:clamp(20px,2.4vw,32px) 0 clamp(40px,5vw,64px)}
+
+/* the lookup: on white, the asking bar in violet (what sellers ask), the picker right under it, so no empty half. Figures on white stay cobalt (accents never as text on white) */
+.ri-look{background:#fff;padding-top:clamp(24px,3vw,40px)}
+.ri-bar{background:var(--violet-m)}.ri-bar i{background:var(--violet)}
+.ri-left .ri-tb{margin-top:32px;padding-top:0}
+.ri-left{justify-content:center}
+/* the robot, white on a deep cobalt card (worth is cobalt): the full dots are the value it keeps, the small ones what it has lost */
+.ri-stage{background-color:var(--cobalt);background-image:none;padding:28px 24px 0}
+.ri-open{padding-bottom:clamp(24px,3vw,40px)}
+
+/* ================================================================ round 2 follow-up: the hero as a centred data stage (HERO-REFS.md, after Linear Insights). The site's one centred hero:
+   on the fuchsia card the headline and the live index level (a big figure that counts up once, assets/p-index.js?v=bc8401594e) sit centred, and every price is drawn large and dimmed
+   across the card's foot, edge to edge, so the figure stands on its own data */
+.ri-lvl{display:flex;flex-direction:column;align-items:center;gap:6px;margin:clamp(24px,3vw,36px) 0 0}
+.page .ri-big{font:600 var(--t-title)/1 var(--serif);letter-spacing:-.03em;color:#fff;font-variant-numeric:lining-nums tabular-nums}
+.ri-lvl span{font:500 var(--t-small)/1.3 var(--sans);color:rgba(255,255,255,.9)}
+.ri-cta{justify-content:center;margin-top:clamp(24px,3vw,32px)}
+/* on the fuchsia card the button is white with cobalt words, as on every coloured ground */
+#ri-ocv{height:clamp(200px,20vw,300px)}
+@media (max-width:640px){#ri-ocv{height:200px}}
+/* the lookup's way on: the model's own page, under the picker */
+.ri-go{margin-top:16px}
+
+/* ================================================================ the hero, fixed by Praj (2026-11-29 11:19pm, ROUND-2-BRIEF.md): a centred data stage on a light ground, after Linear Insights.
+   A soft cobalt tint ground (never navy, never dark); the one-line heading and its two-line subheader centred in ink; the live index level as a big cobalt figure that counts
+   up once (assets/p-index.js); then every price drawn large in fuchsia across the stage, auction sales solid, asking prices the fuchsia line shade, below the words */
+.ri-open{background:#EEF2FD;padding:clamp(48px,6vw,88px) 0 clamp(32px,4vw,56px)}
+.ri-stage0{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ri-stage0 .ri-ohead{display:flex;flex-direction:column;align-items:center;max-width:100%}
+.ri-stage0 h1{margin:0}
+.ri-stage0 .ri-sub{max-width:40em;margin:16px auto 0;color:var(--ink2)}
+.ri-lvl{display:flex;flex-direction:column;align-items:center;gap:6px;margin:clamp(28px,3.4vw,40px) 0 0}
+.page .ri-big{font:600 var(--t-title)/1 var(--serif);letter-spacing:-.03em;color:var(--cobalt);font-variant-numeric:lining-nums tabular-nums}
+.ri-lvl span{font:500 var(--t-small)/1.3 var(--sans);color:var(--ink2)}
+.ri-cta{justify-content:center;margin-top:clamp(24px,3vw,32px)}
+.ri-stage0 .ri-sky{align-self:stretch;margin-top:clamp(32px,4vw,56px);--ri-sale:#CB1379;--ri-ask:#FCBCD4;--ri-floor:#FCBCD4;--ri-lead:#0B1630}
+.ri-stage0 .ri-ax{text-align:left}
+.ri-stage0 .ri-lgd{justify-content:center}
+.ri-stage0 .ri-lgd i{background:#FCBCD4}.ri-stage0 .ri-lgd .s i{background:#CB1379}
+#ri-ocv{height:clamp(240px,24vw,340px)}
+@media (max-width:640px){#ri-ocv{height:220px}}
+/* sweep 2026-11-30 (alignment): the legend under the centred index sits centred too */
+.ri-lgd{justify-content:center}
+/* sweep 2026-11-30 (subwidth): the hero line under the heading is never wider than the heading */
+@media (min-width:1061px){.page .ri-ohead .t-lead{max-width:525px!important}}

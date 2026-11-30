@@ -212,3 +212,69 @@
 .sn-g > div:nth-child(2):not(.sn-src){grid-column:2;grid-row:1 / span 2}
 @media (max-width:720px){.sn-g > div:nth-child(2):not(.sn-src){grid-column:auto;grid-row:auto}}
 
+
+/* ================================================================ round 2 (2026-11-29): the page's colour, by meaning.
+   The valuation note is the page's flood: the white credit memo floats on deep cobalt (.band-n.band-wide; no navy on this page, Praj 11:19pm). The sheet keeps its own ink, since the band turns --ink and --c white */
+.rs.sec + .rs.sec.ri-noteS.band-n{padding-top:var(--sec)}
+.rs.sec.ri-noteS + .rs.sec{padding-top:var(--sec)}
+.ri-noteS .rs-note{--ink:#0B1630;--ink2:#2A3347;--c:#2847ce;--deep:#1e339b;--muted:#4F5767;--grey:#4F5767;--line:#E2E4E9;--line2:#D3D6DD;color:#0B1630;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.ri-noteS .rs-note :where(h3,h4,p,dt,dd,td,th,span,b){color:inherit}
+/* the note's two fields stay white with ink words on the navy, like the paper they fill */
+.ri-noteS .rs-ntb{--tb-bg:#fff;--tb-fg:#0B1630;--tb-b:#fff;--tb-hov:#F2F4F7;--rs-mut:#4F5767}
+.page .ri-noteS .rs-ntb .rs-inp{background:#fff;border-color:#fff;color:#0B1630}
+.page .ri-noteS .rs-ntb .rs-inp:hover{background:#F2F4F7}
+.page .ri-noteS .rs-ntb select{color:#0B1630}
+/* teal is what lenders see: the note's dated stamp is the lender's file mark */
+.ri-noteS .sn-stamp{border-color:var(--teal);color:var(--teal)}
+/* the index readings are fuchsia, the Index's own colour */
+.rr{color:var(--fuchsia)}.rr-f{stroke:var(--fuchsia)}
+/* thin data: each robot white on a dark cobalt card (no light grey cards), built as far as its used prices go */
+.rs-tw{background-color:var(--cobalt);background-image:none}
+/* the answer: its range row in fuchsia (where auction sales land); the figure stays cobalt on white */
+.rs-fin .rs-rt{background:var(--fuchsia-m)}.rs-fin .rs-rg{background:var(--fuchsia)}.rs-fin .rs-rd{border-color:var(--fuchsia)}
+/* the readings: one wide fuchsia card, the giant first reading on the left, the rail of months in white on the right */
+.rs-rail .rr-g{display:block}
+.rr-deep{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--gut);align-items:center;height:auto;min-height:clamp(300px,26vw,360px)}
+.rr-deep .rr-tx{align-self:start;position:relative;z-index:1}
+.rr-dg{width:calc(4 / 12 * 100%)!important}
+.rr-deep .rr-w{width:690px;max-width:100%}.rr-deep .rr-p{width:300px;max-width:100%}
+.rr-deep .rr-c{grid-column:2;position:relative;z-index:1}
+.rr-deep .rr{color:#fff}.rr-deep .rr-f{stroke:#fff}.rr-deep .rr-e{stroke:#FCBCD4}.rr-deep .rr-o{fill:var(--fuchsia-d);stroke:#FCBCD4}.rr-deep .rr-ld{stroke:#fff}
+.rr-deep .ck-ax,.rr-deep .ck-lb{fill:#fff}.rr-deep .ck-ld{stroke:#fff}.rr-deep .ck-pt{fill:#fff}
+/* under 900px: the words, then the rail, then the giant first reading on its own room at the card's foot, cut by the edge, never behind a label */
+@media (max-width:900px){.rr-deep{grid-template-columns:minmax(0,1fr);row-gap:24px;align-items:start;min-height:0;padding-bottom:clamp(170px,34vw,240px)}.rr-deep .rr-c{grid-column:1;margin-top:8px}.rr-dg{width:100%!important;height:clamp(200px,40vw,280px)!important;top:auto!important;bottom:clamp(-70px,-9vw,-40px)!important}}
+@media (min-width:600px) and (max-width:900px){.rr-deep .rr-w{display:block}.rr-deep .rr-p{display:none}}
+@media (max-width:599px){.rr-deep{padding-bottom:130px}}
+/* the deep cobalt flood's edges: the quiet bands either side of it stay under the page's gap limit (160px wide, 110px phone) */
+.rs.sec.rs-auc{padding-bottom:clamp(32px,3.4vw,48px)}
+.rs.sec + .rs.sec.ri-noteS.band-n{padding-top:clamp(32px,3.4vw,48px);padding-bottom:clamp(40px,4vw,56px)}
+.rs.sec.ri-noteS + .rs.sec{padding-top:clamp(32px,3.4vw,48px)}
+/* the quote's select and button share one top line */
+.rs-qtb{align-items:flex-start}
+/* on a tablet the note's price table and its next six years stack, so neither column is squeezed to a sliver */
+@media (max-width:900px){.sn-g{grid-template-columns:minmax(0,1fr);gap:28px}.sn-g > .sn-src,.sn-g > div:nth-child(2):not(.sn-src){grid-column:auto;grid-row:auto}}
+/* the readings card on a tablet: less room between the rail and the giant figure */
+@media (min-width:600px) and (max-width:900px){.rr-deep{padding-bottom:170px}.rr-dg{height:230px!important;bottom:-50px!important}}
+/* round 2 follow-up (ROUND-2-SPEC items 7 and 8): sections alternate white, fog and the deep cobalt flood, so each one keeps its own top room; every section leads to another page */
+.rs.sec.g-fog,.rs.sec + .rs.sec.g-fog,.rs.sec.g-fog + .rs.sec{padding-top:var(--sec)}
+.rs .btn-row.rs-more{margin-top:clamp(24px,3vw,36px)}
+.rs-drop .btn-row .btn{margin-top:0}
+/* the whole valuation note is one link to the robot's own page: it lifts on hover, with a white ring on focus */
+.rs-notea{display:block;color:inherit;text-decoration:none;border-radius:var(--r-doc)}
+.rs-notea .rs-note{transition:transform 150ms var(--m-ease,ease)}
+.rs-notea:hover .rs-note{transform:translateY(-3px)}
+.rs-notea:focus-visible{outline:2px solid #fff;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.rs-notea .rs-note{transition:none}.rs-notea:hover .rs-note{transform:none}}
+/* on wide screens the giant first reading fits its column whole and stands on the card's foot, cut only by the card's lower edge */
+@media (min-width:901px){.rr-dg{height:230px!important;bottom:-22px!important;top:auto!important}}
+
+/* sweep 2026-11-30 (finish line item 2, a cobalt band every 3 to 4 sections): the accuracy section is the page's second flood; its tested sales in white (within the goal) and the line shade (outside) */
+.rs-drop.band-c .rs-dsv rect{fill:rgba(255,255,255,.1)}.rs-drop.band-c .rs-dsv line{stroke:rgba(255,255,255,.45)}
+.rs-drop.band-c .rs-dsv circle[fill="#2847ce"]{fill:#fff}.rs-drop.band-c .rs-dsv circle[fill="#B9C0CB"]{fill:#AEBCF0;fill-opacity:.6}
+.rs-drop.band-c .rs-fig b,.rs-drop.band-c .rs-fig span,.rs-drop.band-c .rs-dl,.rs-drop.band-c #rs-drop-ok{color:#fff}
+.rs.sec + .rs.sec{padding-top:var(--sec)}   /* sweep 2026-11-30: neighbouring sections now sit on different grounds, so each keeps its own top padding */
+/* sweep 2026-11-30: the last answer stood in the left third with the right two thirds empty; it is set centred on the page */
+.rs-fin .in{text-align:center}.rs-fin .rs-hd h2,.rs-fin .t-lead{margin-inline:auto}.rs-fin .rs-rr,.rs-fin .rs-rng{max-width:560px;margin-inline:auto}.rs-fin .rs-more{justify-content:center}
+/* sweep 2026-11-30: no pink on the cobalt panel (no lilac or pink tints on navy or cobalt); the thin-data heading is a section heading */
+.page .rs-ba{background:rgba(255,255,255,.5)}
+.page .rs-th h2{margin:0}

@@ -12,7 +12,7 @@
   const boot = () => { ready = main(); if (queued) { ready.pick(queued[0], queued[1]); queued = null; } ready.scan(); };
   if (window.FERRA_NP_DATA) boot(); else { const t = document.createElement('script'); t.src = 'media/nav/np-data.js'; t.onload = boot; document.head.appendChild(t); }
 function main() {
-  const D = window.FERRA_NP_DATA, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D = window.FERRA_NP_DATA, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, lite = () => !!(window.FerraLite && window.FerraLite.on);
   const TAU = Math.PI * 2, clamp = v => v < 0 ? 0 : v > 1 ? 1 : v, smooth = t => t * t * (3 - 2 * t), out3 = t => 1 - Math.pow(1 - t, 3), lerp = (a, b, k) => a + (b - a) * k;
   const R = n => { const s = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); };
   const usd = n => '$' + Math.round(n).toLocaleString('en-US'), count = n => Math.round(n).toLocaleString('en-US');
@@ -20,13 +20,15 @@ function main() {
   let W = a => `rgba(40,71,206,${Math.min(1, a * 1.05)})`, T = a => `rgba(11,22,48,${Math.min(1, a * 1.05)})`, C = a => `rgba(40,71,206,${a})`, MK = '#AEBCF0', DK = '#1e339b', INK = getComputedStyle(document.documentElement).getPropertyValue('--alt').trim() || '#F2F4F7', SOLID = '#2847ce', HI = '#1e339b';
   // wave 1 (Praj, 2026-11-29): each menu's picture card is dark in its own colour (Prices cobalt, Robot makers violet, Lenders teal, Company fuchsia, site.css), and its artwork is white:
   // marks and figures white, faint marks white thinned, the smallest robot dots and quiet marks the colour's light shade, labels on a plate of the card's own colour
-  const CARD = { prices: ['#2847ce', '#AEBCF0'], companies: ['#9A3DFF', '#E3D6FE'], lenders: ['#09837C', '#98E9E1'], company: ['#CB1379', '#FCBCD4'] };
-  const setCard = card => { const p = card.closest('[data-np]'), k = CARD[p && p.dataset.np]; if (!k) return; INK = k[0]; MK = k[1]; SOLID = '#ffffff'; DK = k[1]; HI = '#ffffff';
+  const CARD = { prices: ['#0C2338', 'rgba(255,255,255,.5)'], companies: ['#0C2338', 'rgba(255,255,255,.5)'], lenders: ['#0C2338', 'rgba(255,255,255,.5)'], company: ['#0C2338', 'rgba(255,255,255,.5)'] };   // no purple on navy (Praj 2026-11-30 2:28am): quiet marks and the smallest robot dots are white at half strength, never the lilac #AEBCF0   // header A3 (Praj, 2026-11-30 1:29am): every menu's card blends navy #0C2338 (left) to cobalt #2847ce (right, site.css) with white artwork; no violet, teal or fuchsia cards
+  // a label's plate (and any shape filled with the ground) is painted with the card's own blend in canvas space, so it melts into the card (BLEND on while a menu card is drawn)
+  let BLEND = false; const plateAt = c => { if (!BLEND) return INK; const m = c.getTransform(), cv = c.canvas, cw = cv.clientWidth || cv.width, dpr = cv.width / cw, ux = X => (X * dpr - m.e) / (m.a || 1), g = c.createLinearGradient(ux(0), 0, ux(cw), 0); g.addColorStop(0, '#0C2338'); g.addColorStop(1, '#2847ce'); return g; };
+  const setCard = card => { const p = card.closest('[data-np]'), k = CARD[p && p.dataset.np]; if (!k) return; INK = k[0]; BLEND = true; MK = k[1]; SOLID = '#ffffff'; DK = k[1]; HI = '#ffffff';
     W = a => `rgba(255,255,255,${Math.min(1, a * 1.05)})`; T = a => `rgba(255,255,255,${Math.min(1, .55 + a * .5)})`; C = a => `rgba(255,255,255,${a})`; };
   const F16 = "400 16px Geist,'Geist Fallback',system-ui,sans-serif";
   const disc = (c, x, y, r) => { c.moveTo(x + r, y); c.arc(x, y, r, 0, TAU); };
   // a label on a solid plate of the ground colour, so whatever sits under it gives way
-  const label = (c, text, x, y, a, align, col) => { c.font = F16; const tw = c.measureText(text).width, lx = align === 'right' ? x - tw : align === 'center' ? x - tw / 2 : x; c.globalAlpha = a; c.fillStyle = INK; c.fillRect(lx - 6, y - 16, tw + 12, 23); c.fillStyle = col || T(.86); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(text, lx, y); c.globalAlpha = 1; };
+  const label = (c, text, x, y, a, align, col) => { c.font = F16; const tw = c.measureText(text).width, lx = align === 'right' ? x - tw : align === 'center' ? x - tw / 2 : x; c.globalAlpha = a; c.fillStyle = plateAt(c); c.fillRect(lx - 6, y - 16, tw + 12, 23); c.fillStyle = col || T(.86); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(text, lx, y); c.globalAlpha = 1; };
   // the film's arm, one dot per listing, measured on its visible dots: its left edge at x, its top at y, H tall
   const BOX = (() => { const b = { a: 1e9, r: -1e9, t: 1e9, u: -1e9 }; for (const s of D.seats) { if (s[0] < b.a) b.a = s[0]; if (s[0] > b.r) b.r = s[0]; if (s[1] < b.t) b.t = s[1]; if (s[1] > b.u) b.u = s[1]; } return b; })();
   const armAt = (x, y, H) => { const k = H / (BOX.u - BOX.t); return D.seats.map(s => ({ x: x + (s[0] - BOX.a) * k, y: y + (s[1] - BOX.t) * k, r: s[2] * k * .86 })); };
@@ -87,7 +89,7 @@ function main() {
         S.state = { sheets, sw, sh }; S.f = S.fig({ left: S.snap(W5 + S.g), bottom: 12 }, (S.N.pct10 || 0) + '%', 'what auctions pay for arms ten years and older, against asking'); },
       paint(c, t, S) { const st = S.state, cyc = 7.2, u = reduce ? 9 : t % cyc, a0 = smooth(clamp(t / .6));
         st.sheets.forEach(sh => { const P = sh.o, w = st.sw, h = st.sh, base = (x, y) => P(x, -y), a = smooth(clamp((t - sh.i * .15) / .6)) * a0;
-          const q = [base(0, 0), base(w, 0), base(w, h), base(0, h)]; c.globalAlpha = a; c.fillStyle = INK; c.strokeStyle = SOLID; c.lineWidth = 1.25; c.lineJoin = 'round'; c.beginPath(); c.moveTo(q[0][0], q[0][1]); for (let k = 1; k < 4; k++) c.lineTo(q[k][0], q[k][1]); c.closePath(); c.fill(); c.stroke();
+          const q = [base(0, 0), base(w, 0), base(w, h), base(0, h)]; c.globalAlpha = a; c.fillStyle = plateAt(c); c.strokeStyle = SOLID; c.lineWidth = 1.25; c.lineJoin = 'round'; c.beginPath(); c.moveTo(q[0][0], q[0][1]); for (let k = 1; k < 4; k++) c.lineTo(q[k][0], q[k][1]); c.closePath(); c.fill(); c.stroke();
           for (let r = 0; r < 5; r++) { const st0 = .4 + sh.i * 1.3 + r * .22, k = t < cyc ? smooth(clamp((t - st0) / .3)) : smooth(clamp((u - st0 + (u < 1 ? cyc : 0)) / .3)) * (u > cyc - .6 ? clamp((cyc - u) / .6) : 1); if (k <= 0) continue;
             const y = h - h * (.16 + r * .15), x0 = w * .14, len = w * (r === 0 ? .46 : r === 4 ? .3 : .66) * k, p0 = base(x0, y), p1 = base(x0 + len, y); c.strokeStyle = r === 0 ? SOLID : MK; c.lineWidth = r === 0 ? 3 : 2.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); } });
         c.globalAlpha = 1; } },
@@ -166,7 +168,7 @@ function main() {
     run = { name, stage: card, raf: 0, nodes: S.nodes, bots: S.bots };
     def.setup(S);
     const paint = t => { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); c.fillStyle = W(.2); c.fillRect(0, h - 1, w, 1); def.paint(c, t, S); };
-    if (reduce) { paint(60); return; }
+    if (reduce || lite()) { paint(60); return; }   // light mode (SMOOTH-RULES 10): the finished picture, no clock
     const t0 = performance.now(), mine = run, frame = n => { if (run !== mine) return; paint((n - t0) / 1000); mine.raf = requestAnimationFrame(frame); }; paint(0); mine.raf = requestAnimationFrame(frame); };
 
   const api = {
@@ -302,16 +304,21 @@ function main() {
 
     // How it works, the first screen: the example's 50 robots as 50 blocks of dots. The company's own 30% is its own from day one (15 robots' worth); the rest turns to the company's
     // colour robot by robot as the 36 payments are made, then the count starts again. The month and the share owned stand above it in large type
-    own: { setup(S) { const n = 50, cols = 10, rows = 5, top = S.w < 560 ? 124 : 64, gx = S.w < 560 ? 8 : 12, cw = (S.w - gx * (cols - 1)) / cols, ch = (S.h - top - gx * (rows - 1)) / rows, side = Math.min(cw, ch), tp = side / 6, tiles = [];
-        for (let k = 0; k < n; k++) { const i = k % cols, j = Math.floor(k / cols), x0 = i * (cw + gx), y0 = top + j * (ch + gx) + (ch - side), d = []; for (let b = 0; b < 6; b++) for (let a = 0; a < 6; a++) d.push([x0 + tp * (a + .5), y0 + tp * (b + .5)]); tiles.push({ d, ord: i * rows + j, x0, y0, s: side }); }
-        S.state = { tiles, n, r: tp * .38, own: Math.round(n * (1 - (S.N.adv || .7))) }; },
-      paint(c, t, S) { const st = S.state, cyc = t % 12, m = Math.min(36, Math.floor(cyc / 9 * 36)), paid = st.own + (st.n - st.own) * m / 36;
-        const mine = [], theirs = []; for (const tl of st.tiles) (tl.ord < paid ? mine : theirs).push(tl);
+    own: { build: true,   // sweep 2026-11-30 (Praj): the grid fills month by month with the scroll, the company's part cobalt, what is still owed to the lender teal's line shade, this month's blocks ringed; one statement of the month and the share, a legend of only what shows
+      setup(S) { const n = 50, cols = 10, rows = 5, top = S.w < 560 ? 100 : 64, gx = S.w < 560 ? 8 : 12, cw = (S.w - gx * (cols - 1)) / cols, ch = (S.h - top - gx * (rows - 1)) / rows, side = Math.min(cw, ch), tiles = [];
+        for (let k = 0; k < n; k++) { const i = k % cols, j = Math.floor(k / cols), x0 = i * (cw + gx), y0 = top + j * (ch + gx) + (ch - side); tiles.push({ ord: i * rows + j, x0, y0, s: side }); }
+        S.state = { tiles, n, own: Math.round(n * (1 - (S.N.adv || .7))) }; },
+      paint(c, t, S, p) { const st = S.state, TEAL = [152, 233, 225], b = S.el.getBoundingClientRect(), m = reduce ? 12 : Math.round(clamp((innerHeight * .8 - b.top) / (b.height + innerHeight * .3)) * 36),   /* month 0 as the grid comes on screen, month 36 as it leaves the top */ paid = st.own + (st.n - st.own) * m / 36, prev = st.own + (st.n - st.own) * Math.max(0, m - 1) / 36;
+        const mine = [], theirs = [], now = []; for (const tl of st.tiles) { (tl.ord < paid ? mine : theirs).push(tl); if (m > 0 && tl.ord >= Math.floor(prev) && tl.ord < paid) now.push(tl); }
         c.fillStyle = A(S.pal.c, 1); c.beginPath(); for (const tl of mine) c.roundRect(tl.x0, tl.y0, tl.s, tl.s, 3); c.fill();
-        c.fillStyle = A(S.pal.soft, 1); c.beginPath(); for (const tl of theirs) c.roundRect(tl.x0, tl.y0, tl.s, tl.s, 3); c.fill();
-        say(c, S, m >= 36 ? 'Month 36 of 36' : `Month ${m} of 36`, 0, 26, { px: 26, w: 600, plate: false });
-        const nar = S.w < 560, ly = nar ? 84 : 55; say(c, S, `The company owns ${Math.round(paid / st.n * 100)}%`, nar ? 0 : S.w, nar ? 56 : 26, { px: 22, w: 600, align: nar ? 'left' : 'right', plate: false, col: A(S.pal.c, 1) });
-        c.fillStyle = A(S.pal.c, 1); c.fillRect(0, ly - 13, 14, 14); say(c, S, "The company's", 22, ly, { plate: false }); c.font = F(16); let x2 = 22 + c.measureText("The company's").width + 28, y2 = ly; if (nar) { x2 = 0; y2 = ly + 24; } c.fillStyle = A(S.pal.soft, 1); c.fillRect(x2, y2 - 13, 14, 14); say(c, S, 'Still paid for with the loan', x2 + 22, y2, { plate: false }); } },
+        c.fillStyle = A(TEAL, 1); c.beginPath(); for (const tl of theirs) c.roundRect(tl.x0, tl.y0, tl.s, tl.s, 3); c.fill();
+        c.strokeStyle = A(S.pal.ink, 1); c.lineWidth = 3; for (const tl of now) { c.beginPath(); c.roundRect(tl.x0 + 1.5, tl.y0 + 1.5, tl.s - 3, tl.s - 3, 3); c.stroke(); }
+        const pct = Math.round(paid / st.n * 100), nar = S.w < 560;
+        say(c, S, m >= 36 ? (nar ? `Month 36: all of it owned` : `Month 36 of 36: the company owns all of it`) : (nar ? `Month ${m}: the company owns ${pct}%` : `Month ${m} of 36: the company owns ${pct}%`), 0, 26, { px: nar ? 18 : 24, w: 600, plate: false });
+        const ly = nar ? 56 : 26; let x = nar ? 0 : S.w; c.font = F(16);
+        const items = [[S.pal.c, "Owned by the company"]].concat(theirs.length ? [[TEAL, "Still owed to the lender"]] : []);
+        if (!nar) x -= items.reduce((a, it) => a + 22 + c.measureText(it[1]).width + 24, 0) - 24;
+        let yy = ly; for (const [col, lab] of items) { c.fillStyle = A(col, 1); c.fillRect(x, yy - 13, 14, 14); say(c, S, lab, x + 22, yy, { plate: false }); c.font = F(16); if (nar) yy += 24; else x += 22 + c.measureText(lab).width + 24; } } },   /* on a phone the key stacks, so nothing runs off the right edge */
   };
 
   const mount = el => { if (el._sc) return; const def = PAGE[el.dataset.sc]; if (!def) return; el._sc = 1;
@@ -320,9 +327,11 @@ function main() {
     let S = null, lastW = -1, vis = false, raf = 0, last = 0, lastP = -1; const t0 = performance.now();
     const size = () => { const b = el.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height); if (!w || !h) return false; const dpr = Math.min(2, devicePixelRatio || 1); cv.width = w * dpr; cv.height = h * dpr; S = { w, h, dpr, N, el, pal: palette(el), state: null }; def.setup(S); lastW = innerWidth; return true; };
     const prog = () => { if (!def.build || reduce) return 1; const b = el.getBoundingClientRect(), vh = innerHeight; return clamp((vh - b.top) / (Math.min(b.height, vh) * .9)); };
-    const paint = (now, p) => { const c = cv.getContext('2d'); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.clearRect(0, 0, S.w, S.h); def.paint(c, reduce ? 60 : (now - t0) / 1000, S, p); };
-    const frame = now => { raf = 0; if (!vis || !S) return; const p = prog(); if (now - last > 33 || p !== lastP) { last = now; lastP = p; paint(now, p); } if (!reduce) raf = requestAnimationFrame(frame); };
+    // light mode (SMOOTH-RULES 10): the scene's own clock stops on its finished picture, and a scene that builds still follows the scroll, one paint per frame while it moves
+    const paint = (now, p) => { const c = cv.getContext('2d'); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.clearRect(0, 0, S.w, S.h); def.paint(c, reduce || lite() ? 60 : (now - t0) / 1000, S, p); };
+    const frame = now => { raf = 0; if (!vis || !S) return; const p = prog(); if ((!lite() && now - last > 33) || p !== lastP) { last = now; lastP = p; paint(now, p); } if (!reduce && !lite()) raf = requestAnimationFrame(frame); };
     const wake = () => { if (!S && !size()) return; if (reduce) { paint(performance.now(), 1); return; } if (!raf) raf = requestAnimationFrame(frame); };
+    if (def.build) addEventListener('scroll', () => { if (lite() && vis && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
     new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis) wake(); }, { rootMargin: '80px 0px' }).observe(el);
     if (size()) paint(performance.now(), prog());   // drawn once straight away, so the picture is there even before the reader reaches it
     addEventListener('resize', () => { if (innerWidth === lastW || !S) return; size(); paint(performance.now(), prog()); });   // a real width change only (SPEED-RULES 9)

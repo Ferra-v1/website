@@ -27,8 +27,9 @@
         if (up) { ye = tb.top - r.top - 2; top = wt - 36 - ch; ys = top + ch; } else { ye = tb.bottom - r.top + 6; top = wb + 36; ys = top; }
         c.style.left = (x - 24) + 'px'; c.style.top = top + 'px'; c.classList.add('on');
         var d = 'M' + x + ' ' + ys + 'V' + ye;
-        el('path', { d: d, class: 'pp-ld0' }, svg); el('path', { d: d, class: 'pp-ld1', 'clip-path': 'url(#pp-wclip)' }, svg);
-        el('circle', { cx: x, cy: ye, r: 3.5, class: 'pp-ldp' }, svg);
+        var onAns = !!t.closest('.pp-ans');   // round 2: the answer is a cobalt card, so a line into it draws white there
+        el('path', { d: d, class: 'pp-ld0' }, svg); el('path', { d: d, class: 'pp-ld1' + (onAns ? ' pp-ldw' : ''), 'clip-path': 'url(#pp-wclip)' }, svg);
+        el('circle', { cx: x, cy: ye, r: 3.5, class: 'pp-ldp' + (onAns ? ' pp-ldw' : '') }, svg);
       });
     };
     var relay = function () { lay(true); };

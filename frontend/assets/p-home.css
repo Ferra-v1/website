@@ -185,7 +185,7 @@ h2.h-c{max-width:none}
 .page .h-bc>p,.page .h-bot figcaption{text-wrap:balance}
 
 
-/* 5. the market film (design-loop/home-motion-2026-11-25/SPEC.md, assets/h-film.js?v=5faad99866). Without scripts it is the last beat in plain flow: its heading, the four bars, the tabs as links.
+/* 5. the market film (design-loop/home-motion-2026-11-25/SPEC.md, assets/h-film.js?v=d2d3975a7f). Without scripts it is the last beat in plain flow: its heading, the four bars, the tabs as links.
    .h-on: one pinned stage on the fog ground, the canvas over the words but never on them (the script keeps every dot clear). .h-still (reduced motion): the last beat's finished frame, unpinned. */
 .h-mf{background:var(--alt);padding:0 0 var(--sec)}
 .h-mfs{position:relative}
@@ -453,3 +453,55 @@ h2.h-c{max-width:none}
 .h-ask{padding-bottom:40px}
 @media (max-width:360px){.h-xu{display:none}}
 @media (max-width:760px){.page .h-ap{padding-bottom:24px}.h-ask{padding-bottom:24px}}
+
+/* round 2 (Praj, 2026-11-29 8:31pm): the film on a cobalt flood (.h-mfb.band-c.band-wide), the four prices under the chart. On the flood each bar carries its meaning in its light line shade:
+   worth today white (cobalt's answer), sellers ask violet #E3D6FE, likely sale teal #98E9E1, at auction fuchsia #FCBCD4; figures white. Under the chart the rows run the chart's width */
+.h-mf:is(.band-c,.band-n) .h-mfb .h-mw .h-mbar{background:#fff}
+.h-mf:is(.band-c,.band-n) .h-mfb .h-ma .h-mbar{background:#E3D6FE}
+.h-mf:is(.band-c,.band-n) .h-mfb .h-ml .h-mbar{background:#98E9E1}
+.h-mf:is(.band-c,.band-n) .h-mfb .h-mu .h-mbar{background:#FCBCD4}
+.h-mf:is(.band-c,.band-n) .h-mfb .h-mr dt,.h-mf:is(.band-c,.band-n) .h-mfb .h-mr dd{color:#fff}
+.h-mf:not(.h-on):not(.h-still) .h-mfb{background:transparent}
+
+/* round 2 section separation (ROUND-2-SPEC item 7): flood (hero and film) > white (where the prices come from) > fog (price any robot arm) > white (four questions) > fog (the ask) */
+.page .h-pr.g-fog{padding-block:var(--h-sec)}
+.page .h-ask.g-fog{padding-block:32px 40px}   /* the card brings its own padding; more fog either side reads as an empty band (gate check gaps) */
+@media (max-width:760px){.page .h-ask.g-fog{padding-block:24px}}
+/* round 2 clickability: each source card is one link (its picture and its title); the title takes a line on hover, the whole card a ring on keyboard focus */
+.h-bcl{display:block;color:inherit;text-decoration:none;border-radius:var(--r-card)}
+.h-bcl h3{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .14s var(--m-ease)}
+.h-bcl:hover h3{text-decoration-color:currentColor}
+.h-bcl:focus-visible{outline:2px solid #2847ce;outline-offset:4px}
+/* round 2: the ask is the site's closing card colour, cobalt (core.close_band), so it never stacks navy on the navy footer; its sheets white hairline on deep cobalt */
+.page .h-ap{background:#2847ce}
+.page .h-ap :is(a,button,input):focus-visible{box-shadow:0 0 0 2px #2847ce}
+.h-ap .h-sh{fill:#1e339b}
+/* the film's age labels: on phones up to 480 wide "10" and "20" drop "years", so "20 years" never runs into "30 years" (no cuts through text) */
+@media (max-width:480px){.h-xu{display:none}}
+/* round 2b grounds: flood (hero and film) > white (where the prices come from) > fog (four questions) > white (the ask) */
+.page .h-soft.g-fog{padding-block:var(--h-sec)}
+
+/* round 2c: the film plays on the hero's light ground (--h4g); each of the four prices in its meaning colour: worth today cobalt, sellers ask violet, likely sale teal, at auction fuchsia */
+.h-mf:not(.band-c):not(.band-n) .h-mfb .h-mw .h-mbar{background:#2847ce}
+.h-mf:not(.band-c):not(.band-n) .h-mfb .h-ma .h-mbar{background:#9A3DFF}
+.h-mf:not(.band-c):not(.band-n) .h-mfb .h-ml .h-mbar{background:#09837C}
+.h-mf:not(.band-c):not(.band-n) .h-mfb .h-mu .h-mbar{background:#CB1379}
+
+/* round 2d (Praj, 2026-11-30: no white section grounds): Home runs tint A (hero and film) > tint B (where the prices come from) > tint A (price any robot arm) > tint B (four questions) > tint A (the ask).
+   The tinted sections get their full section gap; the cloud cards are framed boxes of their own (a fill under the picture), so the white product slices inside answer to the card's edge (edges check) */
+.page :is(.h-bento,.h-soft).g-fog{padding-block:var(--h-sec)}
+.h-shot{background-color:#fff}
+/* the tinted bands keep their gap to the next section under the empty-band limit (gaps check) */
+.page .h-bento.g-fog{padding-bottom:40px}
+.page .h-soft.g-fog{padding-top:32px}
+@media (max-width:760px){.page .h-bento.g-fog{padding-bottom:28px}.page .h-soft.g-fog{padding-top:20px}}
+
+/* sweep 2026-11-30: with every section on its own tint, each keeps padding above and below its content (the bento captions sat on the tint edge), and the bands between stay under the gaps limit */
+.h-bento{padding-bottom:clamp(40px,4.4vw,64px)}
+.h-pr{padding-top:clamp(40px,4.4vw,64px);padding-bottom:clamp(40px,4.4vw,64px)}
+.h-soft{padding-top:clamp(40px,4.4vw,64px)}
+
+/* Home's band (Praj: a navy band per page; 2:28am no purple on navy): the source cards on solid navy, white words, the blue cloud cards inside it; the four questions back on tint B */
+.page .h-bento.band-n.band-nv{background:#0C2338;padding-block:var(--h-sec) 40px}
+@media (max-width:760px){.page .h-bento.band-n.band-nv{padding-bottom:28px}}
+.page .h-bento.band-n .h-bc h3{color:#fff}

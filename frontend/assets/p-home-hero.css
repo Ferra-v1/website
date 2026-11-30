@@ -3,7 +3,6 @@
    standing on a deeper cobalt floor that runs the full width, its new price on the floor under it. The market film plays on the same cobalt, so the section's own ground is cobalt too:
    when the hero fades on the first scroll nothing changes colour, and the film takes the arm over from this canvas (assets/h-film.js). Overrides the older hero rules in p-home.css. */
 .h-mf.band-c{background:#2847ce}
-.h-mbg{display:none!important}
 .h-hero{--fl:clamp(130px,16.5vh,184px);--fe:var(--fl);position:relative;text-align:left;padding:0;overflow:clip}
 .h-on .h-hero{position:absolute;left:0;right:0;top:0;z-index:1}
 /* the floor: a deeper cobalt plane across the whole width, its edge the horizon the arm stands on */
@@ -132,3 +131,165 @@
 .h-shot .h-in>*{width:100%;max-width:none;flex:none;margin:0}
 @media (max-width:900px){.h-hero{--fe:132px}.h-hero .h-arm .h-bcv{height:min(100cqh,400px)}}
 @media (max-width:900px) and (min-width:600px){.h-hero .h-arm .h-bcv{height:min(100cqh,560px)}}
+
+/* the whole section is the flood, so the stage needs no sweeping ground of its own: without this the stage's cobalt covered the hero on the first pixel of scroll (a cut, gate check jump) */
+.h-mbg{display:none!important}
+
+/* the film's still (SMOOTH-RULES, a still first): until its data files arrive the stage shows the assembled arm as a picture, and the canvas stays out of sight */
+.h-mpo{display:none}
+.h-on:not(.h-ready) .h-mpo{display:block;position:absolute;left:50%;top:calc(50% + 40px);height:min(56vh,520px);width:auto;transform:translate(-50%,-50%);pointer-events:none}
+.h-on:not(.h-ready) .h-mcv{visibility:hidden}
+
+/* round 2e (Praj, 2026-11-30 1:23am; design-loop/site-redo-2026-11-29/TASTE.md): the hero, after Stripe, Plaid and Carta, on the soft cobalt cloud. Words left: the headline, a big subheader as wide
+   as the headline, the two buttons. Right, at the same level: a working scene on one floor (the Factory arm by a pallet, a belt of boxes under a delta robot, a forklift running a box across), with
+   three white cards tied to it: a price chip on the arm, the self-typing price lookup, a small price-by-age chart. The scene moves by assets/p-home.js (transform and opacity only, off screen it rests, still with reduced motion and in light mode). */
+.h-h5{--ink:#0B1630;--ink2:#1F2A44;--grey:#3A4560;display:block;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);overflow:clip}
+.h-mf:not(.h-on) .h-h5{background:url(../media/home/deep-panel.webp) center/cover}
+.h-hg5{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);column-gap:var(--gut);align-items:start;min-height:inherit;padding-block:clamp(40px,5vh,64px) 24px}
+.page .h-h5 h1#h-h1{grid-column:1 / -1;grid-row:1;white-space:nowrap}
+.h-ht5{grid-column:1 / 7;grid-row:2;align-self:start;position:relative;z-index:2;padding-top:28px}
+.page .h-h5 h1#h-h1{margin:0;max-width:none;color:var(--ink);text-wrap:balance}
+.page .h-h5 .h-sub{margin:0;max-width:none;font:400 22px/1.5 var(--sans);color:var(--ink2);text-wrap:pretty}
+.page .h-h5 .h-acts{margin-top:36px;justify-content:flex-start}
+.page[data-page="index.html"] .h-h5 .h-pbtn:hover{background:#173a5c;border-color:#173a5c}
+.h-scene{grid-column:7 / 13;grid-row:2;position:relative;margin-top:28px;height:min(600px,calc(100svh - 72px - 200px));min-height:480px}
+/* the floor: a pale plane the robots stand on, its front edge level with the belt */
+.h-floor{position:absolute;left:-4%;right:-4%;bottom:0;height:34%;background:rgba(255,255,255,.5);border-top:1px solid rgba(255,255,255,.85);border-radius:0 0 24px 24px}
+/* the Factory arm (the canvas the market film takes over), feet on the floor's back edge */
+.h-scene .h-row.h-one{position:absolute;left:0;bottom:33%;margin:0!important;display:block;z-index:2}
+.h-scene .h-arm .h-bcv{--bot:#2847ce;--bot2:#2847ce;--bot-align:center;height:min(56vh,350px);width:auto;aspect-ratio:var(--cw)/var(--hh)}
+.h-scene .h-arm figcaption,.h-scene .h-arm .h-rbs::before,.h-scene .h-arm .h-rbs::after{display:none!important}
+.h-scene .h-armst{display:none}
+.h-scene .h-bot:not(.h-live) .h-armst{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none}
+.h-scene .h-bot:not(.h-live) .h-bcv{visibility:hidden}
+.h-ready .h-row.h-took .h-armst{visibility:hidden}
+/* boxes: white with a cobalt outline, all one size */
+.h-bx{position:absolute;display:block;width:34px;height:28px;background:#fff;border:1.5px solid #2847ce;border-radius:3px;box-sizing:border-box}
+.h-bx::after{content:"";position:absolute;left:0;right:0;top:9px;height:1.5px;background:#AEBCF0}
+/* the pallet the arm stacks, on the floor's back edge */
+.h-pal{position:absolute;left:40%;bottom:33%;width:112px;height:66px;z-index:1}
+.h-pal::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:#1e339b;border-radius:2px}
+.p0{left:2px;bottom:0}.p1{left:38px;bottom:0}.p2{left:74px;bottom:0}.p3{left:20px;bottom:30px}.p4{left:56px;bottom:30px}
+.p5{left:56px;bottom:30px}
+/* the belt, across the front of the floor, carrying boxes under the delta robot */
+.h-belt{position:absolute;left:36%;right:0;bottom:17%;height:40px;z-index:3}
+.h-bl{position:absolute;left:0;right:0;bottom:0;height:10px;background:#2847ce;border-radius:5px;box-shadow:inset 0 -3px 0 #1e339b}
+.h-belt .h-bx{bottom:10px;left:0}
+/* the delta robot over the belt, picking as the boxes pass */
+.h-dl{position:absolute;left:58%;bottom:24%;width:118px;z-index:2}
+.h-dl canvas{display:block;width:100%;aspect-ratio:1/1}
+/* the forklift running a box across the front of the floor */
+.h-fk{position:absolute;left:2%;bottom:2%;width:128px;z-index:4}
+.h-fk canvas{display:block;width:100%;aspect-ratio:1/1}
+.h-fkb{left:auto;right:-6px;bottom:44%}
+/* the three white cards, tied to what they price */
+.h-chip{position:absolute;left:0;top:0;z-index:5;display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:baseline;margin:0;padding:10px 14px;background:#fff;border-radius:10px;box-shadow:0 10px 24px -18px rgba(11,22,48,.45);font:400 16px/1.3 var(--sans);color:#2A3347}
+.h-chip span{grid-column:1 / -1;color:#4F5767}.h-chip b{font:600 22px/1.2 'Inter','Inter Fallback',sans-serif;letter-spacing:-.02em;color:#2847ce}.h-chip em{font-style:normal}
+.h-chip::after{content:"";position:absolute;left:96px;top:100%;width:1px;height:30px;background:#2847ce}
+.h-lkbox{position:absolute;right:0;top:0;width:300px;z-index:5}
+.h-lkbox .h-lk{margin:0;max-width:none;width:100%;background:#fff;border:0;border-radius:14px;box-shadow:0 18px 40px -28px rgba(11,22,48,.5)}
+.h-lkbox .h-lkr{grid-template-columns:96px minmax(0,1fr) 76px;column-gap:12px;height:36px;padding:0 16px}
+.h-lkbox .h-lks{height:48px;padding:0 16px}
+.h-lkbox .h-lkr > span{grid-area:1/1}.h-lkbox .h-lkm{grid-area:1/2;display:block;width:100%;height:6px;border-radius:2px}.h-lkbox .h-lkv{grid-area:1/3;justify-self:end}
+.h-lkbox .h-lkr:nth-child(1) .h-lkm{background:#2847ce}.h-lkbox .h-lkr:nth-child(2) .h-lkm{background:#9A3DFF}.h-lkbox .h-lkr:nth-child(3) .h-lkm{background:#09837C}.h-lkbox .h-lkr:nth-child(4) .h-lkm{background:#CB1379}
+.h-lkbox .h-lkr:nth-child(1) .h-lkv{color:#2847ce}.h-lkbox .h-lkr:nth-child(2) .h-lkv{color:#7C03D9}.h-lkbox .h-lkr:nth-child(3) .h-lkv{color:#01635D}.h-lkbox .h-lkr:nth-child(4) .h-lkv{color:#9D015C}
+.h-cc{position:absolute;right:0;bottom:3%;width:270px;z-index:5;padding:12px 14px 8px;background:#fff;border-radius:14px;box-shadow:0 18px 40px -28px rgba(11,22,48,.5)}
+.h-cct{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px;font:400 16px/1.3 var(--sans);color:#4F5767}.h-cct b{font:600 16px/1.3 var(--sans);color:#7C03D9}
+.h-mini{display:block;width:100%;height:auto}
+.h-mini .h-md{fill:#9A3DFF;fill-opacity:.4}.h-mini .h-ml{fill:none;stroke:#7C03D9;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.h-mini .h-mg{stroke:#D3D6DD;stroke-width:1.5}
+.h-mini .h-my{fill:#2847ce;stroke:#fff;stroke-width:3}
+@media (max-width:1100px) and (min-width:761px){.h-ht5{grid-column:1 / -1}.h-scene{grid-column:1 / -1;margin-top:40px}}
+@media (max-width:760px){
+ .h-hg5{display:block;padding-block:28px 20px}
+ .page .h-h5 h1#h-h1{white-space:normal}
+ .h-ht5{padding-top:16px}
+ .page .h-h5 .h-sub{font-size:20px;margin-top:16px}
+ .page .h-h5 .h-acts{flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
+ .page[data-page="index.html"] .h-h5 .h-acts .btn{justify-content:center}
+ .h-scene{height:440px;min-height:0;margin-top:28px}
+ .h-scene .h-arm .h-bcv{height:220px}
+ .h-lkbox{width:220px}.h-lkbox .h-lkr{grid-template-columns:72px minmax(0,1fr) 60px;height:30px;padding:0 10px;font-size:14px}.h-lkbox .h-lkv{font-size:14px}.h-lkbox .h-lks{height:40px;padding:0 12px;font-size:14px}
+ .h-cc{display:none}
+ .h-chip{left:auto;right:0;top:auto;bottom:40%}
+ .h-chip::after{display:none}
+ .h-pal{left:46%;transform:scale(.8);transform-origin:0 100%}
+ .h-dl{width:84px;left:62%}
+ .h-fk{width:96px}
+}
+
+/* the film's grounds (h-film.js grounds()): the cloud, then a deep-to-bright cobalt band, the light tint, the band again; each layer rises with the scroll (transform only) */
+.page .h-mf{background:#EEF2FC}
+.h-gl{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.h-gl i{position:absolute;inset:0;margin:0;display:block;will-change:transform;transform:translate3d(0,100%,0)}
+.h-gl .h-gr1{transform:none;background:#C9D6F7 url(../media/home/deep-panel.webp) center/cover}
+.h-gl .h-gr2,.h-gl .h-gr4{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 45%,#2847ce 100%)}   /* navy to cobalt, McKinsey's band (Praj, 2026-11-30 1:29am) */
+.h-gl .h-gr3{background:#EEF2FC}
+.h-still .h-gl i{transform:none}
+.h-mfb{isolation:isolate}
+/* beat headings: ink on the light grounds (beats 1 and 3), white on the blue (2 and 4) */
+.page .h-mfb .h-mft{color:#fff}.page .h-mfb .h-mft.h-lt{color:#0B1630}   /* each heading takes the tone of the strip it sits on (h-film.js) */
+.page .h-mfb .h-max > span{color:#fff}.page .h-mfb .h-max > span.h-lt{color:#2A3347}
+/* beat 4: the four prices on a white card inside the blue, each bar in its meaning colour, figures that count up as the bars grow */
+.h-mfb .h-mpw{background:#fff;border-radius:16px;padding:20px 24px;box-shadow:0 20px 40px -30px rgba(5,12,48,.6)}
+.page .h-mfb .h-mr dt{color:#2A3347}.page .h-mfb .h-mr dd{color:#0B1630}
+.h-mf .h-mfb .h-mw .h-mbar{background:#2847ce!important}.h-mf .h-mfb .h-ma .h-mbar{background:#9A3DFF!important}.h-mf .h-mfb .h-ml .h-mbar{background:#09837C!important}.h-mf .h-mfb .h-mu .h-mbar{background:#CB1379!important}
+
+/* the hero rides over the stage (whose cloud layer is its ground) and scrolls away with the page; the film draws under it until it has gone */
+.h-on .h-hero.h-h5{z-index:3}
+
+/* round 2f layout (Praj: one-line hero heading, subheader as wide as the heading, everything above the fold, nothing alone): heading, subheader and buttons on the content's left edge,
+   then the working scene across the full content width: the chart card left, the Factory arm with its price chip, the pallet, the belt under the delta robot, the forklift in front, the lookup right */
+.h-hg5{display:flex;flex-direction:column;align-items:stretch;padding-block:clamp(36px,4.4vh,56px) 20px}
+.h-ht5{padding-top:0}
+.page .h-h5 h1#h-h1{white-space:nowrap}
+.page .h-h5 .h-sub{margin:18px 0 0;max-width:var(--hw,1150px);font-size:22px}
+.page .h-h5 .h-acts{margin-top:28px}
+.h-scene{margin-top:36px;height:clamp(380px,calc(100svh - 72px - 380px),480px);min-height:0}
+.h-floor{left:0;right:0;height:30%;border-radius:0 0 20px 20px}
+.h-cc{left:0;right:auto;top:0;bottom:auto;width:270px}
+.h-scene .h-row.h-one{left:25%;bottom:29%}
+.h-scene .h-arm .h-bcv{height:calc(100% - 0px);height:min(300px,62vh)}
+.h-chip{left:calc(25% + 230px);top:0}
+.h-chip::after{left:18px}
+.h-pal{left:52%;bottom:29%}
+.h-belt{left:57%;right:0;bottom:14%}
+.h-dl{left:72%;bottom:20%}
+.h-fk{left:20%;bottom:1%}
+.h-lkbox{right:0;top:0;width:300px}
+@media (max-width:1100px) and (min-width:761px){.page .h-h5 h1#h-h1{white-space:normal}.h-cc{display:none}.h-scene .h-row.h-one{left:2%}.h-chip{left:calc(2% + 230px)}.h-pal{left:40%}.h-belt{left:46%}.h-dl{left:62%}.h-fk{left:4%}}
+@media (max-width:760px){.page .h-h5 .h-sub{font-size:20px}.h-scene{height:440px;margin-top:28px}.h-scene .h-row.h-one{left:0;bottom:33%}.h-scene .h-arm .h-bcv{height:220px}.h-chip{left:auto;right:0;top:auto;bottom:40%}.h-pal{left:46%;bottom:33%}.h-belt{left:36%;bottom:17%}.h-dl{left:62%;bottom:24%}.h-fk{left:2%;bottom:2%}}
+
+/* Praj, 2026-11-30 2:19am: no colour meanings; the prices lean navy and cobalt with one accent (auction in fuchsia) */
+.h-lkbox .h-lkr:nth-child(1) .h-lkm{background:#2847ce}.h-lkbox .h-lkr:nth-child(2) .h-lkm{background:#0C2338}.h-lkbox .h-lkr:nth-child(3) .h-lkm{background:#8FA3EA}.h-lkbox .h-lkr:nth-child(4) .h-lkm{background:#CB1379}
+.h-lkbox .h-lkr:nth-child(1) .h-lkv{color:#2847ce}.h-lkbox .h-lkr:nth-child(2) .h-lkv,.h-lkbox .h-lkr:nth-child(3) .h-lkv{color:#0C2338}.h-lkbox .h-lkr:nth-child(4) .h-lkv{color:#9D015C}
+.h-cct b{color:#0C2338}.h-mini .h-md{fill:#2847ce;fill-opacity:.32}.h-mini .h-ml{stroke:#0C2338}
+.h-mf .h-mfb .h-ma .h-mbar{background:#0C2338!important}.h-mf .h-mfb .h-ml .h-mbar{background:#8FA3EA!important}
+
+/* phone: each hero button's label centred on the button by its ink (a spacer the arrow's width on the left balances the arrow on the right) */
+@media (max-width:760px){.page[data-page="index.html"] .h-h5 .h-acts .btn::before{content:"";flex:none;width:calc(var(--aw,16px) + var(--am,10px))}.page[data-page="index.html"] .h-h5 .h-acts .btn .arw{margin-left:var(--am,10px)}.page[data-page="index.html"] .h-h5 .h-pbtn{--aw:18px}.page[data-page="index.html"] .h-h5 .h-pbtn .arw{width:18px}.page[data-page="index.html"] .h-h5 .h-sbtn .arw{width:16px}}
+
+/* the heading strip (h-film.js): across the stage's top, in the ground of the beat whose heading is showing */
+.h-gs{position:absolute;left:0;right:0;top:0;display:block;height:0;z-index:2}
+.h-gs1{background:#C9D6F7 url(../media/home/deep-panel.webp) center top/cover}
+.h-gs2,.h-gs4{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 45%,#2847ce 100%)}
+.h-gs3{background:#EEF2FC}
+/* the source cards on the navy band: their white product slices keep the page's ink */
+.h-bento.band-n .h-in{--ink:#0B1630;--ink2:#2A3347;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--c:#2847ce;--line:#E2E4E9;--line2:#D3D6DD;--alt:#F2F4F7;color:#0B1630}
+@media (max-width:760px){.h-chip{display:none}}
+.page .h-ask{padding-bottom:24px}
+.h-scene{background-color:rgba(255,255,255,.01)}   /* the scene is one framed stage on the grid (its cards align to it, edges check) */
+.page .h-mfb .h-max > span *{color:inherit}   /* the y labels' two forms take their label's tone */
+
+/* Praj, 2026-11-30 5:39am ("graph should ideally not have a white bg"): no chart on Home sits on white. The film's four prices lie straight on the band (white and sky blue bars, the auction
+   bar the one fuchsia accent, white figures); the hero's price-by-age card, the price tool's chart panel, the source cards' slices and the four question panels are soft cobalt tints with navy
+   and cobalt marks. The lookup card and the form fields stay white: they are the product, not a graph */
+.h-mfb .h-mpw{background:transparent;box-shadow:none;padding:0}
+.page .h-mfb .h-mr dt,.page .h-mfb .h-mr dd{color:#fff}
+.h-mf .h-mfb .h-mw .h-mbar{background:#fff!important}.h-mf .h-mfb .h-ma .h-mbar{background:rgba(255,255,255,.72)!important}.h-mf .h-mfb .h-ml .h-mbar{background:rgba(255,255,255,.45)!important}.h-mf .h-mfb .h-mu .h-mbar{background:#FCBCD4!important}
+.h-cc{background:#DCE4FA;box-shadow:none}
+.h-mini .h-mg{stroke:#AFC0EE}
+.h-pr .h-wr{background:#EEF2FC;border-radius:0 14px 14px 0}
+.h-pr .h-ch .ck-pl{fill:#EEF2FC}
+.h-bento :is(.h-fd,.h-ix,.h-au){background:#EEF2FC}
+.h-soft .soft .sp{background:#DCE4FA;box-shadow:none}
+@media (max-width:900px){.h-pr .h-wr{border-radius:0 0 14px 14px}}

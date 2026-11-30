@@ -43,7 +43,10 @@ window.FerraRoll = (el, text) => {
   const update = () => {
     const id = rSel.value, y = +ySel.value, e = est(id, y);
     const R = window.FerraRoll; R($('h-w'), usd(e.worth)); R($('h-a'), usd(e.ask)); R($('h-u'), usd(e.floor)); R($('h-l'), usd(e.likely));
-    $('h-lm').style.left = (e.ask > e.floor ? (e.likely - e.floor) / (e.ask - e.floor) * 100 : 50).toFixed(1) + '%';
+    // round 2b: the hero window's four prices, each bar against the larger of worth and asking, and the top bar's crumb
+    if ($('h-w2')) { R($('h-w2'), usd(e.worth)); const top = Math.max(e.worth, e.ask); [['w', e.worth], ['a', e.ask], ['l', e.likely], ['u', e.floor]].forEach(([c, v]) => $('h-' + c + 'b').style.setProperty('--f', (v / top).toFixed(4))); }
+    if ($('h-crumb')) $('h-crumb').textContent = rSel.options[rSel.selectedIndex].text + ', ' + y;
+    if ($('h-lm')) $('h-lm').style.left = (e.ask > e.floor ? (e.likely - e.floor) / (e.ask - e.floor) * 100 : 50).toFixed(1) + '%';
     const href = `/price#r=${id}&y=${y}`;
     $('h-go').href = href;
     draw(B.x[id][5]);
@@ -102,7 +105,8 @@ window.FerraRoll = (el, text) => {
     im.onload = ia.onload = done; im.src = m.src; ia.src = m.acc; };
   // the robot is centred in its canvas from its reach over every frame; its lowest dots stand on the canvas floor
   const paint = (b, k) => { const { ctx: c, p, dpr } = b, a = b.frames[b.f], n = a.length, wu = b.cv.clientWidth / p, dx = b.dx = b.align === 'start' ? .5 - b.lo : b.align === 'end' ? wu - b.hi - .5 : (wu - (b.hi + b.lo + 1)) / 2 + .5, dy = b.dy + .5;
-    if (!b.c1) colours(b); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, b.cv.width, b.cv.height);
+    if (!b.c1) colours(b); if (!b.live) { b.live = true; const fg = b.cv.closest('.h-bot'); if (fg) fg.classList.add('h-live'); }   /* round 2c: the still gives way on the first paint */
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, b.cv.width, b.cv.height);
     for (let part = 0; part < 2; part++) { c.fillStyle = part ? b.c2 : b.c1; c.beginPath();
       for (let i = part ? a.n : 0, e = part ? n : a.n; i < e; i += 3) { let x = (a[i] + dx) * p, y = (a[i + 1] + dy) * p, r = rad(p, a[i + 2]);
         if (k < 1) { const h = ((a[i] * 73 + a[i + 1] * 151) % 97) / 97, de = a[i + 1] / b.rows * .45 + h * .25, q = clamp((k - de) / .3), o = 1 - Math.pow(1 - q, 3); x += (1 - o) * (h - .5) * p * 26; y += (1 - o) * (h * 1.7 - 1.1) * p * 18; r *= .6 + .4 * o; }
@@ -128,7 +132,7 @@ window.FerraRoll = (el, text) => {
   document.addEventListener('visibilitychange', kick);
   new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) { bots.forEach(b => { b.stale = true; }); kick(); } }).observe(row);
   // the loop files: after the page's own load, one every 60ms. Each canvas names its file in full, so the release fingerprints it
-  const fetchAll = () => bots.forEach((b, i) => setTimeout(() => { const s = document.createElement('script'); s.src = b.cv.dataset.src;
+  const fetchAll = () => (window.FerraLite && window.FerraLite.on) ? null : bots.forEach((b, i) => setTimeout(() => {   /* light mode (SMOOTH-RULES rule 10) loads no loop: the still stays */ const s = document.createElement('script'); s.src = b.cv.dataset.src;
     s.onload = () => { const m = (window.FERRA_SEQ || {})[b.name + '-ink']; if (m) decode(b, m); else miss(b); }; s.onerror = () => miss(b); document.head.appendChild(s); }, i * 60));
   if (document.readyState === 'complete') fetchAll(); else addEventListener('load', fetchAll, { once: true });
 })();
@@ -169,4 +173,27 @@ window.FerraRoll = (el, text) => {
       await wait(120); lk.classList.remove('h-lkt'); await wait(3400); } };
   new IntersectionObserver(es => { on = es[0].isIntersecting; }).observe(lk);
   if (document.readyState === 'complete') run(); else addEventListener('load', run, { once: true });
+})();
+
+// Home's hero scene (round 2e): the belt carries its boxes under the delta robot, the arm lifts the top box off the pallet, the delta dips as boxes pass, the forklift runs a box across the
+// front, and the price chip on the arm comes and goes. One clock, transform and opacity only (SPEED-RULES 6), resting while the hero is off screen (rule 10), standing still with reduced
+// motion or in light mode, where every piece keeps its resting place.
+(() => {
+  const sc = document.querySelector('.h-scene'); if (!sc || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const belt = [...sc.querySelectorAll('.h-belt .h-bx')], lift = sc.querySelector('.p5'), dl = sc.querySelector('.h-dl'), fk = sc.querySelector('.h-fk'), chip = sc.querySelector('.h-chip'), bl = sc.querySelector('.h-belt');
+  const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = t => t * t * (3 - 2 * t);
+  let on = false, raf = 0, W = 0, FW = 0; const size = () => { W = bl ? bl.clientWidth - 34 : 300; FW = sc.clientWidth * .3; };
+  const set = (el, t, o) => { if (!el) return; const k = t + '|' + o; if (el._k === k) return; el._k = k; el.style.transform = t; if (o !== undefined) el.style.opacity = o; };
+  const tick = now => { raf = 0; if (!on || (window.FerraLite && window.FerraLite.on)) return; const t = now / 1000;
+    belt.forEach((b, i) => { const u = ((t / 8) + i / belt.length) % 1; set(b, `translate3d(${(u * W).toFixed(1)}px,0,0)`, Math.min(clamp(u / .08), clamp((1 - u) / .12)).toFixed(2)); });
+    if (lift) { const u = (t / 6) % 1, k = ease(clamp((u - .18) / .2)); set(lift, `translate3d(${(-64 * k).toFixed(1)}px,${(-120 * k).toFixed(1)}px,0)`, u > .46 ? 0 : 1); }
+    if (dl) set(dl, `translate3d(0,${(6 - 6 * Math.cos(t * Math.PI)).toFixed(1)}px,0)`);
+    if (fk) { const u = (t / 10) % 2, k = ease(u < 1 ? u : 2 - u); set(fk, `translate3d(${(k * FW).toFixed(1)}px,0,0)`); }
+    if (chip) { const u = (t / 7) % 1, o = u < .1 ? u / .1 : u > .86 ? Math.max(0, (.94 - u) / .08) : 1; set(chip, `scale(${(.96 + .04 * o).toFixed(3)})`, o.toFixed(2)); }
+    raf = requestAnimationFrame(tick); };
+  const kick = () => { if (!raf && on) raf = requestAnimationFrame(tick); };
+  size(); let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; size(); });
+  let seen = false; const upd = () => { on = seen && !document.hidden; kick(); };
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; upd(); }).observe(sc);
+  document.addEventListener('visibilitychange', upd);
 })();

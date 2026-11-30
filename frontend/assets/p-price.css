@@ -806,3 +806,110 @@ a.pp-mk{display:inline-flex;align-items:center;justify-content:center;min-height
 @media (max-width:600px){.pp-nfig .pp-dk{display:none}.pp-nfig .pp-ph{display:block}}
 @media (max-width:900px){.pp-npic .rs-bot canvas{margin-left:-4px}}
 .pp-ft button{transition:background-color .14s,color .14s,border-color .14s}
+/* ===== round 2 (Praj, 2026-11-29 evening): colour carries the page. Hero: tool-first header (Vercel pricing, Brex pricing) on a deep cobalt flood, the real tool on screen one,
+   white chips with leader lines over it. Meanings: violet asking prices and listings, cobalt worth and likely sale, fuchsia auctions, teal what a lender sees (the loan) */
+.pp-r2h{padding-block:clamp(40px,4.4vw,72px) clamp(40px,4vw,64px)}
+.pp-r2h .pp-head{margin:0}
+.pp-r2h .pp-hl{margin:16px 0 0;max-width:min(100%,34em);font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2)}
+.page .pp-r2h .pp-hl a{color:var(--cobalt);text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px}
+.pp-r2h .pp-aw{background:none;border-radius:0;overflow:visible;justify-content:flex-start;padding:clamp(64px,6vw,84px) 0 clamp(56px,5vw,76px)}
+.pp-r2h .pp-win{width:100%;box-shadow:0 1px 2px rgba(11,22,48,.06),0 12px 32px rgba(11,22,48,.1)}
+.pp-r2h .pp-chip{background:var(--cobalt);color:#fff}
+.pp-r2h .pp-ld0{stroke:var(--cobalt)}
+.pp-r2h .pp-ld1.pp-ldw{stroke:#fff}.pp-r2h .pp-ldp.pp-ldw{fill:#fff;stroke:var(--cobalt)}
+/* the answer is a cobalt card inside the window: figures white, the loan in the teal line shade */
+.pp-r2h .pp-ans{background:var(--cobalt);border-left:0;border-radius:0 10px 10px 0;color:#fff}
+.pp-r2h .pp-ans :is(.pp-al,.pp-ac){color:#fff}
+.page .pp-r2h .pp-ans .pp-av,.page .pp-r2h .pp-ans .pp-a[data-k="v"] .pp-av,.page .pp-r2h .pp-ans .pp-ro{color:#fff}
+.page .pp-r2h .pp-ans .pp-a[data-k="o"] .pp-av,.page .pp-r2h .pp-ans .pp-a[data-k="o"] .pp-ro{color:var(--teal-m)}
+.pp-r2h .pp-ans .pp-a + .pp-a{border-top-color:rgba(255,255,255,.3)}
+.pp-r2h .pp-ans a{color:#fff}
+@media (max-width:1000px){.pp-r2h .pp-aw{padding:28px 0 0}.pp-r2h .pp-ans{border-radius:0 0 10px 10px}}
+/* A: the three prices by meaning, the listings violet */
+.page .pp-lad > .pp-rung:nth-child(2) > b{color:var(--violet)}
+.page .pp-ladw .pp-rung.hi > b{color:var(--cobalt)}
+.page .pp-lad > .pp-rung:nth-child(4) > b{color:var(--fuchsia)}
+.page .pp-sc circle.pt:not(.me):not(.nf){fill:var(--violet);fill-opacity:.32}
+.page .pp-scs .pt.me{fill:var(--violet-d)}
+.page .pp-scs .pt.nf{stroke:var(--violet);stroke-opacity:.6}
+.page .pp-scs .au{fill:var(--fuchsia)}.page .pp-scs .au.im{fill:none;stroke:var(--fuchsia)}
+.page .pp-sc .pp-band,.page .pp-scs .band,.page .pp-scs polygon{fill:var(--violet);fill-opacity:.07}
+/* families: the scrub chart on violet */
+.page .pp-ft button[aria-selected="true"]{color:var(--violet)}
+.page .pp-smk{stroke:var(--violet)}
+/* B: worth cobalt, the loan left to pay teal */
+.page .pp-covs .bal{stroke:var(--teal)}
+.page .pp-covs .bl.cu,.page .pp-covs .bl.al{fill:var(--teal-d)}
+.page .pp-covs .cush{fill:var(--teal);fill-opacity:.1}
+/* B on the navy flood: worth white, the loan left to pay in the teal line shade */
+.pp-val.band-c{padding-block:var(--sec)}
+.page .pp-val.band-c .pp-covs .p50{stroke:#fff}
+.page .pp-val.band-c .pp-covs .bal{stroke:var(--teal-m)}
+.page .pp-val.band-c .pp-covs .cush{fill:var(--teal-m);fill-opacity:.16}
+.page .pp-val.band-c .pp-covs .gl{stroke:rgba(255,255,255,.18)}
+.page .pp-val.band-c .pp-covs :is(.ax,.gl2,.aft){fill:#E1E7FA}
+.page .pp-val.band-c .pp-covs .bl,.page .pp-val.band-c .pp-covs .bl.rs{fill:#fff}
+.page .pp-val.band-c .pp-covs .bl.cu,.page .pp-val.band-c .pp-covs .bl.al{fill:var(--teal-m)}
+.page .pp-val.band-c .pp-covs .arm{stroke:rgba(255,255,255,.6)}
+.page .pp-val.band-c .pp-covn,.page .pp-val.band-c .pp-end .pp-al{color:#fff}
+.page .pp-val.band-c .pp-end .pp-av{color:#fff}
+/* the new-cobot section on white: the bars violet (list prices are asking prices) */
+.page .pp-new .ck-b{fill:var(--violet)}
+.page .pp-new rect.ck-t{fill:var(--violet);fill-opacity:.14}
+.pp-npic{display:block;color:inherit;border-radius:12px}
+.pp-npic:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
+.pp-new .pf-more,.pp-res .pf-more,.pp-val .pf-more{margin-top:clamp(28px,3vw,40px)}
+.page .pp-val.band-c .pp-pl{fill:#2847ce}
+.page .pp-scrub .ck-ax{fill:#fff}
+@media (max-width:600px){.pp-r2h{padding-bottom:32px}}
+
+/* sweep 2026-11-30 (coordinator): the price tool's fields are white again (the shared field fill became tint B with round 2d); a hairline keeps them visible on the white window */
+.pp-in .pf{background:#fff;box-shadow:inset 0 0 0 1px #CDD3DE}
+.pp-in .pf:hover{background:#F7F8FA}
+
+/* ===== rebuild 2026-11-30 (SECTION-PLAN Prices): hero tint A with a tab bar; A tint B, four figures two by two left, the listings chart right (Attio 'Run at any scale');
+   families on the navy-into-cobalt band in one white card (McKinsey podcast band); B tint A in a white chart card; new cobots tint B in one white row panel (Stripe Billing) */
+.pp-tabs{display:flex;gap:clamp(20px,3vw,40px);margin-top:clamp(24px,2.4vw,32px);border-bottom:1px solid #C9D2EA}
+.pp-tabs a{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-1px;border-bottom:2px solid transparent;font:500 var(--t-small)/1 var(--sans);color:var(--ink);text-decoration:none}
+.pp-tabs a:hover,.pp-tabs a:focus-visible{border-bottom-color:var(--cobalt);color:var(--cobalt)}
+@media (max-width:600px){.pp-tabs{overflow-x:auto;scrollbar-width:none;gap:20px}.pp-tabs a{flex:none}}
+.pp-rg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:32px;margin-top:clamp(28px,3vw,40px);align-items:start}
+.pp-rl{grid-column:1 / span 4;min-width:0}
+.pp-rg > .pp-scw{grid-column:5 / -1;min-width:0;margin:0}
+.pp-rl .pp-ladw{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin:0}
+.pp-rl .pp-ladw .pp-rung,.pp-rl .pp-ladw .pp-rate,.pp-gen .pp-rl .pp-ladw .pp-rate{grid-column:auto;grid-row:auto;border-top:0;border-left:2px solid var(--cobalt);padding:2px 0 2px 16px}
+.pp-rl .pp-ladw .pp-rung > b,.pp-rl .pp-ladw .pp-rate > b{font-size:clamp(28px,2.4vw,34px)}
+.pp-rl .pf-more{margin-top:clamp(28px,3vw,40px)}
+@media (max-width:1000px){.pp-rl,.pp-rg > .pp-scw{grid-column:1 / -1}}
+.pp-fams.band-c{padding-block:var(--sec)}
+.pp-fcard{background:#fff;border-radius:12px;padding:clamp(20px,2.4vw,36px);color:var(--ink)}
+.page .pp-fcard .pp-ft button{border-color:#C9D2EA;color:var(--ink)}
+.page .pp-fcard .pp-ft button:hover{border-color:var(--cobalt)}
+.page .pp-fcard .pp-ft button[aria-selected="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.pp-fcard .pp-ft button:focus-visible{outline-color:var(--cobalt)}
+.page .pp-fcard .pp-rd b{color:var(--ink)}
+.page .pp-fcard .pp-rd span,.page .pp-fcard .pp-rd .pp-rn{color:var(--ink2)}
+.page .pp-fcard .ck-d{fill:var(--violet);opacity:.35}
+.page .pp-fcard .ck-l{stroke:var(--cobalt);stroke-width:2.5}
+.page .pp-fcard .ck-ax{fill:var(--muted)}
+.page .pp-fcard .ck-g{stroke:#E1E6F2}
+.page .pp-fcard .pp-shl{stroke:var(--ink)}
+.page .pp-fcard .pp-smk{fill:#fff;stroke:var(--cobalt)}
+.pp-plot:focus-visible{box-shadow:0 0 0 2px var(--cobalt)}
+.pp-vcard{margin-top:clamp(28px,3vw,40px);background:#fff;border-radius:12px;padding:clamp(20px,2.4vw,36px)}
+.pp-val{padding-block:var(--sec)}
+.pp-npnl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:28px;align-items:center;margin-top:clamp(28px,3vw,40px);background:#fff;border-radius:12px;padding:clamp(24px,3vw,48px)}
+.pp-ntx{grid-column:1 / span 4;min-width:0}
+.pp-nb{margin:0 0 24px;font:400 var(--t-body)/1.55 var(--sans);color:var(--ink2)}
+.pp-npnl .pp-ng{grid-column:5 / -1;margin:0;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:clamp(20px,2.4vw,40px);align-items:center}
+.pp-npnl .pp-npic,.pp-npnl .pp-nfig{grid-column:auto}
+@media (max-width:1000px){.pp-ntx,.pp-npnl .pp-ng{grid-column:1 / -1}}
+@media (max-width:600px){.pp-npnl .pp-ng{grid-template-columns:minmax(0,1fr)}}
+/* sweep 2026-11-30: both answers white on the cobalt panel (no teal figure; accents stay small) */
+.page .pp-r2h .pp-ans #a-o,.page .pp-r2h .pp-ans #a-o *{color:#fff}
+
+/* sweep 2026-11-30 (overlap): chart value labels carry a halo of their card colour, so a faint band or line behind them never runs through the words */
+.pp-dk text.uv,.pp-ph text.uv{paint-order:stroke;stroke:var(--ck-ground,#fff);stroke-width:5px;stroke-linejoin:round}
+
+/* sweep 2026-11-30 (a11y): on the cobalt family switch the focus ring is white, inside the button */
+:root .page .pp-seg button:focus-visible{outline:2px solid #fff;outline-offset:-4px}

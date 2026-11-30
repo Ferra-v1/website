@@ -1,108 +1,120 @@
-/* Vision page (v-). Redo wave 3 (2026-11-29): every section white, colour only inside contained boxes (the four robot cards, the cobalt share panel). One left edge per section. */
+/* Vision page (v-). Rebuilt 2026-11-30 to design-loop/site-redo-2026-11-29/SECTION-PLAN.md (Vision). The hero is kept as it was (round 2b); the four sections under it were rebuilt.
+   Grounds: tint A hero, tint B bento, navy-to-cobalt band, tint A rows, tint B hub, closing card. White only on cards. One left edge per section; headings on top, one line. */
 .page[data-page="vision.html"] :is(h1,h2,h3){margin:0;text-wrap:balance}
 .v-hero,.v-street,.v-earn,.v-own,.v-path{padding-block:var(--sec)}
-.v-hero{padding-top:clamp(32px,4vw,64px)}
-.v-hg,.v-sg,.v-pg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center}
-.v-htxt{grid-column:1 / span 6}
-.v-sub{margin:24px 0 32px;max-width:30ch;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2);text-wrap:pretty}
 .dsc{position:relative;display:block;width:100%}.dsc .sc-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.v-hero .v-works{grid-column:7 / span 6;height:440px}
 
-/* the four robot cards: a dark box in its own colour with a barely visible grain, one white robot standing on the box's floor, the line under the box on white.
-   The row fans up into place as it comes up the screen: --p (0 to 1, p-vision.js) follows the scroll both ways; each card arrives a little after the one before */
-.v-cards{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);--p:1}
-.v-card{min-width:0;--q:clamp(0,calc(var(--p) * 1.6 - var(--i) * .2),1);transform:translateY(calc((1 - var(--q)) * 64px)) rotate(calc((1 - var(--q)) * (var(--i) - 1.5) * 2.5deg));opacity:calc(.25 + var(--q) * .75);will-change:transform}
-.v-box{position:relative;aspect-ratio:4 / 5;border-radius:var(--r-card);overflow:hidden;background-color:var(--kc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--kc) 30%,var(--kd))}
-.v-kc{--kc:var(--cobalt);--kd:var(--cobalt-d)}.v-kv{--kc:var(--violet);--kd:var(--violet-d)}.v-kt{--kc:var(--teal);--kd:var(--teal-d)}.v-kf{--kc:var(--fuchsia);--kd:var(--fuchsia-d)}
-.v-bot{position:absolute;left:10%;right:10%;top:14%;bottom:12%;display:flex;align-items:flex-end;justify-content:center}
-.v-bot canvas.dotbot{display:block;height:100%;width:auto;max-width:100%}
-.v-card h3{margin-top:16px}
-@media (prefers-reduced-motion:reduce){.v-card{transform:none!important;opacity:1!important}}
-
-/* figures on white: no tiles, a hairline above each, the figure at h2 size */
-.page[data-page="vision.html"] .figrow > *{background:none;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0}
-.page[data-page="vision.html"] .figrow .fnum{font:600 var(--t-h2)/1.1 var(--serif);letter-spacing:-.025em;color:var(--ink)}
-.page[data-page="vision.html"] .figrow .fnum + .fl{margin-top:8px}
-
-/* the waffle: one square cell per month, rows of 12, the year on the left. Cells fill cobalt in order with the scroll (--p from p-vision.js), up to the months that pay for the robot */
-.v-stx{grid-column:1 / span 5}
-.v-figs{margin-top:40px}
-.v-waf{grid-column:7 / span 6;margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;--p:1}
-.v-wy{display:grid;grid-template-rows:repeat(4,1fr);row-gap:8px;font:400 16px/1 var(--sans);color:var(--ink2)}
-.v-wy span{display:flex;align-items:center;white-space:nowrap}
-.v-wc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
-.v-wc i{display:block;aspect-ratio:1;border-radius:3px;background:var(--mark);opacity:.45}
-.v-wc i.on{background:var(--c);opacity:clamp(.45,calc((var(--p) * (var(--m) + 4) - var(--k)) * 1),1);transform:scale(clamp(.82,calc(.82 + (var(--p) * (var(--m) + 4) - var(--k)) * .18),1))}
-@media (prefers-reduced-motion:reduce){.v-wc i.on{opacity:1;transform:none}}
-
-/* the share bar on a contained cobalt panel: white for loans and leases, the panel's line shade for the rest; the figure above, the parts named under */
-.v-pnl{margin-top:40px;padding:clamp(28px,3.4vw,48px)}
-.v-pf{margin:0;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.page .v-pf .fnum{font:600 var(--t-h1)/1 var(--serif);letter-spacing:-.03em;color:#fff}
-.v-pf span{font:400 var(--t-body)/1.3 var(--sans);color:#fff}
-.v-sb{display:flex;gap:4px;margin-top:32px;height:32px}
-.v-sb i{display:block;height:100%}
-.v-sb .a{background:#fff}.v-sb .b{background:var(--cobalt-m)}
-.v-sk{display:flex;gap:4px;margin-top:14px;font:400 16px/1.35 var(--sans);color:#fff}
-.v-sk span{display:block;min-width:0}
-.v-src{margin:32px 0 0;font:400 16px/1.4 var(--sans);color:#fff}
-
-/* the plan: the steps in columns 1 to 6, the block of dots in 7 to 12 */
-.v-ptxt{grid-column:1 / span 6}
-.v-steps{list-style:none;margin:40px 0 0;padding:0}
-.v-step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--line)}
-.v-step:first-child{border-top:0;padding-top:0}
-.v-n{font:600 var(--t-h3)/1.2 var(--serif);letter-spacing:-.02em;color:var(--c)}
-.v-step p{margin:6px 0 0;color:var(--ink2);text-wrap:pretty}
-.v-pieces{grid-column:7 / span 6;height:440px}
-.v-path + .cb.cb2{padding-top:24px}
-.page[data-page="vision.html"] .cb-pick .tb select{min-height:46px;font-size:17px}
-
-@media (max-width:1000px){.v-cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
-@media (max-width:900px){
- .v-hg,.v-sg,.v-pg{grid-template-columns:minmax(0,1fr);row-gap:32px}
- .v-htxt,.v-hero .v-works,.v-stx,.v-waf,.v-ptxt,.v-pieces{grid-column:1}
- .v-sub{margin:16px 0 24px}
- .v-hero .v-works{height:320px}
- .v-cards{margin-top:28px;gap:16px;row-gap:28px}
- .v-figs{margin-top:24px}
- .v-wc{gap:5px}.v-wy{row-gap:5px}
- .v-pnl{margin-top:28px}
- .v-sb{height:28px}
- .v-steps{margin-top:24px}
- .v-pieces{height:360px}
-}
-@media (max-width:560px){.v-sk{flex-direction:column;gap:6px}.v-sk span{width:auto!important}}
-/* the robots keep their own shape: the canvas takes its box's width, so the tall humanoid gets a narrower box and stands on the floor like the others */
-.v-bot canvas.dotbot{width:100%;height:auto;max-height:100%}
-.v-card:nth-child(3) .v-bot{left:27%;right:27%}
-.v-card h3{margin-top:20px}
-/* the two-tone headline (element 17): the second half of the heading in grey takes the place of a sub line */
-.page h1 .hg,.page h2 .hg{color:var(--grey)}
+/* the hero (round 2b, Praj 11:19pm: calm light hero grounds, one-line heading, two-line subheader): the scene on a light sky, the words low and left under it */
+.v-sub{margin:24px 0 32px;max-width:30ch;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2);text-wrap:pretty}
 .v-act{margin-top:32px}
-/* the plan as three isometric hairline drawings (element 14): cobalt lines on white, one solid unit per drawing */
-.v-iso{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
-.v-iso li{min-width:0}
-.i-art{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:300 / 260;margin-bottom:24px}
+.v-hg2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;margin-top:clamp(28px,3.4vw,48px)}
+.v-hg2 .v-act{grid-column:10 / 13;justify-self:start;margin:0}
+.page section.g-tint{background:#EEF2FD}
+.page section.v-hero.g-tint{padding-block:clamp(32px,3.6vw,56px) clamp(48px,5vw,80px)}
+.v-hero.g-tint .v-works{height:clamp(240px,30vw,420px)}
+.v-hw{grid-column:1 / 10}
+.page[data-page="vision.html"] .v-hw h1{color:var(--ink)}
+.v-hw .v-sub{margin:16px 0 0;max-width:40em}
+@media (max-width:900px){.v-hg2{grid-template-columns:minmax(0,1fr);row-gap:24px}.v-hw,.v-hg2 .v-act{grid-column:1;justify-self:start}.v-hero.g-tint .v-works{height:300px}}
+
+.v-go{margin-top:clamp(24px,2.6vw,32px)}
+.page[data-page="vision.html"] .ck-n{display:none}
+@media (max-width:700px){.page[data-page="vision.html"] .ck-w{display:none}.page[data-page="vision.html"] .ck-n{display:block}}
+
+/* 2. the bento (Stripe's 'Flexible solutions'): four white cards, wide and narrow, then narrow and wide; the title in each card's top left, one cobalt robot on the card's floor */
+.v-bento{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.v-bn{min-width:0;height:340px;display:flex;flex-direction:column;background:#fff;border-radius:var(--r-card);padding:28px 32px 0}
+.v-bn0,.v-bn3{grid-column:span 2}
+.page[data-page="vision.html"] .v-bn h3{font-size:var(--t-h3);line-height:1.25;color:var(--navy);max-width:22ch}
+.v-bn .v-bot{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding:24px 0 32px}
+.v-bn .v-bot canvas.dotbot{display:block}
+
+/* 3. the band (McKinsey's podcast band): one white card inside it, words left, chart right. The card puts the page's own ink back (the band turns every ink white) */
+.v-wcd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:40px;background:#fff;border-radius:var(--r-card);overflow:hidden;color:var(--navy);
+  --ink:#0B1630;--ink2:#2A3347;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--hgrey:#666D7A;--line:#E2E4E9;--line2:#D3D6DD;--c:#2847ce;--on-2:#AEBCF0;--on-3:#2847ce;--mark:#B9C0CB;--sale:#0C2338;--ans:#2847ce;--ans-d:#2847ce;--cat:#6F8BE8;--ck-ground:#fff}
+.v-wct{padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.page[data-page="vision.html"] .v-wct .v-ct{font-size:clamp(26px,2.3vw,32px);line-height:1.2;color:var(--navy)}
+.v-wct p{margin:20px 0 0;font:400 var(--t-body)/1.55 var(--sans);color:var(--ink2);text-wrap:pretty}
+.v-wcp{padding:clamp(24px,3vw,40px) clamp(24px,3vw,40px) clamp(20px,2.4vw,32px);border-left:1px solid var(--line);display:flex;align-items:center}
+.v-wcp > div{width:100%}
+.page .v-wcd .ck{width:100%;height:auto;color:var(--cobalt)}
+.page .v-wcd .ck-ld{stroke:var(--ink)}.page .v-wcd .ck-lb{fill:var(--ink)}.page .v-wcd .ck-ax{fill:var(--grey)}.page .v-wcd .ck-g{stroke:var(--line)}.page .v-wcd .ck-pl{fill:#fff}
+.page .v-wcd .v-lp{stroke:var(--violet);stroke-dasharray:none}
+
+/* 4. two rows in one white card (Stripe Payments' pricing rows): who and when, a share bar of $100, the figure; a hairline between the rows */
+.v-rows{list-style:none;margin:40px 0 0;padding:0 clamp(24px,3vw,40px);background:#fff;border-radius:var(--r-card)}
+.v-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);column-gap:var(--gut);align-items:start;padding:36px 0}
+.v-row + .v-row{border-top:1px solid var(--line)}
+.v-rw b{display:block;font:600 var(--t-body)/1.35 var(--sans);color:var(--navy)}
+.v-rw a{display:inline-block;margin-top:6px;font:400 16px/1.4 var(--sans);color:var(--cobalt)}
+.v-sb{display:flex;gap:4px;height:32px}
+.v-sb i{display:block;height:100%}
+.v-sb .a.k-t{background:var(--teal)}.v-sb .a.k-c{background:var(--cobalt)}.v-sb .b{background:var(--mark);opacity:.55}
+.v-sk{display:flex;gap:4px;margin-top:12px;font:400 16px/1.35 var(--sans);color:var(--ink2)}
+.v-sk span{display:block;min-width:0;white-space:nowrap}
+.v-sk span:last-child{flex:1;text-align:right}
+.v-rf{margin:0;text-align:right}
+.v-rf .fnum{display:block;font:600 var(--t-h2)/1 var(--serif);letter-spacing:-.025em;color:var(--navy)}
+.v-rf span{display:block;margin-top:8px;font:400 16px/1.35 var(--sans);color:var(--ink2)}
+
+/* 5. the hub (PitchBook's 'Get the data you need'): the list with ticks left, the hub right; the robot in a cobalt disc, dashed spokes to four white chips */
+.v-pg2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--gut);align-items:center;margin-top:40px}
+.v-tick{list-style:none;margin:0;padding:0;display:grid;row-gap:20px}
+.v-tick li{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:14px;align-items:start;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink)}
+.v-tick svg{width:18px;height:27px;color:var(--cobalt)}
+.v-hub{position:relative;aspect-ratio:640 / 420;width:100%}
+.v-hl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.v-sp{fill:none;stroke:var(--cobalt);stroke-width:1.5;stroke-dasharray:5 6;vector-effect:non-scaling-stroke}
+.v-sp.k-t{stroke:var(--teal)}
+.v-core{position:absolute;left:50%;top:50%;width:26.25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--cobalt);display:flex;align-items:center;justify-content:center}
+.v-core .i-art{width:62%!important;height:auto!important;max-height:72%}
+.v-core .i-f{fill:var(--cobalt);stroke:#fff}.v-core .i-l{stroke:#fff}.v-core .i-st{fill:#fff;stroke:#fff}.v-core .i-sl{fill:#AEBCF0;stroke:#fff}.v-core .i-sr{fill:#fff;stroke:#fff}
 .i-f{fill:#fff;stroke:var(--cobalt);stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .i-l{fill:none;stroke:var(--cobalt);stroke-width:1.25;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.i-g{fill:none;stroke:var(--cobalt-m);stroke-width:1;vector-effect:non-scaling-stroke}
-.i-st{fill:var(--cobalt);stroke:var(--cobalt);stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.i-sl{fill:var(--cobalt-d);stroke:var(--cobalt-d);stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.i-sr{fill:var(--cobalt-m);stroke:var(--cobalt);stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.v-iso p{margin:8px 0 0;color:var(--ink2);max-width:30ch;text-wrap:pretty}
-@media (max-width:900px){.v-iso{grid-template-columns:minmax(0,1fr);row-gap:40px}.i-art{max-width:280px}}
+.i-st,.i-sl,.i-sr{stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.v-nd{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:200px;padding:14px 18px;background:#fff;border-radius:var(--r-card);box-shadow:0 1px 2px rgba(12,35,56,.08);text-decoration:none;color:var(--navy)}
+.v-nd b{display:block;font:600 var(--t-body)/1.3 var(--sans)}
+.v-nd span{display:block;margin-top:4px;font:400 16px/1.35 var(--sans);color:var(--ink2)}
+.v-nd b::after{content:"\2192";margin-left:8px;color:var(--cobalt);display:inline-block;transition:transform .15s}
+.v-nd.k-t b::after{color:var(--teal)}
+.v-nd:hover b::after{transform:translateX(3px)}
+.v-nd:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
 
-/* each drawing at its own size, one unit a pixel, so all three share one scale; they stand on one baseline */
-.i-art{max-width:100%!important;aspect-ratio:auto!important}
-.v-iso li{display:grid;grid-template-rows:270px auto auto auto;align-content:start}
-.v-iso .i-art{align-self:end}
-@media (max-width:900px){.v-iso li{grid-template-rows:none}}
-.v-iso .i-art{justify-self:start}
-/* each robot card names its kind in small white words at the top of the box */
-.v-ty{position:absolute;left:20px;top:16px;font:500 16px/1.3 var(--sans);color:#fff}
-.v-path{padding-top:32px}
-@media (max-width:900px){.v-path{padding-top:16px}}
-.v-iso .i-art{width:100%!important}
-.v-card:nth-child(1) .v-bot{align-items:center}
-@media (max-width:900px){.v-box{aspect-ratio:1}}
+.page[data-page="vision.html"] .cb-pick .tb select{min-height:46px;font-size:17px}
+
+@media (max-width:1100px){.v-pg2{grid-template-columns:minmax(0,1fr);row-gap:40px}.v-hub{max-width:640px}}
+@media (max-width:900px){
+ .v-bento{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
+ .v-bn0,.v-bn3{grid-column:span 1}
+ .v-bn{height:340px;padding:24px 24px 0}
+ .v-wcd{grid-template-columns:minmax(0,1fr);margin-top:28px}
+ .v-wcp{border-left:0;border-top:1px solid var(--line)}
+ .v-rows{margin-top:28px}
+ .v-row{grid-template-columns:minmax(0,1fr) auto;row-gap:16px;padding:28px 0}
+ .v-rw{grid-column:1 / -1}
+ .v-pg2{margin-top:28px}
+}
+@media (max-width:700px){
+ .v-hl{display:none}
+ .v-hub{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .v-core{position:relative;left:auto;top:auto;transform:none;grid-column:1 / -1;justify-self:center;width:150px}
+ .v-nd{position:static;transform:none;width:auto}
+}
+@media (max-width:560px){.v-bento{grid-template-columns:minmax(0,1fr)}.v-bn{height:300px}.v-row{grid-template-columns:minmax(0,1fr)}.v-rf{text-align:left}.v-sk{flex-direction:column;gap:4px}.v-sk span{width:auto!important;text-align:left!important}}
+/* sweep fix 2026-11-30 (fc-0235): each robot stands under its card's title, never through it, its drawn pixels centred in the card; the hub alone on a tint panel (the tick list said the
+   same four things), chips plain, every spoke cobalt; white facets in the cobalt disc (no lilac); source links reach 44px; the band keeps a navy ground colour under its blend */
+.v-bn{height:380px}
+.v-bn .v-bot{padding:20px 0 28px}
+.v-bn .v-bot canvas.dotbot{height:100%!important;width:auto!important;max-width:100%;object-fit:contain}
+.v-bn1 .v-bot canvas.dotbot{transform:translateX(-3.6%)}
+.v-bn2 .v-bot canvas.dotbot{transform:translateX(-4.4%)}
+.v-pg2{display:block}
+.v-hubp{background:var(--tA);border-radius:var(--r-card);padding:clamp(24px,3.4vw,48px)}
+.v-hub{max-width:760px;margin:0 auto}
+.v-nd b::after{content:none}
+.v-sp.k-t{stroke:var(--cobalt)}
+.v-core .i-sl{fill:rgba(255,255,255,.55)}
+.v-rw a{padding-block:11px;margin-block:-5px -11px}
+.page section.v-earn{background-color:#0C2338}
+@media (max-width:900px){.v-bn{height:340px}}
+@media (max-width:560px){.v-bn{height:320px}}

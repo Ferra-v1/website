@@ -220,7 +220,7 @@
 .gd-ix .gd-ix-lead{grid-column:1 / -1}
 .gd-ix a{display:flex;flex-direction:column;gap:16px;color:var(--ink);text-decoration:none}
 .gd-ixb{position:relative;aspect-ratio:2 / 1;border-radius:var(--r-card);overflow:hidden;padding:7% 8%;color:#fff;--ck-ground:var(--cobalt);
- background-color:var(--cobalt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--cobalt) 30%,var(--cobalt-d));transition:transform .15s var(--m-ease)}
+ background-color:var(--cobalt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");transition:transform .15s var(--m-ease)}
 .gd-ix-lead .gd-ixb{aspect-ratio:4 / 1;padding:3% 4%}
 .gd-ixb .ck{width:100%;height:100%;color:#fff}
 .gd-ixb .ck-d{fill:#fff;opacity:.32}.gd-ixb .ck-ld{stroke:#fff}.gd-ixb .ck-lb{fill:#fff}.gd-ixb .ck-pl{fill:var(--cobalt)}.gd-ixb .ck-t{fill:#fff;opacity:.2}
@@ -255,7 +255,7 @@ svg.ck-n{display:none!important}
 .gd-ix-lead .gd-ixb > b{align-self:flex-start}
 .gd-ix-lead .gd-ixb{aspect-ratio:3 / 1}
 .gd-ixb svg.ck{height:0;flex:1 1 auto;min-height:0}
-.gd-ixb{background-image:linear-gradient(180deg,var(--cobalt) 30%,var(--cobalt-d))!important}
+.gd-ixb{background-image:none!important}
 /* the figures at a glance: a white panel floating on the guide's own cloud picture, the figures in the card's colour */
 .gd-cl{padding-block:var(--sec)}
 .gd-cl h2{margin:0}
@@ -290,3 +290,251 @@ svg.ck-n{display:none!important}
 .gd-ix a:focus-visible{outline:2px solid var(--cobalt);outline-offset:6px;border-radius:var(--r-card)}
 
 @media (max-width:700px){.gd-clc{aspect-ratio:auto;padding:28px 5%}.gd-sp{position:relative;left:auto;right:auto;top:auto;transform:none;width:auto}}   /* the panel never runs past its cloud on a phone */
+
+/* ------------------------------------------------------------------ round 2 (2026-11-29, R2-E): colour on the guides and the guides page. Floods (.band-wide) per ROUND-2-SPEC.md; meanings:
+   violet asking prices and listings, fuchsia auctions, cobalt worth, teal what lenders see */
+/* each guide's hero card in its own colour; navy, deep cobalt and deep violet cards keep their family's line shade */
+/* three guides open on a flood: the chart white straight on it (no card), its key on white chips */
+.gd-hk-fl{padding:0;background:none;--on-2:var(--cobalt-m)}
+.gd-hk{--hk:var(--cobalt)}.gd-hk.pnl-v{--hk:var(--violet)}.gd-hk.pnl-t{--hk:var(--teal)}.gd-hk.pnl-f{--hk:var(--fuchsia)}.gd-hk.gd-hk-nv{--hk:#0C2338}.gd-hk.gd-hk-cd{--hk:var(--cobalt-d)}.gd-hk.gd-hk-c{--hk:var(--cobalt)}
+.gd-hero.gd-hfl{padding-block:clamp(40px,4.6vw,68px) clamp(32px,3.6vw,48px)}
+.gd-hero.gd-hfl .gd-hk .gd-cvar .gd-lm{background:#fff}
+.gd-hp .gd-ln2,.gd-hp .gd-k-line2,.gd-hp .gd-ln3,.gd-hp .gd-k-line3{stroke:var(--on-2)}
+.gd-hp .gd-sales rect{fill:var(--on-2)}
+.gd-hp .gd-cvar .gd-lm,.gd-hp .gd-cvar .gd-le{color:var(--hk)}
+/* the key as white chips along the card's foot (floating chips over a picture) */
+.gd-hk .gd-fk{margin-top:4px}
+.gd-hk .gd-key{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.gd-hk .gd-key span{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink-0,#0B1630)!important;border-radius:8px;padding:6px 10px;font-size:16px;line-height:1.2;box-shadow:0 1px 2px rgba(11,22,48,.08)}
+.gd-hk .gd-key svg *{stroke:var(--hk)!important;fill:var(--hk)!important}
+.gd-hk .gd-key .gd-k-band{fill:var(--hk)!important;opacity:.25}
+.gd-hk .gd-key .gd-k-line2,.gd-hk .gd-key .gd-k-line3{stroke-dasharray:4 3}
+/* bars by meaning on white: asking violet, a sale or auction fuchsia, the answer cobalt */
+.page[data-page^="guide"] :not(.gd-band-c) .gd-htk i{background:var(--violet)}
+.page[data-page^="guide"] :not(.gd-band-c) .gd-htk .k-sale{background:var(--fuchsia)}
+.page[data-page^="guide"] :not(.gd-band-c) .gd-htk .k-ans{background:var(--cobalt)}
+.page[data-page^="guide"] :not(.gd-band-c) .gd-htk .k-mark{background:var(--mark)}
+.page[data-page^="guide"] :not(.gd-band-c) .gd-htk{background:#EEF0F4}
+/* on a flood: asking in violet's line shade, a sale in fuchsia's, the answer white */
+.page[data-page^="guide"] .gd-band-c .gd-htk i{background:var(--violet-m)}
+.page[data-page^="guide"] .gd-band-c .gd-htk .k-sale{background:var(--fuchsia-m)}
+.page[data-page^="guide"] .gd-band-c .gd-htk .k-ans{background:#fff}
+.page[data-page^="guide"] .gd-band-c .gd-htk .k-mark{background:var(--cobalt-m)}
+.gd-band-c.band-c{background:#2847ce}
+.gd-faq.gd-faq-f{background:var(--cobalt-d)}
+.gd-faq-f .gd-q p,.gd-faq-f .gd-q h3,.gd-faq-f h2{color:#fff}
+.gd-faq-f .gd-q a{color:#fff;text-decoration-color:rgba(255,255,255,.8)}
+.page[data-page^="guide"] .gd-band-c .figrow > *{border-top-color:rgba(255,255,255,.35)}
+.page[data-page^="guide"] .gd-band-c .figrow .fnum{color:#fff}
+.page[data-page^="guide"] .gd-band-c .figrow .fl{color:#E9EDFC}
+.gd-fl{padding-block:clamp(40px,4.6vw,68px)}
+
+/* the guides page: the hero's curve on a cobalt card */
+.gd-hpi{padding:clamp(20px,2.4vw,32px)}
+.gd-hpi .gd-cvar{margin-bottom:34px}
+.gd-hpi .gd-gl line{stroke:rgba(255,255,255,.24)}.gd-hpi .gd-band{fill:rgba(255,255,255,.14)}
+.gd-hpi .gd-dots circle{fill:#fff;opacity:.32;stroke:none}.gd-hpi .gd-ln{stroke:#fff}
+.gd-hpi .gd-mk circle{fill:#fff;stroke:none;r:4px}
+.gd-hpi .gd-cvar span{color:rgba(255,255,255,.88)}.gd-hpi .gd-cvar .gd-lt{color:#fff}
+.gd-hpi .gd-cvar .gd-lm{color:var(--cobalt);background:#fff}
+/* topic tabs (Notion AI): a row of four under the hero, the open one's panel in its own colour */
+.gd-tabw{grid-column:1 / -1;min-width:0}
+.gd-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gut)}
+.gd-tabs button{min-height:56px;padding:14px 0 12px;text-align:left;font:500 18px/1.25 var(--sans);color:var(--ink2);background:none;border:0;border-top:2px solid var(--line2);border-radius:0;cursor:pointer;transition:border-color .15s,color .15s}
+.gd-tabs button:hover{border-top-color:var(--ink);color:var(--ink)}
+.gd-tabs button[aria-selected="true"]{border-top:2px solid var(--cobalt);box-shadow:inset 0 2px 0 var(--cobalt);color:var(--cobalt)}
+.gd-tabs button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.gd-tps{margin-top:16px}
+.gd-tp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--gut);align-items:center;min-height:340px}
+.gd-tp[hidden]{display:none}
+.gd-tpw b{display:block;color:#fff;line-height:1.05}
+.gd-tpw p{margin:12px 0 24px;color:#fff;max-width:30ch}
+.gd-tpc .ck{width:100%;height:auto;color:#fff}
+.gd-tpc .ck-g{stroke:rgba(255,255,255,.22)}.gd-tpc .ck-ax{fill:#fff}.gd-tpc .ck-t{fill:#fff;opacity:.18}
+.gd-tpc .gd-tl1{stroke:var(--on-2)}.gd-tpc .gd-tl2{stroke:#fff;stroke-dasharray:6 6}
+.gd-tpc .gd-tlb1{fill:#fff}
+.gd-tpc .gd-fl0{opacity:.55}.gd-tpc .gd-rg{opacity:.24}
+.gd-tp .btn.btn-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.gd-tp .btn.btn-o:hover{background:rgba(255,255,255,.12);border-color:#fff}
+@media (max-width:900px){.gd-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-tp{grid-template-columns:minmax(0,1fr);row-gap:24px;min-height:0}}
+@media (max-width:420px){.gd-tabs button{font-size:16px;padding:10px 12px}}
+/* the seven guide cards in their meaning's colour: cobalt worth, violet asking prices, teal value over a loan's life, fuchsia auctions */
+.gd-ixb.gd-ix-v{background-image:none!important;background-color:var(--violet)!important;--ck-ground:var(--violet)}
+.gd-ixb.gd-ix-t{background-image:none!important;background-color:var(--teal)!important;--ck-ground:var(--teal)}
+.gd-ixb.gd-ix-f{background-image:none!important;background-color:var(--fuchsia)!important;--ck-ground:var(--fuchsia)}
+.gd-ixb.gd-ix-v .ck-pl{fill:var(--violet)}.gd-ixb.gd-ix-t .ck-pl{fill:var(--teal)}.gd-ixb.gd-ix-f .ck-pl{fill:var(--fuchsia)}
+/* what to check, on the cobalt flood: the gripper white, no frame */
+.gd-chk.band-c .gd-ckb{border:0}
+.gd-chk.band-c .gd-ckl li{border-top-color:rgba(255,255,255,.3);color:#fff}
+.gd-chk.band-c .gd-ckn{color:#fff}
+/* the makers' asking prices in violet, any arm cobalt */
+.gd-mk-s .gd-htk i{background:var(--violet)}.gd-mk-s .gd-htk .k-ans{background:var(--cobalt)}.gd-mk-s .gd-htk{background:#EEF0F4}
+/* auctions against asking on a fuchsia panel */
+.gd-gap.pnl-f{color:#fff}
+.gd-gap.pnl-f .ck{color:#fff}.gd-gap.pnl-f .ck-g{stroke:rgba(255,255,255,.3)}.gd-gap.pnl-f .ck-ax{fill:#fff}
+.gd-gap.pnl-f .gd-gp{stroke:var(--fuchsia-m)}
+.page[data-page="guides.html"] .gd-gapsec .gd-tiles .fnum.sale{color:var(--fuchsia)}
+@media (prefers-reduced-motion:reduce){.gd-tabs button{transition:none}}
+.gd-mkf{margin:32px 0 0}.gd-mkf b{display:block;color:var(--violet);line-height:1.05}.gd-mkf span{display:block;margin-top:8px;color:var(--ink2);max-width:28ch}
+
+/* round 2, finish line item 7: plain sections alternate white and fog (pages/guides.py alt_grounds) */
+.page[data-page^="guide"] .g-fog + .cb.cb2{padding-top:28px}
+.gd-hl a{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1px;text-underline-offset:3px}
+.gd-hl a:hover{text-decoration-color:currentColor}
+.gd-chk.band-c .gd-act{margin-top:32px}
+.page[data-page="guides.html"] .gd-gapsec .gd-act{margin-top:32px}
+a.gd-clc{display:block;color:inherit;text-decoration:none}
+a.gd-clc .gd-sp{transition:transform .15s var(--m-ease)}
+a.gd-clc:hover .gd-sp{transform:translateY(calc(-50% - 3px))}
+a.gd-clc:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+@media (max-width:700px){a.gd-clc:hover .gd-sp{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){a.gd-clc .gd-sp{transition:none}}
+.gd-hk .gd-cvar span{color:#fff}
+a.gd-hr-a{color:inherit;text-decoration:none}
+a.gd-hr-a:hover .gd-hl{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.gd-hr-a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:4px}
+@media (max-width:900px) and (min-width:561px){.gd-chk.band-c .gd-ckb canvas.dotbot{width:min(100%,440px)}}
+/* the figures at a glance: the three figures never touch on a tablet */
+.page[data-page^="guide"] .gd-sp .figrow{column-gap:28px}
+@media (max-width:1100px) and (min-width:701px){.gd-clc{aspect-ratio:auto;min-height:320px}.gd-sp{width:86%}}
+/* on a flood hero the key is plain white words beside white swatches (no chips), so it starts on the chart's own left edge */
+.gd-hk-fl .gd-key{gap:10px 24px}
+.gd-hk-fl .gd-key span{background:none;padding:0;box-shadow:none;border-radius:0;color:#fff!important}
+.gd-hk-fl .gd-key svg *{stroke:#fff!important;fill:#fff!important}
+.gd-hk-fl .gd-key .gd-k-band{opacity:.35}
+
+/* ------------------------------------------------------------------ round 2b (Praj, 11:19pm): heroes on a calm light ground, a one-line heading across the grid, the subheader and button
+   under it on the left, the hero card on the right (guides and the guides page only; model pages keep their own hero) */
+.page[data-page^="guide"] .gd-hero .gd-hg{row-gap:0;align-items:start}
+.page[data-page^="guide"] .gd-hero .gd-hg > .gd-ht{display:contents}
+.page[data-page^="guide"] .gd-hero .gd-h1{grid-column:1 / -1;grid-row:1;margin:0 0 20px;white-space:normal}
+.page[data-page^="guide"] .gd-hero p.gd-ans{grid-column:1 / 7;grid-row:2;margin:0!important;max-width:36ch!important;color:var(--ink2)}
+.page[data-page^="guide"] .gd-hero .gd-ht .gd-act{grid-column:1 / 7;grid-row:3;margin-top:28px;align-self:start}
+.page[data-page^="guide"] .gd-hero .gd-hpic{grid-column:7 / 13;grid-row:2 / span 3;margin-top:8px}
+.page[data-page="guides.html"] .gd-hero .gd-tabw{grid-row:5;margin-top:clamp(32px,4vw,48px)}
+@media (max-width:900px){.page[data-page^="guide"] .gd-hero :is(.gd-h1,p.gd-ans,.gd-ht .gd-act,.gd-hpic,.gd-tabw){grid-column:1 / -1;grid-row:auto}.page[data-page^="guide"] .gd-hero .gd-hpic{margin-top:32px}}
+/* the hero cards that run into their family's deep shade */
+.gd-hk-g.pnl-c{background-image:none}
+.gd-hk-g.pnl-v{background-image:none}
+.gd-hk-g.pnl-t{background-image:none}
+.gd-fl-d.band-n{background:#1e339b}
+/* the figures at a glance: the panel grows to its figures (a range like $6,700 to $19,600 never runs past it) */
+@media (min-width:701px){.gd-sp{width:auto!important;max-width:88%}.page[data-page^="guide"] .gd-sp .figrow{grid-template-columns:repeat(3,max-content);column-gap:40px}}
+
+/* sweep 2026-11-30 (finish line item 4): the glance card in the colour of its message, and each figure on its white panel in its own meaning */
+.gd-clc.k-c{--kc:var(--cobalt);--k:var(--cobalt)}
+.page[data-page^="guide"] .gd-sp .figrow .fnum.m-c{color:var(--cobalt)}.page[data-page^="guide"] .gd-sp .figrow .fnum.m-v{color:var(--violet-d)}.page[data-page^="guide"] .gd-sp .figrow .fnum.m-f{color:var(--fuchsia)}
+/* sweep 2026-11-30: model names in the price tables are links on any ground, so they are underlined (on a flood the blue could not show them) */
+.gd-tbl a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* ------------------------------------------------------------------ section rebuild 2026-11-30 (SECTION-PLAN.md): guides and the guides page.
+   Grounds walk tint A / tint B from the hero down (pages/guides.py alt_grounds top=True); chapters take their place's composition (pages/guides.py CH_KIND). */
+:root .page[data-page] section.cb.g-fog{background-color:var(--tB)!important}
+.page[data-page^="guide"] .gd-sec h2[data-wrap]{margin:0}
+/* the figures at a glance: four figures in one row, hairlines between them (Stripe Billing) */
+.gd-g4a{display:block;margin-top:40px;color:inherit;text-decoration:none}
+.gd-g4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(12,35,56,.16);border-bottom:1px solid rgba(12,35,56,.16)}
+.gd-g4 li{padding:36px 28px 40px;border-left:1px solid rgba(12,35,56,.16);min-width:0}
+.gd-g4 li:first-child{border-left:0;padding-left:0}
+.page .gd-g4 .fnum{display:block;font:600 clamp(36px,3.6vw,52px)/1.05 var(--sans);letter-spacing:-.02em;color:#0C2338;font-variant-numeric:lining-nums tabular-nums}
+.page .gd-g4 .fnum.m-c{color:var(--cobalt)}.page .gd-g4 .fnum.m-v{color:var(--violet-d)}.page .gd-g4 .fnum.m-f{color:var(--fuchsia-d,#B0106A)}
+.gd-g4 .fl{display:block;margin-top:12px;font-size:17px;line-height:1.4;color:#0C2338}
+.gd-g4a:hover .fl{text-decoration:underline;text-underline-offset:3px}
+.gd-g4a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
+@media (max-width:900px){.gd-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-g4 li:nth-child(3){border-left:0;padding-left:0}.gd-g4 li:nth-child(n+3){border-top:1px solid rgba(12,35,56,.16)}.gd-g4 li{padding:24px 16px 28px}}
+/* chapters: one white card on the band or solid navy, one white panel on a tint, or words on the tint beside a white window */
+.gd-ch .gd-split{row-gap:40px}
+.gd-fcard{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:32px;align-items:start;background:#fff;border-radius:12px;padding:clamp(28px,3.4vw,48px);
+ color:#0C2338;--ink:#0C2338;--ink2:#334155;--c:#2847CE;--line:#DCE2EE;--mark:#9AA6BF;--on-2:#AEBCF0;--ck-ground:#fff}
+.gd-fcard .gd-w{grid-column:1 / 7}.gd-fcard .gd-s{grid-column:7 / 13}
+.gd-one .gd-fcard .gd-w{grid-column:1 / 10}
+.gd-fcard :where(p,li,span,b,h3,th,td){color:inherit}
+.page .gd-fcard .gd-w p,.page .gd-fcard .gd-w ul{color:#334155}
+.page .gd-fcard p a,.page .gd-fcard li a,.page .gd-fcard .gd-tbl a{color:var(--cobalt);text-decoration-color:currentColor}
+.page .gd-fcard .gd-tbl thead th{color:#0C2338;border-bottom-color:#0C2338}.page .gd-fcard .gd-tbl tbody th{color:#0C2338}.page .gd-fcard .gd-tbl td{color:#334155;border-bottom-color:#DCE2EE}
+.page .gd-fcard .figrow .fnum{color:#0C2338}.page .gd-fcard .figrow .fl{color:#334155}.page .gd-fcard .figrow > *{border-top-color:#DCE2EE}
+.page .gd-fcard .gd-hl,.page .gd-fcard .gd-hv,.page .gd-fcard .gd-rl,.page .gd-fcard .gd-rv,.page .gd-fcard .gd-hn,.page .gd-fcard .gd-lh,.page .gd-fcard .gd-lmeta{color:#0C2338}
+.page .gd-fcard .gd-htk{background:#EEF0F4}.page .gd-fcard .gd-htk i{background:var(--violet)}.page .gd-fcard .gd-htk .k-sale{background:var(--fuchsia)}.page .gd-fcard .gd-htk .k-ans{background:var(--cobalt)}.page .gd-fcard .gd-htk .k-mark{background:var(--mark)}
+.page .gd-fcard .gd-lp{color:var(--fuchsia)}.page .gd-fcard .gd-lots li{border-bottom-color:#DCE2EE}.page .gd-fcard .gd-lb a{color:var(--cobalt)}
+.page .gd-fcard .ck{color:#0C2338;--ck-ground:#fff}.page .gd-fcard .ck-ld{stroke:#0C2338}.page .gd-fcard .ck-lb{fill:#0C2338}.page .gd-fcard .ck-d{fill:var(--violet);opacity:.35}
+.page .gd-fcard .gd-rn a{color:var(--cobalt)}
+.page .gd-fcard .gd-r-g{background:var(--mark)}.page .gd-fcard .gd-r-i{background:var(--violet)}.page .gd-fcard .gd-r-a{background:var(--cobalt)}.page .gd-fcard .gd-r-s{background:var(--fuchsia)}
+:root .page main section.band-wide.band-nv.gd-fl{background-image:none!important;background-color:#0C2338!important}
+.gd-fl h2{color:#fff}
+.gd-k-panel .gd-fcard{box-shadow:0 1px 2px rgba(12,35,56,.06)}
+.gd-k-window .gd-s{background:#fff;border-radius:12px;padding:clamp(20px,2.4vw,32px);box-shadow:0 1px 2px rgba(12,35,56,.06)}
+.gd-k-window .gd-w{grid-column:1 / 6}.gd-k-window .gd-s{grid-column:6 / 13}
+@media (max-width:960px){.gd-fcard{grid-template-columns:minmax(0,1fr)}.gd-fcard .gd-w,.gd-fcard .gd-s,.gd-one .gd-fcard .gd-w,.gd-k-window .gd-w,.gd-k-window .gd-s{grid-column:1 / -1}}
+@media (max-width:560px){.gd-fcard{padding:22px 18px}.gd-k-window .gd-s{padding:18px 14px}}
+/* questions: an accordion under the heading, the first answer open, a plus mark at the right */
+.gd-acc .gd-accl{margin-top:32px;border-top:1px solid rgba(12,35,56,.16)}
+.gd-qa{border-bottom:1px solid rgba(12,35,56,.16)}
+.gd-qa summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;padding:16px 0;cursor:pointer;list-style:none}
+.gd-qa summary::-webkit-details-marker{display:none}
+.page .gd-qa summary h3{margin:0;font:600 20px/1.35 var(--sans)!important;letter-spacing:0!important;color:#0C2338}
+.gd-pm{flex:0 0 32px;width:32px;height:32px;border-radius:6px;background:rgba(40,71,206,.1);position:relative}
+.gd-pm::before,.gd-pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--cobalt);border-radius:1px}
+.gd-pm::after{transform:rotate(90deg)}
+.gd-qa[open] .gd-pm::after{display:none}
+.gd-qa p{margin:0 0 24px;max-width:62ch;color:#334155;font-size:var(--t-body);line-height:1.6}
+.gd-qa p a{color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
+.gd-qa summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.page .gd-faq.gd-acc .in{display:block}
+
+/* the guides page: the first guide as the big feature (picture left, title and line right), the other six in a three by two grid, each with its line */
+.gd-ixl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;margin-top:40px;color:#0C2338;text-decoration:none}
+.gd-ixl .gd-ixb{grid-column:1 / 8;aspect-ratio:2 / 1}
+.gd-ixt{grid-column:8 / 13}
+.page .gd-ixt h3{margin:0;font-size:var(--t-h2)!important;line-height:1.15}
+.gd-ixt p,.gd-ix p{margin:12px 0 0;color:#334155;font-size:var(--t-body);line-height:1.55}
+.gd-ixl:hover h3,.gd-ix a:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.gd-ixl:focus-visible{outline:2px solid var(--cobalt);outline-offset:6px;border-radius:var(--r-card)}
+.gd-ix{margin-top:56px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gd-ix a{gap:0}.gd-ix h3{margin-top:20px!important}
+@media (max-width:900px){.gd-ixl{grid-template-columns:minmax(0,1fr);row-gap:20px}.gd-ixl .gd-ixb,.gd-ixt{grid-column:1}}
+/* the checks on the band: the heading on top, the list left, the gripper right */
+.gd-chk .gd-ckg{margin-top:40px}
+/* one chart card per maker */
+.gd-mkc{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.gd-mkc li{min-width:0;display:flex}
+.gd-mkc a{display:flex;flex-direction:column;width:100%;background:#fff;border-radius:12px;overflow:hidden;color:#0C2338;text-decoration:none;box-shadow:0 1px 2px rgba(12,35,56,.06)}
+.gd-mkv{padding:24px 24px 8px;border-bottom:1px solid #E3E8F2}
+.gd-mkv .ck{display:block;width:100%;height:auto;--ck-ground:#fff}
+.gd-mkv .ck-d{fill:var(--violet);opacity:.3}.gd-mkv .gd-mkl{stroke:var(--violet)}.gd-mkv .gd-mkp{fill:var(--violet-d)}
+.gd-mkt{padding:24px 28px 32px;flex:1}
+.page .gd-mkt .fnum{display:block;font:600 40px/1.05 var(--sans);color:var(--violet-d);letter-spacing:-.02em}
+.page .gd-mkt h3{margin:12px 0 0}
+.gd-mkt p{margin:8px 0 0;color:#334155;font-size:17px;line-height:1.5}
+.gd-mkc a:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.gd-mkc a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
+@media (max-width:900px){.gd-mkc{grid-template-columns:minmax(0,1fr)}}
+/* auctions: four figures in two by two left, each led by a thin rule (Attio), the chart right on a white card */
+.gd-gpg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:32px;align-items:center;margin-top:40px}
+.gd-gpf{grid-column:1 / 6}
+.gd-gpg .gd-gap{grid-column:6 / 13;margin:0;background:#fff!important;background-image:none!important;border-radius:12px;padding:clamp(20px,2.4vw,32px);color:#0C2338}
+.gd-f4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
+.gd-f4 li{border-left:2px solid var(--cobalt);padding-left:18px}
+.page .gd-f4 .fnum{display:block;font:600 40px/1.05 var(--sans);letter-spacing:-.02em}
+.page .gd-f4 .fnum.m-f{color:var(--fuchsia-d,#B0106A)}.page .gd-f4 .fnum.m-v{color:var(--violet-d)}
+.gd-f4 .fl{display:block;margin-top:6px;font-size:17px;line-height:1.4;color:#334155}
+.gd-gpg .gd-gap .ck{color:#0C2338;--ck-ground:#fff}.gd-gpg .gd-gap .ck-g{stroke:#DCE2EE}.gd-gpg .gd-gap .ck-ax,.gd-gpg .gd-gap .ck-lb{fill:#0C2338}
+.gd-gpg .gd-gap .ck-pt{fill:var(--fuchsia)}.gd-gpg .gd-gap .gd-gp{stroke:var(--fuchsia)}.gd-gpg .gd-gap .ck-k{stroke:var(--violet)}
+@media (max-width:900px){.gd-gpf,.gd-gpg .gd-gap{grid-column:1 / -1}}
+
+/* sweep 2026-11-30 (alignment): topic tabs carry their words centred */
+.gd-tabs button{text-align:center}
+/* sweep 2026-11-30 (fixer): FAQ questions are headings, so Georgia at the h3 size; one drawing per guide; figure labels on the 16px step; the index grid steps down on phones */
+.page .gd-qa summary h3{font:400 22px/1.35 Georgia,'Times New Roman',serif!important;letter-spacing:-.015em!important}
+.gd-draw{margin:32px 0 0;max-width:340px}
+.gd-draw svg{display:block;width:100%;height:auto}
+.gd-dt{font-family:var(--sans)}
+.gd-f4 .fl,.gd-mkt p{font-size:16px}
+@media (max-width:900px){.gd-ix{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){.gd-ix{grid-template-columns:minmax(0,1fr)}}
+/* gaps: a section's padding plus its white card's padding stayed over 160px between one chapter and the next */
+@media (min-width:761px){.page .gd-sec{padding-block:clamp(36px,3.2vw,46px)}}
+.page .gd-ch > .ht-w + .in{margin-top:28px}
+@media (max-width:760px){.page .gd-gapsec{padding-bottom:20px}}
+/* figure colours: navy carries the figures, cobalt marks the one answer (Praj 2:19am: no colour meanings, violet and fuchsia only as small accents) */
+.page .gd-g4 .fnum.m-v,.page .gd-g4 .fnum.m-f,.page .gd-f4 .fnum.m-v,.page .gd-f4 .fnum.m-f,.page .gd-mkt .fnum.m-v{color:#0C2338!important}
+.page .gd-g4 .fnum.m-c{color:var(--cobalt)!important}

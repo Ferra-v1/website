@@ -332,7 +332,7 @@ circle.vr-c-sale{fill:var(--sale)}
 .vr-c1 .vr-cg{align-items:start}
 /* element 2: the deep violet card, a fine grain, the giant outlined figure cropped by the card */
 .vr-deep{position:relative;overflow:hidden;border-radius:var(--r-card);padding:clamp(24px,2.4vw,32px);min-height:clamp(300px,26vw,380px);color:#fff;background-color:var(--violet-d);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,var(--violet) 0%,var(--violet-d) 100%)}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .vr-deep .vr-dh{margin:0;color:#fff;max-width:14em;position:relative;z-index:1}
 .vr-deep .vr-dl2{margin:10px 0 0;font:400 var(--t-small)/1.4 var(--sans);color:#fff;position:relative;z-index:1}
 .vr-giant{position:absolute;left:0;right:0;bottom:-18%;width:118%;height:auto;color:#fff;pointer-events:none}
@@ -387,8 +387,164 @@ circle.vr-c-sale{fill:var(--sale)}
 @media (max-width:900px){.vr-hpic .rs-bot canvas{margin-left:-6px}}
 .vr-c4{padding-bottom:48px}.vr-c5{padding-top:64px}
 @media (max-width:720px){.vr-c4{padding-bottom:32px}.vr-c5{padding-top:40px}}
-.vr-deep{background-image:linear-gradient(160deg,var(--violet) 0%,var(--violet-d) 100%)}
+.vr-deep{background-image:none}
 .vr-giant{right:clamp(24px,2.4vw,32px)}
 .vr-giant{width:calc(100% - 2 * clamp(24px,2.4vw,32px))}
 .vr-giant{height:42%}
 @media (max-width:720px){.vr-giant{height:44%}}
+/* ===== round 2 (Praj, 2026-11-29 evening): colour carries the report. Hero: "Report artifact on a wedge" (Datadog application monitoring, Stripe Payments): Figure 1 in a white
+   card on a cobalt panel that cuts in on a diagonal and bleeds off the right edge. Meanings: violet asking prices and listings, fuchsia auctions, teal rent and what lenders see */
+@media screen{
+.vr-r2h{position:relative;overflow:clip;padding-block:clamp(40px,4.4vw,72px) clamp(32px,3.4vw,48px)}
+.vr-r2h .vr-hg{align-items:center;min-height:0}
+.vr-r2h .vr-ht{grid-column:1 / 7;position:relative;z-index:1}
+.vr-r2h .vr-ht .h1{max-width:none}
+@media (min-width:1200px){.page .vr-r2h .vr-ht .h1{white-space:nowrap!important;text-wrap:nowrap!important}.vr-wedge{padding-left:104px!important}}
+.vr-hl{margin:20px 0 0;max-width:min(100%,24em);font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2)}
+.vr-hl a{color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
+.vr-r2h .vr-hb{margin-top:28px}
+.vr-wedge{grid-column:7 / -1;position:relative;align-self:stretch;display:flex;align-items:center;min-width:0;padding:clamp(40px,4vw,64px) 0 16px clamp(56px,6vw,96px)}
+.vr-wedge::before{content:"";position:absolute;z-index:-1;top:calc(-1 * clamp(40px,4.4vw,72px));bottom:calc(-1 * clamp(32px,3.4vw,48px));left:0;right:calc(-1 * (100vw - 100%));background:var(--cobalt);clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.vr-r2h .in{position:relative;z-index:0}
+.vr-wcard{position:relative;display:block;width:100%;background:#fff;border-radius:12px;padding:20px 20px 12px;color:var(--ink);text-decoration:none;box-shadow:0 2px 4px rgba(5,12,48,.16),0 18px 44px rgba(5,12,48,.26);transition:transform .14s var(--m-ease)}
+.vr-wcard:hover{transform:translateY(-2px)}
+.vr-wcard:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.vr-wcap{display:block;margin:0 0 10px;text-wrap:balance;font:600 16px/1.35 var(--sans);color:var(--ink)}
+.vr-wsc{display:block;width:100%;height:auto}
+.vr-wsc .ck-ax{fill:var(--ink2);font:400 15px var(--sans)}
+.vr-wsc .ck-g{stroke:var(--line)}
+.vr-wsc .vr-wd{fill:var(--violet);fill-opacity:.22}
+.vr-wsc .vr-wa{fill:none;stroke:var(--violet-d);stroke-width:2.5;stroke-linejoin:round}
+.vr-wsc .vr-wf{fill:none;stroke:var(--fuchsia);stroke-width:2.5;stroke-linejoin:round}
+.vr-wsc .vr-wl{fill:none;stroke:var(--violet-d);stroke-width:1}.vr-wsc .vr-wlf{stroke:var(--fuchsia)}
+.vr-wsc .vr-wm{fill:var(--violet-d);stroke:#fff;stroke-width:1.5}.vr-wsc .vr-wmf{fill:var(--fuchsia)}
+.vr-wsc .vr-wt{font:500 16px var(--sans)}.vr-wsc .vr-wta{fill:var(--violet-d)}.vr-wsc .vr-wtf{fill:var(--fuchsia-d)}
+.vr-wsc.vr-ph{display:none}
+@media (max-width:900px){
+ .vr-c1{padding-top:56px}
+ .vr-r2h .vr-hg{min-height:0}
+ .vr-r2h .vr-ht,.vr-wedge{grid-column:1 / -1}
+ .vr-wedge{padding:48px 0 0;margin-inline:calc(-1 * var(--pad,16px));padding-inline:var(--pad,16px)}
+ .vr-wedge::before{top:0;bottom:calc(-1 * clamp(32px,3.4vw,48px));left:0;right:0;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+}
+@media (max-width:600px){.vr-wsc.vr-desk{display:none}.vr-wsc.vr-ph{display:block}.vr-wcard{padding:16px 14px 10px}}
+/* chapter 1 on fog: listings violet, auctions fuchsia */
+.page .vr-c1 .vr-pt{stroke:var(--violet);stroke-opacity:.35}
+.page .vr-c1 .vr-mid{stroke:var(--violet-d)}
+.page .vr-c1 polygon.vr-band{fill:var(--violet);fill-opacity:.08}
+.page .vr-c1 rect.vr-band{fill:var(--violet);fill-opacity:.14}
+.page .vr-c1 .vr-kd{fill:var(--violet)}
+.page .vr-c1 .vr-bars .vr-ba{fill:var(--violet);fill-opacity:.4}
+.page .vr-c1 .vr-bars .ck-b{fill:var(--fuchsia)}
+.page .vr-c1 .vr-ksw.vr-ksa{background:var(--violet);opacity:.4}.page .vr-c1 .vr-ksw.vr-ksb{background:var(--fuchsia);opacity:1}
+.page .vr-c1 .vr-tip{background:#fff}
+.vr-cardl{display:block;color:inherit;text-decoration:none;border-radius:var(--r-card);transition:transform .14s var(--m-ease)}
+.vr-cardl:hover{transform:translateY(-2px)}
+.vr-cardl:focus-visible{outline:2px solid var(--violet);outline-offset:4px}
+/* chapter 2: auction sales fuchsia, the asking estimate violet */
+.page .vr-lots .vr-dt,.page .vr-c2 .vr-kd{background:var(--fuchsia);fill:var(--fuchsia)}
+.page .vr-lots .vr-rg{border-color:var(--violet)}.page .vr-c2 .vr-kr{stroke:var(--violet)}
+.page .vr-lots .vr-ln2{background:var(--fuchsia-m)}
+.page .vr-lot.on .vr-dt{box-shadow:0 0 0 3px var(--fuchsia-m)}
+.vr-go{margin-top:24px}
+/* chapter 3 on the navy flood: months of rent in the teal line shade, words white */
+.vr-c3.band-n .tb-seg{--tb-bg:transparent;--tb-b:rgba(255,255,255,.45);--tb-fg:#fff;--tb-on-bg:#fff;--tb-on-fg:#1e339b;--tb-hov:rgba(255,255,255,.1)}
+.vr-c3.band-n .vr-mo{stroke:var(--teal-m)}
+.vr-c3.band-n .vr-yr{stroke:rgba(255,255,255,.22)}.vr-c3.band-n .vr-y3{stroke:rgba(255,255,255,.5)}
+.vr-c3.band-n :is(.vr-cap,.vr-src,.vr-key,.vr-ml,.vr-mw,.vr-mt2 b,.vr-th b,.vr-mg,.vr-gn,.vr-v,.vr-v b){color:#fff}
+.vr-c3.band-n .vr-mw,.vr-c3.band-n .vr-src{color:#E1E7FA}
+.vr-c3.band-n .vr-mr:hover .vr-ml,.vr-c3.band-n .vr-mr.on .vr-ml{color:var(--teal-m)}
+.vr-c3.band-n .vr-mg{border-bottom-color:rgba(255,255,255,.3)}
+.vr-c3.band-n .vr-bars .ck-t{fill:rgba(255,255,255,.18)}.vr-c3.band-n .vr-bars .ck-b{fill:var(--teal-m)}.vr-c3.band-n .vr-bars .ck-lb{fill:#fff}
+.vr-c3.band-n .vr-tip{background:#fff}
+.vr-c3.band-n .vr-tip,.vr-c3.band-n .vr-tip b{color:#0B1630}.vr-c3.band-n .vr-tip span{color:#3e4656}.vr-c3.band-n .vr-tip a{color:var(--cobalt)}
+.vr-c3.band-n .tlink,.vr-c3.band-n .vr-save{color:#fff}
+/* chapter 4: loans and leases on a teal panel */
+.vr-pnl.pnl-t .vr-uoff{fill:#fff;fill-opacity:.2;stroke:none}
+/* chapter 5: no big rings; each report a small filled dot, the ones that do not inspect faint */
+.page .vr-u17 .vr-uoff{fill:var(--teal);fill-opacity:.24;stroke:none}
+.page .vr-u17 .vr-uon{fill:var(--teal)}
+.page .vr-c5 .vr-ks .vr-uoff{fill:var(--teal);fill-opacity:.24;stroke:none}
+/* chapter 5 on the cobalt flood: the reports white and teal line shade, words white */
+.page .vr-c5.band-c .vr-u17 .vr-uoff,.page .vr-c5.band-c .vr-ks .vr-uoff{fill:var(--teal-m);fill-opacity:1}
+.vr-c5.band-c .vr-u17 .vr-uon{fill:#fff}
+.vr-c5.band-c :is(.vr-cap,.vr-key,.vr-src,.vr-b){color:#fff}
+.vr-c5.band-c .vr-save{color:#fff}
+.vr-c5.band-c .vr-ask{border-top-color:rgba(255,255,255,.3)}
+.vr-close.g-fog{border-top:0}
+.vr-r2h + .vr-c1{padding-top:clamp(56px,5.4vw,80px)}
+@media (max-width:900px){.page .vr-pnl{grid-column:1 / -1}}
+@media (prefers-reduced-motion:reduce){.vr-wcard,.vr-cardl{transition:none}.vr-wcard:hover,.vr-cardl:hover{transform:none}}
+}
+
+/* ===== rebuild 2026-11-30 (SECTION-PLAN Price report): headings sit on top of every chapter; the auction chapter on the navy-into-cobalt band with its figure in a white card;
+   rent on tint A with four figures in a row (Stripe Billing); spending on tint B, one huge figure card beside the hundred dollars; the bond reports on solid navy, every report a hollow dot;
+   the lookup on tint A with the index on a white card over an offset cobalt block (McKinsey) */
+.vr-ch > .in > h2,.vr-close2 > .in > h2{margin:0 0 clamp(28px,3vw,40px)}
+.vr-wc{background:#fff;border-radius:12px;padding:clamp(20px,2.4vw,32px);color:var(--ink)}
+.vr-c2.band-c{padding-block:var(--sec)}
+.vr-c2.band-c .vr-big .big-num{color:#fff}
+.vr-c2.band-c .vr-big span{color:#E1E7FA;line-height:1.4;max-width:22ch}
+.vr-c2.band-c .vr-wc :is(.vr-cap,.vr-src,.vr-key,.vr-ln,.vr-v,.vr-mg){color:var(--ink)}
+.vr-c2.band-c .vr-wc .vr-src{color:var(--ink2)}
+.vr-rfig{margin:0 0 clamp(36px,4vw,56px)}
+.vr-rfig > li{background:none;border-radius:0;padding:4px 0 4px 20px;border-left:1px solid #C9D2EA}
+.vr-rfig .fnum{color:var(--cobalt)}
+.vr-c3{padding-block:var(--sec)}
+.vr-c3 .vr-mo{stroke:var(--cobalt)}
+@media (max-width:900px){.vr-rfig{--n:2!important;row-gap:28px}}
+.vr-huge{background:#fff;border-radius:12px;padding:clamp(24px,3vw,40px);margin:0 0 28px}
+.vr-huge .big-num{display:block;font:600 clamp(40px,4.4vw,64px)/1 var(--serif);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.vr-huge .fl{display:block;margin-top:14px;font:400 var(--t-body)/1.45 var(--sans);color:var(--ink2)}
+.page .vr-pnlw .vr-uon{fill:var(--teal)}
+.page .vr-pnlw .vr-uoff{fill:var(--cobalt);fill-opacity:.12;stroke:none}
+.page .vr-pnlw .vr-ks .vr-uoff{fill:var(--cobalt);fill-opacity:.12;stroke:none}
+.page .vr-pnlw :is(.vr-cap,.vr-key,.vr-src,.vr-save){color:var(--ink)}
+.vr-c5.band-nv{padding-block:var(--sec)}
+.page .vr-c5.band-nv .vr-u17 .vr-uoff,.page .vr-c5.band-nv .vr-ks .vr-uoff{fill:none;stroke:#AEBCF0;stroke-width:1.6}
+.page .vr-c5.band-nv .vr-u17 .vr-uon{fill:var(--teal-m)}
+.vr-close2 .vr-clg{align-items:center;row-gap:48px}
+.vr-close2 .vr-cl{grid-column:1 / span 5}
+.vr-close2 .vr-cl .vr-b{margin:0;font:400 var(--t-body)/1.55 var(--sans);color:var(--ink2)}
+.vr-close2 .btn-row{margin-top:28px}
+.vr-lkw{grid-column:7 / -1;position:relative;min-width:0;padding:24px 24px 0 0}
+.vr-lkw::before{content:"";position:absolute;top:0;right:0;width:58%;height:62%;background:var(--cobalt);border-radius:12px}
+.vr-lkw .vr-pic{position:relative;grid-column:auto;grid-row:auto;max-width:none;margin:0;background:#fff;border-radius:12px;padding:clamp(20px,2.4vw,32px)}
+@media (max-width:720px){.vr-close2 .vr-cl,.vr-lkw{grid-column:1 / -1}.vr-lkw{padding:16px 16px 0 0}}
+.cb.cb2.vr-cb{background:var(--tB,#D3DDF8)}
+
+/* sweep 2026-11-30: the hero heading sits on its own row above the words and the report card, so the one-line heading never runs into the card */
+.page .vr-r2h .vr-h1top{margin:0 0 clamp(20px,2.4vw,32px);position:relative;z-index:2}
+@media (min-width:1200px){.page .vr-r2h .vr-h1top{white-space:nowrap}}
+.vr-r2h .vr-hg{align-items:start}
+.vr-r2h .vr-wedge{padding-top:0}
+/* ---- sweep 2026-11-30 (rbx) */
+/* every chapter heading runs the full content width, so it stays on one line (headtop) */
+.page .vr-ch h2.vr-h{max-width:none}
+/* the figure 3 card is a wrapper; its figure sits flat inside it */
+.vr-wc3 > .vr-fig{margin:0}
+/* charts lean navy and cobalt: the share-of-spending dots and the bond reports in cobalt, white on the navy band */
+.page .vr-pnlw .vr-uon,.page .vr-c4 .vr-ks .vr-uon{fill:var(--cobalt)}
+.page .vr-c5.band-nv .vr-u17 .vr-uon{fill:#fff}
+.page .vr-c5.band-nv .vr-u17 .vr-uoff,.page .vr-c5.band-nv .vr-ks .vr-uoff{stroke:rgba(255,255,255,.7)}
+/* on the navy band every word is white and the rule above the survey is a white hairline */
+.page .vr-c5.band-nv :is(.vr-cap,.vr-key,.vr-src,.vr-b,.vr-save){color:#fff}
+.page .vr-c5.band-nv .vr-ask{border-top-color:rgba(255,255,255,.3)}
+/* the hover card reads on its own: solid white, a soft shadow, above every mark */
+.page .vr-tip{background:#fff;border:0;border-radius:8px;box-shadow:0 2px 6px rgba(12,35,56,.14),0 12px 32px rgba(12,35,56,.18);z-index:20;color:#0C2338}
+.page .vr-tip span{color:#3E4656}.page .vr-tip a{color:#2847CE}
+/* the lookup card's year scale: when the card is narrow only its two ends are named, so no labels touch (screens 768) */
+.vr-look-xs{container-type:inline-size}
+@container (max-width:200px){.vr-look-x:not(.s):not(.e){display:none}}
+.vr-wc3 .vr-allr{margin-bottom:20px}
+
+/* sweep 2026-11-30 (a11y): the chart/table switch shows a focus ring on the light ground */
+.vr-ch .tb-seg button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+
+/* sweep 2026-11-30 (overlap): the hover box keeps a crisp hairline instead of a wide soft shadow, so no shadow runs through the row names around it */
+.page .vr-tip{box-shadow:0 0 0 1px rgba(12,35,56,.16)}
+/* sweep 2026-11-30 (overlap): in the list of auction lots the details of the row under the pointer open under the list instead of floating over the other rows' names */
+.page .vr-lots > .vr-tip{position:static!important;left:auto!important;top:auto!important;transform:none!important;margin-top:12px;max-width:none;width:auto}
+
+/* sweep 2026-11-30 (overlap): in the list of auction lots the row itself carries the lot, so no floating box opens over the other rows */
+.page .vr-lots > .vr-tip{display:none!important}

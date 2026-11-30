@@ -344,7 +344,7 @@ h1 .tt-g{color:var(--grey)}
 .l-hbtn{margin-top:32px}
 /* wave 2 element 3 (2026-11-29): halftone fade on teal, the page's one teal moment. A contained deep teal card ([data-card], 12px corners, a gradient into the deep shade)
    whose dots are the chart; the two figures in white at its top corners, the ages along its foot */
-.l-ht{position:relative;margin:clamp(40px,4vw,56px) 0 0;height:clamp(300px,28vw,380px);border-radius:12px;overflow:hidden;background-color:var(--teal);background-image:linear-gradient(160deg,var(--teal) 0%,var(--teal-d) 100%);color:#fff}
+.l-ht{position:relative;margin:clamp(40px,4vw,56px) 0 0;height:clamp(300px,28vw,380px);border-radius:12px;overflow:hidden;background-color:var(--teal);background-image:none;color:#fff}
 .l-htc{position:absolute;inset:0;width:100%;height:100%;display:block}
 .l-htl{position:absolute;top:clamp(20px,2.4vw,32px);margin:0;display:flex;flex-direction:column;gap:4px;z-index:1}
 .l-htl b{color:#fff}.l-htl span{font:400 var(--t-small)/1.3 var(--sans);color:#fff}
@@ -358,3 +358,147 @@ h1 .tt-g{color:var(--grey)}
 @media (max-width:760px){.l-ht{height:360px}.l-htl-b{top:120px}}
 /* the pressed share swaps at once: a fading cobalt behind white words reads as low contrast mid-swap */
 .l-tb .l-stop{transition:none}
+
+/* round 2 (R2-D, 2026-11-29 evening, design-loop/site-redo-2026-11-29/ROUND-2-SPEC.md): colour by meaning. Violet what sellers ask, fuchsia what auctions pay, teal what a lender sees (the loan, what is owed).
+   The proof: asking rings violet, auction dots and the drop fuchsia, the three auction shares in fuchsia, the halftone of auction shares by age on a fuchsia card. */
+.l-dck{color:var(--fuchsia)}.l-dck .l-da{stroke:var(--violet)}
+.l-pb i{background:var(--fuchsia)}.l-pf-ans b{color:var(--fuchsia-d)!important}
+.l-ht.k-f{background-color:var(--fuchsia);background-image:none}
+/* how much to lend: worth stays the neutral ground, what is still owed teal, a forced sale of everything fuchsia, the arms alone its deep shade */
+.l-a-l{fill:var(--teal-m)}.l-a-e{fill:var(--fuchsia)}.l-a-a{fill:var(--fuchsia-d)}.l-ln-l{stroke:var(--teal-d)}
+.l-k-l{--kc:var(--teal-m)}.l-k-e{--kc:var(--fuchsia)}.l-k-a{--kc:var(--fuchsia-d)}
+/* what if a loan goes bad, the page's cobalt flood: what is still owed in teal's line shade, every forced sale in fuchsia's; the loss rows the same, the never-fails case white */
+.l-bad.band-c .l-bar-o .l-bv i{background:var(--teal-m)}.l-bad.band-c .l-bv i{background:var(--fuchsia-m)}
+.l-bad.band-c .l-lb i,.l-bad.band-c .l-lk-a{--kc:var(--fuchsia-m)}.l-bad.band-c .l-lb i{background:var(--fuchsia-m)}
+.l-bad.band-c .l-lb-n i{background:#fff}.l-bad.band-c .l-lk-n{--kc:#fff}
+.l-bad.band-c .l-bar{border-top-color:rgba(255,255,255,.22)}.l-bad.band-c .l-lh p{color:#fff}
+/* the hero (round 2, pattern "Split with floating proof chips", after Carta): words in columns 1 to 6, a teal panel in 7 to 12 with the arm in white and three white chips, each with a thin
+   line to the arm. On a phone the chips sit in a column under the arm */
+.l-hp{grid-column:7 / 13;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:16px;min-height:440px;padding:clamp(24px,2.6vw,36px);background-image:none}
+.l-hbot{grid-column:1;align-self:end;display:flex;justify-content:center}
+.l-hbot canvas.dotbot{display:block;width:100%;max-width:300px;height:auto}
+.l-chips{grid-column:2;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.l-chip{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 16px;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(1,40,37,.18),0 10px 24px -14px rgba(1,40,37,.6)}
+.l-chip::before{content:"";position:absolute;right:100%;top:50%;width:32px;border-top:1px solid #fff}
+.l-chip span{font:400 16px/1.3 var(--sans);color:#2A3347}
+.l-chip b{font:600 var(--t-h3)/1.2 var(--serif);letter-spacing:-.02em}
+.l-chip-w b{color:var(--cobalt)}.l-chip-l b{color:var(--teal-d)}.l-chip-s b{color:var(--fuchsia-d)}
+@media (max-width:900px){.l-hp{grid-column:1;grid-template-columns:minmax(0,1fr);min-height:0;row-gap:20px}.l-hbot,.l-chips{grid-column:1}.l-hbot canvas.dotbot{max-width:240px}.l-chip::before{display:none}}
+.l-hp{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.l-hbot canvas.dotbot{max-width:340px}
+/* round 2 items 7 and 8: grounds run white, fog, white, cobalt flood, fog, then the closing card; each chip, each paper and each section leads into another page */
+.page section.g-fog{background:#F2F4F7;--ck-ground:#F2F4F7}
+.page section.l-recv.g-fog{padding-bottom:var(--sec)}
+a.l-chip{text-decoration:none;color:inherit;transition:transform .15s var(--m-ease),box-shadow .15s}
+a.l-chip:hover{transform:translateX(-3px);box-shadow:0 1px 2px rgba(1,40,37,.2),0 14px 28px -14px rgba(1,40,37,.7)}
+a.l-chip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.l-docs a.l-doc{display:block;color:inherit;text-decoration:none}
+.l-docs a.l-doc h3{margin:0;color:var(--ink)}.l-docs a.l-doc:hover h3{color:var(--cobalt)}
+.l-docs a.l-doc h3::after{content:"\2192";margin-left:8px;color:var(--cobalt);display:inline-block;transition:transform .15s}
+.l-docs a.l-doc:hover h3::after{transform:translateX(3px)}
+.l-go{margin-top:clamp(28px,3vw,40px)}
+@media (prefers-reduced-motion:reduce){a.l-chip,a.l-chip:hover,.l-docs a.l-doc h3::after{transition:none;transform:none}}
+/* the teal panel keeps the arm and its chips side by side down to a small tablet, so neither half of it stands empty; on a phone they stack, the arm centred */
+@media (min-width:561px) and (max-width:900px){.l-hp{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:16px}.l-hbot{grid-column:1}.l-chips{grid-column:2}.l-chip::before{display:block}}
+@media (max-width:560px){.l-hbot{justify-content:center}}
+@media (max-width:720px){.l-hero{padding-bottom:28px}.page section.l-resale.g-fog{padding-top:32px}}
+/* round 2b (Praj 11:19pm: calm light hero grounds, one-line heading, two-line subheader): the hero on the soft cobalt tint. The heading runs across the grid; the subheader and the button in
+   1 to 6, the teal panel with the small fleet and its three cards in 7 to 12 */
+.page section.g-tint{background:#EEF2FD}
+.page section.l-hero:is(.g-tint,.g-white){padding-block:clamp(40px,4.4vw,72px) var(--sec)}
+.l-hero .l-hg{align-items:start}
+.l-hero .l-hc{display:contents}
+.page[data-page="lenders.html"] .l-hero h1{grid-column:1 / -1;grid-row:1;margin:0}
+.l-sub{grid-column:1 / 7;grid-row:2;margin:16px 0 0;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2);max-width:34em}
+.l-hero .l-hbtn{grid-column:1 / 7;grid-row:3;justify-self:start;align-self:start}
+.l-hero .l-hp{grid-column:7 / 13;grid-row:2 / span 3;margin-top:clamp(20px,2.4vw,32px)}
+.l-hp{grid-template-rows:auto auto}
+.l-hbot{grid-row:1 / span 2}
+.l-chips{grid-row:1}
+.l-htrio{grid-column:2;grid-row:2;align-self:end;display:flex;justify-content:flex-end;margin-top:16px}
+.l-htrio canvas.dotbot{display:block;width:100%;max-width:220px;height:auto}
+@media (max-width:900px){.page[data-page="lenders.html"] .l-hero h1,.l-sub,.l-hero .l-hbtn,.l-hero .l-hp{grid-column:1;grid-row:auto}.l-hero .l-hbtn{margin-top:24px}}
+@media (min-width:561px) and (max-width:900px){.l-hbot{grid-row:1 / span 2}.l-htrio{grid-column:2;grid-row:2}}
+@media (max-width:560px){.l-hbot,.l-chips,.l-htrio{grid-column:1;grid-row:auto}.l-htrio{justify-content:center}}
+.page section.l-hero:is(.g-tint,.g-white){padding-bottom:clamp(32px,3.6vw,52px)}
+/* ================================================================ sweep rebuild 2026-11-30 (design-loop/site-redo-2026-11-29/SECTION-PLAN.md, Lenders): headings one line on top of their sections;
+   tint A hero, tint B auctions, navy-to-cobalt band with the loan on a white card, tint A chart cards, tint B documents, closing card. New pieces use the lx- prefix */
+.page[data-page="lenders.html"] .lx-h2{margin:0 0 clamp(32px,3.4vw,48px)}
+.page[data-page="lenders.html"] .lx-h3{margin:0;font-size:var(--t-h3);line-height:1.25;color:var(--ink)}
+.lx-p{margin:10px 0 0;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2)}
+.lx-go{margin-top:clamp(28px,3vw,40px)}
+/* 2: four figures two by two on the left (Attio), the drops filling the right */
+.lx-rg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center}
+.lx-rl{grid-column:1 / 6;min-width:0}
+.lx-rr{grid-column:6 / 13;min-width:0}
+.lx-rr .l-drop-c{margin:0}
+.lx-rr .l-dck-w{max-width:none}
+.lx-f4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,40px) var(--gut)}
+.lx-f{display:flex;flex-direction:column;gap:8px;padding-left:18px;border-left:2px solid var(--fuchsia);min-width:0}
+.lx-f b{color:var(--ink)}.lx-f b.lx-fa{color:var(--fuchsia-d)}
+.lx-f span{font:400 var(--t-body)/1.4 var(--sans);color:var(--ink2)}
+@media (max-width:900px){.lx-rg{grid-template-columns:minmax(0,1fr);row-gap:32px}.lx-rl,.lx-rr{grid-column:1}}
+/* 3: the band (McKinsey podcast): words left and the button right on one top line, the loan on one white card */
+.page section.lx-band{padding-block:var(--sec)}
+.lx-btop{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 64px;margin:0 0 clamp(32px,3.4vw,48px)}
+.lx-bp{margin:0;max-width:62ch;font:400 var(--t-body)/1.55 var(--sans)}
+.lx-btop .btn{flex:none}
+.page .lx-wc{--ink:#0C2338;--ink2:#2A3347;--c:#2847ce;--muted:#4F5767;--grey:#4F5767;--cap:#4F5767;--hgrey:#4F5767;--line:#E2E4E9;--line2:#D3D6DD;--line3:#B9BFC9;--mark:#B9C0CB;--on-2:#2847ce;background:#fff;color:#0C2338;border-radius:var(--r-card);padding:clamp(24px,3.4vw,52px)}
+.lx-wc :where(h3,p,span,b,li,button,label,th,td){color:inherit}
+.lx-wc .l-dc{margin:0}
+.lx-wc .l-stop{color:#0C2338}
+.lx-wc .l-stop[aria-pressed="true"]{color:#fff;background:#0C2338}
+@media (max-width:900px){.lx-btop{flex-direction:column}.page .lx-wc{padding:20px 16px}}
+/* 4: two chart cards (Stripe Payments): the chart on a tint panel, a bold title and one line under it */
+.lx-ccs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut);align-items:stretch}
+.lx-cc{background:#fff;border-radius:var(--r-card);padding:clamp(16px,1.6vw,20px) clamp(16px,1.6vw,20px) clamp(24px,2.4vw,32px);display:flex;flex-direction:column}
+.lx-ccp{background:var(--tA);border-radius:8px;padding:clamp(20px,2.2vw,28px);margin-bottom:clamp(20px,2.2vw,28px);flex:1}
+.lx-cc .lx-h3,.lx-cc .lx-p{padding-inline:clamp(4px,.8vw,12px)}
+.lx-bars{display:grid;gap:20px}
+.lx-bl{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 8px;font:400 var(--t-body)/1.35 var(--sans);color:var(--ink2)}
+.lx-bl b{font:600 var(--t-body)/1.35 var(--serif);color:var(--ink);white-space:nowrap}
+.lx-bt{display:block;height:22px;background:#fff;border-radius:2px;overflow:hidden}
+.lx-bt i{display:block;height:100%;width:max(4px,var(--w));background:var(--fuchsia)}
+.lx-owed .lx-bt i{background:var(--teal)}
+.lx-loss .l-lk{margin:0 0 4px}
+.lx-loss .l-lk-a{--kc:var(--fuchsia)}.lx-loss .l-lk-n{--kc:var(--cobalt)}
+.lx-loss .l-lr{grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start;padding:16px 0}
+.lx-loss .l-lrt,.lx-loss .l-lrb{grid-column:auto}
+.lx-loss .l-lrt{line-height:22px}
+.lx-loss .l-lb{align-items:stretch}
+.lx-loss .l-lb i{height:22px;background:var(--fuchsia);width:max(4px,calc(var(--w) * .62))}
+.lx-loss .l-lb-n i{background:var(--cobalt)}
+.lx-loss .l-lb b{line-height:22px}
+@media (max-width:900px){.lx-ccs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.lx-loss .l-lr{grid-template-columns:minmax(0,1fr);row-gap:8px}}
+/* 5: three document cards (Stripe 'More resources'): a teal tag, a title that links, the first lines, the link */
+.lx-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);align-items:stretch}
+.lx-doc{position:relative;background:#fff;border-radius:var(--r-card);padding:clamp(24px,2.4vw,32px);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(12,35,56,.06),0 10px 24px -16px rgba(12,35,56,.3)}
+.lx-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#E3F7F5;color:var(--teal-d);font:600 15px/1.3 var(--sans)}
+.lx-doc .lx-h3{margin-top:16px}
+a.lx-doc{color:inherit;text-decoration:none}
+a.lx-doc:hover .lx-h3{color:var(--cobalt)}a.lx-doc:hover .lx-lk .arw{transform:translateX(3px)}
+.lx-dl{margin:16px 0 0;flex:1}
+.lx-dl div{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.lx-dl dt{font:400 var(--t-body)/1.35 var(--sans);color:var(--ink2)}
+.lx-dl dd{margin:0;font:600 var(--t-body)/1.35 var(--serif);color:var(--ink);white-space:nowrap}
+.lx-lk{margin-top:16px;display:inline-flex;align-items:center;gap:8px;color:var(--cobalt);font:500 var(--t-body)/1.3 var(--sans);text-decoration:none}
+.lx-lk .arw{width:16px;height:16px}
+@media (max-width:900px){.lx-docs{grid-template-columns:minmax(0,1fr)}}
+/* sweep fix 2026-11-30 (fc-0235): one grid. Figures under a hairline instead of a fuchsia rule, so their words start on the heading's edge; the band's button under its lines;
+   card titles on the tint panel's edge; document figures set right; no tag over a title that says the same thing; the band keeps a navy ground colour under its blend so white cards read as cards */
+.lx-f{padding:16px 0 0;border-left:0;border-top:1px solid rgba(12,35,56,.18)}
+.lx-btop{flex-direction:column;align-items:flex-start;gap:24px}
+.lx-cc .lx-h3,.lx-cc .lx-p{padding-inline:0}
+.lx-dl dd,.lx-bl b{text-align:right}
+.lx-tag{display:none}
+.lx-doc .lx-h3{margin-top:0}
+.page section.lx-band{background-color:#0C2338}
+.l-now{margin-left:0}
+.page .lx-wc{padding-bottom:clamp(20px,2.4vw,36px)}
+@media (max-width:900px){.l-now{min-height:1.6em}.page .lx-wc{padding-bottom:16px}}
+
+/* sweep 2026-11-30 (contrast): the chosen stop switches colour at once, so its words never sit white on white mid-change */
+.l-stops button,.l-stops button *{transition:none!important}
+.lx-wc .l-stop[aria-pressed="true"]:hover{background:#0C2338;color:#fff}.lx-wc .l-stop[aria-pressed="true"] :is(b,span){color:#fff}
+/* sweep 2026-11-30 (contrast): the chosen stop keeps navy words and shows itself with a tint and a cobalt underline, so its words read whatever state the slider is in */
+.lx-wc .l-stop[aria-pressed="true"],.lx-wc .l-stop[aria-pressed="true"]:hover{background:#D3DDF8;color:#0C2338;box-shadow:inset 0 -3px 0 #2847ce}.lx-wc .l-stop[aria-pressed="true"] :is(b,span){color:#0C2338}

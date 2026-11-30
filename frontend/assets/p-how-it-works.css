@@ -332,3 +332,57 @@ svg.ck-n{display:none!important}
 .hw-rl{grid-template-columns:1fr}
 .hw-xo{padding-bottom:32px}
 @media (max-width:900px){.hw-mf3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* round 2 (R2-D, 2026-11-29 evening, design-loop/site-redo-2026-11-29/ROUND-2-SPEC.md): colour by meaning. Violet is what sellers ask (the listing cards, "every listing, one price" on a violet panel),
+   teal what a lender sees (the lender's share, what is still owed, the rent and the payment), cobalt the company and what the robots are worth.
+   "What is owed stays under what the robots are worth" runs on a full-width cobalt flood: worth white, still owed in teal's line shade */
+.hw-sc em{color:var(--violet-d)}.hw-sa b{color:var(--violet-d)}
+.hw-sbar .ck-b{fill:var(--teal)}.hw-sb2{fill:var(--cobalt)}
+.hw-xo.band-c .hw-pnl{padding:0}
+.hw-xo.band-c .hw-o{stroke:var(--teal-m);stroke-dasharray:none}.hw-xo.band-c .hw-w{stroke:#fff}
+.hw-xo.band-c .hw-gap{fill:#fff;opacity:.1}
+.hw-xo.band-c .ck-ax{fill:rgba(255,255,255,.86)}.hw-xo.band-c .ck-g{stroke:rgba(255,255,255,.22)}
+.hw-mck{color:var(--teal)}.hw-b2{fill:var(--teal-d)}
+.hw-xo.band-c{padding-block:var(--sec)}
+/* the hero (round 2, pattern "Headline over a cut-off window", after Linear and Attio): a deep cobalt flood, the heading and button on the left in columns 1 to 9, then one white window
+   across the whole width that starts on the first screen and runs past the fold. Inside the window the light ground's colours hold */
+.hw-hero.band-n{padding-block:clamp(48px,5vw,80px) clamp(56px,6vw,96px)}
+.hw-hero.band-n .hw-htxt{max-width:min(100%,880px)}
+.page .hw-hero.band-n h1.h1{color:#fff}
+.hw-win{margin-top:clamp(40px,4.4vw,64px);background:#fff;border-radius:var(--r-card);padding:clamp(20px,3vw,40px);box-shadow:0 1px 2px rgba(5,12,48,.2),0 24px 56px -28px rgba(5,12,48,.6);
+ --ink:#0B1630;--ink2:#2A3347;--c:#2847ce;--grey:#4F5767;--muted:#4F5767;--line:#E2E4E9;--line2:#D3D6DD;--mark:#B9C0CB;--alt:#F2F4F7;color:#0B1630}
+.hw-win .hw-snapf{margin:0;border:0;padding:0}
+.hw-win :where(p,span,b,em){color:inherit}
+/* round 2 items 7 and 8: grounds run deep cobalt flood, (the steps), fog, white, cobalt flood, fog, then the closing card; every section ends on a secondary button into another page */
+.page section.g-fog{background:#F2F4F7;--ck-ground:#F2F4F7}
+.page .hw-mgs.g-fog{padding-block:var(--sec)}
+.page .hw-xm.g-fog{padding-block:var(--sec)}
+.hw-go{margin-top:clamp(24px,2.6vw,32px)}
+.hw-own2{height:clamp(300px,26vw,360px);margin-top:clamp(28px,3vw,40px);max-width:760px}
+@media (max-width:560px){.hw-own2{height:380px}}
+/* the gaps check: tighter section gaps around the floods and fog */
+.hw-hero.band-n{padding-bottom:clamp(32px,3.4vw,48px)}
+.page .hw-mgs.g-fog,.page .hw-xm.g-fog,.hw-xo.band-c{padding-block:clamp(32px,3.6vw,52px)}
+.hw-x{padding-block:clamp(32px,3.6vw,52px)}
+@media (max-width:720px){.page .hw-mgs.g-fog,.page .hw-xm.g-fog,.hw-xo.band-c,.hw-x{padding-block:28px}}
+@media (prefers-reduced-motion:reduce){.hw-hero + .hw-run .hw-ch:first-child{padding-top:24px}}
+/* round 2b (Praj 11:19pm: calm light hero grounds, one-line heading, two-line subheader): the hero on the soft cobalt tint, the white window on it */
+.page section.g-tint{background:#EEF2FD}
+.page section.hw-hero.g-tint{padding-block:clamp(40px,4.4vw,72px) clamp(32px,3.4vw,48px)}
+.hw-hero.g-tint .hw-htxt{max-width:none}
+.hw-hero .hw-sub{margin:16px 0 0;max-width:40em;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2)}
+.hw-hero.g-tint .hw-win{box-shadow:0 1px 2px rgba(11,22,48,.06),0 18px 40px -24px rgba(11,22,48,.3)}
+
+/* sweep 2026-11-30: the share bar in meaning colours (the company cobalt, the lender teal), sums named on it, no stat strip */
+.hw-sbar .ck-b{fill:var(--teal)}.hw-sbar .hw-sb2{fill:var(--cobalt)}
+.hw-xs{max-width:760px;margin:0 0 clamp(24px,2.6vw,36px);color:var(--ink2)}
+.hw-x .hw-xs{margin:0}.hw-x .hw-own2{max-width:none;height:clamp(340px,34vw,480px);margin-top:clamp(36px,3.6vw,52px)}
+@media (max-width:560px){.hw-x .hw-own2{height:400px}}
+/* sweep fix 2026-11-30 (fc-0235): the sentence under "Where the $6,250,000..." had inherited a 24px fixed height from the chart's label row (.hw-xs), so it ran into the drawing under it;
+   the band's chart runs across the grid under its heading with the button below; the monthly tool left and its two figures stacked right */
+.page .hw-x p.hw-xs{height:auto;position:static}
+.hw-xg.hw-xg1{display:block}
+.hw-xg1 .hw-pnl{margin-top:clamp(28px,3vw,40px)}
+.page section.hw-xo{background-color:#0C2338}
+@media (min-width:901px){.hw-mg2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(40px,5vw,96px);align-items:end}.hw-mlf{max-width:none}.hw-mg2 .hw-mf3{margin-top:0;grid-template-columns:minmax(0,1fr);row-gap:28px}}
+@media (min-width:901px){.hw-mg2{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}.hw-mg2 .hw-mlf{grid-column:1 / 8}.hw-mg2 .hw-mf3{grid-column:9 / 13}}

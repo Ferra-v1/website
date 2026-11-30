@@ -801,3 +801,360 @@ b.r-li-n{font-weight:600}
 @media (max-width:620px){.w2-hx .r-xl:not(.s):not(.e):nth-child(even){display:none}}
 
 @media (max-width:380px){.r-xl:not(.s):not(.e){display:none}}
+
+/* ================================================================ round 2 (Praj, 2026-11-29 8:31pm, design-loop/site-redo-2026-11-29/ROUND-2-SPEC.md): colour carries every page.
+   robots.html opens on a navy flood, a family page on a violet card (asking prices and listings), a model page on a cobalt flood; every family page's comparison is a cobalt flood.
+   The meanings hold on every chart: violet asking prices and listings, cobalt the likely or planned sale and the reading, fuchsia auctions. */
+/* floods: words white, chart marks the line shades */
+.r-fl{color:#fff}
+.r-fl .r-kind,.r-fl .r-mh-l{color:rgba(255,255,255,.88)}
+/* the lookup's two fields stay white on the flood, so inside them the ink and the cobalt return */
+.r-fl .r-agebox{--c:var(--cobalt);--ink:#0B1630;color:#0B1630}
+.r-fl .r-top-t .r-s-act{margin-bottom:16px}
+.r-fl .r-c-bot,.r-fl .r-c-top .r-c-go{border-color:rgba(255,255,255,.3)}
+.r-fl .r-c-pr,.r-fl .r-c-nm,.r-fl .r-c-kd,.r-fl .r-c-ct,.r-fl .r-c-at,.r-fl .r-find-n{color:#fff}
+.r-fl .r-find-list a{color:#fff}
+.r-fl .r-pla .d.ls,.r-fl .r-pl-big .r-pla .d.ls{stroke:var(--violet-m);stroke-opacity:.75}
+.r-fl .r-key .k-dot{background:var(--violet-m);opacity:1}
+.r-fl .r-pla .l.ty{stroke:var(--violet-m)}.r-fl .r-key .k-line{background:var(--violet-m)}
+.r-fl .r-pla .l.es,.r-fl .r-pl-h .r-pla .l.es{stroke:#fff;stroke-dasharray:7 6}.r-fl .r-key .k-cat{border-top-color:#fff}
+.r-fl .r-pla .b{fill:#fff;fill-opacity:.12}.r-fl .r-key .k-band{background:#fff;opacity:.25}
+.r-fl .r-yl,.r-fl .r-xl,.r-fl .r-key,.r-fl .lead-1{color:rgba(255,255,255,.9)}
+/* robots.html: the flood holds the heading, the lookup and the biggest robot; the shelf's cards follow on white */
+.r-shelf>.r-fl .r-wrap.in{padding-bottom:clamp(40px,4vw,56px)}
+.r-shelf>.r-cs .r-wrap.in{padding-top:clamp(24px,2.4vw,36px)}
+.r-shelf>.r-cs .r-cells{margin-top:0}
+/* the model page's hero: the chart on the flood */
+.r-mh.r-fl{padding:clamp(40px,5vw,72px) 0 clamp(48px,5.6vw,80px)}
+.r-mh.r-fl .r-mkl{background:#fff;color:var(--cobalt);border-color:#fff}
+.r-mh.r-fl .r-mk{background:#fff}
+/* the comparison flood on a family page */
+.r-cmp.r-fl{padding-bottom:clamp(48px,5.6vw,80px)}
+.r-cmp.r-fl .r-br.on .r-br-n,.r-cmp.r-fl .r-br.on .r-br-v{color:#fff}
+/* a family page's first screen: the price and the robot on a violet card inside the grid */
+.r-one-r.r-vc{background:var(--violet);border-left:0;border-radius:16px;margin:clamp(20px,2.4vw,32px) 0 clamp(20px,2.4vw,32px) var(--g);color:#fff;overflow:clip;
+ --on-2:var(--violet-m);--on-3:#fff;--c:#fff;--ink:#fff;--ink2:rgba(255,255,255,.9);--grey:rgba(255,255,255,.86);--line:rgba(255,255,255,.3);--line2:rgba(255,255,255,.45);--mark:rgba(255,255,255,.4);--brass-d:#fff}
+.r-vc .r-one-st{min-height:calc(100svh - 72px - 2 * clamp(20px,2.4vw,32px));padding:clamp(28px,3vw,44px) clamp(24px,2.6vw,40px) clamp(20px,2vw,28px)}
+.r-vc .r-big,.r-vc .r-say,.r-vc .r-src,.r-vc .r-why,.r-vc .r-admit,.r-vc .r-rcap,.r-vc .r-rlo,.r-vc .r-rhi{color:#fff}
+.r-vc .r-rbar{background:rgba(255,255,255,.35)}
+.r-vc .r-rmid{background:var(--violet);box-shadow:0 0 0 3px #fff}
+.r-vc .btn:not(.btn-o){background:#fff;color:var(--cobalt);border-color:#fff}
+.r-vc .btn:not(.btn-o):hover{background:#F1EBFF;border-color:#F1EBFF}
+.r-vc .btn.btn-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.r-vc .btn.btn-o:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.r-vc :is(a,button):focus-visible{outline-color:#fff}
+@media (max-width:960px){.r-one-r.r-vc{margin:8px var(--gl) 24px}.r-vc .r-one-st{min-height:0;padding:28px 24px 20px}}
+/* the family chart on white: listings violet, auction sales fuchsia, the reading cobalt */
+.r-ax .k-line{stroke:var(--violet)}.r-ax .k-band{fill:var(--violet-m)}.r-ax .k-dot{fill:var(--fuchsia)}
+.r-read .r-rbar{background:var(--violet-m)}.r-read .r-rmid{box-shadow:0 0 0 3px var(--violet)}
+/* three prices for one arm: asking violet, the planned private sale cobalt, a rushed auction fuchsia */
+.w2-3p .w2-ht{background:#F2F4F7}
+.w2-3p .w2-hb .w2-ht>i{opacity:1}
+.w2-3p .w2-hb:nth-child(1) .w2-ht>i{background:var(--violet)}.w2-3p .w2-hb:nth-child(1) .w2-hv{color:var(--violet-d)}
+.w2-3p .w2-hb.on .w2-ht>i{background:var(--cobalt)}.w2-3p .w2-hb.on .w2-hv{color:var(--cobalt)}
+.w2-3p .w2-hb:nth-child(3) .w2-ht>i{background:var(--fuchsia)}.w2-3p .w2-hb:nth-child(3) .w2-hv{color:var(--fuchsia-d)}
+.r-3p .r-br-r{background:var(--fuchsia-m);opacity:1}.r-3p .r-key .k-band{background:var(--fuchsia-m);opacity:1}
+.r-3p .r-br-m{background:var(--violet)}.r-3p .r-br.on .r-br-m{background:var(--violet-d)}.r-3p .r-key .k-tick{background:var(--violet)}
+.r-3p .r-br-s,.r-3p .r-key .k-sdot{background:#fff;box-shadow:inset 0 0 0 3px var(--cobalt)}
+/* the violet panel (a model's prices by age): its rings in its own colour */
+.pnl-v.r-band .r-br-s,.pnl-v.r-band .r-key .k-sdot{background:var(--violet);box-shadow:inset 0 0 0 3px var(--violet-m)}
+.pnl-v.r-band .r-br-r{background:rgba(255,255,255,.35)}
+/* robots.html: each card's asking price by age in violet, no tinted fill under the line */
+.r-fc-ar{fill:none}
+.r-fc-ln{stroke:var(--violet)}
+.r-fc-dot{background:var(--violet-d)}
+.r-fc-r{background:var(--violet-m)}.r-fc-m{background:var(--violet)}
+/* the whole market on the cobalt panel: listings violet line shade, auction sales fuchsia line shade */
+.r-sc .r-band .r-pla .d.ls,.r-sc .r-band .r-pl-big .r-pla .d.ls{stroke:var(--violet-m);stroke-opacity:.6}.r-sc .r-band .r-key .k-dot{background:var(--violet-m);opacity:1}
+.r-sc .r-band .r-pla .d.sl{stroke:var(--fuchsia-m)}.r-sc .r-band .r-key .k-sale{background:var(--fuchsia-m)}
+/* what an arm sells for: asking violet, planned private sale cobalt, rushed auction fuchsia */
+.r-br2 .r-pla .l.ty{stroke:var(--violet)}.r-br2 .r-key .k-line{background:var(--violet)}
+.r-br2 .r-pla .l.es{stroke:var(--cobalt);stroke-dasharray:none}.r-br2 .r-key .k-ans{background:var(--cobalt)}
+.r-br2 .r-pla .l.fl{stroke:var(--fuchsia)}.r-br2 .r-key .k-navy{background:var(--fuchsia)}
+.r-br2 .r-stack li:nth-child(1) .fnum{color:var(--violet-d)!important}.r-br2 .r-stack li:nth-child(2) .fnum{color:var(--cobalt)!important}.r-br2 .r-stack li:nth-child(3) .fnum{color:var(--fuchsia-d)!important}
+/* the ages of the arms for sale: listings, so violet */
+.w2-hist circle.on{fill:var(--violet)}.w2-hist circle.of{fill:var(--violet);fill-opacity:.3}
+/* a model against its family, and the family's models: asking prices, so violet; the page's own model in cobalt */
+.w2-cmp:not(.r-fl) .r-br-r{background:var(--violet-m);opacity:1}.w2-cmp:not(.r-fl) .r-br-m{background:var(--violet)}.w2-cmp:not(.r-fl) .r-br.on .r-br-m{background:var(--cobalt)}.w2-cmp:not(.r-fl) .r-br.on .r-br-n,.w2-cmp:not(.r-fl) .r-br.on .r-br-v{color:var(--cobalt)}
+.w2-cmp:not(.r-fl) .r-key .k-band{background:var(--violet-m);opacity:1}.w2-cmp:not(.r-fl) .r-key .k-tick{background:var(--violet)}.w2-cmp:not(.r-fl) .r-key .k-on{background:var(--cobalt)}
+.w2-mr .w2-ht{background:#F2F4F7}.w2-mr .w2-ht>i{background:var(--violet);opacity:.85}
+.r-lst .r-li-p{color:var(--violet-d)}
+/* the lookup on the flood: no white strip behind the two fields at any width */
+.r-shelf .r-dial{background:transparent;box-shadow:none;border:0}
+@media (max-width:720px){.r-shelf .r-dial{padding-left:0;padding-right:0}}
+/* a tablet: the heading and the lookup run the flood's full width, the biggest robot stands under them; the list of the other arms runs the full width too */
+@media (min-width:721px) and (max-width:1060px){
+ .r-fl .r-top-t{grid-column:1 / -1}
+ .r-fl.r-band .r-wrap .r-c-top{grid-column:1 / -1;margin-top:clamp(32px,4vw,48px)}
+ .r-cs .r-cells .r-morearms{grid-column:1 / -1!important}
+}
+/* violet is light enough that only pure white text holds 4.5 to 1 on it */
+.pnl-v.r-band .r-key,.pnl-v.r-band .r-key span,.pnl-v.r-band .r-yl,.pnl-v.r-band .r-xl,.pnl-v.r-band .r-br-y,.pnl-v.r-band .r-br-x .r-br-t span,.pnl-v.r-band .r-br-n,.pnl-v.r-band .r-br-v{color:#fff}
+@media (max-width:720px){.r-cmp.r-fl{padding-bottom:28px}}
+
+/* ================================================================ round 2, hero pattern (design-loop/site-redo-2026-11-29/HERO-REFS.md, "Subject with callouts and a tab bar": Plaid identity
+   verification for the subject and its chips, Stripe Payments for the tab bar). Name left, the page's own robot right with three chips on leader lines, a tab bar under the header. */
+.r-hx{padding:clamp(40px,5vw,72px) 0 clamp(40px,5vw,72px)}
+.r-hx-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center}
+.r-hx-t{grid-column:1 / 7;min-width:0}
+.r-hx-a{grid-column:7 / 13;min-width:0}
+.r-hx-l{margin:20px 0 0;color:var(--ink2);max-width:30em;text-wrap:pretty}
+.r-fl .r-hx-l{color:rgba(255,255,255,.9)}
+.r-hx-b{margin-top:clamp(24px,2.6vw,36px)}
+.r-hx-card{background:var(--violet);border-radius:16px;padding:clamp(28px,3vw,44px) clamp(16px,2vw,28px);color:#fff;--on-2:var(--violet-m)}
+.r-hx-stage{position:relative;min-height:320px;display:flex;align-items:flex-end;justify-content:center}
+.r-hx-fam{width:56%;margin:0;padding:0}
+.r-hx-bot{width:58%;overflow:hidden}
+.r-hx-bot canvas{display:block;width:var(--cw,100%);margin-left:var(--cl,0)}
+.r-hx-tag .w2-tag{width:100%;margin:0}
+/* the chips: a white card with the figure in its meaning's colour, a white leader line and dot toward the robot */
+.r-chip{position:absolute;z-index:2;display:flex;flex-direction:column;gap:2px;width:max-content;max-width:46%;padding:10px 14px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(11,22,48,.12);color:#0B1630;transform:translateY(-50%)}
+.r-chip b{font:600 var(--t-h3)/1.15 var(--serif);letter-spacing:-.02em}
+.r-chip>span{font:400 16px/1.3 var(--sans);color:#4F5767}
+.r-chip-r{right:0}.r-chip-l{left:0}
+.r-chip::before{content:"";position:absolute;top:50%;width:32px;height:1px;background:#fff}
+.r-chip::after{content:"";position:absolute;top:calc(50% - 3.5px);width:7px;height:7px;border-radius:50%;background:#fff}
+.r-chip-r::before{right:100%}.r-chip-r::after{right:calc(100% + 29px)}
+.r-chip-l::before{left:100%}.r-chip-l::after{left:calc(100% + 29px)}
+.r-chip-v b{color:var(--violet-d)}.r-chip-c b{color:var(--cobalt)}.r-chip-f b{color:var(--fuchsia-d)}
+@media (max-width:900px){.r-hx-t,.r-hx-a{grid-column:1 / -1}.r-hx-a{order:-1;margin-bottom:clamp(24px,4vw,40px)}}
+@media (max-width:600px){
+ .r-hx-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:0;align-items:stretch}
+ .r-hx-fam,.r-hx-bot{grid-column:1 / -1;justify-self:center;width:72%;margin-bottom:12px}
+ .r-chip{position:static;transform:none;width:auto;max-width:none;padding:10px}
+ .r-chip::before,.r-chip::after{display:none}
+ .r-chip b{font-size:var(--t-body)}
+}
+/* the tab bar: the page's own sections, sticking to the top of the screen */
+.r-tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.r-tabs ul{display:flex;gap:8px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.r-tabs ul::-webkit-scrollbar{display:none}
+.r-tabs a{display:flex;align-items:center;min-height:52px;padding:0 12px;border-bottom:2px solid transparent;font:500 16px/1 var(--sans);color:#4F5767;white-space:nowrap;text-decoration:none;transition:color .15s ease,border-color .15s ease}
+.r-tabs li:first-child a{padding-left:0}
+.r-tabs a:hover{color:var(--cobalt);border-bottom-color:var(--cobalt)}
+.r-tabs a:focus-visible{outline:2px solid var(--cobalt);outline-offset:-2px}
+main section[id]{scroll-margin-top:60px}
+/* the family page's listings, now a section of their own on fog */
+.r-fam .r-tbl{font-size:var(--t-body)}.r-fam .r-tw{white-space:nowrap}
+.r-lsx-t{max-width:880px;margin-top:clamp(20px,2.4vw,32px)}
+.r-lsx-b,.r-ch-b,.r-au-b,.r-lst-b,.r-sc-b,.r-br2-b,.w2-ages-b{margin-top:clamp(24px,2.6vw,36px)}
+.r-read .r-ch-b{margin-top:16px}
+/* robots.html: every family as a tile on the navy flood, each one link */
+.r-fgrid{grid-column:7 / 13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-self:center;min-width:0}
+.r-fgrid .r-mrow{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:104px;padding:14px 16px;border:1px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
+.r-fgrid .r-mrow:first-child{border-top:1px solid rgba(255,255,255,.3)}
+.r-fgrid .r-mrow:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.r-fgrid .r-mrow:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.r-fgrid .r-mrow-n{display:flex;flex-direction:column;gap:4px;min-width:0}
+.r-fgrid .r-mrow-n b{color:#fff;font:600 16px/1.3 var(--sans)}
+.r-fgrid .r-c-ct{color:rgba(255,255,255,.82)}
+.r-fgrid .r-c-pr{color:#fff;margin:0;min-height:0}
+@media (min-width:721px) and (max-width:1060px){.r-fgrid{grid-column:1 / -1;margin-top:clamp(28px,3.4vw,44px)}}
+@media (max-width:720px){.r-fgrid{order:3;margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* rows that name something with a page of their own are links */
+.r-br-a{color:inherit;text-decoration:none}
+.r-br-a:hover .r-br-n{text-decoration:underline;text-underline-offset:4px}
+.r-br-a:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+:is(.r-band,.pnl-v) .r-br-a:focus-visible{outline-color:#fff}
+/* a model's "what it would bring": the three prices beside its age chart, asking violet, the likely sale cobalt */
+.w2-two-c{margin-top:clamp(28px,3.4vw,48px);align-items:start}
+.w2-two-c .w2-two-t{grid-column:1 / 6}.w2-two-c .w2-two-p{grid-column:6 / 13}
+@media (max-width:900px){.w2-two-c .w2-two-t,.w2-two-c .w2-two-p{grid-column:1 / -1}}
+.w2-bring .r-pla .l.ty{stroke:var(--violet)}.w2-bring .r-key .k-line{background:var(--violet)}
+.w2-bring .r-pla .d.ls{stroke:var(--violet);stroke-opacity:.3}.w2-bring .r-key .k-dot{background:var(--violet);opacity:.5}
+.w2-bring .r-pla .b{fill:var(--violet-m);fill-opacity:.4}.w2-bring .r-key .k-band{background:var(--violet-m);opacity:1}
+.w2-bring .r-pla .l.es,.w2-bring .r-pl-h .r-pla .l.es{stroke:var(--cobalt);stroke-dasharray:7 6}.w2-bring .r-key .k-cat{border-top-color:var(--cobalt)}
+/* round 2 checks: the heading takes seven columns so the longest family name never runs into the card; the closing rows of buttons sit tight to the next section on a phone */
+@media (min-width:901px){.r-hx-t{grid-column:1 / 8}.r-hx-a{grid-column:8 / 13}}
+@media (max-width:720px){.r-lsx-b,.r-ch-b,.r-au-b,.r-lst-b,.r-sc-b,.r-br2-b,.w2-ages-b{margin-bottom:-8px}}
+.w2-bring{padding-bottom:clamp(16px,3.4vw,48px)}
+/* the violet prices-by-age panel ends on its scale: less air under it before the fog section */
+.r-lad .w2-pnl{padding-bottom:clamp(16px,1.6vw,24px)}
+.page section.r-lad{padding-bottom:clamp(28px,3.4vw,48px)}
+
+/* ================================================================ round 2, light heroes (Praj, 2026-11-29 11:19pm, ROUND-2-BRIEF "Hero styles are now fixed"): every hero on a calm light ground, colour
+   from the card inside it; one-line heading over the full width, a subheader of at most two lines, the card beside the subheader */
+.r-tint{background:#EEF2FC}
+.r-hx-cc{background:var(--cobalt);--on-2:var(--cobalt-m)}
+.r-mh.r-hx{padding:clamp(40px,5vw,72px) 0}
+@media (min-width:901px){
+ .r-hx-g{grid-template-rows:auto auto auto 1fr;align-items:start}
+ .r-hx-t{display:contents}
+ .r-hx-t>h1{grid-column:1 / -1;grid-row:1}
+ .r-hx-l{grid-column:1 / 7;grid-row:2;margin-top:clamp(20px,2vw,28px)}
+ .r-hx-b{grid-column:1 / 7;grid-row:3}
+ .r-hx-a{grid-column:7 / 13;grid-row:2 / 5;margin-top:clamp(20px,2vw,28px)}
+}
+/* robots.html: heading and lookup left, the families on a cobalt card right */
+.r-hx-s .r-wrap.in{padding-bottom:clamp(40px,4vw,56px)}
+.r-hx-s .r-top-t{grid-column:1 / 7}
+.r-hx-s .r-s-h{white-space:nowrap}
+.r-hx-s .r-hx-l{margin:0 0 8px}
+.r-fgrid{background:var(--cobalt);border-radius:16px;padding:clamp(16px,1.8vw,24px)}
+@media (max-width:1060px){.r-hx-s .r-top-t{grid-column:1 / -1}.r-hx-s .r-s-h{white-space:normal}}
+@media (min-width:1440px){.r-hx-t>h1{white-space:nowrap}}
+.r-hx-l{max-width:26em}   /* the line under a hero heading stays shorter than the heading (gate check subwidth) and holds two lines at most */
+.r-fgrid .r-c-pr{display:block;white-space:normal}
+
+/* sweep 2026-11-30: the finder and age sit right under the hero button (the old floor-line alignment left a gap under the button now the right side is the family grid); the scatter section is the page's cobalt band */
+@media (min-width:1061px){.r-top-t .r-dial{margin:clamp(32px,3vw,44px) 0 0}}
+/* sweep 2026-11-30: "Look up one model" sits on its own ground now (tint B after tint A), so it keeps a full top padding */
+.r-mdl{padding-top:var(--sec)}
+
+/* ---------------------------------------------------------------- 2026-11-30 section rebuild (rb-b, design-loop/site-redo-2026-11-29/SECTION-PLAN.md): one heading on top of each section,
+   white cards inside the navy-into-cobalt band (McKinsey podcast), white panels on the tints, a figure column beside a big chart (Attio), ranked rows in a tool card (Wise),
+   model tiles (Wise), a solid navy trust band with four figures (Stripe). */
+.r-wc,.r-wp{background:#fff;border-radius:var(--r-card);padding:clamp(24px,3vw,44px);margin-top:clamp(24px,2.8vw,40px);color:var(--ink);
+ --ink:#0B1630;--ink2:#2A3347;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--hgrey:#666D7A;--c:#2847ce;--line:#E2E4E9;--line2:#D3D6DD;--line3:#B9BFC9;--mark:#B9C0CB;--cat:#6F8BE8;--ans:#2847ce;--ans-d:#2847ce;--sale:#0C2338;--alt:#D3DDF8;--on-2:var(--cobalt-m)}
+.r-wc :is(.r-bars,.r-pl,.w2-hbs){margin-top:0}
+.r-bw .r-au-b,.r-bw .r-sc-b{margin-top:clamp(24px,2.6vw,36px)}
+.r-wc .w2-at{margin:0 0 20px;font:700 var(--t-h3)/1.3 Georgia,serif;color:var(--ink)}
+.r-wc .r-au-both{margin:0 0 20px;color:var(--ink2)}
+.r-wc .r-like{margin:24px 0 0;color:var(--ink2)}
+.r-wc .r-tbl-a{margin-top:0}
+/* the figure column beside the big chart */
+.r-ch-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center;margin-top:clamp(24px,2.8vw,40px)}
+.r-ch-l{grid-column:1 / 5;min-width:0}
+.r-ch-g > .r-plot,.r-ch-p{grid-column:5 / 13;min-width:0}
+.r-ch2 .r-plot{margin-top:0}
+.r-ch2 .r-read{margin-top:0;max-width:none}
+.r-ch2 .r-read .r-rrow{flex-wrap:wrap}
+.r-ch2 .r-read .r-rg{flex-basis:100%}
+.r-ch2 .r-ch-p .r-pl{margin-top:0}
+.r-ch-f{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--g)}
+.r-ch-f li{border-left:2px solid var(--cobalt);padding:2px 0 2px 18px;min-width:0}
+.r-ch-f .fnum{display:block;color:var(--ink);line-height:1.05!important}
+.r-ch-f .fl{display:block;margin-top:8px;font:400 16px/1.4 var(--sans);color:var(--ink2)}
+.r-bf{grid-template-columns:minmax(0,1fr);margin-top:0;gap:28px}
+.r-bf li.k-ask{border-left-color:var(--violet)}.r-bf li.k-sale{border-left-color:var(--cobalt)}.r-bf li.k-auc{border-left-color:var(--fuchsia)}
+.r-ch-l .r-au-b,.r-ch-l .r-br2-b{margin-top:clamp(24px,2.6vw,36px)}
+@media (max-width:900px){.r-ch-l,.r-ch-g > .r-plot,.r-ch-p{grid-column:1 / -1}.r-ch-g > .r-plot,.r-ch-p{margin-top:32px}}
+/* ranked rows in one white tool card (Wise): the page's own row filled cobalt, its words white */
+.r-rank .r-bars{margin-top:0}
+.r-rank .r-br{padding:0 16px;border-bottom:0;border-radius:10px;min-height:56px;margin-top:6px;background:#F3F5FB}
+.r-rank .r-br-x{background:transparent;margin-top:8px}
+.r-rank .r-br.on{background:var(--cobalt)}
+.r-rank .r-br.on :is(.r-br-n,.r-br-v){color:#fff}
+.r-rank .r-br.on .r-br-r{background:rgba(255,255,255,.4)}
+.r-rank .r-br.on .r-br-m{background:#fff}
+.r-rank a.r-br:hover{background:#E7ECFA}
+.r-rank a.r-br:hover .r-br-n{text-decoration:underline;text-underline-offset:4px}
+.r-rank .r-key{margin-bottom:12px}
+/* model tiles (Wise): a small price-by-age line, the name and what it asks at 10 */
+.r-mtw{margin-top:clamp(24px,2.8vw,40px)}
+.r-mts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.r-mt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border-radius:var(--r-card);padding:20px 22px 22px;color:var(--ink);min-height:100%}
+.r-mt-sp{width:96px;height:40px;margin-bottom:10px;overflow:visible}
+.r-mt-sp polyline,.r-mt-sp path{fill:none;stroke:var(--cobalt);stroke-width:2.2;vector-effect:non-scaling-stroke}
+.r-mt-sp circle{fill:var(--violet)}
+.r-mt-sp0 path{stroke:var(--line3);stroke-dasharray:4 4}
+.r-mt-n{font:600 18px/1.3 var(--sans);color:var(--ink)}
+.r-mt-v{font:600 var(--t-h3)/1.2 var(--serif);color:var(--violet-d);font-variant-numeric:tabular-nums}
+.r-mt-f{font-family:var(--sans);font-size:18px;color:var(--ink2)}
+.r-mt-k{font:400 16px/1.3 var(--sans);color:var(--ink2)}
+.r-mt:hover .r-mt-n{text-decoration:underline;text-underline-offset:4px}
+.r-mt-more{margin-top:24px}.r-mt-more .r-mts{margin-top:24px}
+@media (max-width:1000px){.r-mts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.r-mt{padding:16px}}
+/* the solid navy trust band (Stripe): heading centred, four figures in a row with hairlines between them */
+:root .page main section.band-wide.band-n.band-nv.r-trn{background-image:none!important;background-color:#0C2338!important}
+.r-trn .h2{text-align:center}
+.r-tf{list-style:none;margin:clamp(32px,3.6vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.22)}
+.r-tf li{padding:clamp(24px,2.6vw,36px) 20px 0;text-align:center;border-left:1px solid rgba(255,255,255,.22);min-width:0}
+.r-tf li:first-child{border-left:0}
+.r-tf .fnum{display:block;color:#fff;white-space:nowrap}
+.r-tf .r-tf-f{color:#FCBCD4}
+.r-tf .fl{display:block;margin:10px auto 0;max-width:15em;font:400 16px/1.4 var(--sans);color:#C9D3EC}
+.r-tn-n{margin:clamp(24px,2.6vw,36px) auto 0;text-align:center;color:#E1E7FA;max-width:40em}
+.r-tn-b{margin-top:clamp(28px,3vw,40px);justify-content:center}
+.r-trs{margin-top:clamp(32px,3.6vw,52px);border-top:1px solid rgba(255,255,255,.22)}
+.r-tr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);column-gap:var(--g);align-items:center;min-height:56px;border-bottom:1px solid rgba(255,255,255,.22);color:#fff}
+.r-tr-n{font:600 18px/1.3 var(--sans)}
+.r-tr-c{display:grid;grid-template-columns:auto 56px minmax(0,1fr);align-items:center;gap:12px;font-size:16px}
+.r-tr-k{color:#C9D3EC}
+.r-tr-c b{font:600 18px/1 var(--serif);text-align:right}
+.r-tr-b{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.r-tr-b i{display:block;height:100%;background:#AEBCF0}
+.r-tr:hover .r-tr-n{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.r-tf{grid-template-columns:repeat(2,minmax(0,1fr))}.r-tf li:nth-child(3){border-left:0}.r-tf li{padding-bottom:24px}
+ .r-tr{grid-template-columns:minmax(0,1fr);row-gap:8px;padding:14px 0}}
+@media (max-width:420px){.r-tf .fnum{white-space:normal}}
+/* the listings in one white panel */
+.r-lsx .r-lsx-t{max-width:none}
+.r-wp .r-ls-n{margin-bottom:0}
+/* the ages chart card */
+.w2-ages .r-wp .w2-hist{margin-top:0}
+.r-wp-t{margin:24px 0 0;font:700 var(--t-h3)/1.3 Georgia,serif;color:var(--ink)}
+.r-wp-s{margin:8px 0 0;color:var(--ink2);max-width:46em}
+/* rows share their tops (ALIGNMENT, Praj 2026-11-30): every cell in a bar row is one height, centred inside it */
+.r-br > :is(.r-br-n,.r-br-t,.r-br-v){min-height:28px;display:flex;align-items:center}
+.r-br > .r-br-v{justify-content:flex-end}
+.r-br > .r-br-n{flex-wrap:wrap;column-gap:.3em}
+.w2-hb{align-items:center}
+.w2-hb > :is(.w2-hl,.w2-hv){line-height:24px!important}
+.r-rg .r-rbar{height:24px;padding:9px 0;background-clip:content-box!important}
+.r-rg > :is(.r-rlo,.r-rhi){min-height:24px;display:flex;align-items:center}
+.r-agebox > :is(.r-dial-k,.r-dial-v){align-self:stretch;display:flex;align-items:center}
+
+/* sweep 2026-11-30 (nothing twice in one view): in "what a buyer would likely pay" the three bars on the left already name the three colours, so the chart key beside them is dropped */
+.w2-au .r-bars .r-key{display:none}
+/* ---- sweep 2026-11-30 (rbx): charts lean navy and cobalt (TASTE.md: no colour meanings), the trust band's meters, the model list panel, the ranked row's own model */
+.r-ax .k-line{stroke:var(--cobalt)}.r-ax .k-band{fill:#C9D3F4}.r-ax .k-dot{fill:#0C2338}
+.r-read .r-rbar{background:#C9D3F4}.r-read .r-rmid{box-shadow:0 0 0 3px var(--cobalt)}
+.page .r-bf li.k-ask{border-left-color:var(--cobalt)}.page .r-bf li.k-sale{border-left-color:#0C2338}.page .r-bf li.k-auc{border-left-color:#6E83D6}
+.w2-bring .r-pla .l.ty{stroke:var(--cobalt)}.w2-bring .r-key .k-line{background:var(--cobalt)}
+.w2-bring .r-pla .d.ls{stroke:var(--cobalt);stroke-opacity:.3}.w2-bring .r-key .k-dot{background:var(--cobalt);opacity:.45}
+.w2-bring .r-pla .b{fill:#C9D3F4;fill-opacity:.55}.w2-bring .r-key .k-band{background:#C9D3F4;opacity:1}
+.page .w2-bring .r-pla .l.es,.page .w2-bring .r-pl-h .r-pla .l.es{stroke:#0C2338}.page .w2-bring .r-key .k-cat{border-top-color:#0C2338}
+.page .w2-cmp:not(.r-fl) .r-br-r{background:#C9D3F4}.page .w2-cmp:not(.r-fl) .r-br-m{background:var(--cobalt)}.page .w2-cmp:not(.r-fl) .r-key .k-band{background:#C9D3F4}.page .w2-cmp:not(.r-fl) .r-key .k-tick{background:var(--cobalt)}
+.page .r-rank .r-br.on :is(.r-br-n,.r-br-v),.page .w2-cmp.r-rank .r-br.on :is(.r-br-n,.r-br-v,.r-br-y){color:#fff}
+.page .r-rank .r-br.on .r-br-m,.page .w2-cmp.r-rank .r-br.on .r-br-m{background:#fff}
+.page .r-rank .r-br.on .r-br-r,.page .w2-cmp.r-rank .r-br.on .r-br-r{background:rgba(255,255,255,.4)}
+.r-tf .r-tf-f{color:#fff}
+.r-tm{display:block;height:4px;width:min(160px,70%);margin:14px auto 0;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.r-tm i{display:block;height:100%;background:#fff;border-radius:2px}
+.r-tm.r-tm0{background:transparent}
+.r-mtw{background:#fff;border-radius:var(--r-card);padding:clamp(8px,1vw,12px) 0}
+.r-mts{list-style:none;margin:0;padding:0;gap:0}
+.r-mts>li{min-width:0;border-left:1px solid #E1E6F2}
+.r-mts>li:nth-child(4n+1){border-left:0}
+.r-mts>li:nth-child(n+5){border-top:1px solid #E1E6F2}
+.r-mt{background:transparent;border-radius:0;padding:20px clamp(20px,2vw,28px) 22px}
+.r-mt:hover{background:#F5F7FD}
+.r-mt-sp{width:100%;height:44px}
+.r-mt-sp circle{display:none}
+.r-mt-v{color:var(--cobalt)}
+.r-mt-more{padding:8px clamp(20px,2vw,28px) 12px}.r-mt-more .r-mts{margin-top:12px}
+@media (max-width:1000px){.r-mts>li{border-left:1px solid #E1E6F2;border-top:0}.r-mts>li:nth-child(odd){border-left:0}.r-mts>li:nth-child(n+3){border-top:1px solid #E1E6F2}}
+/* gaps (sweep 2026-11-30): less air under the hero card and under a bar chart's scale */
+.page .r-hx{padding-bottom:clamp(40px,4vw,56px)}
+.page :is(.r-wc,.r-wp):has(.r-bars){padding-bottom:clamp(20px,2vw,28px)}
+/* screens 320 (sweep 2026-11-30): on the narrowest phones the scale keeps $0, the middle and the end, so no two labels touch */
+@media (max-width:400px){.r-br-x .r-br-t span:nth-child(2),.r-br-x .r-br-t span:nth-child(4){display:none}}
+/* robots.html trust rows (sweep 2026-11-30): figures in the text face at the text sizes, white bars on navy (no lilac on navy) */
+.page .r-tr-n{font:600 17px/1.3 var(--sans)}
+.page .r-tr-c b{font:600 17px/1 var(--sans)}
+.page .r-tr-b i{background:#fff}
+@media (min-width:601px){.page .r-tr-n{font-size:20px}.page .r-tr-c b{font-size:20px}}
+/* robots.html hero (sweep 2026-11-30): prices share the names' left edge; the subheader no wider than the heading; on a phone the search and the age take a row each */
+.page .r-fgrid .r-c-pr{text-align:left;align-self:stretch}
+@media (min-width:1061px){.page .r-top-t .r-hx-l{max-width:455px!important}}
+@media (max-width:1060px){
+ .page .r-top-t .r-dial{margin-left:0;margin-right:0;background:none}
+ .page .r-top-t .r-bar{grid-template-columns:minmax(0,1fr);row-gap:10px;padding:0}
+ .page .r-top-t .r-bar .r-find,.page .r-top-t .r-agebox{grid-column:1 / -1}
+ .page .r-top-t .r-agebox{grid-template-columns:auto minmax(0,1fr);column-gap:12px;padding:0 14px}
+ .page .r-top-t .r-agebox .r-dial-k{display:none}
+}
+/* robots.html charts (sweep 2026-11-30, no colour meanings): cobalt and navy carry the series, a light cobalt the third */
+.page .r-fc-ln{stroke:var(--cobalt)}.page .r-fc-dot{background:#0C2338}.page .r-fc-r{background:#C9D3F4}.page .r-fc-m{background:var(--cobalt)}
+.page .w2-hist circle.on{fill:var(--cobalt)}.page .w2-hist circle.of{fill:var(--cobalt);fill-opacity:.25}
+.page .r-br2 .r-pla .l.ty{stroke:var(--cobalt)}.page .r-br2 .r-key .k-line{background:var(--cobalt)}
+.page .r-br2 .r-pla .l.es{stroke:#0C2338}.page .r-br2 .r-key .k-ans{background:#0C2338}
+.page .r-br2 .r-pla .l.fl{stroke:#6E83D6}.page .r-br2 .r-key .k-navy{background:#6E83D6}
+@media (max-width:600px){.page :is(.r-wc,.r-wp):has(.r-bars){padding-bottom:8px}.page .r-br-x,.page .r-br-x .r-br-t{min-height:0;height:26px}}
+
+/* sweep 2026-11-30 (system type scale: 22 18 16 on desktop, 20 17 16 on a phone): the trust rows read 18px on desktop; the model rows read 17px on a phone and their prices in the text face */
+@media (min-width:601px){.page .r-tr-n{font-size:18px}.page .r-tr-c b{font-size:18px}}
+@media (max-width:600px){.page .r-mt-n,.page .r-mt-v{font-size:17px}}
+.page .r-mt-v.num{font-family:var(--sans)}

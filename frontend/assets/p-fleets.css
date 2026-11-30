@@ -332,3 +332,164 @@ h1 .tt-g{color:var(--grey)}
 @media (max-width:900px){.f-steps{padding-bottom:0}.f-steps + .cb.cb2{padding-top:24px}}
 /* on a phone the three slices stand one under another, all shown, with the steps above them */
 @media (max-width:900px){.f-stv{grid-template-columns:minmax(0,1fr);row-gap:16px}.f-sl{grid-area:auto;opacity:1}}
+
+/* round 2 (R2-D, 2026-11-29 evening, design-loop/site-redo-2026-11-29/ROUND-2-SPEC.md): colour by meaning. Teal is what a lender sees (the loan, the rent, the payments), violet what sellers ask, fuchsia what auctions pay, cobalt worth.
+   What you could borrow reads in teal, the lender's part of the split bar teal; the rent bars teal; one month of rent on the page's deep cobalt flood, the loan's part in teal's line shade; the step slices coloured by meaning. */
+.f-big{color:var(--teal-d)!important}.f-split i{background:var(--teal)}
+.f-bars .f{fill:var(--teal)}
+.f-month.band-n{padding-block:var(--sec)}.f-month.band-n .f-b1{background:var(--teal-m);border-right-color:#1e339b}.f-month.band-n .f-b2{background:#fff}
+.f-sl[data-i="1"] .f-slf{color:var(--teal-d)}
+.f-sl[data-i="2"] .f-sr:nth-of-type(2) b{color:var(--violet-d)}.f-sl[data-i="2"] .f-sr:nth-of-type(4) b{color:var(--fuchsia-d)}.f-sl[data-i="2"] .f-sr:nth-of-type(3) b{color:var(--cobalt)}
+/* the hero (round 2, pattern "Flood with an answer card", after Rippling Payroll): a full cobalt flood; the heading and the typed sentence in columns 1 to 6, what you could borrow on one
+   white card in 8 to 12, its top level with the heading. On a phone the card follows the sentence. The form is display:contents so its parts sit on the section's own grid */
+.f-h2g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start}
+.page[data-page="fleets.html"] .f-h2g .f-h1{grid-column:1 / 7;grid-row:1;margin:0;color:#fff}
+.f-h2g .f-quote{display:contents}
+.f-h2g .f-say{grid-column:1 / 7;grid-row:2;margin-top:28px;color:#fff}
+.f-h2g .f-msg{grid-column:1 / 7;grid-row:3;color:#FCBCD4}
+.f-h2g .f-cloud{grid-column:8 / 13;grid-row:1 / span 3;margin:0;padding:0;border:0;background:none;overflow:visible}
+.f-hero2 .f-say .pf{background:#fff;border-color:#fff;color:var(--cobalt)}
+.f-hero2 .f-say .pf:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px var(--cobalt)}
+.page[data-page="fleets.html"] .f-hero2 .f-say select.pf{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232847ce' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* the card keeps the light ground's colours, its button cobalt */
+.f-hero2 .f-panel{--ink:#0B1630;--ink2:#2A3347;--c:#2847ce;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--line:#E2E4E9;--line2:#D3D6DD;--line3:#B9BFC9;--alt:#F2F4F7;--mark:#B9C0CB;color:#0B1630;grid-template-columns:minmax(0,1fr);box-shadow:0 1px 2px rgba(5,12,48,.18),0 18px 40px -20px rgba(5,12,48,.55)}
+.f-hero2 .f-panel :where(p,span,b,label){color:inherit}
+.f-hero2 .f-o1,.f-hero2 .f-o2,.f-hero2 .f-panel > .lf,.f-hero2 .f-panel > .la,.f-hero2 .f-panel > .ldone,.f-hero2 .f-panel > .f-cav{grid-column:1;grid-row:auto}
+.f-hero2 .f-o2{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.f-hero2 .f-panel .btn:not(.btn-o){background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.f-hero2 .f-panel .btn:not(.btn-o):hover{background:#0b3fb0;border-color:#0b3fb0}
+.f-hero2 .f-panel :is(a,button,input):focus-visible{outline-color:var(--cobalt);box-shadow:none}
+.f-hero2 .f-cav{margin-top:16px!important}
+@media (max-width:900px){.f-h2g{grid-template-columns:minmax(0,1fr)}.page[data-page="fleets.html"] .f-h2g .f-h1,.f-h2g .f-say,.f-h2g .f-msg,.f-h2g .f-cloud{grid-column:1;grid-row:auto}.f-h2g .f-cloud{margin-top:28px}.f-h2g .f-say{margin-top:20px}}
+.page .f-stl h2{margin-bottom:clamp(28px,3vw,40px)!important}
+/* round 2 items 7 and 8 (section separation, everything leads somewhere): grounds run cobalt flood, white, navy flood, fog, white, fog, then the closing card; every section ends on a
+   secondary button into another page */
+.page section.g-fog{background:#F2F4F7;--ck-ground:#F2F4F7}
+.f-go{margin-top:clamp(24px,2.6vw,32px)}
+.f-whyg > .f-go{grid-column:1 / -1}
+.f-stl .f-go{margin-top:clamp(28px,3vw,40px)}
+/* round 2b (Praj 11:19pm: calm light hero grounds, one-line heading, two-line subheader): the hero on fog. Heading across the grid, the subheader under it in 1 to 8, then the sentence in
+   1 to 6 and the cobalt cloud panel with the white answer card in 7 to 12, its top level with the sentence */
+.page section.f-hero.g-fog{background:#F2F4F7;padding-block:clamp(40px,4.4vw,72px) var(--sec)}
+.page[data-page="fleets.html"] .f-h2g .f-h1{grid-column:1 / -1;grid-row:1;color:var(--ink)}
+.f-sub{grid-column:1 / 9;grid-row:2;margin:16px 0 0;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2)}
+.f-h2g .f-say{grid-column:1 / 7;grid-row:3;margin-top:clamp(28px,3vw,40px);color:var(--ink)}
+.f-h2g .f-msg{grid-column:1 / 7;grid-row:4;color:#b42318}
+.f-h2g .f-cloud{grid-column:7 / 13;grid-row:3 / span 3;margin-top:clamp(28px,3vw,40px);padding:clamp(20px,2.4vw,36px);border:0;overflow:hidden;background:var(--cobalt)}
+.f-hero2 .f-say .pf{background:#fff;border-color:var(--line2);color:var(--cobalt)}
+.f-hero2 .f-say .pf:focus-visible{outline-color:var(--cobalt);box-shadow:none}
+@media (max-width:900px){.f-sub,.f-h2g .f-say,.f-h2g .f-msg,.f-h2g .f-cloud{grid-column:1;grid-row:auto}.f-h2g .f-cloud{margin-top:24px}}
+.page .f-sub{max-width:none!important}
+.f-h2g .f-cloud{background:none}
+
+/* sweep 2026-11-30 (edges at 390): on a phone the answer panel runs edge to edge, so the white answer card inside it starts on the text edge */
+@media (max-width:600px){.f-hero2 .f-cloud{margin-inline:-20px;border-radius:0;border-inline:0;padding:20px}}
+/* ================================================================ sweep rebuild 2026-11-30 (design-loop/site-redo-2026-11-29/SECTION-PLAN.md, Robot makers): every heading one line on top of its
+   section; rhythm tint A hero, tint B rows, navy-to-cobalt band, tint A figures, tint B tiles, solid navy steps, closing card. New pieces use the fx- prefix */
+.page[data-page="fleets.html"] .fx-h2{margin:0 0 clamp(32px,3.4vw,48px)}
+.page[data-page="fleets.html"] .fx-h3{margin:0;font-size:var(--t-h3);line-height:1.25;color:var(--ink)}
+.fx-p{margin:12px 0 0;font:400 var(--t-body)/1.55 var(--sans);color:var(--ink2);max-width:52ch}
+.page section.f-hero.g-white{padding-block:clamp(40px,4.4vw,72px) var(--sec)}
+/* 2: two rows in one white panel (Stripe Billing), words left, the drawing right on tint A */
+.page section.f-why{padding-block:var(--sec)}
+.fx-rows{background:#fff;border-radius:var(--r-card);overflow:hidden}
+.fx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fx-row + .fx-row{border-top:1px solid var(--line)}
+.fx-rl,.fx-rr{padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.fx-rr{background:var(--tA)}
+.fx-rgo{margin-top:clamp(24px,2.6vw,32px)}
+.fx-rows .f-read{margin:0!important}
+.fx-rows .f-read span{min-height:0;max-width:none;margin-top:8px;font:400 var(--t-body)/1.4 var(--sans);color:var(--ink2)}
+.fx-rows .f-run{grid-column:auto;margin:0}
+.fx-rows .f-rc{height:clamp(240px,22vw,320px)}
+.fx-rows .f-plt{background:var(--tA)}
+.fx-day{display:grid;gap:clamp(28px,3vw,40px)}
+.fx-dt{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.fx-dt span{font:400 var(--t-body)/1.3 var(--sans);color:var(--ink2)}
+.fx-dv{color:var(--violet-d)}.fx-dc{color:var(--teal-d)}
+.fx-db{display:block;height:32px;background:#fff;border-radius:2px;overflow:hidden}
+.fx-db i{display:block;height:100%;width:var(--w,100%);min-width:6px}
+.fx-db-v i{background:var(--violet)}.fx-db-c i{background:var(--teal)}
+@media (max-width:900px){.fx-row{grid-template-columns:minmax(0,1fr)}.fx-rl,.fx-rr{padding:24px 20px}}
+/* 3: the band (McKinsey podcast): words left and the button right on one top line, one white card, four facts under it */
+.page section.fx-band{padding-block:var(--sec)}
+.fx-btop{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 64px;margin:0 0 clamp(32px,3.4vw,48px)}
+.fx-bp{margin:0;max-width:62ch;font:400 var(--t-body)/1.55 var(--sans)}
+.fx-btop .btn{flex:none}
+.page .fx-wc{--ink:#0C2338;--ink2:#2A3347;--c:#2847ce;--muted:#4F5767;--grey:#4F5767;--line:#E2E4E9;--mark:#B9C0CB;background:#fff;color:#0C2338;border-radius:var(--r-card);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,4.4vw,72px);row-gap:32px;padding:clamp(28px,3.6vw,56px);align-items:center}
+.fx-wc :where(h3,p,span,b){color:inherit}
+.fx-wc .fx-p{color:#2A3347}
+.fx-wc .f-bar{margin-top:0;height:56px}
+.fx-wc .f-b1{background:var(--teal);border-right:4px solid #fff}.fx-wc .f-b2{background:var(--cobalt)}
+.fx-wc .f-mg{margin-top:20px}
+.fx-wc .f-mw{margin:6px 0 0;font:400 var(--t-body)/1.4 var(--sans);color:#2A3347}
+.fx-wc .fx-go{color:var(--teal-d)}.fx-wc .fx-left{color:var(--cobalt)}
+.fx-tabs{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}
+.fx-tabs li{border-top:3px solid rgba(255,255,255,.9);padding-top:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fx-tabs li:nth-child(3){border-top-color:#98E9E1}
+.fx-tabs span{font:400 var(--t-body)/1.4 var(--sans)}
+@media (max-width:900px){.fx-btop{flex-direction:column}.page .fx-wc{grid-template-columns:minmax(0,1fr);padding:24px 20px}.fx-tabs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+@media (max-width:600px){.fx-wc .f-mg{grid-template-columns:minmax(0,1fr);row-gap:20px}}
+/* 4: four figures in one row with hairlines (Stripe Billing) */
+.page section.fx-keep{padding-block:var(--sec)}
+.fx-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.fx-fig{padding:clamp(28px,3vw,40px) clamp(16px,2vw,28px);display:flex;flex-direction:column;gap:10px;min-width:0}
+.fx-fig + .fx-fig{border-left:1px solid var(--line2)}
+.fx-fig:first-child{padding-left:0}
+.fx-fig b{color:var(--ink);white-space:nowrap}
+.fx-fig b.fx-t{color:var(--teal-d)}
+.fx-fig span{font:400 var(--t-body)/1.45 var(--sans);color:var(--ink2)}
+.fx-keep .f-go{margin-top:clamp(28px,3vw,40px)}
+@media (min-width:901px) and (max-width:1280px){.fx-fig b{font-size:clamp(30px,3.4vw,44px)}}
+@media (max-width:900px){.fx-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-fig:nth-child(3){border-left:0;padding-left:0}.fx-fig:nth-child(n+3){border-top:1px solid var(--line2)}}
+@media (max-width:560px){.fx-figs{grid-template-columns:minmax(0,1fr)}.fx-fig{padding:24px 0;border-left:0!important}.fx-fig + .fx-fig{border-top:1px solid var(--line2)}}
+/* 5: tiles (Rippling): robot on a white square left, name, two lines and a teal chip right; hairline above each; one wide feature row under the grid */
+.page section.fx-fleet{padding-block:var(--sec)}
+.page .fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,64px);row-gap:0;margin:0}
+.fx-tile{display:grid;grid-template-columns:clamp(112px,10vw,148px) minmax(0,1fr);column-gap:clamp(20px,2vw,28px);align-items:start;padding:clamp(24px,2.6vw,32px) 0;border-top:1px solid var(--line2)}
+.page .fx-ic{margin:0;padding:0;background:#fff;border-radius:var(--r-card);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.page .fx-ic .rs-bot{height:78%!important;width:84%;display:flex;align-items:flex-end;justify-content:center;border:0!important;padding:0}
+.page .fx-ic canvas{height:100%;width:auto;max-width:100%;transform:none!important;opacity:1!important}
+.fx-tt .fx-p{margin-top:8px}
+.fx-chip{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--teal-d);font:600 15px/1.3 var(--serif)}
+.fx-feat{margin-top:clamp(8px,1vw,16px);background:#fff;border-radius:var(--r-card);display:grid;grid-template-columns:clamp(200px,20vw,280px) minmax(0,1fr) auto;column-gap:clamp(28px,3.4vw,56px);align-items:center;padding:clamp(20px,2.4vw,32px) clamp(28px,3.4vw,48px) clamp(20px,2.4vw,32px) clamp(20px,2.4vw,32px)}
+.page .fx-fic{margin:0;padding:0;background:var(--tA);border-radius:10px;height:clamp(200px,18vw,250px);display:flex;align-items:flex-end;justify-content:center}
+.page .fx-fic .rs-bot{height:88%!important;display:flex;align-items:flex-end;justify-content:center;border:0!important;padding:0;min-height:0!important}
+.page .fx-fic canvas{height:100%!important;width:auto;max-width:100%;transform:none!important}
+.fx-fgo .btn{white-space:nowrap}
+.page .f-live .fx-grid:not(.on) .f-bot{opacity:1;transform:none}
+@media (max-width:900px){.page .fx-grid{grid-template-columns:minmax(0,1fr)}.fx-feat{grid-template-columns:minmax(0,1fr);row-gap:20px;padding:20px}}
+@media (max-width:560px){.fx-tile{grid-template-columns:96px minmax(0,1fr)}}
+/* 6: solid navy (Stripe infrastructure band): heading and button top left, the four steps as white boxes joined by lines, three figures under */
+.page main section.band-wide.band-nv.fx-steps{background-image:none!important;background-color:#0C2338;padding-block:var(--sec)}
+.fx-sgo{margin:0 0 clamp(40px,4.4vw,64px)}
+.fx-dia{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3.4vw,56px);position:relative}
+.fx-bx{position:relative;background:#fff;border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;border-top:4px solid #AEBCF0}
+.fx-bx.fx-bx-t{border-top-color:#98E9E1}
+.page .fx-steps .fx-bx b{color:#0C2338;font:600 var(--t-body)/1.3 var(--sans)}
+.page .fx-steps .fx-bx span{color:#2A3347;font:400 16px/1.4 var(--sans)}
+.fx-bx + .fx-bx::before{content:"";position:absolute;right:100%;top:50%;width:clamp(28px,3.4vw,56px);border-top:2px dashed rgba(255,255,255,.55)}
+.fx-nfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);margin-top:clamp(48px,5vw,72px)}
+.fx-nf{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:3px solid #AEBCF0;min-width:0}
+.fx-nf-v{border-top-color:#E3D6FE}.fx-nf-f{border-top-color:#FCBCD4}
+.fx-nf span{font:400 var(--t-body)/1.45 var(--sans);max-width:32ch}
+@media (max-width:900px){.fx-dia{grid-template-columns:minmax(0,1fr);gap:24px}.fx-bx + .fx-bx::before{right:auto;left:32px;top:auto;bottom:100%;width:0;height:24px;border-top:0;border-left:2px dashed rgba(255,255,255,.55)}.fx-nfs{grid-template-columns:minmax(0,1fr);row-gap:28px}}
+/* sweep fix 2026-11-30 (fc-0235): band button under its lines; the band keeps a navy ground colour under its blend; borrow amounts as plain cobalt text on the tile's edge (no chip);
+   card radius 12; step cards and figures on navy use cobalt and white, never lilac or pink; the factory arm's drawn pixels centred in their tint box; month labels as real text */
+.fx-btop{flex-direction:column;align-items:flex-start;gap:24px}
+.page section.fx-band{background-color:#0C2338}
+.fx-chip{display:block;margin-top:12px;padding:0;border-radius:0;background:none;color:var(--cobalt);font:600 16px/1.4 var(--sans)}
+.page .fx-fic,.fx-bx{border-radius:12px}
+.fx-bx,.fx-bx.fx-bx-t{border-top-color:#2847CE}
+.fx-nf,.fx-nf-v,.fx-nf-f{border-top-color:rgba(255,255,255,.45)}.fx-nf-c{border-top-color:#fff}
+.page .fx-fic .rs-bot{margin-inline:auto!important}
+.page .fx-feat .fx-fic canvas{transform:translateX(10.5%)!important}
+.f-rx::before,.f-rx::after{content:none}
+.f-rx span:last-child{text-align:right}
+.page .fx-wc{align-items:start}
+.page section.f-why{padding-bottom:calc(var(--sec) - 12px)}
+.fx-tabs li:nth-child(3){border-top-color:rgba(255,255,255,.9)}
+.page .fx-wc{grid-template-columns:minmax(0,1fr);row-gap:24px}
+
+/* sweep 2026-11-30: the four figures are a list */
+ul.fx-figs{list-style:none;margin-left:0;margin-right:0;padding:0}

@@ -27,6 +27,9 @@
 // each year's point appears as the marker reaches it, and the figure above steps with it. Transform and opacity only; reduced motion shows the finished picture (p-docs.css).
 (() => {
   const fig = document.querySelector('.d-hs'); if (!fig || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // round 2b (SMOOTH-RULES 7): the first screen's words must stand at 3s on a slow phone, and a timer intro starting after the script arrives cannot finish by then,
+  // so the picture opens finished: worth today on the line, every year's point in place
+  fig.classList.add('done'); if (fig) return;
   const ch = fig.querySelector('.d-hs-ch'), m = fig.querySelector('.d-hs-m'), ticks = [...fig.querySelectorAll('.d-hs-t')], figs = [...fig.querySelectorAll('.d-hs-f')];
   const dur = +fig.dataset.dur * 1000, at = ticks.map(t => +t.dataset.t * 1000), P = ticks.map(t => [parseFloat(t.style.left) / 100, parseFloat(t.style.top) / 100]);
   let t0 = 0;
@@ -52,7 +55,7 @@
   const size = () => { const w = cv.clientWidth; if (!w || w === W) return false; W = w; const h = w * (Y1 - Y0) / (X1 - X0), dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); return true; };
   const paint = k => { const c = cv.getContext('2d'), s = W / (X1 - X0), H = W * (Y1 - Y0) / (X1 - X0); c.clearRect(0, 0, W, H);
-    for (const [big, col] of [[0, 'rgba(30,51,155,.8)'], [1, 'rgba(24,42,140,1)']]) { c.fillStyle = col; c.beginPath();
+    for (const [big, col] of (cv.dataset.tone === 'light' ? [[0, 'rgba(174,188,240,.9)'], [1, '#fff']] : [[0, 'rgba(30,51,155,.8)'], [1, 'rgba(24,42,140,1)']])) { c.fillStyle = col; c.beginPath();
       for (const p of P) { if ((p.r > .85) !== !!big) continue; const e = Math.max(0, Math.min(1, (k - p.d) / .55)); if (!e) continue; const q = 1 - Math.pow(1 - e, 3);
         const x = (p.x - X0) * s, y = (p.y - Y0) * s + (1 - q) * 40, r = p.r * s * .92 * (.4 + .6 * q); c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832); } c.fill(); } };
   size();

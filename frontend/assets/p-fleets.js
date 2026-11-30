@@ -65,14 +65,14 @@
     const read = m => { nEl.textContent = usd(m * rent); sEl.textContent = m === 0 ? 'of rent on day one' : m < months ? 'of rent after ' + m + (m === 1 ? ' month' : ' months') : 'of rent after ' + m + ' months: its price, earned back'; };
     const show = m => { if (m === shown) return; shown = m; bars.forEach((b, i) => b.classList.toggle('on', i < m)); read(m); };
     setRent = k => { lastP = k; show(Math.round(Math.min(1, k / .86) * months)); };   // the fill takes 86% of the time; the rest is the finished row, held
-    followers.push(st => { price = st.price; rent = rentOf(price); months = Math.ceil(price / rent); $('f-w-t').textContent = 'Say it costs ' + usd(price) + ' and rents for ' + usd(rent) + ' a month.'; $('f-pl-v').textContent = usd(price); $('f-rx').dataset.b = 'Month ' + months; shown = -1; setRent(lastP); });
+    followers.push(st => { price = st.price; rent = rentOf(price); months = Math.ceil(price / rent); const dp = $('f-d-p'), dr = $('f-d-r'); if (dp) dp.textContent = usd(price); if (dr) dr.textContent = usd(rent); $('f-rx').dataset.b = 'Month ' + months; shown = -1; setRent(lastP); });
   }
   // one month: the bar fills from the left as the page scrolls. With reduced motion it stands finished
   const bar = $('f-bar');
   const setBar = k => { bar.style.clipPath = `inset(0 ${((1 - k) * 100).toFixed(2)}% 0 0)`; };
   followers.push(st => { const N = st.n, one = N === 1, rent = rentOf(st.price), comes = N * rent, V = N * st.price, goes = V * ADV / TERM, left = comes - goes;
     mSec.style.setProperty('--pay', (goes / comes).toFixed(4));
-    $('f-m-lead').textContent = 'One month of our example: ' + usd(comes) + ' of rent' + (one ? ' from your robot.' : ', ' + usd(rent) + ' from each robot.');
+    $('f-m-lead').textContent = 'One month of rent: ' + usd(comes); const tn = $('f-t-n'), tr = $('f-t-r'); if (tn) tn.textContent = N + (one ? ' robot' : ' robots'); if (tr) tr.textContent = usd(rent);
     const go100 = Math.round(goes / 100) * 100, left100 = comes - go100;   // the same rounding How it works prints
     $('f-m-go').textContent = usd(go100); $('f-m-left').textContent = usd(left100);
     bar.setAttribute('aria-label', 'Of ' + usd(comes) + ' of rent, ' + usd(go100) + ' pays back the loan and ' + usd(left100) + ' stays with you.'); });

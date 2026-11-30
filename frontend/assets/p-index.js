@@ -8,7 +8,7 @@
 // Numbers: est() is the price tool's asking formula, median asking = exp(level + model effect - slope x age), times the one auction share. pages/robot_index.py est() mirrors it.
 (() => {
   const data = document.getElementById('ri-data'), sdEl = document.getElementById('ri-stage-data'); if (!data || !sdEl) return;
-  const { L, P } = JSON.parse(data.textContent), SD = JSON.parse(sdEl.textContent);
+  const { L, P, G } = JSON.parse(data.textContent), SD = JSON.parse(sdEl.textContent);
   const $ = id => document.getElementById(id), Z = 1.2816;
   const usd = v => '$' + (Math.floor(v / 100 + .5) * 100).toLocaleString('en-US');
   const ageTxt = a => a === 0 ? 'New' : `${a} year${a === 1 ? '' : 's'} old`;
@@ -34,7 +34,10 @@
   const PR = P.a.map(v => ({ v, sale: 0 })).concat(P.s.map(v => ({ v, sale: 1 }))).filter(q => q.v > 0).sort((a, b) => a.v - b.v || b.sale - a.sale), M = PR.length;
   const nice = (v, up) => { const k = Math.pow(10, Math.floor(Math.log10(v))), m = v / k; return (up ? (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) : (m >= 5 ? 5 : m >= 2 ? 2 : 1)) * k; };
   const LO = M ? nice(PR[0].v, false) : 1, HI = M ? Math.max(nice(PR[M - 1].v, true), LO * 10) : 10, uOf = v => clamp01(Math.log(v / LO) / Math.log(HI / LO));
-  const COBALT = '#2847ce', GREY = '#C2C6CC', INK = '#0B1630';   // the grey stays neutral, never a pale blue
+  // round 2 (2026-11-29): the chart sits on the hero's fuchsia card, so its colours come from the card's stylesheet (--ri-sale auction sales, --ri-ask asking prices,
+  // --ri-floor the floor, --ri-lead the leader); the old cobalt, neutral grey and ink stay as the fallback
+  const cvar = (n, f) => { const v = sky && getComputedStyle(sky).getPropertyValue(n).trim(); return v || f; };
+  const COBALT = cvar('--ri-sale', '#2847ce'), GREY = cvar('--ri-ask', '#C2C6CC'), FLOOR = cvar('--ri-floor', GREY), INK = cvar('--ri-lead', '#0B1630');
   let SK = null;
   function layoutSky() {
     if (!cv || !sky) return; const W = sky.clientWidth; if (!W) return; const phone = W < 640, H = cv.clientHeight || 300, room = H - 44;   // the height is the stylesheet's, reserved before the first paint
@@ -59,7 +62,7 @@
     for (const pass of [0, 1]) { x.fillStyle = pass ? COBALT : GREY; x.beginPath();
       for (const q of dots) { if (q.sale !== pass) continue; const cx = (q.k + .5) * cw, cy = fl - (q.row + .5) * d - 1; x.moveTo(cx + r, cy); x.arc(cx, cy, r, 0, 6.2832); } x.fill(); }
     // the floor, and the leader from the label down to the column that holds the likely auction price
-    x.fillStyle = GREY; x.fillRect(0, H - 1, W, 1);
+    x.fillStyle = FLOOR; x.fillRect(0, H - 1, W, 1);
     const k = Math.min(SK.C - 1, Math.floor(uOf(E.likely) * SK.C)), lx = Math.round((k + .5) * cw) + .5, y1 = fl - top[k] * d - 6;
     x.strokeStyle = INK; x.lineWidth = 1; x.beginPath(); x.moveTo(lx, 30); x.lineTo(lx, Math.max(30, y1)); x.stroke();
     if (spot) { const right = lx > W - 200; spot.style.left = Math.round(lx) + 'px'; spot.style.transform = right ? 'translateX(-100%)' : 'none'; spot.style.textAlign = right ? 'right' : 'left'; spot.classList.toggle('r', right); }
@@ -73,7 +76,7 @@
   function robot(swap) {
     if (!robotEl) return; const n = filmOf(st.id), keep = clamp01(E.ask / E.at(0).ask).toFixed(3);
     if (n && robotEl.dataset.bot !== `ri-${n}-work-loop`) { robotEl.dataset.bot = `ri-${n}-work-loop`; swap = true; }
-    robotEl.dataset.keep = keep; robotEl.setAttribute('aria-label', `${E.m.label}, drawn in dots: the dots still blue are the value it keeps`);
+    robotEl.dataset.keep = keep; robotEl.setAttribute('aria-label', `${E.m.label}, drawn in dots: the full dots are the value it keeps`);
     if (paintQ) return; paintQ = requestAnimationFrame(() => { paintQ = 0; if (window.FerraDots && robotEl._seen) window.FerraDots.draw(robotEl, !swap); });
   }
   function words() { const a = Math.round(st.age), y = L.now - a; E = est(st.id, a);
@@ -81,6 +84,9 @@
     const nw = E.at(0).ask, k = clamp01(E.ask / nw), tight = tl && tl.parentElement.clientWidth < 300;
     if (bk) bk.style.width = (k * 100).toFixed(1) + '%';
     if (tk) tk.textContent = `Asks ${usd(E.ask)}`; if (tl) tl.textContent = `${usd(Math.max(0, nw - E.ask))} lost${tight ? '' : ' since new'}`;
+    // round 2: every link that names the robot picked follows it: its own page (or its family's) and the price tool opened on it
+    document.querySelectorAll('a[data-go="model"]').forEach(el => { const h = (G && G[st.id]) || 'robots.html'; if (el.getAttribute('href') !== h) el.setAttribute('href', h); });
+    document.querySelectorAll('a[data-go="price"]').forEach(el => { el.setAttribute('href', `/price#r=${st.id}&y=${y}`); });
     drawSky();
     document.dispatchEvent(new CustomEvent('ri:robot', { detail: { id: st.id, age: a, year: y } })); }
   // a family's own entry reads "Any KR" (pick_name() in pages/robot_index.py): short enough that no name is cut at 320 wide
@@ -109,6 +115,15 @@
     const x = c.getContext("2d"), card = c.parentElement, pad = parseFloat(getComputedStyle(card).paddingLeft) || 0; x.setTransform(d, 0, 0, d, 0, 0);
     let px = r.height * .82; const f = () => { x.font = "600 " + px + "px Inter, system-ui, sans-serif"; return x.measureText(c.dataset.giant); }; let m = f();
     if (pad + m.actualBoundingBoxLeft + m.actualBoundingBoxRight < r.width + 24) { px *= (r.width + 24 - pad) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight); m = f(); }
+    // round 2: where the canvas holds only part of the card (the readings card, with the months rail beside it), the figure fits that part whole instead of running under the rail
+    if (c.dataset.fit && r.width < card.clientWidth - 40) { const avail = r.width - pad - 8, tw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight; if (tw > avail) { px *= avail / tw; m = f(); } }
     x.lineWidth = 1.4; x.strokeStyle = "rgba(" + c.dataset.stroke + ",.8)"; x.textBaseline = "alphabetic"; x.strokeText(c.dataset.giant, pad + m.actualBoundingBoxLeft, r.height * .91); };
   const all = () => cs.forEach(draw); all(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
   let lw = innerWidth; addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; all(); } }); })();
+
+// round 2 (HERO-REFS.md, "Centred data stage"): the hero's index level counts up once on load, like Stripe's counter, and settles on the figure the page printed.
+// With reduced motion, or before this runs, the figure simply stands at its value.
+(() => { const el = document.querySelector('[data-count]'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, T = 1400, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / T), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dp); if (k < 1) requestAnimationFrame(step); else el.textContent = el.dataset.count; };
+  requestAnimationFrame(step); })();

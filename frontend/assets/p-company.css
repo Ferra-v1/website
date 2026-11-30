@@ -44,11 +44,7 @@
 @media (prefers-reduced-motion:reduce){.c-tk::after{transform:none}}
 
 /* the contact form runs across the band: email beside the space, the message full width */
-@media (min-width:761px){
- .page[data-page="company.html"] .cb2.cb-k-form:not(.cb-st) .cb-r{grid-column:2 / 12}
- .page[data-page="company.html"] .cb .lf{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
- .page[data-page="company.html"] .cb .lf > .fl:has(textarea){grid-column:1 / -1}
-}
+/* round 2: the closing card lays the form out itself (heading left, fields right) */
 .page[data-page="company.html"] .cb .ldone span,.page[data-page="company.html"] .cb .ldone ol:empty{display:none}
 @media (max-width:900px){
  .c-heg,.c-lead{grid-template-columns:minmax(0,1fr);row-gap:28px}
@@ -97,3 +93,63 @@ svg.ck-n{display:none!important}
 .c-look{padding-top:24px}
 @media (max-width:900px){.c-lkb{height:auto;padding:16px}.c-lkb canvas.dotbot{width:min(100%,220px)}}
 .c-way{padding-top:24px}
+
+/* round 2 (R2-D, 2026-11-29 evening, design-loop/site-redo-2026-11-29/ROUND-2-SPEC.md): "What used robot arms ask, year by year" runs on a full-width cobalt flood: the chart straight on it,
+   every listing a faint dot in violet's line shade (violet is what sellers ask), KUKA white, the other makers cobalt's line shade; the asking figures in violet's line shade, the auction share in fuchsia's.
+   The folded arm in "Look up any arm" stands white on a fuchsia card, shaded with fuchsia's line colour */
+.c-rec.band-c .c-pnl{padding:0;margin-top:40px}
+.c-rec.band-c .ck-d{fill:var(--violet-m);opacity:.55}
+.c-rec.band-c .figrow > *{border-top-color:rgba(255,255,255,.3)}
+.page[data-page="company.html"] .c-rec.band-c .figrow .fnum{color:var(--violet-m)}
+.page[data-page="company.html"] .c-rec.band-c .figrow li:nth-child(3) .fnum{color:var(--fuchsia-m)}
+.page[data-page="company.html"] .c-rec.band-c .figrow .fl{color:#fff}
+/* the hero (round 2, pattern "Statement and mark", after Vercel and Carta): the statement in columns 1 to 7; in 8 to 12 one folded arm in white on a fuchsia card, then three short lines
+   of what Ferra is. Look up any arm now holds the six price tags, on white, beside its picks */
+.c-mark{grid-column:8 / 13;min-width:0}
+.c-mbot{display:flex;align-items:center;justify-content:center;height:clamp(260px,24vw,340px);padding:24px;background-image:none}
+.c-mbot canvas.dotbot{display:block;width:min(100%,260px);height:auto;max-height:100%}
+.c-facts{list-style:none;margin:20px 0 0;padding:0}
+.c-facts li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font:400 16px/1.4 var(--sans)}
+.c-facts span{color:var(--ink2)}.c-facts b{font-weight:500;color:var(--ink)}
+@media (min-width:901px){.c-htxt{grid-column:1 / 8}}
+.c-look .c-tags{grid-column:8 / 13;height:440px}
+@media (max-width:900px){.c-mark,.c-look .c-tags{grid-column:1}.c-look .c-tags{height:460px}}
+/* round 2 items 7 and 8: grounds run white, fog, cobalt flood, white, fog, then the closing card; the three facts, each stop of the timeline and every section lead into another page */
+.page section.g-fog{background:#F2F4F7}
+.c-way.g-fog{padding-block:var(--sec)}
+.c-go{margin-top:clamp(24px,2.6vw,32px)}
+.c-steps li{display:block}
+.c-steps a.c-stl{display:grid;grid-template-rows:296px auto auto auto;align-content:start;color:inherit;text-decoration:none}
+.c-steps a.c-stl:hover h3{color:var(--cobalt)}
+.c-steps a.c-stl h3::after{content:"\2192";margin-left:8px;color:var(--cobalt);display:inline-block;transition:transform .15s}
+.c-steps a.c-stl:hover h3::after{transform:translateX(3px)}
+@media (max-width:900px){.c-steps a.c-stl{grid-template-rows:none}}
+@media (prefers-reduced-motion:reduce){.c-steps a.c-stl h3::after{transition:none;transform:none!important}}
+/* on a tablet the timeline keeps its three columns, so the right side of the screen never stands empty */
+@media (min-width:701px) and (max-width:900px){.c-steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}.c-steps a.c-stl{grid-template-rows:220px auto auto auto}.c-tk::after{display:block}.c-steps .c-iso{max-height:210px}}
+/* round 2b (Praj 11:19pm: one-line heading, two-line subheader, calm light ground): the statement across the grid, then the subheader and button in 1 to 4, the robot card in 5 to 8 and
+   the three facts in 9 to 12, all starting on one line */
+.c-heg2{align-items:start}
+.page[data-page="company.html"] .c-heg2 h1{grid-column:1 / -1;margin:0}
+.c-htx{grid-column:1 / 5;margin-top:24px}
+.c-htx .c-sub{margin:0;max-width:none}
+.c-heg2 .c-mbot{grid-column:5 / 9;margin-top:24px;height:clamp(220px,20vw,300px)}
+.c-heg2 .c-facts{grid-column:9 / 13;margin-top:24px}
+.c-heg2 .c-facts li:first-child{border-top:0;padding-top:0}
+@media (max-width:900px){.c-htx,.c-heg2 .c-mbot,.c-heg2 .c-facts{grid-column:1}}
+.c-heg2 .c-facts li{display:block}.c-heg2 .c-facts span{display:block;font-size:16px}.c-heg2 .c-facts b{display:block;margin-top:2px}
+.c-hero{padding-bottom:clamp(32px,3.6vw,52px)}
+@media (max-width:560px){.c-look .c-tags{height:620px}}
+
+/* sweep 2026-11-30, colour meanings (finish line item 4): the hero robot's card is cobalt (brand), the listings histogram stays in the scene's own cobalt (its scene paints every mark cobalt on a light ground) */
+.c-mbot.pnl-c{background-image:none}
+/* sweep fix 2026-11-30 (fc-0235): the record of dots across the grid under its heading, the button under it; the scene's labels in cobalt (dark words on the blue tint blur into a
+   greyish blue at their edges); every figure on the band white (no pink or lilac on navy); the picks sit level with the top tag; the band keeps a navy ground colour under its blend */
+.c-lead.c-lead1{display:block}
+.c-lead1 .c-swarm{height:340px;margin-top:clamp(28px,3vw,40px)}
+.c-lead1 .c-go{margin-top:clamp(24px,2.6vw,32px)}
+.c-swarm{--ink2:#2847CE;--ink:#2847CE}
+.page[data-page="company.html"] .c-rec.band-c .figrow .fnum,.page[data-page="company.html"] .c-rec.band-c .figrow li:nth-child(3) .fnum{color:#fff}
+.c-lkg{align-items:start}
+.page section.c-rec{background-color:#0C2338}
+@media (max-width:900px){.c-lead1 .c-swarm{height:260px}}

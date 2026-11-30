@@ -216,7 +216,7 @@
 .ct-cards li{min-width:0}
 .ct-c{display:flex;flex-direction:column;gap:16px;color:var(--ink);text-decoration:none}
 .ct-b{aspect-ratio:2 / 1;border-radius:var(--r-card);overflow:hidden;padding:7% 8%;color:#fff;--ck-ground:var(--cobalt);
- background-color:var(--cobalt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--cobalt) 30%,var(--cobalt-d));transition:transform .15s var(--m-ease)}
+ background-color:var(--cobalt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");transition:transform .15s var(--m-ease)}
 .ct-b .ck{width:100%;height:100%;color:#fff}
 .ct-b .ck-d{fill:#fff;opacity:.32}.ct-b .ck-ld{stroke:#fff}.ct-b .ck-lb{fill:#fff}.ct-b .ck-pl{fill:var(--cobalt)}.ct-b .ck-t{fill:#fff;opacity:.2}.ct-b .ck-k{stroke:#fff}
 .ct-b .ct-on{fill:#fff}.ct-b .ct-dash{stroke-dasharray:4 6}
@@ -261,3 +261,234 @@ h1 .tt-g{color:var(--grey)}
 @media (max-width:720px){.aq-dg{width:440px;height:260px;bottom:-48px}}
 .aq-dg{left:0;width:100%}
 @media (max-width:720px){.aq-dg{left:0;width:100%}}
+
+/* round 2 (R2-D, 2026-11-29 evening, design-loop/site-redo-2026-11-29/ROUND-2-SPEC.md): colour by meaning on Questions from lenders. Fuchsia is what auctions pay, violet what sellers ask, teal the loan.
+   Two floods: "Do older robots sell for a smaller share?" on deep cobalt (the two auction shares as bars in fuchsia's line shade) and "What would a lender receive?" on navy (the three papers white on it). */
+.xc-dot,.xc-key .k-sale{background:var(--fuchsia)}.xc-med{stroke:var(--fuchsia-d)}.xc-key .k-ans{border-top:4px solid var(--fuchsia-d)}
+.page .aq-sc b{color:var(--violet-d)}.aq-sc{border-top-color:var(--violet)}
+.page .aq-sc.sale b{color:var(--fuchsia-d)}.aq-sc.sale{border-top-color:var(--fuchsia)}
+.aq-s.aq-fl{padding-block:var(--sec)!important}.aq-fl + .aq-s{padding-top:var(--sec)!important}.aq-fl + .aq-s > .aq-sg{border-top:0!important;padding-top:0!important}
+.aq-fl .aq-bt,.page .aq-fl .aq-bt{background:rgba(255,255,255,.16)}.aq-fl .aq-bt i{background:var(--fuchsia-m)}
+.page .aq-fl .aq-b b,.aq-fl .aq-bl,.aq-fl .aq-cx{color:#fff}
+.aq-fl .aq-doc{--ink:#0B1630;--ink2:#2A3347;--line:#E2E4E9;color:#0B1630;border-color:transparent;box-shadow:none}
+/* the header (round 2, pattern "Short header, content on screen one", after Attio and Mercury pricing): one heading line and one line under it, then the first question beside its chart on a
+   fuchsia card, all on the first screen. On the card the auction sales are fuchsia's line shade and the middle sale a white line */
+.aq-top{padding-block:clamp(40px,5vw,80px) var(--sec)}
+.page .aq-top h1{margin:0}
+.aq-sub{margin:16px 0 0;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2)}
+.aq-q1{margin-top:clamp(40px,5vw,72px);padding-top:clamp(32px,3.6vw,48px);border-top:1px solid var(--line)}
+.aq-fp{padding:clamp(24px,2.6vw,36px);background-image:none}
+.aq-fp .xc-dot,.aq-fp .xc-key .k-sale{background:var(--fuchsia-m);opacity:1}
+.aq-fp .xc-med{stroke:#fff}.aq-fp .xc-key .k-ans{border-top-color:#fff}
+.aq-fp .xc-g line{stroke:rgba(255,255,255,.28)}
+.aq-fp .xc-yl,.aq-fp .xc-xl,.aq-fp .xc-key{color:#fff}
+.aq-top + .aq-s{padding-top:var(--sec)!important}
+/* on the navy flood the hundred robot companies: the ones that fail white, of those the ones whose robots keep running in teal's line shade (the loan keeps paying), the rest faint white */
+.aq-fl .aq-fg circle.f,.aq-fl .aq-fk i.f{fill:#fff;background:#fff}.aq-fl .aq-fg circle.k{fill:var(--teal-m)}.aq-fl .aq-fk i.k{background:var(--teal-m)}.aq-fl .aq-fg circle.o{fill:#fff;opacity:.18}
+.aq-fl .aq-fk{color:#fff}
+
+/* ------------------------------------------------------------------ round 2 (2026-11-29, R2-E), Contact only: the form as the hero on a cobalt flood (Ramp corporate card, Rippling home),
+   a short centred headline, the form under it, a small white dot robot beside it; route cards in their meaning's colour; the envelope scene beside what happens next */
+.ct-h{padding-block:clamp(40px,4.6vw,68px)}
+.ct-hg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:clamp(28px,3vw,40px);align-items:end}
+.ct-h h1{grid-column:1 / 8;grid-row:1;margin:0;text-wrap:balance}
+.ct-h .ct-f{grid-column:1 / 7;grid-row:2;max-width:none;width:100%}
+.ct-hb{grid-column:8 / 13;grid-row:1 / 3;align-self:center}
+.ct-hb canvas.dotbot{display:block;width:100%;height:auto}
+.ct-h .fl span{color:#fff}
+.ct-h .fl input,.ct-h .fl textarea{background:#fff;color:#0B1630;border-color:#fff}
+.ct-h .lerr{color:#fff}
+.ct-h .ldone b,.ct-h .ldone span,.ct-h .ldone li{color:#fff}
+@media (max-width:900px){.ct-h h1,.ct-h .ct-f,.ct-hb{grid-column:1 / -1;grid-row:auto}.ct-hb canvas.dotbot{max-width:260px}}
+/* the six routes in their meaning's colour: cobalt worth, teal what you could borrow, navy a loan's life, fuchsia what auctions pay, deep cobalt the method, violet asking prices */
+.ct-b.ct-k-t{background-image:none!important;background-color:var(--teal)!important;--ck-ground:var(--teal)}
+.ct-b.ct-k-v{background-image:none!important;background-color:var(--violet)!important;--ck-ground:var(--violet)}
+.ct-b.ct-k-f{background-image:none!important;background-color:var(--fuchsia)!important;--ck-ground:var(--fuchsia)}
+.ct-b.ct-k-c{--ck-ground:var(--cobalt)}
+.ct-b.ct-k-cd{background:var(--cobalt-d)!important;--ck-ground:var(--cobalt-d)}
+.ct-b.ct-k-t .ck-pl{fill:var(--teal)}.ct-b.ct-k-v .ck-pl{fill:var(--violet)}.ct-b.ct-k-f .ck-pl{fill:var(--fuchsia)}.ct-b.ct-k-nv .ck-pl{fill:#0C2338}.ct-b.ct-k-cd .ck-pl{fill:var(--cobalt-d)}
+.ct-note{height:340px}
+@media (max-width:900px){.ct-note{height:260px}}
+.ct-n .ct-bot{height:auto;display:block}
+/* round 2 items 7 and 8: grounds run white, deep cobalt flood, white, fog, navy flood, fog, then the closing card; every question ends on a secondary button into another page */
+.page section.g-fog{background:#F2F4F7}
+.page .aq-s.g-fog{padding-block:var(--sec)!important}
+.aq-s.g-fog + .aq-s,.aq-s + .aq-s.g-fog{padding-top:var(--sec)!important}
+.aq-s.g-fog > .aq-sg,.aq-s.g-fog + .aq-s > .aq-sg{border-top:0!important;padding-top:0!important}
+.aq-go{margin-top:clamp(24px,2.6vw,32px)}
+.ct-alt{margin:20px 0 0;color:#fff}
+.ct-alt a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ct-ns a{color:var(--c);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* the gaps check (160px on a desktop, 110 on a phone): floods and fog keep one section gap each side, a little tighter than var(--sec) */
+.page .aq-s.aq-fl,.page .aq-s.g-fog{padding-block:clamp(32px,3.6vw,52px)!important}
+.aq-fl + .aq-s,.aq-s.g-fog + .aq-s,.aq-s + .aq-s.g-fog{padding-top:clamp(32px,3.6vw,52px)!important}
+.aq-top{padding-bottom:clamp(32px,3.6vw,52px)}
+.aq-s.g-fog:has(+ .cb2){padding-bottom:clamp(32px,3.6vw,52px)!important}
+@media (max-width:900px){.ct-hb canvas.dotbot{max-width:none;width:100%}}
+.aq-fp .xc-xl:nth-child(even){display:none}
+.ct-h + .ct-r{padding-top:40px}
+@media (min-width:901px){.ct-h h1{grid-column:1 / -1}.ct-hb{grid-row:2;align-self:end}}
+@media (max-width:420px){.aq-fp .xc-xl:nth-child(3){display:none}}
+@media (max-width:900px){.ct-hb canvas.dotbot{margin-left:-10px}}
+/* round 2b (Praj, 11:19pm): Contact's hero on a calm light ground: the centred heading and subheader, then one cobalt card with the form and a small white dot robot (Ramp home) */
+.page[data-page="contact.html"] .ct-h{padding-block:clamp(48px,5.4vw,80px) clamp(40px,4.6vw,68px)}
+.page[data-page="contact.html"] .ct-hg{display:block}
+.ct-h1{margin:0;text-align:center}
+.page[data-page="contact.html"] .ct-sub{margin:16px auto 0;max-width:34ch;text-align:center;color:var(--ink2)}
+.ct-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);column-gap:clamp(24px,3vw,48px);align-items:end;max-width:880px;margin:40px auto 0}
+.page[data-page="contact.html"] .ct-card .ct-f{grid-column:1;grid-row:1;max-width:none}
+.page[data-page="contact.html"] .ct-card .ct-hb{grid-column:2;grid-row:1;align-self:end}
+.page[data-page="contact.html"] .ct-card .ct-hb canvas.dotbot{display:block;width:100%;max-width:none;margin:0;height:auto}
+.ct-card .fl span,.ct-card .ct-alt,.ct-card .lerr{color:#fff}
+.ct-card .fl input,.ct-card .fl textarea{background:#fff;color:#0B1630;border-color:#fff}
+.ct-card .ct-alt a{color:#fff}
+.ct-card .btn{background:#fff;color:var(--cobalt);border-color:#fff}
+.ct-card .btn:hover{background:#E9EDFC;border-color:#E9EDFC}
+.ct-card .ldone :is(b,span,li){color:#fff}
+@media (max-width:700px){.ct-card{grid-template-columns:minmax(0,1fr);row-gap:24px}.page[data-page="contact.html"] .ct-card .ct-hb{grid-column:1;grid-row:2;justify-self:center;width:180px}}
+/* what happens after you write, on the page's one cobalt flood: the steps and the envelope in white */
+.ct-n.band-c{padding-block:clamp(40px,4.6vw,68px)}
+.ct-n.band-c .ct-ns li{border-top-color:rgba(255,255,255,.3)}
+.ct-n.band-c .ct-ns b,.ct-n.band-c .ct-ns span,.ct-n.band-c .ct-ns a{color:#fff}
+.page[data-page="contact.html"] .ct-h{padding-bottom:32px}
+.page[data-page="contact.html"] .ct-h + .ct-r{padding-top:32px}
+.ct-n.band-c{padding-block:clamp(32px,3.6vw,48px)}
+.ct-n.band-c .ct-note{height:300px}
+@media (max-width:900px){.page[data-page="contact.html"] .ct-r{padding-bottom:32px}.ct-n.band-c .ct-note{height:220px}}
+@media (max-width:700px){.page[data-page="contact.html"] .ct-h{padding-bottom:16px}.page[data-page="contact.html"] .ct-h + .ct-r{padding-top:28px}}
+/* sweep 2026-11-30 (targets): the inline link to the price tool is a 44px tall tap target */
+.ct-alt a{display:inline-block;padding-block:11px}
+
+/* ------------------------------------------------------------------ section rebuild 2026-11-30 (SECTION-PLAN.md), Contact (.ct- only).
+   Routes: Wise's grid of link tiles, a small round icon in its meaning's colour and the page's name */
+.ct-tiles{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--gut)}
+.ct-tiles li{min-width:0;display:flex}
+.ct-t{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:20px;align-items:center;width:100%;padding:20px 24px;background:#fff;border-radius:12px;color:#0C2338;text-decoration:none;box-shadow:0 1px 2px rgba(12,35,56,.06)}
+.ct-i{grid-row:1 / 3;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#EEF2FC}
+.ct-i .ck{width:46px;height:auto;--ck-ground:#EEF2FC}
+.ct-i-c{--k:var(--cobalt)}.ct-i-t{--k:var(--teal);background:#E3F6F4}.ct-i-v{--k:var(--violet);background:#F1EAFE}
+.ct-i-t .ck{--ck-ground:#E3F6F4}.ct-i-v .ck{--ck-ground:#F1EAFE}
+.ct-i .ck-d,.ct-i .ct-dim{fill:var(--k);opacity:.4}.ct-i .ct-on,.ct-i .ck-pt{fill:var(--k)}.ct-i :is(.ck-l,.ck-ld,.ck-k){stroke:var(--k)}.ct-i .ck-b{fill:var(--k)}.ct-i .ck-t{fill:var(--k);opacity:.18}
+.ct-tn{font:600 20px/1.3 var(--sans);color:#0C2338;align-self:end}
+.ct-td{font-size:16px;line-height:1.4;color:#334155;align-self:start;margin-top:4px}
+.ct-t:hover .ct-tn{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ct-t:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+@media (max-width:900px){.ct-tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.ct-tiles{grid-template-columns:minmax(0,1fr)}.ct-t{grid-template-columns:56px minmax(0,1fr);padding:16px}.ct-i{width:56px;height:56px}.ct-i .ck{width:36px}}
+/* what happens next: solid cobalt (the band sits on the navy footer), the heading centred, the envelope left and the three steps in one white card right */
+:root .page main section.band-wide.ct-n2{background-image:none!important;background-color:#2847CE!important}
+.ct-n.ct-n2{padding-block:var(--sec)}
+.ct-n2 .ct-nh{margin:0 auto;text-align:center;color:#fff}
+.ct-n2 .ct-ng{margin-top:40px;align-items:center}
+.ct-n2 .ct-bot{grid-column:1 / span 5;height:auto}
+.ct-ncard{grid-column:7 / span 6;background:#fff;border-radius:12px;padding:clamp(24px,3vw,40px);color:#0C2338}
+.page .ct-n2 .ct-ncard .ct-ns{margin:0}
+.page .ct-n2 .ct-ncard .ct-ns li{border-top-color:#DCE2EE}
+.page .ct-n2 .ct-ncard .ct-ns b{color:var(--cobalt)}.page .ct-n2 .ct-ncard .ct-ns span{color:#0C2338}.page .ct-n2 .ct-ncard .ct-ns a{color:var(--cobalt)}
+@media (max-width:900px){.ct-n2 .ct-bot,.ct-ncard{grid-column:1}}
+/* ================================================================ sweep rebuild 2026-11-30 (design-loop/site-redo-2026-11-29/SECTION-PLAN.md, Lender questions): headings one line on top of their
+   sections; tint A hero, tint B sources, navy-to-cobalt band, tint A example loan, tint B documents, solid navy failure, closing card. New pieces use the qx- prefix (the contact page's .ct- rules untouched) */
+.page section.qx{padding-block:var(--sec)}
+.page[data-page="lender-questions.html"] .qx-h2{margin:0 0 clamp(32px,3.4vw,48px)}
+.page[data-page="lender-questions.html"] .qx-h3{margin:0;font-size:var(--t-h3);line-height:1.25;color:var(--ink)}
+.qx-p{margin:10px 0 0;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink2)}
+.qx-body{margin:0;font:400 var(--t-h3)/1.5 var(--sans);color:var(--ink2);max-width:40ch}
+.qx-lk{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--cobalt);font:500 var(--t-body)/1.3 var(--sans);text-decoration:none}
+.qx-lk .arw{width:16px;height:16px;transition:transform .15s}
+/* 2: words beside the drawing, then four facts (McKinsey 'Who we are') */
+.qx-sg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start}
+.qx-sl{grid-column:1 / 6}.qx-sr{grid-column:7 / 13;min-width:0}
+.qx-src .aq-src{margin:0}
+.qx-src .aq-rec{align-items:flex-start}
+.qx-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);margin-top:clamp(48px,5vw,72px)}
+.qx-fact{display:flex;flex-direction:column;padding-top:18px;border-top:3px solid var(--cobalt);color:inherit;text-decoration:none;min-width:0}
+.qx-fact.qx-k-v{border-top-color:var(--violet)}.qx-fact.qx-k-f{border-top-color:var(--fuchsia)}
+.qx-fact .qx-p{flex:1}
+.qx-fact:hover .qx-h3{color:var(--cobalt)}.qx-fact:hover .arw,.qx-doc:hover .arw,.qx-row a:hover .arw{transform:translateX(3px)}
+@media (max-width:900px){.qx-sg{grid-template-columns:minmax(0,1fr);row-gap:28px}.qx-sl,.qx-sr{grid-column:1}.qx-facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media (max-width:560px){.qx-facts{grid-template-columns:minmax(0,1fr)}}
+/* 3: the band (McKinsey podcast) */
+.qx-btop{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 64px;margin:0 0 clamp(32px,3.4vw,48px)}
+.qx-bp{margin:0;max-width:62ch;font:400 var(--t-body)/1.55 var(--sans)}
+.qx-btop .btn{flex:none}
+.page .qx-wc{--ink:#0C2338;--ink2:#2A3347;--c:#2847ce;--muted:#4F5767;--grey:#4F5767;--line:#E2E4E9;--mark:#B9C0CB;background:#fff;color:#0C2338;border-radius:var(--r-card);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,4.4vw,72px);row-gap:28px;padding:clamp(28px,3.6vw,56px);align-items:center}
+.qx-wc :where(h3,p,span,b,li){color:inherit}
+.qx-wc .qx-p{color:#2A3347}
+.qx-wc .aq-ch{margin:0}
+.page .qx-wc .aq-b b,.page .qx-wc .aq-b.ans b{color:var(--fuchsia-d)}
+.qx-wc .aq-bl{color:#2A3347}
+.page .qx-wc .aq-bt{background:var(--tA);height:44px}
+.qx-wc .aq-bt i,.qx-wc .aq-b.ans .aq-bt i{background:var(--fuchsia)}
+@media (max-width:900px){.qx-btop{flex-direction:column}.page .qx-wc{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
+/* 4: two rows in one panel (Stripe 'Pricing'): label and link, a sentence, a figure card */
+.qx-rows{background:#fff;border-radius:var(--r-card);overflow:hidden}
+.qx-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);align-items:stretch}
+.qx-row + .qx-row{border-top:1px solid var(--line)}
+.qx-rl{padding:clamp(24px,2.6vw,36px);border-left:3px solid var(--cobalt);display:flex;flex-direction:column;align-items:flex-start}
+.qx-row:nth-child(2) .qx-rl{border-left-color:var(--teal)}
+.qx-rl .qx-lk{margin-top:10px}
+.qx-rm{margin:0;padding:clamp(24px,2.6vw,36px);font:400 var(--t-body)/1.55 var(--sans);color:var(--ink2)}
+.qx-fc{padding:clamp(24px,2.6vw,36px);background:var(--tA);display:flex;flex-direction:column;gap:8px;justify-content:flex-start}
+.qx-fc span{font:400 var(--t-body)/1.4 var(--sans);color:var(--ink2)}
+.qx-fc-c b{color:var(--cobalt)}.qx-fc-t b{color:var(--teal-d)}
+@media (max-width:900px){.qx-row{grid-template-columns:minmax(0,1fr)}.qx-rm{padding-top:0}}
+/* 5: three document cards (Stripe 'More resources') */
+.qx-legal{max-width:none;margin:0 0 clamp(28px,3vw,40px);font-size:var(--t-body)}
+.qx-dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);align-items:stretch}
+.qx-doc{background:#fff;border-radius:var(--r-card);padding:clamp(24px,2.4vw,32px);display:flex;flex-direction:column;color:inherit;text-decoration:none;box-shadow:0 1px 2px rgba(12,35,56,.06),0 10px 24px -16px rgba(12,35,56,.3)}
+.qx-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#E3F7F5;color:var(--teal-d);font:600 15px/1.3 var(--sans)}
+.qx-doc .qx-h3{margin-top:16px}
+.qx-doc:hover .qx-h3{color:var(--cobalt)}
+.qx-dl{margin:16px 0 0;flex:1}
+.qx-dl div{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.qx-dl dt{font:400 var(--t-body)/1.35 var(--sans);color:var(--ink2)}
+.qx-dl dd{margin:0;font:600 var(--t-body)/1.35 var(--serif);color:var(--ink);white-space:nowrap}
+@media (max-width:900px){.qx-dg{grid-template-columns:minmax(0,1fr)}}
+/* 6: solid navy (Plaid's navy panel): one large white line and the button left, the hundred robot companies right in the light shades */
+.page main section.band-wide.band-nv.qx-fail{background-image:none!important;background-color:#0C2338}
+.qx-fg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center}
+.qx-fl{grid-column:1 / 6}.qx-fr{grid-column:7 / 13;min-width:0}
+.qx-big{margin:0;font:400 clamp(26px,2.4vw,34px)/1.3 Georgia,'Times New Roman',serif;letter-spacing:-.01em;color:#fff}
+.qx-fail .aq-go{margin-top:clamp(28px,3vw,40px)}
+.qx-fail .aq-fg{max-width:none}
+.qx-fail .aq-fg circle.o{fill:#fff;opacity:.2}.qx-fail .aq-fg circle.f{fill:#FCBCD4}.qx-fail .aq-fg circle.k{fill:#98E9E1}
+.qx-fail .aq-fk{color:#fff}.qx-fail .aq-fk i.f{background:#FCBCD4}.qx-fail .aq-fk i.k{background:#98E9E1}
+@media (max-width:900px){.qx-fg{grid-template-columns:minmax(0,1fr);row-gap:32px}.qx-fl,.qx-fr{grid-column:1}}
+/* sweep fix 2026-11-30 (fc-0235, Contact): the link in "Or price a robot yourself" stays part of its sentence (inline, its 44px reach from padding), so the line keeps one left edge */
+.page[data-page="contact.html"] .ct-alt a{display:inline;padding-block:11px}
+@media (max-width:700px){.page[data-page="contact.html"] .ct-n{padding-bottom:24px}}
+@media (max-width:700px){.page[data-page="contact.html"] .ct-n{padding-bottom:16px}.page .ct-n2 .ct-ncard{padding-bottom:16px}.page .ct-n2 .ct-ncard .ct-ns li:last-child{padding-bottom:0}}
+/* sweep fix 2026-11-30 (fc-0235, Lender questions): the first answer's heading on top of it; sales as white dots on the cobalt panel; fact rules, row rules and the failure dots in navy,
+   cobalt and white (no lilac, pink or teal outside a chart); band button under its lines; no tag over a title that says the same; figures set right; the big line in Geist at 22px;
+   links reach 44px; arrows hold still with reduced motion; bands keep a navy ground colour under the blend */
+.aq-q1 .aq-q1h{margin:0 0 clamp(28px,3vw,40px)}
+.aq-q1 .aq-sg{align-items:start}
+.page .aq-fp .xc-dot,.page .aq-fp .xc-key .k-sale{background:#fff}
+.qx-fact,.qx-fact.qx-k-v,.qx-fact.qx-k-f{border-top:2px solid var(--cobalt)}
+.qx-btop{flex-direction:column;align-items:flex-start;gap:24px}
+.qx-row:nth-child(2) .qx-rl{border-left-color:var(--cobalt)}
+.qx-tag{display:none}
+.qx-doc .qx-h3{margin-top:0}
+.qx-dl dd{text-align:right}
+.qx-big{font:400 22px/1.45 var(--sans);letter-spacing:0;max-width:34ch}
+.qx-fail .aq-fg circle.f{fill:#fff}.qx-fail .aq-fg circle.k{fill:#5FB4FF}.qx-fail .aq-fg circle.o{fill:#fff;opacity:.16}
+.qx-fail .aq-fk i.f{background:#fff}.qx-fail .aq-fk i.k{background:#5FB4FF}
+.qx-rl .qx-lk{padding-block:11px;margin-block:-1px -11px}
+.page section.qx-band,.page section.qx-fail{background-color:#0C2338}
+@media (prefers-reduced-motion:reduce){.qx-lk .arw,.qx-lk svg{transition:none!important}}
+@media (max-width:900px){.qx-big{font-size:20px}}
+.qx-wc .aq-bl{order:3}
+.page .qx-wc{padding-bottom:clamp(24px,2.6vw,40px)}
+.page .qx-wc{grid-template-columns:minmax(0,1fr);row-gap:24px}
+
+/* sweep 2026-11-30: the example loan rows float as a white panel on the cobalt cloud (navy ink, cobalt shadow) */
+.qx-loan .aq-cp{color:var(--ink);box-shadow:0 1px 2px rgba(11,22,48,.08),0 10px 28px -14px rgba(30,51,155,.55)}
+
+/* sweep 2026-11-30 (system type scale): tile names 18px, so the page keeps five sizes */
+.ct-tn{font-size:18px}
+@media (max-width:600px){.ct-tn{font-size:17px}}
+
+/* sweep 2026-11-30: the four sources as a two by two grid beside the drawing */
+.qx-src .qx-facts.qx-facts2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+@media (max-width:600px){.qx-src .qx-facts.qx-facts2{grid-template-columns:minmax(0,1fr)}}
+.qx-lk{white-space:nowrap}

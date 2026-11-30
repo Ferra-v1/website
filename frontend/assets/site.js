@@ -1,8 +1,11 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
-  // reduced motion gets a finished still: no video plays on its own
-  if (reduce) document.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  // light mode (SMOOTH-RULES 10, decided in dotbot.js): Save-Data, a slow connection or a small phone keeps every film on its poster
+  const lite = () => !!(window.FerraLite && window.FerraLite.on);
+  // reduced motion and light mode get a finished still: no video plays on its own
+  const still = () => document.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  if (reduce || lite()) still(); addEventListener('ferra-lite', still);
   // hero sequence starts once the hero image has loaded
   const hero = document.querySelector('.hero');
   if (hero) { const imgs = [...hero.querySelectorAll('.bot img')]; let done = false; const go = () => { if (!done) { done = true; requestAnimationFrame(() => hero.classList.add('ready')); } };
@@ -73,7 +76,7 @@
   if (skip) skip.addEventListener('click', ev => { const t = document.getElementById('main'); if (t) { ev.preventDefault(); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'start', behavior: 'auto' }); } });
   // films: a video[data-arrive] starts when it arrives and rests when it leaves. [data-film-pause] (core.film_pause) stops it for good until pressed again. Its film is the one it names, or the first video in its parent box
   const held = new WeakSet();
-  if ('IntersectionObserver' in window) { const arriving = new IntersectionObserver(es => es.forEach(en => { const v = en.target; if (en.isIntersecting) { if (!reduce && !held.has(v)) { const go = v.play(); if (go && go.catch) go.catch(() => {}); } } else if (!v.paused) v.pause(); }), { threshold: .25 });
+  if ('IntersectionObserver' in window) { const arriving = new IntersectionObserver(es => es.forEach(en => { const v = en.target; if (en.isIntersecting) { if (!reduce && !lite() && !held.has(v)) { const go = v.play(); if (go && go.catch) go.catch(() => {}); } } else if (!v.paused) v.pause(); }), { threshold: .25 });
     document.querySelectorAll('video[data-arrive]').forEach(v => arriving.observe(v)); }
   document.querySelectorAll('[data-film-pause]').forEach(b => { const v = b.dataset.filmPause ? document.querySelector(b.dataset.filmPause) : b.parentElement.querySelector('video'); if (!v) return;
     const show = () => { const off = v.paused || v.ended; b.setAttribute('aria-pressed', String(off)); b.setAttribute('aria-label', off ? 'Play the film' : 'Pause the film'); };
@@ -88,11 +91,13 @@
     // a scene is pinned while it is stuck at its sticky offset (the top of the screen, or How it works' stage card held a little below it in the sand build). Measured from its top only: a stage set in svh is shorter than the screen once a phone's address bar has gone, and How it works' stage on a phone is a card at the top of the screen
     const inPin = () => { for (const el of document.querySelectorAll(PINS)) { const r = el.getBoundingClientRect(), cs = getComputedStyle(el), at = cs.position === 'sticky' ? parseFloat(cs.top) || 0 : 0; if (r.height >= innerHeight * .3 && Math.abs(r.top - at) <= 1) return true; } return false; };
     const set = v => { if (v !== on) { on = v; fbar.classList.toggle('on', v); if (!v && fbar.classList.contains('np-on')) closePanel(); } };
-    addEventListener('scroll', () => { const y = scrollY;
+    // read once per frame (SMOOTH-RULES 1): the scroll only asks for a frame, the frame reads the position and the pinned scenes
+    let fq = 0; const onScroll = () => { fq = 0; const y = scrollY;
       if (y <= 0) { last = y; asked = false; if (on) { fbar.classList.add('at-top'); set(false); } return; }
       if (y > OWN) fbar.classList.remove('at-top'); const d = y - last; if (Math.abs(d) < 6) return; last = y;
       if (inPin()) { if (!asked || mouseY >= OWN) { asked = false; set(false); } }
-      else { asked = false; if (d > 0) set(false); else if (on || y > OWN) set(true); } }, { passive: true });
+      else { asked = false; if (d > 0) set(false); else if (on || y > OWN) set(true); } };
+    addEventListener('scroll', () => { if (!fq) fq = requestAnimationFrame(onScroll); }, { passive: true });
     addEventListener('mousemove', e => { mouseY = e.clientY; if (scrollY <= OWN || !inPin()) return; if (e.clientY < 56) { asked = true; set(true); } else if (asked && e.clientY > 160) { clearTimeout(drop); const go = () => { if (!asked || mouseY <= 160) return; if (fbar.classList.contains('np-on')) drop = setTimeout(go, 400); else { asked = false; set(false); } }; go(); } }, { passive: true }); }
   // the nav's panels: open on hover and on keyboard focus, close on Escape, on leaving, and after a 300ms grace. There is one layer, under whichever bar opened it.
   // Each panel's picture (its own Gemini loop) is played by assets/np-scenes.js, which loads the first time a panel opens.
@@ -143,7 +148,7 @@
       if (!near && s > -1400) { near = true; bots.forEach(c => d.fetch(c)); }
       if (!started && s >= Math.min(r.height, innerHeight) * .4) { started = true; live = true; bots.forEach((c, i) => setTimeout(() => { c.classList.add('dotbot'); c._seen = 1; c._vis = true; d.draw(c); if (!live) d.pause(c); }, reduce ? 0 : i * 300)); }
       else if (started) { const on = s > 0 && r.bottom > 0; if (on !== live) { live = on; bots.forEach(c => { if (c._seen && c.classList.contains('dotbot')) on ? d.resume(c) : d.pause(c); }); } } };
-    check(); addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); addEventListener('load', check); }
+    let fc = 0; check(); addEventListener('scroll', () => { if (!fc) fc = requestAnimationFrame(() => { fc = 0; check(); }); }, { passive: true }); addEventListener('resize', check); addEventListener('load', check); }
   // phone menu: full screen, the page behind it inert, Escape or any link closes it, focus goes back where it was
   const mn = document.getElementById('mn');
   if (mn) { let back = null, later = 0; const btns = document.querySelectorAll('.menu'), pg = document.querySelector('.page'), bots = [...mn.querySelectorAll('.mn-bots canvas')];
@@ -194,9 +199,11 @@
 // Gemini loops (.clip video[data-src], 2026-11-28 overhaul): the poster is the exact first frame and shows first; the film loads only once its frame is within a screen of view, the small file on a phone, plays while on screen and pauses off it. Reduced motion keeps the poster.
 (() => {
   const vids = [...document.querySelectorAll('video[data-src]')]; if (!vids.length) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760;
+  // light mode (SMOOTH-RULES 10) keeps the poster and never downloads the film
+  const lite = () => !!(window.FerraLite && window.FerraLite.on), still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760;
+  addEventListener('ferra-lite', () => vids.forEach(v => { if (v.src) v.pause(); }));
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
-    if (e.isIntersecting) { if (still) return; if (!v.src) { v.src = (small && v.dataset.srcSm) || v.dataset.src; v.load(); } const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    if (e.isIntersecting) { if (still || lite()) return; if (!v.src) { v.src = (small && v.dataset.srcSm) || v.dataset.src; v.load(); } const p = v.play(); if (p && p.catch) p.catch(() => {}); }
     else if (v.src) v.pause(); }), { rootMargin: '100% 0px' });
   // words first (SPEED-RULES 11): no film starts until the page has loaded and settled for a moment, so a hero film never competes with the first screen's words and poster
   const go = () => setTimeout(() => vids.forEach(v => io.observe(v)), 600);

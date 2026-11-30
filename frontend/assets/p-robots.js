@@ -117,13 +117,13 @@
       place();
     }
     function draw(now) {
-      const { c } = fit(cv), { X, Y, base } = g, ink = 'rgb(14,22,38)', C = '40,71,206', GR = '40,71,206', NAVY = '#0C2338', BRASS = '#2847ce';
-      const rev = reduce ? 1 : ease(clamp((innerHeight - plot.getBoundingClientRect().top) / (innerHeight * .6))); let moving = false;   // wave 2 (SPEED-RULES 4b): the reveal follows the scroll both ways, finished by the time the chart's top is 60% up the screen
+      const { c } = fit(cv), { X, Y, base } = g, ink = 'rgb(14,22,38)', C = '40,71,206', GR = '40,71,206', NAVY = '#0C2338', BRASS = '#0C2338';   /* sweep 2026-11-30 (no colour meanings): listings cobalt, auction sales and the reading navy */   /* round 2: asking prices and listings violet, auction sales fuchsia, the age being read cobalt */
+      const rev = reduce ? 1 : ease(clamp((innerHeight * 1.35 - plot.getBoundingClientRect().top) / (innerHeight * .6)));   /* round 2: begins before the chart enters and is whole by the time its top is 75% down the screen, so it never rests empty */ let moving = false;   // wave 2 (SPEED-RULES 4b): the reveal follows the scroll both ways, finished by the time the chart's top is 60% up the screen
       c.save(); c.beginPath(); c.rect(0, 0, X(0) + rev * (X(30) - X(0)) + 8, g.H); c.clip();
       // the band and the typical price: solid where this robot has listings, quieter and dotted where they are worked out from other ages
       const a0 = clamp(D.range[0] - 1, 0, 30), a1 = clamp(D.range[1] + 1, 0, 30);
       const fade = c.createLinearGradient(X(0), 0, X(30), 0), stop = (a, al) => fade.addColorStop(clamp(a / 30), `rgba(${GR},${al * 1.6})`);
-      stop(0, a0 > 1 ? .03 : .09); stop(a0 - 2, .03); stop(a0, .09); stop(a1, .09); stop(a1 + 2, .03); stop(30, a1 < 29 ? .03 : .09);
+      stop(0, a0 > 1 ? .02 : .05); stop(a0 - 2, .02); stop(a0, .05); stop(a1, .05); stop(a1 + 2, .02); stop(30, a1 < 29 ? .02 : .05);   /* round 2: a faint violet band, never a pastel wash */
       c.fillStyle = fade; c.beginPath(); for (let a = 0; a <= 30; a++) c.lineTo(X(a), Y(D.curve[a][2])); for (let a = 30; a >= 0; a--) c.lineTo(X(a), Y(D.curve[a][0])); c.closePath(); c.fill();
       const line = (from, to, dash) => { if (to <= from) return; c.setLineDash(dash); c.strokeStyle = `rgb(${C})`; c.lineWidth = 2; c.lineJoin = 'round'; c.beginPath(); for (let a = from; a <= to; a++) c.lineTo(X(a), Y(D.curve[a][1])); c.stroke(); };
       line(0, a0, [2, 6]); line(a0, a1, []); line(a1, 30, [2, 6]); c.setLineDash([]);
@@ -132,7 +132,7 @@
       const sx = X(sel), sy = Y(D.curve[sel][1]);
       c.strokeStyle = 'rgba(14,22,38,.34)'; c.lineWidth = 1; c.beginPath(); c.moveTo(sx + .5, sy); c.lineTo(sx + .5, base); c.stroke();
       for (const q of P) {
-        const t = Math.abs(q.whole - sel) <= 1 ? 1 : 0; q.hi += (t - q.hi) * .2; if (Math.abs(t - q.hi) > .01) moving = true;
+        const t = Math.abs(q.whole - sel) < .5 ? 1 : 0;   /* sweep 2026-11-30: only the listings at the age being read are lit (fewer lit rims, palette) */ q.hi += (t - q.hi) * .2; if (Math.abs(t - q.hi) > .01) moving = true;
         const app = reduce ? 1 : clamp((X(0) + rev * (X(30) - X(0)) - q.x + 6) / 40); if (app <= 0) continue;
         // other listings in grey, the ones near the age being read in cobalt
         c.fillStyle = q === hover ? ink : `rgba(${C},${app * (hover ? .14 : .26)})`;   // wave 2: faint cobalt, one size
@@ -194,7 +194,7 @@
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') hideTip(); });
     range.addEventListener('input', () => { sel = +range.value; hideTip(); reading(); kick(); });
     new ResizeObserver(() => { layout(); kick(); }).observe(plot);
-    if (!reduce) { let last = -1; addEventListener('scroll', () => { const v = Math.round(clamp((innerHeight - plot.getBoundingClientRect().top) / (innerHeight * .6)) * 200); if (v !== last && (v < 200 || last < 200)) { last = v; kick(); } }, { passive: true }); }
+    if (!reduce) { let last = -1; addEventListener('scroll', () => { const v = Math.round(clamp((innerHeight * 1.35 - plot.getBoundingClientRect().top) / (innerHeight * .6)) * 200); if (v !== last && (v < 200 || last < 200)) { last = v; kick(); } }, { passive: true }); }
     layout(); reading(); kick();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); kick(); });
     // the long lists start short
@@ -245,11 +245,14 @@
     const paint = (cv, t, hot) => {
       if (!ghost(cv.dataset.b)) return;
       const { c } = fit(cv), g = geo(cv), list = DOTS[cv.dataset.f] || [];
-      if (cv._cell !== g.cell) { cv._cell = g.cell; cv._bm = own ? ghostBitmap(g.G, g.cell, .62, '40,71,206') : ghostBitmap(g.G, g.cell, .62, '40,71,206', .5); }   /* wave 2: the body in thinned true cobalt, so the listings in cobalt deep read as the bright dots */   // the shelf (round 3 wave 2): the halftone body in the darker page tone (dotbot.js strong), fuller dots
+      // round 2: on a flood or a dark card the robot is white with that ground's line shade (--on-2): the body in the line shade, the listings in white
+      if (cv._on === undefined) { const h = cv.closest('.band-c,.band-n,[data-card]') ? getComputedStyle(cv).getPropertyValue('--on-2').trim() : ''; cv._on = /^#[0-9a-f]{6}$/i.test(h) ? [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',') : null; }
+      const ON = cv._on, BRGB = ON || '40,71,206';
+      if (cv._cell !== g.cell) { cv._cell = g.cell; cv._bm = own ? ghostBitmap(g.G, g.cell, ON ? .5 : .62, BRGB) : ghostBitmap(g.G, g.cell, ON ? .5 : .62, BRGB, .5); }   /* wave 2: the body in thinned true cobalt, so the listings in cobalt deep read as the bright dots */   // the shelf (round 3 wave 2): the halftone body in the darker page tone (dotbot.js strong), fuller dots
       c.globalAlpha = clamp(t * 2.5); c.drawImage(cv._bm, g.ox, g.oy, g.cols * g.cell, g.rows * g.cell); c.globalAlpha = 1;
       // bright dots, one per listing. A robot with very few listings keeps them a touch bigger, so each one can still be found and tapped. They fly to their seats as t runs from 0 to 1.
       const r = clamp(g.cell * .62, list.length < 30 ? 2.6 : 1.9, 3.3), n = list.length, far = [], W = cv.clientWidth, H = cv.clientHeight;
-      c.fillStyle = '#1e339b'; c.beginPath();   // on the shelf's darker body the listings take a brighter blue, so each one still reads
+      c.fillStyle = ON ? '#fff' : '#1e339b'; c.beginPath();   // on the shelf's darker body the listings take a brighter blue, so each one still reads
       for (let i = 0; i < n; i++) {
         const k = list[(i * 7919) % n];
         let [x, y] = dotXY(g, k), q = r;
@@ -258,13 +261,13 @@
         c.moveTo(x + q, y); c.arc(x, y, q, 0, 6.2832);
       }
       c.fill();
-      if (far.length) { const q = r * .72; c.fillStyle = '#6F8BE8'; c.beginPath(); for (const k of far) { const [x, y] = dotXY(g, k); c.moveTo(x + q, y); c.arc(x, y, q, 0, 6.2832); } c.fill(); }
-      if (hot) { const [x, y] = dotXY(g, hot); c.fillStyle = '#0B1630'; c.beginPath(); c.arc(x, y, r + 1.6, 0, 6.2832); c.fill(); }
+      if (far.length) { const q = r * .72; c.fillStyle = ON ? `rgba(${ON},.9)` : '#6F8BE8'; c.beginPath(); for (const k of far) { const [x, y] = dotXY(g, k); c.moveTo(x + q, y); c.arc(x, y, q, 0, 6.2832); } c.fill(); }
+      if (hot) { const [x, y] = dotXY(g, hot); c.fillStyle = ON ? '#fff' : '#0B1630'; c.beginPath(); c.arc(x, y, r + 1.6, 0, 6.2832); c.fill(); }
     };
     const cvs = [...shelf.querySelectorAll('canvas[data-b]')];
     // wave 2 (SPEED-RULES 4b): a robot in the first screen stands whole on load; every robot further down builds with the scroll, its dots flying to their seats as it comes up the screen
     // and back out as it goes down, finished by the time its top is 60% up the screen. paint() takes the share t from 0 to 1.
-    const tOf = cv => clamp((innerHeight - cv.getBoundingClientRect().top) / (innerHeight * .6));
+    const tOf = cv => clamp((innerHeight * 1.3 - cv.getBoundingClientRect().top) / (innerHeight * .6));
     const first = cvs.filter(cv => reduce || cv.getBoundingClientRect().top < innerHeight), rest = cvs.filter(cv => !first.includes(cv)), lastT = new Map();
     first.forEach(cv => { paint(cv, 1); cv.dataset.done = 1; });
     addEventListener('load', () => first.forEach(cv => paint(cv, 1)), { once: true });
@@ -349,6 +352,6 @@
   // wave 2 (2026-11-29): each [data-dr] gets --dr from 0, as its top reaches the bottom of the screen, to 1 by the middle of the screen. It follows the scroll both ways (SPEED-RULES 4b),
   // writes only when the value changes, and stays at 1 with reduced motion (the CSS default), so the finished chart is what a still reader sees.
   if (!reduce) { const els = [...document.querySelectorAll('[data-dr]')]; if (els.length) { const last = new Map(); let tick = 0;
-    const run = () => { tick = 0; const h = innerHeight; for (const el of els) { const t = el.getBoundingClientRect().top, v = Math.round(Math.max(0, Math.min(1, (h - t) / (h * .5))) * 100) / 100; if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--dr', v); } } };
+    const run = () => { tick = 0; const h = innerHeight; for (const el of els) { const t = el.getBoundingClientRect().top, v = Math.round(Math.max(0, Math.min(1, (h * 1.35 - t) / (h * .6))) * 100) / 100;   /* round 2: under way before it enters, whole by 75% down the screen, so nothing rests empty */ if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--dr', v); } } };
     addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(run); }, { passive: true }); run(); } }
 })();
