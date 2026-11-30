@@ -669,3 +669,140 @@ a.pp-mk{display:inline-flex;align-items:center;justify-content:center;min-height
 .pp-vtop,.pp-vtop:has(.pp-end:not([hidden])){display:block}
 .pp-val .pp-covn,.pp-vtop:has(.pp-end:not([hidden])) .pp-covn{margin:12px 0 0;max-width:46ch;color:var(--ink2)}
 @media (max-width:720px){.pp-ladw{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-ladw .pp-rung,.pp-ladw .pp-rate{grid-column:auto}.pp-ladw .pp-rung > b{font-size:30px}}
+
+/* round 3 (2026-11-29): the listing dots read darker; a new section of eight arm families, each a small asking-price chart, full width */
+.pp-sc circle.pt:not(.me):not(.nf){fill:#8E97A6}
+.pp-fams{padding-block:var(--sec)}
+.pf-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(28px,3vw,40px)}
+.pf-hd .pp-h2{margin:0}
+.pf-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}
+.pf-c{background:var(--alt);border-radius:12px;padding:24px 24px 26px;display:flex;flex-direction:column;min-width:0}
+.pf-mk{margin:0;font:500 16px/1.3 var(--sans);color:var(--ink2)}
+.pf-c h3{margin:4px 0 0;font:600 var(--t-h3)/1.25 'Inter','Inter Fallback',sans-serif;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;min-height:2.5em}
+.pf-ch{position:relative;margin:20px 0 0}
+.pf-sp{display:block;width:100%;height:96px;overflow:visible}
+.pf-g0{stroke:var(--line3);stroke-width:1;vector-effect:non-scaling-stroke}
+.pf-ar{fill:var(--c);fill-opacity:.12}
+.pf-ln{fill:none;stroke:var(--c);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.pf-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff}
+.pf-ax{display:flex;justify-content:space-between;margin:8px 0 0;font:400 16px/1.3 var(--sans);color:var(--ink2)}
+.pf-v{margin:20px 0 0;display:flex;flex-direction:column;gap:2px}
+.pf-v b{color:var(--ink)}
+.pf-v span{font:400 16px/1.35 var(--sans);color:var(--ink2)}
+@media (max-width:1100px){.pf-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){
+ .pf-hd{flex-direction:column;align-items:flex-start;gap:16px}
+ .pf-g{gap:12px}
+ .pf-c{padding:16px 16px 18px}
+ .pf-c h3{min-height:0}
+ .pf-sp{height:64px}
+ .pf-ch{margin-top:12px}
+ .pf-v{margin-top:12px}
+}
+.pf-more{margin-top:32px}
+/* on a phone each family is one row: its name and price on the left, its little chart on the right (two narrow columns squeezed the names) */
+@media (max-width:720px){
+ .pf-g{grid-template-columns:minmax(0,1fr)}
+ .pf-c{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-areas:"mk ch" "h3 ch" "v ch";column-gap:16px;align-items:start}
+ .pf-mk{grid-area:mk}.pf-c h3{grid-area:h3}.pf-v{grid-area:v}
+ .pf-ch{grid-area:ch;margin:0;align-self:center}
+}
+/* round 3 (R2): the family cards sit on the page's one cobalt band. The cards keep the band showing through, the curves turn white, the dot keeps a ring of the band colour */
+.band-c .pf-c{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.band-c .pf-ar{fill:#fff;fill-opacity:.16}
+.band-c .pf-g0{stroke:rgba(255,255,255,.5)}
+.band-c .pf-dot{background:var(--on-3);box-shadow:0 0 0 3px #2847ce}
+.band-c .pf-mk,.band-c .pf-ax,.band-c .pf-v span{color:#E1E7FA}
+
+/* ================================================================ wave 2 redo (2026-11-29; design-loop/site-redo-2026-11-29/SPEC.md, element picks 9, 17, 18 and 5)
+   Hero: a two-tone headline (the grey half replaces the sub line), then the real tool framed as an app window floating on a cobalt cloud, three white labels pointing at it.
+   Sections stay white; the one other colour moment is the cobalt panel holding the chart you scrub. No fog tiles. */
+.pp-tg{color:var(--grey)}
+.pp-w2h{padding-block:clamp(32px,3.4vw,56px) 24px}
+.pp-w2h .pp-head{width:auto;max-width:21ch;margin:0 0 clamp(28px,3vw,44px)}
+.pp-w2h .pp-head h1{max-width:21ch}
+.pp-aw{position:relative;isolation:isolate;border-radius:var(--r-card);overflow:hidden;padding:clamp(96px,8vw,112px) clamp(16px,4vw,48px);display:flex;justify-content:center;background:var(--cobalt-d)}
+.pp-awbg,.pp-awbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.pp-win{position:relative;width:min(840px,100%);background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(11,22,48,.08),0 8px 24px rgba(11,22,48,.12)}
+.pp-bar{height:36px;display:flex;align-items:center;justify-content:center;font:400 var(--t-small)/1 var(--sans);color:var(--grey);border-bottom:1px solid var(--line);border-radius:10px 10px 0 0;background:#F2F4F7}
+.pp-w2h .pp-tool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:0;row-gap:0;align-items:stretch;padding:0}
+.pp-w2h .pp-lft{grid-column:auto;padding:28px;display:block;min-width:0}
+.pp-w2h .pp-ans{grid-column:auto;margin:0;padding:28px;background:none;border-left:1px solid var(--line);border-radius:0 0 10px 0;justify-content:center;gap:20px}
+.pp-w2h .pp-ans::before{display:none}
+.pp-w2h .pp-ans .pp-av,.pp-w2h .pp-ans .pp-a[data-k="v"] .pp-av{color:var(--cobalt);margin:6px 0 4px}
+.pp-w2h .pp-a{position:relative}
+.pp-w2h .pp-a + .pp-a{padding-top:20px;border-top:1px solid var(--line)}
+.pp-chip{position:absolute;left:0;top:0;z-index:2;visibility:hidden;background:#fff;color:var(--ink);font:500 var(--t-small)/1.2 var(--sans);padding:8px 12px;border-radius:6px;box-shadow:0 1px 2px rgba(11,22,48,.14);white-space:nowrap}
+.pp-chip.on{visibility:visible}
+.pp-awl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.pp-ld0{fill:none;stroke:#fff;stroke-width:1.2}.pp-ld1{fill:none;stroke:var(--cobalt);stroke-width:1.2}.pp-ldp{fill:var(--cobalt);stroke:#fff;stroke-width:1.5}
+/* the listbox and the year buttons sit above the labels' lines */
+.pp-w2h .pp-lb{z-index:5}
+@media (max-width:1000px){
+  .pp-chip,.pp-awl{display:none}
+  .pp-aw{padding:24px 12px}
+  .pp-w2h .pp-tool{grid-template-columns:minmax(0,1fr)}
+  .pp-w2h .pp-ans{border-left:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px;padding:24px}
+  .pp-w2h .pp-lft{padding:24px}
+}
+@media (max-width:600px){.pp-w2h .pp-lft,.pp-w2h .pp-ans{padding:20px 16px}.pp-aw{padding:16px 10px}}
+/* element 18: the answer's digits roll into place; the real figure holds its room underneath */
+.pp-ro{position:absolute;display:none;pointer-events:none;white-space:nowrap;font:600 var(--t-h1)/1 var(--serif);letter-spacing:-.025em;font-variant-numeric:lining-nums tabular-nums;color:var(--cobalt)}
+.pp-rolling .pp-ro{display:block}
+.pp-rolling > .pp-av{visibility:hidden}
+.pp-rc{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+.pp-rs{display:block;transition:transform .62s cubic-bezier(.2,.75,.2,1)}
+.pp-rs > span{display:block;height:1em;line-height:1}
+.pp-rx{display:inline-block;vertical-align:top;line-height:1}
+@media (prefers-reduced-motion:reduce){.pp-ro{display:none!important}.pp-rolling > .pp-av{visibility:visible}}
+/* section A: the three prices and the yearly rate as one figure row on white, a hairline over it, no tiles */
+.pp-ladw .pp-rung,.pp-ladw .pp-rate{background:none;border-radius:0;padding:16px 0 0;border-top:1px solid var(--line)}
+.pp-ladw .pp-rung > b,.pp-ladw .pp-rate > b{color:var(--cobalt)}
+/* the listing dots: faint, one size; the robot's own marker small and solid */
+.pp-sc circle.pt:not(.me):not(.nf){fill:var(--cobalt);fill-opacity:.3}
+.pp-val{padding-top:var(--sec)}
+/* element 5: the chart you scrub, in a contained cobalt panel */
+.pp-fams{padding-block:var(--sec)}
+.pp-scrub{margin:clamp(28px,3vw,40px) 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,3vw,48px);row-gap:24px}
+.pp-ft{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px}
+.pp-ft button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:500 var(--t-small)/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pp-ft button:hover{border-color:#fff}
+.pp-ft button[aria-selected="true"]{background:#fff;color:var(--cobalt);border-color:#fff}
+.pp-ft button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pp-rd{display:flex;flex-direction:column;gap:6px;align-self:center}
+.pp-rd b{color:#fff}
+.pp-rd span{font:400 var(--t-small)/1.4 var(--sans);color:#fff}
+.pp-rd .pp-rn{color:var(--cobalt-m)}
+.pp-plot{min-width:0;cursor:crosshair;touch-action:pan-y;outline:none;border-radius:8px}
+.pp-plot:focus-visible{box-shadow:0 0 0 2px #fff}
+.pp-sp svg{width:100%;height:auto}
+.pp-scrub .ck-d{fill:#fff;opacity:.35}
+.pp-scrub .ck-l{stroke:#fff;stroke-width:2.5}
+.pp-scrub .ck-ax{fill:rgba(255,255,255,.86)}
+.pp-scrub .ck-g{stroke:rgba(255,255,255,.22)}
+.pp-shl{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+.pp-smk{fill:#fff;stroke:var(--cobalt);stroke-width:2}
+@media (max-width:900px){.pp-scrub{grid-template-columns:minmax(0,1fr)}.pp-rd{align-self:start}.pp-ft{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.pp-ft button{flex:none}}
+.pp-sp .pp-ph{display:none}
+@media (max-width:600px){.pp-sp .pp-dk{display:none}.pp-sp .pp-ph{display:block}}
+.pp-w2h .pp-head,.pp-w2h .pp-head h1{max-width:none}
+.pp-w2h .pp-head h1{max-width:min(100%,960px)}
+@media (max-width:600px){.pp-aw{padding:28px 12px}.pp-w2h .pp-flds{align-items:end}}
+.pp-sc .pp-band,.pp-scs .band,.pp-scs polygon{fill:var(--cobalt);fill-opacity:.07}
+/* the robot's own point: a small solid dot, never a ring (the chart kit's spotlight) */
+.pp-scs .uo{display:none}
+.pp-scs .ui{fill:var(--cobalt);stroke:#fff;stroke-width:1.5}
+.pp-covs .cush{fill:var(--cobalt);fill-opacity:.07}
+.pp-rd .pp-rn{color:#fff}
+/* what a new cobot lists for: the page's robot beside chart-kit bars */
+.pp-new{padding-bottom:var(--sec)}
+.pp-ng{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;margin-top:clamp(28px,3vw,40px)}
+.pp-npic{grid-column:1 / span 5;min-width:0}
+.pp-nfig{grid-column:7 / -1;margin:0;min-width:0}
+.pp-nl{width:100%;height:auto}
+.pp-nfig .pp-ph{display:none}
+.pp-nbot{margin:0}
+@media (max-width:900px){.pp-npic,.pp-nfig{grid-column:1 / -1}.pp-ng{row-gap:28px}.pp-npic .rs-bot{justify-content:flex-start}}
+@media (max-width:600px){.pp-nfig .pp-dk{display:none}.pp-nfig .pp-ph{display:block}}
+@media (max-width:900px){.pp-npic .rs-bot canvas{margin-left:-4px}}
+.pp-ft button{transition:background-color .14s,color .14s,border-color .14s}

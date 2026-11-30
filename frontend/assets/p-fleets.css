@@ -195,3 +195,140 @@ html:has(.page[data-page="fleets.html"]){scroll-behavior:auto}
 .f-why{padding-block:max(24px,calc(var(--sec) - 40px)) max(24px,calc(var(--sec) - 16px))}
 @media (max-width:900px){.f-why{padding-bottom:12px}}
 .f-keept .f-keepl{min-width:min(100%,50ch)}
+
+/* round 3 (2026-11-29 critics): grounds alternate fog, white, fog, white, fog, white. The hero sits on fog, the same ground as its loop, so the loop has no box edge */
+@media (min-width:901px){.f-hc{grid-column:1 / 6}.f-clip{grid-column:6 / 13}}
+.page[data-page="fleets.html"] .f-hero .f-clip{-webkit-mask-image:none;mask-image:none;border-radius:var(--r-win)}
+/* the answer card on white: fog, with white fields */
+.f-panel.card{background:var(--alt);border:0}
+.f-quote .f-panel .fl input{background:#fff}
+/* the rent drawing: taller, its labels in dark ink */
+.f-rc{height:clamp(280px,28vw,420px)}
+.f-plt{background:var(--alt)}
+.f-rx{color:var(--ink2)}
+.f-bars .g{fill:#DCE0E6}
+/* one month: a bar with real weight */
+.f-bar{height:40px}
+.f-b1{border-right:4px solid #fff}
+/* "0%": words in columns 1 to 6, the three robots large in 7 to 12 */
+@media (min-width:901px){.f-keept{grid-column:1 / 8}.f-keepi{grid-column:8 / 13}}
+/* the robots as tiles: the arm large on the left, four in a two by two block on the right, each on fog with its name under it */
+.f-fleet{border-top:0}
+.f-yard{column-gap:var(--gut);row-gap:32px;margin-top:clamp(40px,4.4vw,56px)}
+@media (min-width:901px){.f-yard{grid-template-columns:repeat(12,minmax(0,1fr))}.f-real{grid-column:1 / 7}.f-next{grid-column:7 / 13}}
+.f-yg{display:flex;flex-direction:column;min-width:0}
+.f-ysay{order:0;margin:0 0 16px!important;padding:0!important;border:0!important;min-height:0!important;color:var(--ink2)}
+.f-ybots{display:grid;gap:var(--gut);align-self:stretch;flex:1}
+.f-real .f-ybots{grid-template-columns:minmax(0,1fr)}
+.f-next .f-ybots{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+.f-bot{background:var(--alt);border-radius:var(--r-card);padding:clamp(20px,2vw,28px);justify-content:space-between}
+.f-bot .rs-bot,.f-next .f-bot .rs-bot{height:clamp(130px,12vw,172px);justify-content:center;align-items:flex-end;border:0}
+.f-real .f-bot .rs-bot{height:auto;flex:1;min-height:clamp(300px,30vw,420px)}
+.f-real .f-bot .rs-bot canvas{height:clamp(300px,30vw,420px)}
+.f-bot canvas{transform:none}
+.page[data-page="fleets.html"] .f-bot figcaption{margin-top:20px;padding:0;min-height:0;color:var(--ink);font:600 var(--t-h3)/1.2 var(--serif);letter-spacing:-.02em}
+@media (max-width:900px){.f-real,.f-next{grid-column:1}.f-real .f-bot .rs-bot{min-height:0}.f-real .f-bot .rs-bot canvas{height:min(56vw,260px)}}
+@media (max-width:680px){.f-bot .rs-bot,.f-next .f-bot .rs-bot{height:96px}.f-next .f-ybots{gap:12px}.f-bot{padding:16px}.f-bot figcaption{margin-top:12px}}
+/* the arm stands on the tile's left padding line, its own empty margin taken off (LM in fleets.py), so its pixels start on a line */
+.f-real .f-bot .rs-bot{justify-content:flex-start}
+.f-real .f-bot canvas{transform:translateX(calc(var(--lm,0) * -100%))}
+/* every tile fills its cell; the arm stands larger so its tile is not half empty */
+.f-ybots{align-items:stretch}
+@media (min-width:901px){.f-real .f-bot .rs-bot canvas{height:clamp(320px,33vw,470px)}.f-real .f-bot .rs-bot{min-height:clamp(320px,33vw,470px)}}
+/* round 3 (2026-11-28): the code-drawn scenes of assets/np-scenes.js (.dsc, its canvas fills the box the page reserves, so nothing moves when it draws) and the dot robot hero */
+.dsc{position:relative;display:block;width:100%}.dsc .sc-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.f-hero .f-pic{align-self:end}
+@media (min-width:901px){.f-hero .f-pic{grid-column:6 / 13}}
+.f-hero .f-pic .rs-bot{justify-content:flex-end}
+@media (max-width:900px){.f-hero .f-pic{grid-column:1}.f-hero .f-pic .rs-bot{justify-content:flex-start}}
+.f-keep.band-c{padding-block:var(--sec)}
+.f-keepsc{height:470px}
+@media (min-width:901px){.f-keept{grid-column:1 / 8}.f-keepsc{grid-column:8 / 13}}
+@media (max-width:900px){.f-keepsc{grid-column:1;height:520px}}
+@media (max-width:560px){.f-keepsc{height:470px}}
+.f-keep .f-zero{color:var(--ans)}
+.f-hero .f-pic .rs-bot{justify-content:center}
+@media (max-width:900px){.f-hero .f-pic .rs-bot{justify-content:flex-start}.f-hero .f-pic canvas{transform:translateX(-4.6%)}}
+.f-keep .f-keept .f-keepl{min-width:100%}
+.f-keep .f-keept .f-keepl{min-width:0;width:auto;max-width:56ch}
+/* round 3 wave 2 (critics at 640px): a larger hero drawing, the sentence in three clean lines, readable captions, stronger tiles, a roomier closing form */
+@media (min-width:901px){.f-hero .f-pic{grid-column:6 / 13}}
+.page .f-l{font-size:var(--t-body);color:var(--ink2)!important}
+.f-legs p{color:var(--ink2);font-size:var(--t-body)}
+.page .f-cav{color:var(--ink2)!important}
+.f-bot figcaption{font:600 var(--t-h3)/1.25 var(--serif);letter-spacing:-.02em;min-height:0}
+.f-bot .f-bp{display:block;margin:4px 0 0;color:var(--ink2)}
+.page .cb .fl input,.page .cb .fl select{height:48px;font-size:var(--t-body)}
+.page .cb .fl span{font-size:16px;color:var(--ink2)}
+@media (max-width:900px){.f-hero .f-pic .rs-bot{height:min(52vw,320px)}}
+
+/* ================================================================ wave 2 (2026-11-29, design-loop/site-redo-2026-11-29/SPEC.md): every section white; colour is contained.
+   The answer floats as a white product panel on a cobalt cloud; the fleet is the page's one violet moment, white robots in one rounded panel. */
+.f-hero,.f-why,.f-keep{background:#fff}
+.f-cloud{position:relative;isolation:isolate;margin-top:calc(var(--sec) - 44px);border-radius:var(--r-card);overflow:hidden;padding:clamp(20px,4.2vw,64px)}
+.f-cbg{position:absolute;inset:0;z-index:-1}.f-cbg img{width:100%;height:100%;object-fit:cover;display:block}
+.f-cloud .f-panel,.f-cloud .f-panel.card{margin-top:0;background:#fff;border:0;border-radius:10px;box-shadow:0 1px 2px rgba(11,22,48,.08),0 8px 24px -12px rgba(11,22,48,.28)}
+.f-plt{background:#fff}
+@media (max-width:900px){.f-cloud{padding:16px}}
+/* the fleet in violet: white robots on one ground line, names and prices in white under them */
+.f-yardp{margin-top:clamp(36px,4vw,48px);padding:clamp(28px,3.4vw,48px)}
+.f-yardp .f-yard{margin-top:0}
+.f-yardp .f-bot{background:none;border-radius:0;padding:0}
+.f-yardp .f-bot .rs-bot{border-bottom:1px solid rgba(255,255,255,.4)!important;padding-bottom:10px}
+.page[data-page="fleets.html"] .f-yardp .f-bot figcaption{color:#fff;margin-top:16px}
+.f-yardp .f-bp{color:#fff;margin:4px 0 0}.f-yardp .f-bp b{font-weight:600}
+.f-yardp .f-ysay{color:rgba(255,255,255,.88)}
+.f-yall{margin-top:32px}
+/* the fleet arrives one robot after another from the left as the panel rises (each then plays its own loop) */
+.f-live .f-yardp .f-bot{transition:opacity .45s var(--m-ease),transform .45s var(--m-ease)}
+.f-live .f-yardp .f-yard:not(.on) .f-bot{opacity:0;transform:translateY(14px)}
+.f-live .f-yardp .f-yard:not(.on) .f-bot canvas{opacity:1}
+.f-yardp .f-next .f-bot:nth-child(1){transition-delay:.08s}.f-yardp .f-next .f-bot:nth-child(2){transition-delay:.16s}.f-yardp .f-next .f-bot:nth-child(3){transition-delay:.24s}.f-yardp .f-next .f-bot:nth-child(4){transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){.f-live .f-yardp .f-bot{transition:none;opacity:1;transform:none}}
+/* the 0% scene on white: the fifty robots that back the loan in the lighter cobalt, never grey */
+.f-keepsc{--mark:#6F8BE8}
+.f-cloud{background:var(--cobalt)}
+.f-yardp .f-ysay{color:#fff}
+/* each robot on its own deep violet card inside the panel, standing centred on the card's floor */
+.f-yardp .f-bot{background:var(--violet-d);border-radius:10px;padding:clamp(18px,1.8vw,24px)}
+.f-yardp .f-bot .rs-bot{justify-content:center;border-bottom:0!important;padding-bottom:0}
+.f-cloud{background:none;border:1px solid var(--cobalt-d)}
+.f-cloud .f-panel,.f-cloud .f-panel.card,.f-yardp .f-bot{border-radius:8px}
+.f-live .f-yardp .f-bot{transition:opacity .28s var(--m-ease),transform .28s var(--m-ease)}
+
+/* wave 2 element 17 (2026-11-29): the two-tone hero headline, its second half in grey, in place of a sub line */
+h1 .tt-g{color:var(--grey)}
+.f-hbtn{margin-top:32px}
+/* wave 2 element 13 (2026-11-29): steps with a filling rail. The rail fills with the scroll (--k from p-fleets.js, a transform, never a height); the step it has reached is ink,
+   the others grey; the slice on the right crossfades to that step's. With reduced motion the rail stands full and every step reads in ink beside the first slice */
+.f-steps{padding-block:var(--sec)}
+.f-stg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center}
+.f-stl{grid-column:1 / 7;min-width:0}.f-stl h2{margin:0 0 clamp(28px,3vw,40px)}
+.f-stw{position:relative;padding-left:28px}
+.f-rail{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
+.f-rail i{position:absolute;inset:0;background:var(--c);transform-origin:50% 0;transform:scaleY(var(--k,1))}
+.f-sts{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,2.4vw,32px)}
+.f-st h3{margin:0;color:var(--grey);transition:color .25s var(--m-ease)}
+.f-st p{margin:6px 0 0;color:var(--grey);transition:color .25s var(--m-ease)}
+.f-st.on h3{color:var(--ink)}.f-st.on p{color:var(--ink2)}
+.f-stv{grid-column:8 / 13;position:relative;height:clamp(260px,24vw,320px)}
+.f-sl{position:absolute;inset:0;margin:auto;height:fit-content;background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(24px,2.4vw,32px);box-shadow:0 1px 2px rgba(11,22,48,.06),0 12px 32px -18px rgba(11,22,48,.35);opacity:0;transition:opacity .25s var(--m-ease)}
+.f-sl.on{opacity:1}
+.f-slt{margin:0;font:500 var(--t-small)/1.3 var(--sans);color:var(--ink2)}
+.f-slf{margin:10px 0 4px;color:var(--c)}
+.f-sll{margin:0;font:400 var(--t-small)/1.4 var(--sans);color:var(--ink2)}
+.f-sr{display:flex;justify-content:space-between;gap:16px;margin:0;padding:12px 0;border-top:1px solid var(--line);font:400 var(--t-body)/1.3 var(--sans);color:var(--ink2)}
+.f-slt + .f-sr{margin-top:14px}
+.f-sr b{font:600 var(--t-body)/1.3 var(--serif);color:var(--ink)}
+@media (max-width:900px){.f-stg{grid-template-columns:minmax(0,1fr);row-gap:32px}.f-stl,.f-stv{grid-column:1}.f-stv{height:240px}}
+@media (prefers-reduced-motion:reduce){.f-st h3,.f-st p,.f-sl{transition:none}}
+.f-st h3,.f-st p{transition:none}
+/* the rail sits in the gutter left of the steps, so the steps share the heading's left edge; the slices share one grid cell, so the box is as tall as the tallest */
+.f-stw{padding-left:0}.f-rail{left:-28px}
+@media (max-width:900px){.f-rail{left:-12px}}
+.f-stv{height:auto;display:grid;align-items:center}.f-sl{grid-area:1 / 1;position:relative;inset:auto;margin:0}
+@media (max-width:900px){.f-stv{height:auto}}
+@media (max-width:900px){.f-steps{padding-bottom:24px}}
+@media (max-width:900px){.f-steps{padding-bottom:0}.f-steps + .cb.cb2{padding-top:24px}}
+/* on a phone the three slices stand one under another, all shown, with the steps above them */
+@media (max-width:900px){.f-stv{grid-template-columns:minmax(0,1fr);row-gap:16px}.f-sl{grid-area:auto;opacity:1}}

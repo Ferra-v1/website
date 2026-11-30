@@ -130,13 +130,6 @@ td.l-st b{display:inline-block;width:76px;text-align:right;font-weight:500;verti
 .l-model{margin-top:clamp(40px,4.4vw,56px)}
 .l-model h3{margin:0 0 20px;color:var(--ink)}
 /* the columns start where the bars above start */
-.l-loss{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
-.l-loss th:first-child{width:34%}
-.l-loss thead th:nth-child(2){width:33%}
-.l-loss thead th{padding:0 12px 10px 0;font:400 var(--t-small)/1.3 var(--sans);text-align:left;vertical-align:bottom;color:var(--grey);border-bottom:1px solid var(--line2)}
-.l-loss tbody th{padding:12px 12px 12px 0;font:400 var(--t-small)/1.35 var(--sans);text-align:left;color:var(--ink2);border-bottom:1px solid var(--line2)}
-.l-loss tbody th b{font:500 var(--t-smallh)/1.3 var(--sans);color:var(--ink)}
-.l-loss td{padding:12px 12px 12px 0;font:500 var(--t-smallh)/1.3 var(--sans);color:var(--ink);vertical-align:top;border-bottom:1px solid var(--line2);white-space:nowrap}
 
 /* the heading, then the three documents beside the term sheet, which is on paper with each term in plain words. The list shares the sheet's height, so neither column ends in empty space */
 .l-recv h2{margin:0}
@@ -209,14 +202,9 @@ td.l-st b{display:inline-block;width:76px;text-align:right;font-weight:500;verti
  .l-led tbody tr:not(.l-sg) > td.l-st{grid-column:2;width:auto;text-align:right}
  .l-tk{display:none}
  td.l-st b{width:auto}
- .l-loss tbody th,.l-loss td,.l-loss thead th{padding-right:10px}
- .l-loss th:first-child{width:42%}
- .l-loss thead th:nth-child(2){width:24%}
 }
 /* the narrowest phones: two "Month 35" figures no longer fit side by side, so they stack */
 @media (max-width:359px){.l-figs{grid-template-columns:minmax(0,1fr)}}
-/* the loss table: the middle column holds "about 5%" clear of the next one */
-@media (max-width:380px){.l-loss th:first-child{width:36%}.l-loss thead th:nth-child(2){width:30%}}
 /* whatever the keyboard reaches is already in view */
 .rv:focus-within{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion:reduce){
@@ -235,3 +223,138 @@ td.l-st b{display:inline-block;width:76px;text-align:right;font-weight:500;verti
 /* gate round: the term sheet's foot sits closer to the closing band */
 .page .l-recv{padding-bottom:max(32px,calc(var(--sec) - 28px))}
 .page .l-lht p{min-width:min(100%,50ch)}
+
+/* round 3 (2026-11-29 critics): grounds alternate fog, white, fog, white, fog. The hero sits on fog with its loop as a clean window */
+.page[data-page="lenders.html"] .l-hero .l-clip{-webkit-mask-image:none;mask-image:none;border-radius:var(--r-win)}
+/* the sales as one strip of dots: two lanes by age, each sale at its share of what sellers ask, the middle of each lane marked */
+.l-strip{margin:clamp(48px,5vw,72px) 0 0}
+.l-lane{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;padding:28px 0;border-top:1px solid var(--line2)}
+.l-lane:first-child{border-top:1px solid var(--ink)}
+.l-lnm{grid-column:1 / 4;margin:0}
+.l-lnm b{display:block;font:600 var(--t-body)/1.3 var(--sans);color:var(--ink)}
+.l-lnm span{display:block;margin-top:6px;font:400 var(--t-body)/1.4 var(--sans);color:var(--ink2)}
+.l-trk{grid-column:4 / -1;position:relative;height:56px}
+.l-trk::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line2)}
+.l-trk i{position:absolute;top:50%;left:var(--r);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--sale);border:2px solid #fff;transform:translateY(calc(var(--k) * -14px))}
+.l-med{position:absolute;top:0;bottom:0;left:var(--r);width:3px;margin-left:-1.5px;background:var(--ans)}
+.l-ax{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);border-top:1px solid var(--ink)}
+.l-axt{grid-column:4 / -1;position:relative;height:40px}
+.l-axt span{position:absolute;top:12px;transform:translateX(-50%);font:400 var(--t-small)/1 var(--sans);color:var(--ink2);white-space:nowrap}
+.l-axt span:first-child{transform:none}.l-axt span:last-child{left:auto!important;right:0;transform:none}
+@media (max-width:900px){.l-ax{grid-template-columns:minmax(0,1fr)}.l-axt{grid-column:1}}
+.l-src{margin:16px 0 0;max-width:none;color:var(--ink2)}
+@media (min-width:901px){.l-src{margin-left:calc((100% + var(--gut)) / 4)}}
+/* the robots sold, as cards: four across, two rows */
+.l-scs-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);list-style:none;margin:clamp(40px,4.4vw,56px) 0 0;padding:0}
+.l-sc{display:flex;flex-direction:column;background:var(--alt);border-radius:var(--r-card);padding:clamp(20px,2vw,28px);min-width:0}
+.l-sc .fig-24{color:var(--sale)}
+.l-scs{margin-top:4px;font:400 var(--t-small)/1.4 var(--sans);color:var(--ink2)}
+.l-scn{margin-top:20px;font:600 var(--t-body)/1.35 var(--sans);color:var(--ink)}
+.l-scd{margin-top:6px;font:400 var(--t-small)/1.45 var(--sans);color:var(--ink2)}
+.l-all{margin-top:32px}
+@media (max-width:1060px){.l-scs-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+ .l-lane{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:20px 0}
+ .l-lnm,.l-trk{grid-column:1}
+ .l-lnm b{display:inline;margin-right:8px}.l-lnm span{display:inline;margin:0}
+ .l-trk i{width:20px;height:20px;margin:-10px 0 0 -10px;transform:translateY(calc(var(--k) * -12px))}
+}
+@media (max-width:600px){.l-scs-g{grid-template-columns:minmax(0,1fr);gap:12px}.l-sc{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 18px}.l-sc .fig-24{grid-column:2;grid-row:1 / span 3;align-self:start;text-align:right}.l-scs{display:none}.l-scn{grid-column:1;grid-row:1;margin:0}.l-scd{grid-column:1;grid-row:2}}
+/* what if a loan goes bad: heavier bars, larger figures */
+.l-bv i{height:32px}
+.l-bar b{font:600 var(--t-body)/1.2 var(--sans)}
+.l-bar{padding:22px 0}
+/* the loss, as a small chart: a row per forced-sale share, two bars each */
+.l-lk{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 8px;font:400 var(--t-small)/1.4 var(--sans);color:var(--ink2)}
+.l-lk span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--kc)}
+.l-lk-a{--kc:var(--sale)}.l-lk-n{--kc:var(--cat)}
+.l-lr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;padding:20px 0;border-top:1px solid var(--line2)}
+.l-lrt{grid-column:1 / 5;margin:0;font:400 var(--t-body)/1.4 var(--sans);color:var(--ink)}
+.l-lrt b{font-weight:600}
+.l-lrb{grid-column:5 / -1;display:flex;flex-direction:column;gap:8px}
+.l-lb{display:flex;align-items:center;gap:12px}
+.l-lb i{display:block;height:22px;width:max(4px,calc(var(--w) * .8));background:var(--sale)}
+.l-lb-n i{background:var(--cat)}
+.l-lb b{font:600 var(--t-body)/1 var(--sans);color:var(--ink);white-space:nowrap}
+@media (max-width:820px){.l-lr{grid-template-columns:minmax(0,1fr);row-gap:10px}.l-lrt,.l-lrb{grid-column:1}.l-lb i{width:max(4px,calc(var(--w) * .7))}}
+/* the term sheet: four sums as figures, then four terms two by two */
+.l-tf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:8px 0 24px}
+.l-tw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin:24px 0 0}
+.l-tf dt,.l-tw dt{font:600 var(--t-small)/1.35 var(--sans);color:var(--ink)}
+.l-tf dt span,.l-tw dt span{display:block;font-weight:400;color:var(--ink2)}
+.l-tf dd,.l-tw dd{margin:10px 0 0}
+.l-tf dd b{display:block;color:var(--ink);white-space:nowrap}
+.l-tf dd span{display:block;margin-top:6px;font:400 var(--t-small)/1.45 var(--sans);color:var(--ink2)}
+.l-tw dd{font:400 var(--t-body)/1.45 var(--sans);color:var(--ink)}
+.l-sheet{padding:clamp(24px,2.6vw,40px)}
+@media (max-width:1200px){.l-tf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.l-tf,.l-tw{grid-template-columns:minmax(0,1fr);gap:18px}}
+/* the three documents: larger names */
+.l-docs li{padding:22px 0}
+@media (max-width:900px){.l-axt span:nth-child(4){display:none}}
+@media (max-width:600px){.l-sc:nth-child(n+5){display:none}}
+.page .l-recv{padding-bottom:20px}.l-sheet{padding-bottom:24px}
+@media (max-width:900px){.l-lane{padding:12px 0}.l-trk{height:40px}.page .l-bad{padding-bottom:max(24px,calc(var(--sec) - 28px))}}
+/* round 3 (2026-11-28): code-drawn scenes (assets/np-scenes.js) in boxes the page reserves, the dot arm in the first screen, and the term sheet on the page's one cobalt band */
+.dsc{position:relative;display:block;width:100%}.dsc .sc-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.l-hero .l-pic{grid-column:7 / 13;align-self:end}
+.l-hero .l-pic .rs-bot{justify-content:flex-end}
+@media (max-width:900px){.l-hero .l-pic{grid-column:1}.l-hero .l-pic .rs-bot{justify-content:flex-start}}
+.l-dsc{grid-column:9 / 13;height:320px}
+@media (max-width:900px){.l-dsc{grid-column:1;height:300px}}
+.l-recv.band-c{padding-block:var(--sec)!important}
+.band-c .l-docs{border-top-color:var(--line2)}.band-c .l-docs li{border-bottom-color:var(--line2)}.band-c .l-docs span{color:var(--ink2)}.band-c .l-docs b{color:var(--ink)}
+.band-c .l-sheet{--ink:#0B1630;--ink2:#2A3347;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--hgrey:#666D7A;--c:#2847ce;--line:#E2E4E9;--line2:#D3D6DD;--line3:#B9BFC9;--alt:#F2F4F7;--mark:#B9C0CB;--cat:#6F8BE8;--ans:#2847ce;--ans-d:#2847ce;--sale:#0C2338;background:#fff;color:var(--ink);border-color:#fff}
+.l-hero .l-pic .rs-bot{justify-content:center}.l-hero .l-pic canvas{transform:translateX(-1.1%)}
+@media (max-width:900px){.l-hero .l-pic .rs-bot{justify-content:flex-start}.l-hero .l-pic canvas{transform:translateX(-3.1%)}}
+
+/* ================================================================ wave 2 (2026-11-29, design-loop/site-redo-2026-11-29/SPEC.md): every section white; one teal moment, the three
+   documents in a contained teal panel with the white paper floating on it. Charts in the chart kit: faint marks, solid dots, a leader line, never a ring. */
+.l-hero,.l-loan{background:#fff}
+/* the drops beside the heading: ask as a small ring, the sale a solid dot, a thin line between, all in cobalt; each draws down as the chart rises (--k from p-lenders.js) */
+.l-drop-c{grid-column:8 / 13;margin:0;min-width:0}
+.l-dck{width:100%;height:auto}
+.l-dl{stroke:currentColor;stroke-width:1.5;opacity:.45;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:50% 0;transform:scaleY(clamp(0,calc(var(--k,1) * 1.7 - var(--i) * .07),1))}
+.l-da{fill:#fff;stroke:currentColor;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.l-ds{opacity:clamp(0,calc(var(--k,1) * 1.7 - var(--i) * .07 - .2),1)}
+.l-dck .ck-sp{opacity:clamp(0,calc(var(--k,1) * 2 - 1.2),1)}
+@media (max-width:900px){.l-lht{grid-column:1}.l-drop-c{grid-column:1}}
+/* the strip: smaller dots, one size, navy for sales; the middle a cobalt tick */
+.l-trk i{width:16px;height:16px;margin:-8px 0 0 -8px}
+@media (max-width:760px){.l-trk i{width:14px;height:14px;margin:-7px 0 0 -7px}}
+.l-lnm span b{font-weight:600;color:var(--ink)}
+.l-resale .l-all{margin-top:32px}
+/* the area chart: where a sale first covers the loan is a small solid dot, never a ring */
+.l-ring{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--ink);border:0}
+/* the teal panel */
+.l-rp{margin-top:clamp(32px,3.4vw,48px)}
+.l-rp .l-rg{margin-top:0}
+.l-rp .l-docs{border-top:1px solid rgba(255,255,255,.4)}
+.l-rp .l-docs li{border-bottom:1px solid rgba(255,255,255,.4)}
+.l-rp .l-docs b{color:#fff}.l-rp .l-docs span{color:rgba(255,255,255,.88)}
+.l-rp .l-sheet{--ink:#0B1630;--ink2:#2A3347;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--c:#2847ce;--line:#E2E4E9;--line2:#D3D6DD;--alt:#F2F4F7;--mark:#B9C0CB;--ans:#2847ce;--ans-d:#2847ce;--sale:#0C2338;background:#fff;color:var(--ink);border:0;box-shadow:0 1px 2px rgba(11,22,48,.1),0 10px 28px -14px rgba(1,99,93,.6)}
+.l-rp .l-sheet .card-mk{color:var(--c)}
+@media (min-width:901px){.l-resale .l-lht{grid-column:1 / 6}.l-drop-c{grid-column:6 / 13}}
+.l-dck{max-width:690px}.l-dck-p{display:none}
+@media (max-width:900px){.l-dck-w{display:none}.l-dck-p{display:block;max-width:350px}}
+.l-rp .l-docs span{color:#fff}
+
+/* wave 2 element 17 (2026-11-29): the two-tone hero headline, its second half in grey, in place of a sub line */
+h1 .tt-g{color:var(--grey)}
+.l-hbtn{margin-top:32px}
+/* wave 2 element 3 (2026-11-29): halftone fade on teal, the page's one teal moment. A contained deep teal card ([data-card], 12px corners, a gradient into the deep shade)
+   whose dots are the chart; the two figures in white at its top corners, the ages along its foot */
+.l-ht{position:relative;margin:clamp(40px,4vw,56px) 0 0;height:clamp(300px,28vw,380px);border-radius:12px;overflow:hidden;background-color:var(--teal);background-image:linear-gradient(160deg,var(--teal) 0%,var(--teal-d) 100%);color:#fff}
+.l-htc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.l-htl{position:absolute;top:clamp(20px,2.4vw,32px);margin:0;display:flex;flex-direction:column;gap:4px;z-index:1}
+.l-htl b{color:#fff}.l-htl span{font:400 var(--t-small)/1.3 var(--sans);color:#fff}
+.l-htl-a{left:clamp(20px,2.4vw,32px)}.l-htl-b{right:clamp(20px,2.4vw,32px);text-align:right;align-items:flex-end}
+.l-htx{position:absolute;left:24px;right:16px;bottom:10px;margin:0;display:flex;justify-content:space-between;font:400 var(--t-small)/1 var(--sans);color:#fff}
+.l-htx span:nth-child(2){position:absolute;left:calc(9 / 19 * 100%)}
+/* the documents on white: the term sheet as paper with a soft short shadow */
+.l-rgw{margin-top:clamp(32px,3.4vw,48px)}
+.l-rgw .l-docs{border-top:1px solid var(--line2)}.l-rgw .l-docs li{border-bottom:1px solid var(--line2)}.l-rgw .l-docs span{color:var(--ink2)}
+.l-rgw .l-sheet{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(11,22,48,.06),0 12px 32px -18px rgba(11,22,48,.35)}
+@media (max-width:760px){.l-ht{height:360px}.l-htl-b{top:120px}}
+/* the pressed share swaps at once: a fading cobalt behind white words reads as low contrast mid-swap */
+.l-tb .l-stop{transition:none}

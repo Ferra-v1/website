@@ -110,3 +110,32 @@
       setTimeout(() => { if (touched) return; glide(50, 900); setTimeout(() => { if (!touched) glide(D.adv, 900); }, 1200); }, 1400); }), { threshold: .4 }).observe(plot);
   }
 })();
+
+// round 3: the page's code-drawn scenes (.dsc[data-sc]) are drawn by assets/np-scenes.js, which loads once the first scene nears the screen (the header panels share the same file)
+(() => { const els = document.querySelectorAll('.dsc[data-sc]'); if (!els.length) return; const go = () => { if (window.FerraScenes) { window.FerraScenes.scan(); return; } const s = document.createElement('script'); s.src = 'assets/np-scenes.js'; document.head.appendChild(s); };
+  const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '600px 0px' }); els.forEach(x => io.observe(x)); })();
+// wave 2 (2026-11-29): the drops beside "Auctions pay far less than sellers ask" draw down with the scroll (SPEED-RULES 4b): --k runs 0 to 1 as the chart's top travels from the bottom
+// of the screen to 40% of the way down, so the chart stands finished whenever it is fully in view, and empties again on the way back up. With reduced motion it stands finished.
+(() => { const c = document.querySelector('.l-drop-c'); if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let q = 0, near = false; const set = () => { q = 0; const r = c.getBoundingClientRect(), vh = innerHeight; c.style.setProperty('--k', Math.max(0, Math.min(1, (vh - r.top) / (vh * .6))).toFixed(3)); };
+  set(); new IntersectionObserver(es => { near = es.some(x => x.isIntersecting); if (near && !q) q = requestAnimationFrame(set); }, { rootMargin: '160px 0px' }).observe(c);
+  addEventListener('scroll', () => { if (near && !q) q = requestAnimationFrame(set); }, { passive: true }); })();
+// wave 2 element 3 (2026-11-29): the halftone on teal. One dot every 11px; a column's dots stand as high as its age group's middle auction sale (data-u under 10 years, data-o
+// 10 and older), biggest at the foot, and above that height shrink away to nothing. The dots grow with the scroll (SPEED-RULES 4b) and stand full once the card is in view;
+// one path and one fill per paint, and a repaint only when the size or the scroll's share changes. With reduced motion it draws once, full.
+(() => { const box = document.querySelector('.l-ht'); if (!box) return; const cv = box.querySelector('canvas'), U = +box.dataset.u, O = +box.dataset.o, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, last = -1, q = 0, near = false;
+  const size = () => { const r = box.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); cv.getContext('2d').setTransform(d, 0, 0, d, 0, 0); last = -1; };
+  const draw = p => { if (Math.abs(p - last) < .004) return; last = p; const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); c.fillStyle = '#98E9E1'; c.beginPath();
+    const g = 11, base = H - 40, top = Math.min(150, H * .42), maxH = base - top;
+    for (let x = 24; x < W - 16; x += g) { const age = 1 + (x - 24) / (W - 40) * 19, sh = age < 10 ? U : O, th = base - maxH * (sh / U) * .92;
+      for (let y = base; y > top - 70; y -= g) { let rad = y >= th ? 3.1 - 1.0 * (base - y) / (base - th + 1) : 2.1 * Math.exp(-(th - y) / 34); rad *= p; if (rad < .35) continue; c.moveTo(x + rad, y); c.arc(x, y, rad, 0, 6.2832); } }
+    c.fill(); c.fillStyle = '#fff'; c.font = '400 16px Geist, system-ui, sans-serif'; c.textBaseline = 'alphabetic'; const x10 = 24 + (9 / 19) * (W - 40);
+    c.textAlign = 'left'; c.fillText('1 year', 24, H - 12); c.textAlign = 'center'; c.fillText('10', x10, H - 12); c.textAlign = 'right'; c.fillText('20 years', W - 16, H - 12); c.textAlign = 'left'; };
+  const k = () => { const r = box.getBoundingClientRect(), vh = innerHeight; return Math.max(0, Math.min(1, (vh - r.top) / (vh * .6))); };
+  const tick = () => { q = 0; draw(still ? 1 : 1 - Math.pow(1 - k(), 3)); };
+  size(); tick(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { last = -1; tick(); });
+  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; size(); tick(); });
+  if (still) return;
+  new IntersectionObserver(es => { near = es.some(x => x.isIntersecting); if (near && !q) q = requestAnimationFrame(tick); }, { rootMargin: '160px 0px' }).observe(box);
+  addEventListener('scroll', () => { if (near && !q) q = requestAnimationFrame(tick); }, { passive: true }); })();

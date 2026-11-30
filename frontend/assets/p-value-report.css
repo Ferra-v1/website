@@ -257,3 +257,138 @@ circle.vr-c-sale{fill:var(--sale)}
 .vr-hero{padding-bottom:clamp(32px,3.4vw,48px)}
 /* gate round: the auction list tip is a fog card with no drawn edge, so no line crosses the names under it (overlap check) */
 .vr-c2 .vr-tip{border-color:transparent;background:var(--alt);border-radius:8px}
+/* round 3 (2026-11-29): Figure 4 opens on six rows; a plain details control opens the rest (no script). Marks with real weight: the month dots fuller, the year rules visible */
+.vr-fig:not(:has(.vr-more[open])) .vr-mons .vr-x{display:none}
+.vr-more summary{list-style:none;cursor:pointer;width:max-content}
+.vr-more summary::-webkit-details-marker{display:none}
+.vr-more .vr-m2,.vr-more[open] .vr-m1{display:none}
+.vr-more[open] .vr-m2{display:inline}
+.vr-mo{stroke-width:6.8}
+.vr-yr{stroke:var(--line3)}
+.vr-uoff{stroke:var(--grey)}
+/* round 3: on a phone, Figures 2 and 5 stack each row into a small card (name on top, each figure on its own labelled line), so no column is squeezed */
+@media screen and (max-width:720px){
+ .vr-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .vr-tbl,.vr-tbl tbody,.vr-tbl tr,.vr-tbl th,.vr-tbl td{display:block;width:auto}
+ .vr-tbl tr{padding:14px 0;border-bottom:1px solid var(--line)}
+ .vr-tbl tbody tr th,.vr-tbl tbody tr td{border:0;padding:0;text-align:left}
+ .vr-tbl tbody tr th{font-weight:600;margin-bottom:6px}
+ .vr-tbl tbody tr td{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+ .vr-tbl tbody tr td::before{content:attr(data-l);color:var(--ink2);font-weight:400}
+}
+
+/* round 3 (R2): chapter 4 on the page's one cobalt band. Paid with loans or leases in white, paid another way as cobalt-tint rings; words white */
+.vr-band .vr-big .big-num{color:#fff}
+.vr-band .vr-big span,.vr-band .vr-src,.vr-band .vr-b,.vr-band .vr-key,.vr-band .vr-cap{color:#E9EDFC}
+.vr-band .vr-cap{color:#fff}
+.vr-band .vr-ask{border-top-color:rgba(255,255,255,.3)}
+.vr-band .vr-uon{fill:#fff}
+.vr-band .vr-uoff{fill:none;stroke:var(--on-2);stroke-width:2}
+.vr-band .vr-save{color:#fff}
+/* the two counts at a size that fills their column: ten by ten, and the seventeen reports in rows of six */
+.vr-u100 .vr-units{max-width:min(100%,600px)}
+.vr-u17 .vr-units{max-width:min(100%,640px)}
+.vr-u17 .vr-uoff{stroke-width:1.2}
+.vr-c4 .vr-cg,.vr-c5 .vr-cg{align-items:center}
+@media (max-width:720px){.page .vr-u100 .vr-units,.page .vr-u17 .vr-units{max-width:100%!important}}
+
+/* the close: a dot arm on its line, and the likely auction price stepping through build years along the curve beside it */
+.vr-look{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gut);row-gap:32px;align-items:end}
+.vr-look-f{grid-column:1 / 4}.vr-look-r{grid-column:4 / 7}
+.vr-look-bot{grid-column:1 / -1}
+.vr-look-bot{min-width:0}
+.vr-look .rstage .rs-base{background:var(--line3)}
+.vr-look-r{min-width:0;padding-bottom:4px}
+.vr-look-f{margin:0 0 30px}
+.vr-look-f b{display:block;font:600 var(--t-h2)/1 var(--serif);letter-spacing:-.03em;color:var(--ans-d);font-variant-numeric:lining-nums tabular-nums}
+.vr-look-f > span{display:block;margin-top:10px;font-size:16px;line-height:1.4;color:var(--ink2);max-width:22ch}
+.vr-look-c{position:relative;height:120px;border-bottom:1px solid var(--line3)}
+.vr-look-c svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vr-look-l{fill:none;stroke:var(--c);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.vr-look-m{position:absolute;left:var(--x);top:var(--y);width:0;height:0;transition:transform .3s cubic-bezier(.33,1,.68,1);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.vr-look-m{transition:none}}
+.vr-look-m b{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--ans);box-shadow:0 0 0 4px #fff}
+.vr-look-xs{position:relative;height:30px}
+.vr-look-x{position:absolute;top:10px;font-size:16px;line-height:1;color:var(--ink2);transform:translateX(-50%);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.vr-look-x.s{transform:none}.vr-look-x.e{transform:translateX(-100%)}
+.vr-look-c{height:150px}
+@media (max-width:720px){.vr-look{grid-template-columns:minmax(0,1fr);row-gap:24px}.vr-look-f,.vr-look-r{grid-column:1 / -1}.vr-look-c{height:110px}}
+@media (max-width:720px){.vr-look{order:3}}
+
+/* ================================================================ wave 2 redo (2026-11-29; design-loop/site-redo-2026-11-29/SPEC.md, element picks 17 and 2)
+   Sections white, a heading with a grey half instead of body text (the full text stays in the printed report), the chapter figures carry the detail.
+   One deep violet card (chapter 1) and one contained cobalt panel (chapter 4) are the page's colour; never back to back. */
+.vr-tg{color:var(--grey)}
+@media screen{.vr-print-only{display:none!important}}
+.vr-hg{align-items:center}
+.vr-ht{grid-column:1 / 8}
+.vr-ht .h1{max-width:14em}
+.vr-hpic{grid-column:8 / -1;min-width:0}
+.vr-hbot{margin:0}
+@media (max-width:900px){.vr-ht,.vr-hpic{grid-column:1 / -1}.vr-hpic{max-width:420px}}
+.vr-keyf .fl{max-width:20ch}
+.vr-h{margin:0 0 clamp(28px,3vw,40px);max-width:24em}
+.vr-ch h2 .vr-tg,.vr-close h2 .vr-tg{display:inline}
+.vr-c1 .vr-cg{align-items:start}
+/* element 2: the deep violet card, a fine grain, the giant outlined figure cropped by the card */
+.vr-deep{position:relative;overflow:hidden;border-radius:var(--r-card);padding:clamp(24px,2.4vw,32px);min-height:clamp(300px,26vw,380px);color:#fff;background-color:var(--violet-d);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,var(--violet) 0%,var(--violet-d) 100%)}
+.vr-deep .vr-dh{margin:0;color:#fff;max-width:14em;position:relative;z-index:1}
+.vr-deep .vr-dl2{margin:10px 0 0;font:400 var(--t-small)/1.4 var(--sans);color:#fff;position:relative;z-index:1}
+.vr-giant{position:absolute;left:0;right:0;bottom:-18%;width:118%;height:auto;color:#fff;pointer-events:none}
+.vr-giant text{font:600 300px/1 var(--serif);letter-spacing:-.04em;fill:none;stroke:var(--violet-m);stroke-opacity:.75;stroke-width:1.6}
+/* small bar charts in the chart kit (Figures 2 and 5) */
+.vr-bars{width:100%;height:auto;color:var(--cobalt)}
+.vr-bars .vr-ba{fill:var(--cobalt);fill-opacity:.35}
+.vr-bars .ck-lb{font-size:16px}
+.vr-ksw{display:inline-block;width:14px;height:10px;margin-right:8px;vertical-align:baseline;background:var(--cobalt)}
+.vr-ksw.vr-ksa{opacity:.35}
+.vr-fig2 .vr-keys{margin-top:14px}
+/* chapter 4: the hundred dots in a contained cobalt panel */
+.vr-pnl{grid-column:7 / -1;min-width:0}
+.vr-pnl .vr-fig{margin:0}
+.vr-pnl .vr-uon{fill:#fff}
+.vr-pnl .vr-uoff{fill:none;stroke:var(--cobalt-m);stroke-width:2}
+.vr-pnl :is(.vr-cap,.vr-key,.vr-src){color:#fff}
+.vr-pnl .vr-save{color:#fff}
+.vr-pnl .vr-units{max-width:100%}
+@media (max-width:720px){.vr-pnl{grid-column:1 / -1}}
+/* the close: one section, the scene beside two short blocks */
+.vr-close{padding-block:var(--sec)}
+.vr-look-f b{color:var(--cobalt)}
+.vr-look-m b{left:-5px;top:-5px;width:10px;height:10px;background:var(--cobalt);box-shadow:0 0 0 2px #fff}
+/* the hero's four findings: figures on white over a hairline, no tiles */
+.vr-keyf > li{background:none;border-radius:0;padding:16px 0 0;border-top:1px solid var(--line)}
+.vr-keyf .fnum{font-size:var(--t-h2);color:var(--cobalt)}
+.vr-keyf .fl{display:block;margin-top:8px;color:var(--ink2)}
+/* element 2: the giant figure sits lower and smaller, so it reads as a figure the card crops */
+.vr-giant{width:100%;bottom:-14%}
+.vr-giant text{font-size:250px}
+/* Figure 1 in cobalt: faint dots, the typical line in cobalt, the band a faint cobalt */
+.vr-c1 .vr-pt{stroke:var(--cobalt);stroke-opacity:.35}
+.vr-c1 .vr-mid{stroke:var(--cobalt)}
+.vr-c1 polygon.vr-band{fill:var(--cobalt);fill-opacity:.07}
+.vr-c1 .vr-kd{fill:var(--cobalt)}
+.vr-c1 rect.vr-band{fill:var(--cobalt);fill-opacity:.12}
+/* Figure 7: the seventeen reports as cobalt rings */
+.vr-u17 .vr-uoff{stroke:var(--cobalt);stroke-width:1.6}
+.vr-c5 .vr-key circle.vr-uoff{stroke:var(--cobalt)}
+.vr-giant{left:clamp(24px,2.4vw,32px);right:auto;bottom:-22%;width:calc(100% + 30px);max-width:none}
+.vr-giant path{fill:none;stroke:var(--violet-m);stroke-opacity:.8;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.vr-bars.vr-bp{display:none}
+@media (max-width:720px){.vr-bars.vr-bd{display:none}.vr-bars.vr-bp{display:block}}
+@media (max-width:900px){.vr-hpic .rs-bot{justify-content:flex-start}}
+.vr-c4 .vr-cg,.vr-c5 .vr-cg{align-items:start}
+.vr-pnl{padding:32px}
+/* the giant figure fills the card's lower half inside the card's own box: cropped on the right and at the foot by the drawing's frame, never under the words */
+.vr-giant{left:clamp(24px,2.4vw,32px);right:0;bottom:0;width:auto;height:50%;max-width:none}
+.vr-deep{min-height:clamp(260px,24vw,340px)}
+@media (max-width:720px){.vr-deep{min-height:240px}.vr-giant{height:48%}}
+@media (max-width:900px){.vr-hpic .rs-bot canvas{margin-left:-6px}}
+.vr-c4{padding-bottom:48px}.vr-c5{padding-top:64px}
+@media (max-width:720px){.vr-c4{padding-bottom:32px}.vr-c5{padding-top:40px}}
+.vr-deep{background-image:linear-gradient(160deg,var(--violet) 0%,var(--violet-d) 100%)}
+.vr-giant{right:clamp(24px,2.4vw,32px)}
+.vr-giant{width:calc(100% - 2 * clamp(24px,2.4vw,32px))}
+.vr-giant{height:42%}
+@media (max-width:720px){.vr-giant{height:44%}}

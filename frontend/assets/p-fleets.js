@@ -62,7 +62,7 @@
   if (rc) {
     const bars = [...rc.querySelectorAll('.f-bars g')], nEl = $('f-read-n'), sEl = $('f-read-s');
     let price = +rc.dataset.price, rent = +rc.dataset.rent, months = +rc.dataset.months, lastP = 1, shown = -1;
-    const read = m => { nEl.textContent = usd(m * rent); sEl.textContent = m === 0 ? 'of rent on day one. You have paid ' + usd(price) + ' for the robot.' : m < months ? 'of rent after ' + m + (m === 1 ? ' month.' : ' months.') : 'of rent after ' + m + ' months. The robot has earned back its price.'; };
+    const read = m => { nEl.textContent = usd(m * rent); sEl.textContent = m === 0 ? 'of rent on day one' : m < months ? 'of rent after ' + m + (m === 1 ? ' month' : ' months') : 'of rent after ' + m + ' months: its price, earned back'; };
     const show = m => { if (m === shown) return; shown = m; bars.forEach((b, i) => b.classList.toggle('on', i < m)); read(m); };
     setRent = k => { lastP = k; show(Math.round(Math.min(1, k / .86) * months)); };   // the fill takes 86% of the time; the rest is the finished row, held
     followers.push(st => { price = st.price; rent = rentOf(price); months = Math.ceil(price / rent); $('f-w-t').textContent = 'Say it costs ' + usd(price) + ' and rents for ' + usd(rent) + ' a month.'; $('f-pl-v').textContent = usd(price); $('f-rx').dataset.b = 'Month ' + months; shown = -1; setRent(lastP); });
@@ -89,9 +89,23 @@
   if (still) { setRent(1); startBots(); return; }
   page.classList.add('f-live'); setBar(0); arrive.observe(bar.nextElementSibling); arrive.observe(document.querySelector('.f-yard'));
   const near = new IntersectionObserver(es => { if (es.some(en => en.isIntersecting)) { near.disconnect(); startBots(); } }, { rootMargin: '0px 0px 100% 0px' }); near.observe(document.querySelector('.f-yard'));
-  // no pinned scene (sand build): the robot fills once, over 1.4s, when most of it is on screen, then stands full. A reader who stops scrolling never sees it caught half way for long
-  const runEl = $('sc-why'); setRent(0);
-  const fillIo = new IntersectionObserver(es => { if (!es.some(en => en.isIntersecting)) return; fillIo.disconnect(); const t0 = performance.now(), D = 1400 / .86;
-    const step = t => { const k = Math.min(1, (t - t0) / D); setRent(k); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, { threshold: .45 });
-  fillIo.observe(rc || runEl);
+  // wave 2 (2026-11-29): the rent bars follow the scroll (SPEED-RULES 4b). They start as the chart's top enters the screen and stand full by the time it reaches 35% of the way down,
+  // so a reader who stops always sees a finished row once the chart is in view; scrolling back up empties them again. One read per frame, only while the chart is near the screen
+  const runEl = $('sc-why'), tgt = rc || runEl; setRent(0);
+  let rq = 0, nearRun = false;
+  const fill = () => { rq = 0; const r = tgt.getBoundingClientRect(), vh = innerHeight, k = Math.max(0, Math.min(1, (vh - r.top) / (vh * .65))); setRent(k * .86); };
+  new IntersectionObserver(es => { nearRun = es.some(en => en.isIntersecting); if (nearRun && !rq) rq = requestAnimationFrame(fill); }, { rootMargin: '200px 0px' }).observe(tgt);
+  addEventListener('scroll', () => { if (nearRun && !rq) rq = requestAnimationFrame(fill); }, { passive: true });
 })();
+// round 3: the page's code-drawn scenes (.dsc[data-sc]) are drawn by assets/np-scenes.js, which loads once the first scene nears the screen (the header panels share the same file)
+(() => { const els = document.querySelectorAll('.dsc[data-sc]'); if (!els.length) return; const go = () => { if (window.FerraScenes) { window.FerraScenes.scan(); return; } const s = document.createElement('script'); s.src = 'assets/np-scenes.js'; document.head.appendChild(s); };
+  const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '600px 0px' }); els.forEach(x => io.observe(x)); })();
+// wave 2 element 13 (2026-11-29): the steps' rail fills with the scroll, both ways (SPEED-RULES 4b): empty as the list's top enters the lower third of the screen, full as its
+// bottom passes 40% from the top. The step the fill has reached turns ink and its slice crossfades in. With reduced motion everything stands finished.
+(() => { const w = document.querySelector('.f-stw'); if (!w) return; const rail = w.querySelector('.f-rail'), sts = [...w.querySelectorAll('.f-st')], sls = [...document.querySelectorAll('.f-sl')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sts.forEach(s => s.classList.add('on')); return; }
+  let q = 0, near = false, cur = -1; const set = () => { q = 0; const r = w.getBoundingClientRect(), vh = innerHeight, a = vh * .7, b = vh * .4, k = Math.max(0, Math.min(1, (a - r.top) / Math.max(1, (a - b) + r.height)));
+    rail.style.setProperty('--k', k.toFixed(3)); const i = Math.min(sts.length - 1, Math.floor(k * sts.length * .999));
+    if (i !== cur) { cur = i; sts.forEach((s, j) => s.classList.toggle('on', j <= i)); sls.forEach((s, j) => s.classList.toggle('on', j === i)); } };
+  set(); new IntersectionObserver(es => { near = es.some(x => x.isIntersecting); if (near && !q) q = requestAnimationFrame(set); }, { rootMargin: '200px 0px' }).observe(w);
+  addEventListener('scroll', () => { if (near && !q) q = requestAnimationFrame(set); }, { passive: true }); })();

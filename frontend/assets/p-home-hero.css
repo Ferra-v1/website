@@ -1,0 +1,134 @@
+/* Home, the first screen (round 3, agent H, 2026-11-29; the panel's pick "one arm on cobalt", design-loop/site-rules-2026-11-28/proof/round3/hero/).
+   A full cobalt stage (.band-c) filling the first screen under the header: the h1, its line and one button on the left; the Factory arm on the right, large, in near-white dots,
+   standing on a deeper cobalt floor that runs the full width, its new price on the floor under it. The market film plays on the same cobalt, so the section's own ground is cobalt too:
+   when the hero fades on the first scroll nothing changes colour, and the film takes the arm over from this canvas (assets/h-film.js). Overrides the older hero rules in p-home.css. */
+.h-mf.band-c{background:#2847ce}
+.h-mbg{display:none!important}
+.h-hero{--fl:clamp(130px,16.5vh,184px);--fe:var(--fl);position:relative;text-align:left;padding:0;overflow:clip}
+.h-on .h-hero{position:absolute;left:0;right:0;top:0;z-index:1}
+/* the floor: a deeper cobalt plane across the whole width, its edge the horizon the arm stands on */
+.h-hfl{position:absolute;left:0;bottom:0;display:block;width:100%;height:var(--fl);opacity:var(--hf,1)}
+.h-hg{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);min-height:calc(100vh - 72px);min-height:calc(100svh - 72px)}
+.h-hero .h-ht{display:block;grid-column:1/8;grid-row:1;align-self:end;padding:40px 0 calc(var(--fl) + 28px)}
+.page .h-hero h1#h-h1{font-size:var(--t-h1)!important;line-height:1.04!important;letter-spacing:-.025em!important;white-space:normal;max-width:11ch;text-wrap:balance;color:#fff}
+.page .h-hero .h-ht .h-sub{width:auto;min-width:0;max-width:21em;margin:28px 0 0;font:400 var(--t-body)/1.5 var(--sans);letter-spacing:0;color:#fff;text-wrap:pretty}
+.h-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.page[data-page="index.html"] .h-hero .h-acts .btn{margin:0}
+.page[data-page="index.html"] .h-hero .h-acts .btn{height:48px}
+.page[data-page="index.html"] .h-hero .h-pbtn{padding:0 14px 0 24px;border-radius:8px;font-size:16px;font-weight:500}
+.h-hero .h-pbtn .arw{width:18px;height:18px;margin-left:14px}
+.page[data-page="index.html"] .h-hero .h-pbtn:hover{background:#E9EDFC;border-color:#E9EDFC}
+.page[data-page="index.html"] .h-hero .h-pbtn:active{background:#D6DEFA;border-color:#D6DEFA}
+/* the arm: its feet on the horizon, as tall as the stage allows, set to the right and running toward the edge */
+.h-hv{grid-column:8/13;grid-row:1;align-self:end;display:flex;justify-content:flex-start;min-width:0;padding-bottom:var(--fe)}
+.h-hero .h-row.h-one{display:block;margin:0;max-width:none;gap:0}
+/* the arm stands one column further left than its cell, on column 7's line, close to the words (the cell itself starts after the words' column so the two stay side by side) */
+@media (min-width:901px){.h-hero .h-row.h-one{margin-left:calc((-100% - var(--gut)) / 5)}}
+.h-hero .h-arm{display:block;margin:0}
+.h-hero .h-arm .h-rbs{position:relative;display:block}
+.h-hero .h-arm .h-bcv{position:relative;z-index:1;--bot:#fff;--bot2:#fff;--bot-align:start;height:min(calc(100vh - 72px - var(--fe) - 48px),640px);height:min(calc(100svh - 72px - var(--fe) - 48px),640px);width:auto;aspect-ratio:var(--cw)/var(--hh)}
+/* its shadow on the floor: a flat soft ellipse in navy under its base */
+.h-hero .h-arm .h-rbs::after{content:"";position:absolute;left:6%;right:10%;bottom:-14px;height:30px;border-radius:50%;background:rgba(12,35,56,.32);filter:blur(7px);opacity:var(--hf,1)}
+/* the figures under the buttons: what the KUKA KR 210 is worth new, at 3 and at 10 years, on the page's own column lines; the used one the answer in light sky */
+.h-hfs{margin-top:40px}
+.page .h-hero .h-hft{margin:0;font:400 16px/1.3 var(--sans);color:#fff}
+.h-hfg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:var(--gut);margin:10px 0 0}
+.h-hf3,.h-hf2{grid-column:span 2}
+.h-hfg dt{font:400 16px/1.3 var(--sans);color:#fff;white-space:nowrap}
+.h-hfg dd{margin:4px 0 0;font:600 var(--t-h3)/1.2 var(--serif);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.h-hfg .h-hfa dd{color:var(--on-3)}
+.h-hero .h-arm figcaption{display:none}
+/* on a phone the arm's name and new price stand on the floor under it instead */
+.h-hero .h-arm figcaption{flex-direction:column;align-items:flex-start;height:var(--fl);box-sizing:border-box;margin:0;padding:26px 0 0;border:0;font:400 var(--t-body)/1.3 var(--sans);color:#fff;white-space:nowrap;text-align:left}
+.h-hero .h-arm figcaption b.h-hp{margin-top:6px;font:600 var(--t-h2)/1.08 var(--serif);letter-spacing:-.025em;color:#fff;font-variant-numeric:tabular-nums}
+/* a phone: words on top, the arm under them running to the right edge, the floor and the price at the foot of the screen */
+@media (max-width:900px){
+ .h-hero{--fl:116px;--fe:0px}
+ .h-hfs{display:none}
+ .h-hfl g{display:none}   /* the arm's name and price stand on the floor here, so no line runs under them */
+ .h-hero .h-arm figcaption{display:flex}
+ .h-hero .h-arm .h-bcv{--bot2:#AEBCF0;--bot-align:start}
+ .h-hg{display:flex;flex-direction:column;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:600px}
+ .h-hero .h-ht{padding:32px 0 0}
+ .page .h-hero h1#h-h1{max-width:none}
+ .page .h-hero .h-ht .h-sub{margin-top:16px;max-width:30em}
+ .h-acts{margin-top:24px;gap:10px}
+ .page[data-page="index.html"] .h-hero .h-acts .btn{padding:0 10px 0 16px}
+ .h-hero .h-acts .btn .arw{margin-left:10px}
+ .h-hv{flex:1 1 0;min-height:0;container-type:size;align-items:flex-end;margin-top:20px;margin-right:calc(-1 * var(--gl) + 4px)}
+ .h-hero .h-arm .h-bcv{height:min(calc(100cqh - var(--fl)),400px)}
+ .h-hv{justify-content:flex-start;margin-right:0;align-self:stretch}
+ .h-hero .h-arm figcaption{padding-top:18px}
+ .h-hero .h-arm figcaption b.h-hp{margin-top:4px}
+}
+@media (max-width:900px) and (min-width:600px){.h-hero .h-arm .h-bcv{height:min(calc(100cqh - var(--fl)),560px)}}
+/* the film's chart: its canvas and its axis labels answer as one figure, its left edge the labels' (the plot sits inside them); a plain wrapper, no box of its own in plain flow */
+.h-mcw{display:contents}
+.h-on .h-mcw,.h-still .h-mcw{display:block;position:absolute;inset:0;pointer-events:none}
+
+/* wave 1 (Praj, 2026-11-29: "no full-width coloured sections"): the first screen and the market film sit on the white page. The arm is true cobalt in the even round halftone every robot uses,
+   standing on a light floor line with a soft cobalt shadow under it; words are ink, the buttons the site's own. The film draws in cobalt on white (assets/h-film.js LIGHT) */
+.h-mf{background:#fff}
+.h-hero{--fl:56px}
+.h-hero .h-hfl{display:none}
+.page .h-hero h1#h-h1{color:var(--ink)}
+.page .h-hero .h-ht .h-sub{color:var(--ink2)}
+.page .h-hero .h-hft,.h-hfg dt{color:var(--ink2)}
+.h-hfg dd{color:var(--ink)}.h-hfg .h-hfa dd{color:var(--cobalt)}
+.page[data-page="index.html"] .h-hero .h-pbtn:hover{background:var(--cobalt-d);border-color:var(--cobalt-d)}
+.page[data-page="index.html"] .h-hero .h-pbtn:active{background:var(--cobalt-d);border-color:var(--cobalt-d)}
+.h-hero .h-arm .h-bcv{--bot:#2847ce;--bot2:#2847ce}
+.h-hero .h-arm .h-rbs::after{background:rgba(40,71,206,.16);filter:blur(8px);left:4%;right:6%;bottom:-12px;height:22px}
+.h-hero .h-arm .h-rbs::before{content:"";position:absolute;left:-14%;right:-14%;bottom:-1px;height:1px;background:var(--line2);opacity:var(--hf,1)}
+.h-hero .h-arm figcaption{color:var(--ink2)}.h-hero .h-arm figcaption b.h-hp{color:var(--ink)}
+@media (max-width:900px){.h-hero{--fl:104px}.h-hero .h-arm .h-bcv{--bot2:#2847ce}}
+.h-mfb .h-mw .h-mbar{background:var(--cobalt)}
+.h-mfb :is(.h-ma,.h-ml,.h-mu) .h-mbar{background:var(--blue-mid)}
+.h-side .h-mp{padding-left:0;padding-right:0}
+.h-side .h-mr{grid-template-columns:140px minmax(0,1fr) 100px;column-gap:16px}
+
+/* wave 1 element picks (SPEC.md "Element picks"). 17: the headline in two tones, the answer in grey, in place of the line under it. 10: the lookup that types itself under the buttons.
+   8: the latest reading strip along the foot of the first screen; its top hairline is the floor the arm stands on */
+.page .h-hero h1#h-h1 .h-h1g{color:var(--grey)}
+.h-hero{--fl:104px}
+.h-hero .h-arm .h-rbs::before{display:none}
+.h-stw{position:absolute;left:0;right:0;bottom:0;z-index:1}
+.h-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--line2);padding:18px 0 20px}
+.h-strip>div{min-width:0;padding-left:24px;border-left:1px solid var(--line)}
+.h-strip>div:first-child{padding-left:0;border-left:0}
+.h-strip dt{font:400 16px/1.3 var(--sans);color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-strip dd{margin:6px 0 0;font:600 var(--t-h3)/1.2 var(--serif);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.h-strip>div:first-child dd{color:var(--cobalt)}
+.h-lk{margin-top:36px;max-width:460px;background:#fff;border:1px solid var(--line2);border-radius:var(--r-card);box-shadow:0 14px 30px -26px rgba(11,22,48,.4)}
+.h-lks{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-bottom:1px solid var(--line);font:500 16px/1 var(--sans);color:var(--ink)}
+.h-lks svg{width:16px;height:16px;flex:none;color:var(--grey)}
+.h-lkq{white-space:nowrap;overflow:hidden}
+.h-lkc{display:block;flex:none;width:1.5px;height:20px;margin-left:0;background:var(--cobalt)}
+.h-lkl{list-style:none;margin:0;padding:6px 0 8px}
+.h-lkr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;height:38px;padding:0 18px;font:400 16px/1 var(--sans);color:var(--ink2);transition:opacity .25s var(--m-ease),transform .25s var(--m-ease);transition-delay:calc(var(--i,0) * 70ms)}
+.h-lkm{display:block;width:26px;height:4px;background:var(--blue-mid);transform:scaleX(var(--f));transform-origin:0 50%;transition:transform .25s var(--m-ease)}
+.h-lkw .h-lkm{background:var(--cobalt)}
+.h-lkv{font:600 16px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.h-lkw .h-lkv{color:var(--cobalt)}
+.h-lk.h-lkt .h-lkr{opacity:.35;transition-delay:0s}
+@media (max-width:900px){
+ .h-lk{display:none}
+ .h-hero{--fl:132px}
+ .h-hero .h-arm figcaption{display:none}
+ .h-strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;padding:14px 0 16px}
+ .h-strip>div:nth-child(3){padding-left:0;border-left:0}
+}
+@media (prefers-reduced-motion:reduce){.h-lkr,.h-lkm{transition:none}}
+/* 18: rolling figures. Each digit is a wheel of 0 to 9 that turns to its new value; the figure keeps its width (tabular figures) and reads as one word (aria-label) */
+.rl{display:inline-flex;vertical-align:bottom}
+.rl-d{display:inline-block;height:1.15em;overflow:hidden}
+.rl-s{display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.rl-s>span{display:block;height:1.15em;line-height:1.15em}
+.rl-c{display:inline-block;height:1.15em;line-height:1.15em}
+.rl-s>span::before,.rl-c::before{content:attr(data-n)}
+@media (prefers-reduced-motion:reduce){.rl-s{transition:none}}
+/* 1: on the cloud cards, the white product slice runs off the card's right edge and foot, a window into a bigger tool */
+.h-shot .h-in{align-items:flex-start;justify-content:flex-start;padding:26px 0 0 26px}
+.h-shot .h-in>*{width:calc(100% + 12px);max-width:none;flex:none;margin:0}
+@media (max-width:900px){.h-hero{--fe:132px}.h-hero .h-arm .h-bcv{height:min(100cqh,400px)}}
+@media (max-width:900px) and (min-width:600px){.h-hero .h-arm .h-bcv{height:min(100cqh,560px)}}

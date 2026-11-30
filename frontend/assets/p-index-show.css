@@ -1,43 +1,40 @@
-/* Robot Index, the show under the lookup (pages/robot_index.py auction() to finale(), assets/p-index-show.js?v=509127d183): scenes 5 to 10 of design/ANIMATED-JOURNEY.md.
-   Terminal blocks on dark ink: every picture is drawn by the script in shade cells on one grid; this file lays the scenes out and holds every word.
-   One block per scene, so a scene can be swapped alone: shared, auction, note, board, thin data, drop test, finale, print.
-   Signal orange lives in three tokens on .rs only (value lost, the reader's robot, the one main button). The site already uses --sec for the section gap, so the tokens are --sig. */
-.rs{--sky:var(--c);--sig:#FF6B1A;--sig-tint:#FFE6D6;--sig-deep:#B8470A;--rs-ink:#fff;--rs-mut:#5E6676;position:relative;background-color:var(--rs-ink);color:var(--ink)}
-/* sand build: the show stands on white in plain flow, its block pictures in ink, cobalt and signal orange. No texture, nothing pins */
-.rs,.rs-pin,.rs-cover{background-image:none!important}
-.rs,.rs-pin{background-image:var(--rs-tex,none);image-rendering:pixelated}
-.rs :is(h2,h3){margin:0;color:var(--ink);text-wrap:balance!important}
+/* Robot Index, the sections under the lookup (pages/robot_index.py auction() to finale(), assets/p-index-show.js?v=11e8987c56).
+   2026-11-29 (Praj): the terminal block look is gone. Normal sections on white, the auction's bars on the page's one coloured panel (fuchsia), figures in Inter 600, the site's own dot robots
+   in true cobalt, charts as plain bars and small dots. One block per section: auction, note, board, thin data, accuracy, answer, print. */
+.rs{position:relative;color:var(--ink)}
+.rs :is(h2,h3){margin:0;text-wrap:balance}
 .rs .t-lead{margin:12px 0 0;color:var(--ink2)}
-/* words stand on a clear plate of the ground colour: the screen pattern stops short of every word */
-.rs-plate{width:fit-content;max-width:100%;background:var(--rs-ink);box-shadow:0 0 0 10px var(--rs-ink)}
-.rs-pin{position:relative;display:flex;flex-direction:column;min-height:min(100vh,760px);overflow:clip;background-color:var(--rs-ink)}
-.rs-cv{position:absolute;left:0;top:0;z-index:0;display:block;width:100%;height:100%;image-rendering:pixelated}
-.rs .rs-in{flex:1;display:flex;flex-direction:column;width:100%;min-height:0;padding-top:clamp(36px,7vh,72px);padding-bottom:24px;box-sizing:border-box}
-.rs-hd{position:relative;z-index:1}
-/* a figure's caption: the script sets where it stands (under its block figure) and shows it once the figure has arrived */
-.rs-cap{display:none;position:absolute;left:0;top:0;z-index:1;margin:0;font:400 16px/1.3 var(--sans);color:var(--rs-mut);white-space:nowrap;opacity:0;transition:opacity .25s ease}
-.rs-on .rs-cap{display:block}
-.rs-cap.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.rs-cap,.rs-nm,.sn-stamp,.sn-cv .end{transition:none!important}}
-/* with motion allowed, on a screen tall enough, each scene pins for its run of scrolling. Heights are set here, before the first paint, so nothing below moves when the script starts */
-/* sand build: no scene pins (end condition line 2); each scene stands finished in plain flow */
+.rs-hd{position:relative}
+.rs.sec{padding-block:var(--sec)}
+.rs.sec + .rs.sec{padding-top:0}
+.rs-bot{display:flex;align-items:flex-end;justify-content:center}
+.rs-bot canvas{display:block;height:100%;width:auto;max-width:100%}
 
-/* ---------------------------------------------------------------- 6. the valuation note: white paper on the dark ground, fed out of a slot */
+/* ---------------------------------------------------------------- 2. the auction: heading on white, then the fuchsia panel (.pnl-f in site.css): what auctions pay beside the two bars */
+.rs-ap{display:flex;align-items:flex-end;gap:clamp(32px,6vw,96px);margin-top:clamp(28px,3.4vw,44px)}
+.rs-share{flex:none;display:flex;flex-direction:column;margin:0}
+.rs-sl{font:500 16px/1.3 var(--sans)}
+.page .rs-share .big-num{margin-top:8px;font-size:var(--t-title);line-height:1;letter-spacing:-.03em;color:#fff}
+.rs-bars{flex:1 1 auto;display:flex;flex-direction:column;gap:28px;min-width:0}
+@media (max-width:860px){.rs-ap{flex-direction:column;align-items:stretch;gap:32px}}
+.rs-bh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:12px 0 0;font:500 16px/1.3 var(--sans)}
+.page .rs-bh .fig-24{font-family:var(--serif);font-weight:600;font-size:var(--t-sub);letter-spacing:-.02em;color:#fff;text-align:right}
+.rs-tr{height:28px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.rs-b{display:block;height:100%;border-radius:6px}
+.rs-ba{background:var(--fuchsia-m)}.rs-bl{background:#fff}
+
+/* ---------------------------------------------------------------- 3. the valuation note: a credit memo on white paper */
 .rs-noteS{padding-bottom:clamp(56px,7vw,96px)}
 .rs-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
 .rs .rs-main{background:var(--c);border-color:var(--c);color:#fff}
 .rs .rs-main:hover{background:var(--deep);border-color:var(--deep)}
-.rs-ntb{background:var(--rs-ink);box-shadow:0 0 0 10px var(--rs-ink)}
+
 .rs-ntb .rs-inp{height:var(--tb-h);width:170px;margin:0;padding:0 14px;border:1px solid var(--tb-b);border-radius:var(--r-field);background:transparent;color:var(--ink);font:400 16px/1 var(--sans);font-variant-numeric:lining-nums tabular-nums}
 .rs-ntb .rs-inp::placeholder{color:var(--rs-mut);opacity:1}
 .rs-ntb .rs-inp:hover{background-color:var(--tb-hov)}
 .rs-ntb .rs-inp:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .rs-feed{margin-top:clamp(32px,4vw,48px)}
-.rs-slotcv{display:block;width:100%;height:36px;image-rendering:pixelated}
 .rs-paperw{position:relative;overflow:clip}
-/* the part of the note not yet printed lies under a cover of the ground; the cover slides down ahead of the page (a transform, so nothing on the page moves) with the print head on its top edge */
-.rs-cover{display:none;position:absolute;left:0;right:0;top:0;height:100%;background:var(--rs-ink) var(--rs-tex,none);border-top:4px solid var(--sky);will-change:transform}
-.rs-live .rs-cover{display:block}.rs-live .rs-cover.off{display:none}
 .rs-note{image-rendering:auto;background:#fff;box-shadow:0 0 0 1px var(--line2),var(--sh-doc);border-radius:var(--r-doc);color:var(--ink);padding:44px 56px 36px;font:400 15px/1.5 var(--sans);min-width:0}
 .sn-h{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .sn-lk{color:var(--ink)}
@@ -48,8 +45,6 @@
 /* the dated stamp: pressed down once the whole note is out */
 .sn-stamp{margin:0;padding:5px 12px 6px;border:2px solid var(--c);border-radius:2px;color:var(--c);font:600 12.5px/1.3 var(--sans);text-align:center;white-space:nowrap;transform:rotate(-4deg)}
 .sn-stamp b{display:block;font:700 15px/1.25 var(--serif);letter-spacing:-.01em}
-.rs-live .sn-stamp{opacity:0;transform:rotate(-4deg) scale(1.6);transition:opacity .25s ease,transform .25s var(--m-ease)}
-.rs-live .sn-stamp.on{opacity:1;transform:rotate(-4deg)}
 .page .rs-note .sn-t{font:700 34px/1.08 var(--serif);letter-spacing:-.028em;margin:30px 0 4px;text-wrap:balance;color:var(--ink)}
 .sn-s{font:400 18px/1.4 var(--sans);color:#3e4656;margin:0 0 24px}
 .sn-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
@@ -69,18 +64,14 @@
 .sn-st tr.tot td{border-bottom:3px double var(--ink);padding-top:14px;padding-bottom:12px;font-weight:600}
 .sn-st tr.tot td:last-child{font:700 34px/1 var(--serif);letter-spacing:-.02em;color:var(--c)}
 .sn-st tr.rng td:last-child{color:var(--c)}
-/* the robot's portrait, read in by the scan line: the sheet's main picture, about half its height, with the tables under it */
-.sn-pt{position:relative;overflow:hidden;margin-top:24px;height:clamp(240px,34vw,440px);border-bottom:1px solid var(--line)}
-.sn-pt canvas{display:block;height:100%;width:auto;max-width:100%;margin:0 auto;object-fit:contain;image-rendering:pixelated}
-/* the portrait is always drawn whole; the part not yet read lies under a white sheet with the scan line on its top edge, and the sheet slides down (a transform) */
-.sn-scan{display:none;position:absolute;left:0;top:0;width:100%;height:100%;background:#fff;border-top:2px solid var(--sky);will-change:transform}
-.rs-live .sn-scan{display:block}.rs-live .sn-scan.off{display:none}
+/* the robot valued, on its turntable: the sheet's main picture, with the tables under it */
+.sn-pt{position:relative;margin-top:24px;padding-top:16px;height:clamp(220px,30vw,400px);border-bottom:1px solid var(--line)}
+.sn-pt .rs-bot{display:flex;align-items:flex-end;justify-content:center;height:100%}
+.sn-pt canvas{display:block;height:100%;width:auto;max-width:100%}
 .sn-cv{aspect-ratio:520/230}
 .sn-cv svg{display:block;width:100%;height:auto;overflow:visible}
 .sn-cv .ax{font:400 15px var(--sans);fill:var(--muted)}
 .sn-cv .lb{font:600 16px var(--sans);fill:var(--c)}
-.sn-cv .end{opacity:0;transition:opacity .25s ease}
-.sn-cv .end.on{opacity:1}
 .sn-yt{margin-top:10px;font-size:14px}
 .sn-yt th{font-weight:400;color:var(--muted);text-align:right;padding:6px 0;border-bottom:1px solid var(--ink)}
 .sn-yt th:first-child,.sn-yt td:first-child{text-align:left}
@@ -107,59 +98,69 @@
  .sn-f{flex-direction:column}
 }
 
-/* ---------------------------------------------------------------- 7. the parade and the board: one lane a class; the script draws the robot and the block figures in each row's empty boxes */
-.rs-rows{position:relative;z-index:1;list-style:none;flex:1;display:grid;grid-auto-rows:minmax(0,1fr);min-height:0;margin:clamp(12px,2.4vh,28px) 0 0;padding:0}
-.rs-rows li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;min-height:0}
+/* ---------------------------------------------------------------- 4. the board: one row per class, its robot, its name, the likely auction price */
+.rs-rows{list-style:none;margin:clamp(28px,3.4vw,44px) 0 0;padding:0;border-top:1px solid var(--line2)}
+.rs-rows li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.rs-bw{grid-column:1 / span 2;height:96px}
+.rs-bw .rs-bot{height:100%;justify-content:flex-start}
+.rs-rows .rs-nm{grid-column:3 / span 5}
 .rs-nm{margin:0}
-.rs-rows .rs-nm{grid-column:1 / span 3}
-.rs-nm span{display:block;margin-top:4px;font:400 16px/1.35 var(--sans);color:var(--rs-mut)}
-.rs-slot{grid-column:4 / span 2;align-self:stretch}
-.rs-dg{grid-column:6 / -1;align-self:stretch}
-.rs-rows li:has(.rs-lv) .rs-dg{grid-column:6 / span 4}
-.rs-lv{grid-column:10 / span 2;align-self:stretch}.rs-ch{grid-column:12;align-self:stretch}
-.rs-q{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;padding-top:clamp(28px,3vw,40px);padding-bottom:var(--sec)}
-.rs-qs{flex:1 1 420px;margin:0}
-.rs .rs-qs{margin:0;color:var(--ink)}
-.rs-qtb{flex:none;flex-wrap:nowrap;background:var(--rs-ink);box-shadow:0 0 0 10px var(--rs-ink)}
-.rs-ft{flex:1 1 100%;width:fit-content;margin:0;color:var(--rs-mut);background:var(--rs-ink);box-shadow:0 0 0 10px var(--rs-ink)}
+.rs-nm span{display:block;margin-top:4px;font:400 16px/1.35 var(--sans);color:var(--grey)}
+.page .rs-dg{grid-column:8 / -1;justify-self:end;text-align:right;color:var(--ink)}
+.rs-rows li:has(.rs-lv) .rs-dg{grid-column:8 / span 3}
+.rs-lv{grid-column:11;justify-self:end}.rs-ch{grid-column:12;justify-self:end;color:var(--grey)}
+.rs-q{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:20px;align-items:center;padding-top:clamp(28px,3vw,40px)}
+.rs .rs-qs{grid-column:1 / span 7;margin:0;color:var(--ink)}
+.rs-qtb{grid-column:8 / -1;justify-self:start;flex-wrap:nowrap}
+.rs-ft{grid-column:1 / -1;margin:0;color:var(--grey)}
+#rs-cp{height:48px}
 @media (max-width:860px){
- .rs-rows li,.rs-rows li:has(.rs-lv){grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"n n" "s d";column-gap:16px;row-gap:4px;padding:8px 0 0}
- .rs-rows .rs-nm{grid-area:n;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}.rs-rows .rs-nm span{margin:0}
- .rs-slot{grid-area:s}.rs-dg,.rs-rows li:has(.rs-lv) .rs-dg{grid-area:d}.rs-lv,.rs-ch{display:none}
- .rs-qtb{flex:1 1 100%}.rs-qtb label{flex:1 1 0}.page .rs-qtb select{width:100%}
+ .rs-rows li,.rs-rows li:has(.rs-lv){grid-template-columns:72px minmax(0,1fr) auto;column-gap:16px}
+ .rs-bw{grid-column:1;height:64px}.rs-rows .rs-nm{grid-column:2}.page .rs-dg,.rs-rows li:has(.rs-lv) .rs-dg{grid-column:3}.rs-lv,.rs-ch{display:none}
+ .rs .rs-qs,.rs-qtb{grid-column:1 / -1}.rs-qtb{justify-self:stretch}.rs-qtb label{flex:1 1 0}.page .rs-qtb select{width:100%}
 }
 
-/* ---------------------------------------------------------------- 8. thin data, under construction */
-.rs-thin{padding-top:clamp(8px,2vw,24px)}
+/* ---------------------------------------------------------------- 5. thin data: four robots, each built from the feet up as far as its used prices go */
 .rs-th p{margin:12px 0 0;color:var(--ink2);max-width:46ch}
-.rs-tg{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px var(--gut);margin:clamp(32px,4vw,48px) 0 0;padding:0}
+.rs-tg{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px var(--gut);margin:clamp(28px,3.4vw,44px) 0 0;padding:0}
 .rs-tg li{min-width:0}
-.rs-tc{display:block;width:100%;aspect-ratio:10/9;image-rendering:pixelated}
+.rs-tw{display:block;height:clamp(160px,15vw,220px);padding:24px 20px 0;box-sizing:border-box;background:var(--alt);border-radius:12px}   /* each robot on its own fog card, centred in it */
+.rs-tw .rs-bot{height:100%}
 .rs-tg .rs-nm{margin-top:18px}
-.rs-tg .rs-nm .rs-n{color:var(--ink)}
-.rs-tk{margin:14px 0 0;color:var(--ink);white-space:nowrap}
-@media (max-width:860px){.rs-tg{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}}
+@media (max-width:860px){.rs-tg{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.rs-tw{height:150px;padding:18px 12px 0}}
 
-/* ---------------------------------------------------------------- 9. the drop test: the words and the true figures on the left, the peg board beside them */
+/* ---------------------------------------------------------------- 6. accuracy: the two figures, then every tested sale as one dot in the column for its miss */
 .rs-figs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
 .rs-figs .rs-fig{grid-column:span 5}
 @media (max-width:1100px){.rs-figs .rs-fig{grid-column:span 6}}
-.rs-fig{display:flex;align-items:baseline;gap:16px;margin:clamp(12px,2vh,20px) 0 0}
-.rs-fig b{flex:none;min-width:2.5ch;font:600 var(--t-title)/1 "Inter",system-ui,sans-serif;letter-spacing:-.033em;color:var(--ink)}
+.rs-fig{display:flex;align-items:baseline;gap:16px;margin:clamp(16px,2vh,24px) 0 0}
+.page .rs-fig b{flex:none;min-width:2.5ch;color:var(--ink)}
 .rs-fig span{font:400 16px/1.4 var(--sans);color:var(--ink2);max-width:30ch}
-.rs-drop .tlink{margin-top:4px}
+.rs-dc{margin-top:clamp(32px,4vw,48px)}
+.rs-dsv{display:block;width:100%;height:auto}
+.rs-dl{position:relative;height:24px;margin-top:10px;font:400 16px/1.3 var(--sans);color:var(--ink2)}
+.rs-dl span{position:absolute;top:0;white-space:nowrap}
+#rs-drop-lo{left:0}#rs-drop-hi{right:0}#rs-drop-ok{transform:translateX(-50%);color:var(--c);font-weight:500}
+.rs-drop .btn{margin-top:32px}
 @media (max-width:860px){
- .rs .rs-in{padding-top:28px}
  .rs-figs .rs-fig{grid-column:1 / -1}
- .rs-fig{gap:12px;margin-top:10px}
+ .rs-fig{gap:12px;margin-top:12px}
  .rs-fig span{max-width:none}
- .rs-drop .tlink{margin-top:0}
+ .rs-dl{height:52px}#rs-drop-lo,#rs-drop-hi{top:26px}
 }
+
+/* ---------------------------------------------------------------- 7. the answer: the figure, and where 8 in 10 sales land on a range row */
+.page .rs-ans{margin:clamp(24px,3vw,36px) 0 0;font-size:var(--t-title);line-height:1;letter-spacing:-.03em;color:var(--c);font-variant-numeric:lining-nums tabular-nums}
+.rs-rr{margin-top:28px;max-width:640px}
+.rs-rt{position:relative;height:8px;border-radius:4px;background:#D5DAE2}
+.rs-rg{position:absolute;top:0;height:100%;border-radius:4px;background:var(--c)}
+.rs-rd{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:3px solid var(--c);box-sizing:border-box}
+.rs-rng{margin:14px 0 0;color:var(--ink2)}
 
 /* ---------------------------------------------------------------- print: the note alone, on one Letter page, whole (never part fed, part scanned or unstamped) */
 @media print{
  @page{size:letter;margin:.5in}
- .page .lift > :not(.rs-noteS),.page .lift > .nav,.foot,.rs-nh,.rs-slotcv,.rs-cover,.sn-scan{display:none!important}
+ .page .lift > :not(.rs-noteS),.page .lift > .nav,.foot,.rs-nh{display:none!important}
  .page .rs-noteS{padding:0!important;background:#fff!important}
  .page .rs-noteS .in{padding:0!important;max-width:none!important;display:block!important}
  .page .rs-feed{margin:0!important}.page .rs-paperw{padding:0!important;overflow:visible!important}
@@ -192,19 +193,13 @@
  .page .rs-note :is(.sn-r,.sn-facts dt,.sn-st .sub,.sn-st .op,.sn-yt th,.sn-f,.sn-f span){color:#5b6474!important;-webkit-text-fill-color:#5b6474!important}
  .page .rs-note .sn-cv{max-height:160px}
  .page .rs-note .sn-cv svg{max-height:160px}
- .page .rs-note .sn-cv .end,.page .rs-note .sn-cv .band{opacity:1!important}
- .page .rs-note .sn-cv .ln{stroke-dashoffset:0!important}
  .page .rs-note .sn-pt{height:1.9in!important;margin-top:10px!important}
  .page .rs-note .sn-cv{display:none!important}   /* on paper the year table carries the next six years; the curve gives its room to the robot */
- .page .rs-note .sn-pt canvas{display:block!important}   /* the site's print rules hide every canvas; the portrait is part of the note */
+ .page .rs-note .sn-pt canvas{display:block!important}   /* the site's print rules hide every canvas; the robot is part of the note */
 }
 
-/* sand build: the finale is as tall as its heading plus the answer, which fills the column width, so no empty band sits under the figure (the script fits the figure to the box it is given) */
-.rs-fin .rs-pin{min-height:0}
-.rs-fin .rs-in::after{content:"";display:block;flex:none;height:calc(72px + (100vw - 2 * var(--gl)) * .37)}
 /* the note's sources run the full width once the counts table left it (2026-11-28) */
 .sn-g.sn-g1{grid-template-columns:minmax(0,1fr)}
-.rs-drop .rs-hd > .btn{margin-top:28px}
 /* round 2 (critics): the note reads at a comfortable size, and its sources fill the space under the price instead of a row of their own */
 .rs-note{font-size:16px}
 .sn-st .sub,.sn-facts dt{font-size:14px}
@@ -213,9 +208,7 @@
 .sn-g > .sn-src{grid-column:1;grid-row:2;margin-top:8px}
 .sn-g{row-gap:32px}
 @media (max-width:720px){.sn-g > .sn-src{grid-row:auto}}
-/* one rhythm between the show's sections */
-.rs.sec,.rs-thin{padding-block:var(--sec)}
 .sn-g{align-items:start}
 .sn-g > div:nth-child(2):not(.sn-src){grid-column:2;grid-row:1 / span 2}
 @media (max-width:720px){.sn-g > div:nth-child(2):not(.sn-src){grid-column:auto;grid-row:auto}}
-#rs-cp{height:48px}
+

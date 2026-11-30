@@ -9,7 +9,7 @@ h2.h-c{max-width:none}
 .h-lead.h-c{margin:16px auto 0}
 .h-sec{padding-top:var(--h-sec)}
 .h-btn .h-ar{box-sizing:content-box;margin-left:10px;padding:4px;border-radius:4px;background:#fff;color:var(--c)}
-.page[data-page="index.html"] .btn{height:44px;border-radius:8px;padding:0 10px 0 18px;font-size:15px}
+.page[data-page="index.html"] .btn{height:44px;border-radius:8px;padding:0 10px 0 18px;font-size:16px}
 .page[data-page="index.html"] .btn-o{padding:0 18px}
 .page[data-page="index.html"] .btn{transition:background-color .14s ease,border-color .14s ease,color .14s ease}
 .page[data-page="index.html"] .btn:not(.btn-o):hover{background:var(--deep)}
@@ -72,9 +72,6 @@ h2.h-c{max-width:none}
 .h-ch text{font:11px ui-monospace,Menlo,monospace;fill:var(--grey)}
 .h-ch .h-g{stroke:#0B1630;stroke-opacity:.07}
 .h-ch .h-g0{stroke:#0B1630;stroke-opacity:.2}
-.h-dots circle{fill:var(--c);fill-opacity:.35}
-.h-you circle{fill:var(--c)}
-.h-you .h-ring{fill:none;stroke:var(--c);stroke-width:2}
 
 /* 3. three cards on soft photographs */
 .h-b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
@@ -188,7 +185,7 @@ h2.h-c{max-width:none}
 .page .h-bc>p,.page .h-bot figcaption{text-wrap:balance}
 
 
-/* 5. the market film (design-loop/home-motion-2026-11-25/SPEC.md, assets/h-film.js?v=6be959d61d). Without scripts it is the last beat in plain flow: its heading, the four bars, the tabs as links.
+/* 5. the market film (design-loop/home-motion-2026-11-25/SPEC.md, assets/h-film.js?v=544deaf1bc). Without scripts it is the last beat in plain flow: its heading, the four bars, the tabs as links.
    .h-on: one pinned stage on the fog ground, the canvas over the words but never on them (the script keeps every dot clear). .h-still (reduced motion): the last beat's finished frame, unpinned. */
 .h-mf{background:var(--alt);padding:0 0 var(--sec)}
 .h-mfs{position:relative}
@@ -257,26 +254,11 @@ h2.h-c{max-width:none}
 .h-pr .h-stage{margin-top:40px}
 /* 4. the data behind it: two cards side by side, stacked on a phone */
 .h-b3s{grid-template-columns:repeat(3,minmax(0,1fr))}
-/* 4. what you get: four equal tiles on the fog ground, each led by one small cobalt picture drawn in code (2026-11-28) */
 .h-gets .h-h2{max-width:none}
-.h-g4{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}
-.h-gtl{background:var(--alt);border-radius:14px;padding:28px 24px 28px;display:flex;flex-direction:column;min-width:0}
-.h-gv{display:flex;align-items:center;height:64px;margin:0 0 24px}
-svg.h-gv{width:100%;max-width:256px}
-.h-gr path{stroke:var(--c);stroke-width:2;fill:none}
-.h-gl text{font:500 13px/1 var(--sans);fill:var(--ink2)}
-.h-gd circle{fill:var(--c)}
-.h-gm{flex-wrap:wrap;align-content:center;gap:2px 12px;font:600 17px/1.3 var(--sans);color:var(--c)}
-.h-gz{font:600 40px/1 'Inter','Inter Fallback',sans-serif;letter-spacing:-.03em;color:var(--c);font-variant-numeric:tabular-nums}
-.h-gtl h3{font:600 22px/1.25 'Inter','Inter Fallback',sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0}
-.h-gtl p:not(.h-gv){margin:8px 0 0;font-size:18px;line-height:1.45;color:var(--ink2)}
 @media (max-width:900px){
  .h-pr .h-stage{margin-top:24px}
  .page .h-b3s{display:grid;grid-template-columns:1fr;gap:32px;margin:28px 0 0;padding:0;overflow:visible}
- .h-g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
 }
-@media (max-width:1100px) and (min-width:901px){.h-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:599px){.h-g4{grid-template-columns:1fr;gap:12px}.h-gtl{padding:20px 20px 22px}.h-gv{height:56px;margin-bottom:16px}.h-gtl h3{font-size:20px}.h-gtl p:not(.h-gv){font-size:17px;margin-top:4px}.h-gz{font-size:34px}.h-gm{font-size:17px}}
 /* the third card: what auctions pay against asking, by age */
 .h-au{width:100%;max-width:272px;border-radius:10px;background:#fff;box-shadow:0 24px 40px -22px rgba(4,18,60,.45);padding:14px 14px 16px;font-size:11.5px;line-height:1.4;color:var(--ink)}
 .h-au p{margin:0}.h-auh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:500}
@@ -293,3 +275,181 @@ svg.h-gv{width:100%;max-width:256px}
 .h-ap .lead .fl input{height:44px;font-size:17px;padding:0 16px;background:#fff}
 .h-ap .lead .la .btn{height:44px;padding:0 22px}
 @media (max-width:760px){.h-ap{padding:36px 20px 40px}.h-ap .lead{grid-template-columns:minmax(0,1fr)}.h-ap .lead .la .btn{width:100%}}
+
+/* round 3 (2026-11-29, critics against mckinsey.com): every word on Home reads at 14px or more at 1440 and 13px or more on a phone, in ink, never pale grey.
+   The film's axis labels and bar names, the price window's labels and chart ticks, and the words inside the three cards' product pictures. */
+.h-max > span{font-size:16px;color:var(--ink2)}
+.h-mr dt{font-size:16px;color:var(--ink)}
+.h-fld span{font-size:14px;color:var(--ink2)}
+.h-cap{font-size:15px;color:var(--ink2)}
+.h-frl dt{font-size:15px;color:var(--ink2)}
+.h-frn{font-size:15px;color:var(--ink2)}
+.h-wbar span{font:500 14px/1 var(--sans);color:var(--ink2)}
+.h-wrh span{font-size:15px;color:var(--ink2)}
+.h-ch text{font:500 13px var(--sans);fill:var(--ink2)}
+.h-ch .h-g{stroke-opacity:.12}
+/* the product pictures in the three cards: one readable size, plain sans labels */
+.h-pc,.h-fd,.h-ix,.h-au{font-size:14px;line-height:1.4}
+.h-pc small,.h-fd small,.h-ix small,.h-au small,.h-pct{font:400 14px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink2)}
+.h-fd,.h-ix,.h-au{max-width:340px}
+.h-fd li{padding:8px 14px}
+.h-fdh{padding:12px 14px}
+.h-ixv span{font-size:14px;color:var(--ink2)}
+.h-ix li{color:var(--ink2)}
+.h-au li{color:var(--ink)}
+@media (max-width:900px){
+ .h-max > span{font-size:13px}
+ .h-mr dt{font-size:14px}
+ .h-bot figcaption{font-size:13px}
+ .h-fld span,.h-cap,.h-frl dt,.h-frn,.h-wrh span{font-size:14px}
+ .h-ch text{font-size:19px}
+ .h-shot{height:320px}
+}
+.h-ma .h-mbar{background:var(--cat)}
+
+/* 4. what you get, round 3 (2026-11-29): modelled on Ramp's "One platform for all of finance" bento. A 2x2 grid of fog tiles; each has its line at the top left and a white product view
+   under it that runs off the tile's foot. The views are drawn from the site's data (pages/home.py _g_*). Words 16px or more on a desktop, 14px or more on a phone, in ink. */
+.h-g4{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut)}
+.h-gtl{position:relative;background:var(--alt);border-radius:var(--r-card,12px);padding:36px 40px 40px;display:flex;flex-direction:column;min-width:0;min-height:480px;overflow:hidden}
+.h-gtl h3{font:600 22px/1.25 'Inter','Inter Fallback',sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0}
+.h-gtl>p{margin:8px 0 0;font-size:18px;line-height:1.45;color:var(--ink2);max-width:36ch}
+.h-gpic{flex:1;display:flex;flex-direction:column;padding-top:36px}
+.h-gpic>.h-gw{flex:1}
+.h-gw{background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line2),0 16px 32px -24px rgba(11,22,48,.22);padding:22px 24px 28px;color:var(--ink);font-size:16px;line-height:1.35}
+.h-gw ul,.h-gw dl{list-style:none;margin:0;padding:0}
+.h-gwh{display:flex;justify-content:space-between;gap:12px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink2)}
+.h-gwh span:first-child{font-weight:600;color:var(--ink)}
+.h-gk{display:block;font-weight:500;color:var(--ink)}
+.h-gs{display:block;margin-top:2px;font-size:15px;color:var(--ink2)}
+.h-gf{font:600 26px/1.1 'Inter','Inter Fallback',sans-serif;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+/* every major maker: four small price cards, each with that maker's listings and its asking curve */
+.h-gmk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.h-gmk li{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line2);padding:14px 16px 12px;min-width:0}
+.h-gmk .h-gf{display:block;margin-top:6px}
+.h-gsp{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+.h-gsb{stroke:var(--line2);stroke-width:1}
+.h-gsd circle{fill:var(--mark)}
+.h-gsp polyline{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.h-gsy{fill:var(--c);stroke:#fff;stroke-width:2}
+/* new to 30 years old: one arm's worth by age, four ages read out under the line */
+.h-gw[data-chart]{display:flex;flex-direction:column}
+.h-gab{position:relative;flex:1;min-height:200px;margin:0 12.5%}
+.h-gac{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.h-gab i{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--c)}
+.h-gab i.h-gak{width:14px;height:14px;margin:-7px 0 0 -7px;box-shadow:0 0 0 2.5px #fff}
+.h-gac polyline{fill:none;stroke:var(--c);stroke-width:3;stroke-linejoin:round}
+.h-gag{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.h-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px!important}
+.h-gal li{display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.h-gal span{font-size:15px;color:var(--ink2)}
+.h-gal b{font:600 18px/1.25 'Inter','Inter Fallback',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* built from public data: two listings and one auction sale as cards, the sale marked in the sales colour */
+.h-gsr{display:grid;gap:10px}
+.h-gsr li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:16px;align-items:center;padding:12px 16px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line2);border-left:3px solid var(--c)}
+.h-gsr .h-gk{grid-area:1/1}.h-gsr .h-gs{grid-area:2/1}.h-gsr .h-gf{grid-area:1/2/3/3;font-size:22px}
+/* free: the price tool's own answer for its example robot, as a report */
+.h-grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.h-grp dt{font-size:15px;color:var(--ink2)}
+.h-grp dd{margin:2px 0 0;font-weight:500}
+.h-grw,.h-grc{grid-column:1/-1;padding-top:14px;border-top:1px solid var(--line)}
+.h-grw dd{font:600 40px/1.05 'Inter','Inter Fallback',sans-serif;letter-spacing:-.03em;color:var(--ans-d);font-variant-numeric:tabular-nums;margin-top:4px}
+.h-grc{display:flex;justify-content:space-between;align-items:baseline}
+.h-grp{grid-template-columns:repeat(6,minmax(0,1fr))}.h-grp>div{grid-column:span 3}.h-grp>.h-gr3{grid-column:span 2}.h-grp>.h-grw,.h-grp>.h-grc{grid-column:1/-1}
+.h-gr3 dd{font:600 18px/1.25 'Inter','Inter Fallback',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+.h-grc dd{font:600 26px/1.1 'Inter','Inter Fallback',sans-serif;letter-spacing:-.03em;color:var(--ink)}
+@media (max-width:1100px) and (min-width:761px){.h-gtl{padding:28px 28px 28px}.h-gw{padding:18px 18px 24px}}
+@media (max-width:760px){
+ .h-g4{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}
+ .h-gtl{padding:24px 20px 20px;min-height:0}
+ .h-gtl h3{font-size:20px}.h-gtl>p{font-size:17px;margin-top:4px}
+ .h-gpic{padding-top:24px}
+ .h-gw{padding:16px 16px 20px;font-size:15px}
+ .h-gwh{font-size:14px;margin-bottom:14px;padding-bottom:12px}
+ .h-gs,.h-gal span,.h-grp dt{font-size:14px}
+ .h-gf{font-size:22px}.h-gsr .h-gf{font-size:19px}
+ .h-gmk{gap:8px}.h-gmk li{padding:12px 12px 10px}
+ .h-gal b{font-size:15px}
+ .h-gab{min-height:130px;flex:none;height:130px}
+ .h-gmk .h-gk{font-size:14px}
+ .h-gmk li{padding:12px 10px 10px}
+ .h-grw dd{font-size:34px}
+}
+
+/* the market film on a full-bleed cobalt band (round 3, Praj 2026-11-29; .band-c in assets/site.css turns words white and the tokens light). The hero above it stays on the light ground:
+   with the film running (.h-on) the band's ground (.h-mbg) sweeps up from the foot of the screen over the hero on the first scroll (assets/h-film.js), so the at-rest first screen is unchanged. Without scripts the band follows the hero in flow. */
+.h-mf{padding-bottom:0}
+.h-mf:not(.h-on):not(.h-still) .h-mfb{padding:var(--sec) 0}
+.h-on .h-mfb{opacity:0;visibility:hidden}
+.h-mbg{display:none}
+.h-on .h-mfb.band-c{background:transparent}
+.h-on .h-mbg{display:block;position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;background:#2847ce;transform:translate3d(0,100%,0);will-change:transform}
+.h-mfb .h-mw .h-mbar{background:var(--ans)}
+.h-mfb .h-ma .h-mbar{background:var(--on-2)}
+.h-mfb .h-ml .h-mbar{background:var(--on-2)}
+.h-mfb .h-mu .h-mbar{background:var(--on-2)}
+.h-mfb .h-tip{--ink:#0B1630;--ink2:#2A3347;--c:#2847ce;color:var(--ink)}
+@media (max-width:760px){.h-gr3 dd{font-size:15px}}
+/* phone: the age chart's header keeps one line; listing names take the full width with the price on its own line; maker names stay on one line */
+@media (max-width:760px){
+ .h-gw[data-chart] .h-gwh span:last-child{display:none}
+ .h-gsr li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ .h-gsr .h-gk{grid-area:1/1}.h-gsr .h-gs{grid-area:2/1}.h-gsr .h-gf{grid-area:3/1;margin-top:6px}
+ .h-gmk .h-gk{font-size:13px;white-space:nowrap}
+}
+/* round 3 critics: Home reads on one left axis. "Where the prices come from." and "Price any robot arm." sit on the section's left edge like "What you get.", the price window runs the
+   full content width, and its shadow ends inside its own section instead of bleeding over the next one */
+.h-pr .h-stage{max-width:none;margin-left:0;margin-right:0}
+.h-pr{padding-bottom:56px}
+.h-gets{padding-top:calc(var(--h-sec) - 56px)}
+/* the price window now runs the full content width: each field's label and value sit on the field's own padding edge, so they keep to the grid inside the window */
+.page .h-flds.tb .h-fld{padding-left:16px}
+.page .h-flds.tb .h-fld select{padding-left:0}
+/* round 3 ship fix: where the age tile is narrow (two tiles side by side under 1100px, and the smallest phones) its four age readings sit two by two so no two touch */
+@media (max-width:1100px) and (min-width:761px),(max-width:360px){.h-gal{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.h-gal li{align-items:flex-start}}
+
+/* wave 1 (2026-11-29). Four questions: the soft colour cards (styles in site.css, .soft). The ask: words and the form on the left edge, a stack of price sheets drawn in isometric hairline on the right */
+.h-soft{padding:0 0 var(--sec)}
+.h-soft .soft .ck-v{font-weight:600;font-family:var(--serif)}
+.page .h-ap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;text-align:left;background:var(--alt);border-radius:var(--r-card);padding:48px 40px}
+.h-apl{grid-column:1/10}.h-apr{grid-column:10/13}
+.page .h-ap .h-h2{margin:0;text-wrap:balance}
+.page .h-ap .lead{margin:32px 0 0;max-width:520px}
+.h-sheets{display:block;width:100%;height:auto;margin-left:0;overflow:visible}
+.h-sh{fill:#fff;stroke:var(--cobalt);stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.h-shl{stroke:var(--cobalt-m);stroke-width:5;stroke-linecap:round}
+.h-shb{fill:var(--cobalt);stroke:none}
+@media (max-width:760px){.page .h-ap{display:block;padding:32px 20px 36px}.h-apr{margin-top:28px}.h-sheets{max-width:300px;margin:0}}
+/* wave 1: the five sizes only (h1, h2, h3, body 18/17, small 16) in the price window and the film's four prices; these come last so they win over the older rounds above */
+.page .h-big{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.025em}
+.page :is(.h-cap,.h-frl dt,.h-frn,.h-fld span,.h-wbar span,.h-wrh b,.h-max > span,.h-mr dt){font-size:16px;letter-spacing:0}
+.page .h-wrh b{font-weight:500}
+.page .h-frl dd{font:600 var(--t-body)/1.2 var(--serif);letter-spacing:-.01em}
+.page .h-mr dd{font:600 var(--t-h3)/1.2 var(--serif);letter-spacing:-.02em}
+.page .h-ap .lead .fl input{font-size:var(--t-body)}
+.page .h-hero .h-hfg dd.h-big{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.02em}
+/* wave 1: the four prices read as the chart's key: each row the name on the left, its bar, and its figure right aligned at the bar's end (the design system's BarChart), on desktop as on phones */
+@media (min-width:721px){
+ .h-mbs{gap:12px}
+ .h-mr{grid-template-columns:180px minmax(0,1fr) 120px;grid-template-rows:auto;column-gap:24px}
+ .h-mr dt{grid-area:1/1}
+ .h-mbar{grid-area:1/2/2/3;height:24px}
+ .page .h-mr dd{grid-area:1/3;text-align:right}
+}
+/* wave 1 (Praj, 2026-11-29: no grey cards): the ask is a navy card, words and the price sheets white, the form's field white and its button white with navy words */
+.page .h-ap{background:#0C2338;color:#fff}
+.page .h-ap .h-h2{color:#fff}
+.page .h-ap .lead .btn{background:#fff;color:#2847ce;border-color:#fff}
+.page .h-ap .lead .btn:hover{background:#E9EDFC;border-color:#E9EDFC}
+.page .h-ap .lead .fl input{border-color:#fff;background:#fff;color:var(--ink)}
+.page .h-ap .ldone,.page .h-ap .ldone *{color:#fff}
+.page .h-ap .lead .lerr{color:#FCBCD4}
+.page .h-ap :is(a,button,input):focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #0C2338}
+.h-ap .h-sh{fill:#0C2338;stroke:#fff}
+.h-ap .h-shl{stroke:#AEBCF0}
+.h-ap .h-shb{fill:#fff}
+/* the price window's answer: white like the window (no grey card), set off by a hairline */
+.page .h-ans{background:#fff;border:1px solid var(--line);border-radius:var(--r-btn)}
+.h-ask{padding-bottom:40px}
+@media (max-width:360px){.h-xu{display:none}}
+@media (max-width:760px){.page .h-ap{padding-bottom:24px}.h-ask{padding-bottom:24px}}

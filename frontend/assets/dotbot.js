@@ -14,7 +14,15 @@
 (() => {
   const D = window.FERRA_DOTS || {}, Q = window.FERRA_SEQ = window.FERRA_SEQ || {}, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const TONES = { light: { base: [255, 255, 255], acc: [150, 232, 255], hi: [150, 232, 255], floor: .28 }, ink: { base: [30, 51, 155], acc: [30, 51, 155], hi: [40, 71, 206], floor: .46 } };
+  // wave 1 (2026-11-29, the design system): robots are true cobalt #2847ce shaded only with #AEBCF0 and #1e339b on white or fog, and white shaded with #AEBCF0 on a coloured ground.
+  // Every dot is solid: its shade comes from its size (small dots the light shade, middle cobalt, the largest deep), never from transparency, so no robot reads as a pale greyish blue.
+  // wave 1 (2026-11-29, the design system): robots are true cobalt #2847ce on white or fog, shaded only by dot size and #AEBCF0, and white shaded with #AEBCF0 on a coloured ground.
+  // Every dot is solid: its shade comes from its size (small dots the light shade, the rest cobalt), never from transparency, so no robot reads as a pale greyish blue or a dark navy.
+  const TONES = { light: { base: [255, 255, 255], acc: [255, 255, 255], hi: [255, 255, 255], lo: [174, 188, 240], floor: .28, solid: 1 }, ink: { base: [40, 71, 206], acc: [40, 71, 206], hi: [40, 71, 206], lo: [174, 188, 240], floor: .46, solid: 1 }, strong: { base: [40, 71, 206], acc: [40, 71, 206], hi: [40, 71, 206], lo: [174, 188, 240], floor: .46, solid: 1 },
+    // solid tones (Robot Index, 2026-11-29): opaque dots in true cobalt on white, trim in cobalt deep; white on a cobalt band, trim in its tint. ghost: a dot not yet earned or already lost (data-keep, data-build), drawn in the same colour at gr of its size, so the robot keeps its shape and only cobalt-family colours paint
+    cobalt: { base: [40, 71, 206], acc: [30, 51, 155], hi: [30, 51, 155], floor: .5, solid: 1, ghost: [40, 71, 206], gr: .38 }, band: { base: [255, 255, 255], acc: [174, 188, 240], hi: [255, 255, 255], floor: .3, solid: 1, ghost: [255, 255, 255], gr: .38 } };
+  // a dot's colour: the light shade for the smallest dots of a robot that has one (lo), otherwise its tone's colour (trim keeps the tone's trim colour)
+  const shadeOf = (tone, sz, acc) => acc ? tone.acc : tone.lo && sz <= .2 ? tone.lo : tone.base;
   const FALL = { cell: 'arm2', cartons: 'pallet', 'cell-loop': 'cell', 'cobot-loop': 'cobot-l', 'arm2-loop': 'arm2', 'pallet-loop': 'pallet', 'arm-loop': 'arm', 'hero-cobot-loop': 'cobot-l', 'hero-amr-loop': 'amr-l', 'hero-pallet-loop': 'pallet-l', 'hero-delivery-loop': 'delivery-l', 'hero-cleaning-loop': 'cleaning-l', 'hero-arm-loop': 'arm-l' };
   const pick = n => { const seen = new Set(); while (n && !seen.has(n)) { seen.add(n); if (D[n]) return D[n]; if (n.endsWith('-l')) n = n.slice(0, -2); else n = FALL[n] || (n.endsWith('-s') && FALL[n.slice(0, -2)] ? FALL[n.slice(0, -2)] + '-s' : null); } return null; };
   const parse = b => b.pts || (b.pts = b.d.split(';').map(s => { const [x, y, L, A, acc, ed] = s.split(',').map(Number); return { x, y, L: L / 100, A: A / 100, acc, ed: ed / 100, r: Math.random() }; }));
@@ -48,8 +56,8 @@
   }
 
   // moving robots in their own file: a plain script tag, which also works from file:// and under the site's same-origin policy
-  const OWN = /^hero-(arm|cobot|amr|pallet|delivery|cleaning|humanoid|drone|legged)-loop$/, own = {};
-  const ownKey = cv => { const n = cv.dataset.bot || ''; return OWN.test(n) ? n + (cv.dataset.tone === 'light' ? '' : '-ink') : n; };
+  const OWN = /^(hero-(arm|cobot|amr|pallet|delivery|cleaning|humanoid|drone|legged|scara|delta|rover)|ri-[a-z]+-(work|turn))-loop$/, own = {};   // ri-*: the Robot Index's own maker films
+  const ownKey = cv => { const n = cv.dataset.bot || ''; return OWN.test(n) ? n + (cv.dataset.tone === 'light' || cv.dataset.tone === 'band' ? '' : '-ink') : n; };
   function fetchOwn(key, then) {
     const o = own[key] || (own[key] = { wait: [], done: false });
     if (then) o.wait.push(then);
@@ -62,8 +70,8 @@
   // a name this page's dot file does not hold (a script swapped it in): load the full sets once, then draw again, so no canvas stays blank
   let fulls = null; const waiting = new Set();
   function full(cv) { waiting.add(cv); if (fulls) return; fulls = 0;
-    ['assets/dots.js?v=fb4ca23f0f', 'assets/dots-l.js?v=4cad7c7499'].forEach(src => { const s = document.createElement('script'); s.src = src;
-      s.onload = s.onerror = () => { if (++fulls < 2) return; Object.assign(D, window.FERRA_DOTS || {}); window.FERRA_DOTS = D; const w = [...waiting]; waiting.clear(); w.forEach(c => draw(c)); };
+    ['assets/dots.js?v=fb4ca23f0f', 'assets/dots-l.js?v=4cad7c7499', 'assets/dots-lib.js?v=b31fc3bcbf', 'assets/dots-lib-l.js?v=22a077fcfd'].forEach(src => { const s = document.createElement('script'); s.src = src;
+      s.onload = s.onerror = () => { if (++fulls < 4) return; Object.assign(D, window.FERRA_DOTS || {}); window.FERRA_DOTS = D; const w = [...waiting]; waiting.clear(); w.forEach(c => draw(c)); };
       document.head.appendChild(s); }); }
 
   // many robots on one page: static ones paint once per name and size, then copy the bitmap
@@ -71,7 +79,9 @@
 
   // resume: redraw where it was (back on screen, or woken by the pointer) without assembling again
   function draw(cv, resume) {
-    const name = cv.dataset.bot || '', tone = TONES[cv.dataset.tone || 'ink'], light = cv.dataset.tone === 'light';
+    const name = cv.dataset.bot || '', light = cv.dataset.tone === 'light' || cv.dataset.tone === 'band', strong = !light && (cv.dataset.tone || 'ink') === 'ink' && !cv.closest('.foot,.ffleet'), tone = strong ? TONES.strong : cv.dataset.lo ? { ...TONES.light, lo: cv.dataset.lo.split(',').map(Number) } : TONES[cv.dataset.tone || 'ink'] || TONES.ink, A0 = tone.solid ? 1 : light ? .55 : strong ? .7 : .45;
+    // data-keep: the share of dots that stay (the rest go ghost, chosen at random, the same dots every frame); data-build: the share built from the feet up
+    const keep = cv.dataset.keep ? Math.max(0, Math.min(1, +cv.dataset.keep)) : 1, build = cv.dataset.build ? Math.max(0, Math.min(1, +cv.dataset.build)) : 1, KB = keep + '|' + build + (cv.dataset.lo || '');
     const key = ownKey(cv);
     if (OWN.test(name) && !Q[key] && !(own[key] && own[key].done)) { fetchOwn(key, () => { if (ownKey(cv) === key) draw(cv, resume); }); return; }
     let sq = name.endsWith('-loop') && Q[key] ? loadSeq(key) : null;
@@ -84,6 +94,8 @@
     // a moving robot stands on the lowest row any of its frames reaches
     if (stand && sq && sq.my === undefined) { let m = 0; for (const fr of sq.frames) for (const p of fr) if (p.y > m) m = p.y; sq.my = m; }
     const rows = stand ? (sq ? sq.my : bot.my) + 1 : bot.h;
+    const yTop = build < 1 ? (sq ? 0 : (bot.y0 !== undefined ? bot.y0 : (bot.y0 = pts.reduce((m, p) => Math.min(m, p.y), 1e9)))) : 0, cut = yTop + (rows - yTop) * (1 - build);
+    const ghost = p => tone.ghost && ((keep < 1 && p.r >= keep) || (build < 1 && p.y < cut));
     const dpr = Math.min(2, devicePixelRatio || 1);
     let cw;
     if (box && box.classList.contains('rs-bot')) {
@@ -102,13 +114,13 @@
     cv._st = { pitch, cw, ch, bot, tone, light };
     cv._shown = null;   // a fresh draw (new size, back on screen) always paints its first frame
     // what assets/resolve.js reads to resolve this robot into its photo, and f says which frame is on screen
-    if (sq) { const was = cv._rz; cv._rz = { frames: sq.frames, n: sq.n, w: sq.w, h: sq.h, p: pitch, dx: 0, dy: 0, f: was ? was.f : 0, rad: .44, style: (s, a) => { const b = a ? tone.acc : tone.base, al = light ? .55 + .45 * s : .45 + .55 * s; return `rgba(${b[0]},${b[1]},${b[2]},${al})`; } }; }
+    if (sq) { const was = cv._rz; cv._rz = { frames: sq.frames, n: sq.n, w: sq.w, h: sq.h, p: pitch, dx: 0, dy: 0, f: was ? was.f : 0, rad: .44, style: (s, a) => { const b = shadeOf(tone, s, a); return `rgb(${b[0]},${b[1]},${b[2]})`; } }; }
     // dot size: silhouette floor, then shading (bright plastic grows dots on blue, darker parts grow dots on paper), then outline boost
     const size = p => { if (p.s !== undefined) return p.s; const shade = light ? Math.pow(p.L, .9) : Math.pow(1 - p.L, .8); return p.A * Math.min(1, tone.floor + (1 - tone.floor) * shade + p.ed * .35); };
     const heat = hov ? (cv._heat && cv._heat.length === bot.w * bot.h ? cv._heat : (cv._heat = new Float32Array(bot.w * bot.h))) : null;
     // the lattice for a screen under 2x, worked out once per frame and size. The rows count up from the robot's feet, so it still stands on its line
     const L = dpr < 2 ? Math.max(2, Math.round(pitch * dpr)) : 0, dot = L ? L / dpr : pitch;
-    const onLattice = list => { if (!L) return list; const key = L + '|' + W + '|' + H + '|' + cv.dataset.tone, memo = list._lat || (list._lat = {}); if (memo[key]) return memo[key];
+    const onLattice = list => { if (!L) return list; const key = L + '|' + W + '|' + H + '|' + cv.dataset.tone + (strong ? 's' : ''), memo = list._lat || (list._lat = {}); if (memo[key]) return memo[key];
       const at = new Map(), d = pitch * dpr, out = []; for (const p of list) at.set(p.y * bot.w + p.x, p);
       for (let Y = H % L; Y < H; Y += L) for (let X = 0; X + L <= W; X += L) { let best = null, top = 0;
         for (let sy = Math.floor(Y / d), ey = Math.floor((Y + L - .01) / d); sy <= ey; sy++) for (let sx = Math.floor(X / d), ex = Math.floor((X + L - .01) / d); sx <= ex; sx++) { const p = at.get(sy * bot.w + sx); if (!p) continue; const v = size(p); if (v > top) { top = v; best = p; } }
@@ -121,12 +133,12 @@
       // settled (assembled, no scan line, no pointer warmth): every dot of one shade shares a colour and a size, so each shade is one path and one fill.
       // The same picture as the loop below, at a small part of the cost: a phone was spending most of each frame on one fill per dot
       if ((!assemble || el >= ASM) && !scan && ey === null && !ptr && !cv._hw) {
-        const memo = list._g || (list._g = {}), gk = (light ? 1 : 0) + '|' + rows + '|' + pitch + '|' + dot;
+        const memo = list._g || (list._g = {}), gk = (light ? 1 : 0) + '|' + rows + '|' + pitch + '|' + dot + '|' + (cv.dataset.tone || '') + '|' + KB;
         let groups = memo[gk];
         if (!groups) { const by = new Map();
-          for (const p of list) { if (p.y >= rows) continue; const sz = size(p), k = (p.acc ? 'a' : 'b') + sz; let e = by.get(k); if (!e) by.set(k, e = { sz, acc: p.acc, xy: [] }); e.xy.push(L ? p.px : (p.x + .5) * pitch, L ? p.py : (p.y + .5) * pitch); }
-          groups = memo[gk] = [...by.values()].map(e => { const b = e.acc ? tone.acc : tone.base, al = light ? .55 + .45 * e.sz : .45 + .55 * e.sz;
-            return { style: `rgba(${b[0] | 0},${b[1] | 0},${b[2] | 0},${Math.min(1, al)})`, r: Math.max(.35, dot * .44 * e.sz), xy: Float32Array.from(e.xy) }; }); }
+          for (const p of list) { if (p.y >= rows) continue; const sz = size(p), gh = ghost(p), k = (gh ? 'g' : p.acc ? 'a' : 'b') + sz; let e = by.get(k); if (!e) by.set(k, e = { sz, acc: p.acc, gh, xy: [] }); e.xy.push(L ? p.px : (p.x + .5) * pitch, L ? p.py : (p.y + .5) * pitch); }
+          groups = memo[gk] = [...by.values()].map(e => { const b = e.gh ? tone.ghost : shadeOf(tone, e.sz, e.acc), al = A0 + (1 - A0) * e.sz;
+            return { style: `rgba(${b[0] | 0},${b[1] | 0},${b[2] | 0},${Math.min(1, al)})`, r: Math.max(.35, dot * .44 * e.sz * (e.gh ? tone.gr || 1 : 1)), xy: Float32Array.from(e.xy) }; }); }
         for (const e of groups) { const r = e.r, xy = e.xy; c.fillStyle = e.style; c.beginPath(); for (let i = 0; i < xy.length; i += 2) { c.moveTo(xy[i] + r, xy[i + 1]); c.arc(xy[i], xy[i + 1], r, 0, 6.283); } c.fill(); }
         return false;
       }
@@ -141,10 +153,10 @@
         if (heat) { const i = p.y * bot.w + p.x, px = (p.x + .5) * pitch, py = (p.y + .5) * pitch;
           const hit = ptr && Math.hypot(px - ptr.x, py - ptr.y) < 36;
           h = heat[i] = hit ? Math.min(1, heat[i] + dt / 120) : Math.max(0, heat[i] - dt / 400); if (h > 0) warm = true; }
-        const rad = dot * .44 * sz * (1 + near * .45) * (1 + h * .35) * (.35 + .65 * k);
+        const gp = ghost(p), rad = dot * .44 * sz * (gp ? tone.gr || 1 : 1) * (1 + near * .45) * (1 + h * .35) * (.35 + .65 * k);
         const ox = (1 - k) * (p.r - .5) * pitch * 26, oy = (1 - k) * (p.r * 1.7 - 1.1) * pitch * 18;
-        const b = p.acc ? tone.acc : tone.base, mix = Math.max(h, ey === null || p.acc ? 0 : Math.min(1, near * 1.3) * .85), cc = mix ? b.map((v, j) => v + (tone.hi[j] - v) * mix) : b;
-        const al = (light ? .55 + .45 * sz : .45 + .55 * sz) * k;
+        const b = gp ? tone.ghost : shadeOf(tone, sz, p.acc), mix = Math.max(h, ey === null || p.acc ? 0 : Math.min(1, near * 1.3) * .85), cc = mix ? b.map((v, j) => v + (tone.hi[j] - v) * mix) : b;
+        const al = k;
         // dots that share a colour share one path: one fill per shade instead of one per dot (the alpha to two places, which the eye cannot tell apart)
         const a100 = Math.round(Math.min(1, al + near * .4 + h * .3) * 100), gk = (((cc[0] | 0) << 16) | ((cc[1] | 0) << 8) | (cc[2] | 0)) * 128 + a100;
         let g = shades.get(gk); if (!g) shades.set(gk, g = { style: `rgba(${cc[0] | 0},${cc[1] | 0},${cc[2] | 0},${a100 / 100})`, path: new Path2D() });
@@ -155,7 +167,7 @@
     };
     // a static robot on a crowded page: one cached bitmap per name, tone and size
     if (!assemble && !scan && !play && !hov && MANY()) {
-      const key = name + '|' + cv.dataset.tone + '|' + cw + '|' + dpr;
+      const key = name + '|' + cv.dataset.tone + (strong ? 's' : '') + '|' + cw + '|' + dpr + '|' + KB;
       let img = cache[key];
       if (!img) { img = cache[key] = document.createElement('canvas'); img.width = cv.width; img.height = cv.height; const x = img.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); paint(x, 99, sq ? sq.frames[0] : pts, 0); }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

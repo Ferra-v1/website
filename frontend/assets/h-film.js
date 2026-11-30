@@ -11,8 +11,11 @@
   const stage = $('.h-mfs'), box = $('.h-mfb'), hero = $('.h-hero'), rowCv = sec.querySelector('.h-bcv[data-loop="hero-arm-loop"]'), cv = $('.h-mcv'), ctx = cv.getContext('2d'), heads = $$('.h-mft'), hstack = $('.h-mfh'), axis = $('.h-max'), panel = $('.h-mp'), tip = $('.h-tip');
   const xls = $$('.h-xl'), yls = $$('.h-yl'), yt = $('.h-yt');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const COB = '#2847ce', DEEP = '#1e339b', MARK = '#B9C0CB', SALE = '#0C2338', BRASS = '#1597DA',   /* 2026-11-28 palette: other listings grey, auctions navy, the visitor's robot ringed in brass */
-  RING_AGE = +sec.dataset.age, RING_ASK = +sec.dataset.ask, LO = 1000, HI = 125000;
+  // Round 3 (Praj, 2026-11-29): the film plays on a full-bleed cobalt band (.h-mfb.band-c, assets/site.css?v=81603e5923). On it the marks are light tints: the arm white with a cobalt-tint trim, listings the
+  // cobalt tint, the arms like yours white, auction sales white squares (a different shape, so they stay apart from listings), your robot's ring light sky. Other marks dim by fading, not by colour.
+  // wave 1 (Praj, 2026-11-29: no full-width colour): on the white page (LIGHT, the section is no longer a band) every mark is true cobalt, faint listings by transparency, auction sales navy squares, words ink
+  const LIGHT = !sec.classList.contains('band-c'), COB = '#2847ce', DEEP = LIGHT ? '#2847ce' : '#1e339b', ARM = LIGHT ? '#2847ce' : '#ffffff', TRIM = ARM,   /* the arm's trim matches the hero's (assets/p-home-hero.css --bot2), so the hand over shows no change of colour */ LIST = LIGHT ? '#2847ce' : '#AEBCF0', BRIGHT = LIGHT ? '#2847ce' : '#ffffff', AUC = LIGHT ? '#0C2338' : '#ffffff', SKY = '#ffffff', MARKC = LIGHT ? '#2847ce' : '#ffffff', INKC = LIGHT ? '#0B1630' : '#ffffff', GROUND = LIGHT ? '#ffffff' : '#2847ce',
+  RING_AGE = +sec.dataset.age, RING_ASK = +sec.dataset.ask, YOURS = sec.dataset.yours || 'Yours', LO = 1000, HI = 125000;
   const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, seg = (s, a, b) => clamp((s - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
   const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out3 = t => 1 - Math.pow(1 - t, 3), in2 = t => t * t;
   const barG = q => (1 - Math.cos(Math.PI * seg(q, .1, 1))) / 2;   // the four bars grow over the whole of beat 4, easing in and out
@@ -24,17 +27,17 @@
   // the Factory arm from the row: it grows out of its place in the row into the stage (g), finishing its work cycle on the pose it breaks from, and beat 1's heading arrives (the second half of w0).
   // Beat 1 is then the arm breaking and drifting, the last 70% of the old beat 1 (its first 30% was the growth, which now happens here).
   let U = .65, T = {}, END = 3, S0 = 0;
-  const buildT = () => { const SW = .2, HOLD = .33, A = .5, U1 = .7 * U, o = A + U1; T = { g: [S0, A - .05], w0: [.1, .32], b1: [A, o], w1: [o, o + SW], b2: [o + SW, o + SW + U], w2: [o + SW + U, o + 2 * SW + U], b3: [o + 2 * SW + U, o + 2 * SW + 2 * U], w3: [o + 2 * SW + 2 * U, o + 3 * SW + 2 * U], b4: [o + 3 * SW + 2 * U, o + 3 * SW + 3 * U] };
+  const buildT = () => { const SW = .2, HOLD = .33, A = .72, U1 = .7 * U, o = A + U1; T = { g: [S0, A - .05], w0: [.1, .32], wh: [.41, .53], b1: [A, o], w1: [o, o + SW], b2: [o + SW, o + SW + U], w2: [o + SW + U, o + 2 * SW + U], b3: [o + 2 * SW + U, o + 2 * SW + 2 * U], w3: [o + 2 * SW + 2 * U, o + 3 * SW + 2 * U], b4: [o + 3 * SW + 2 * U, o + 3 * SW + 3 * U] };
     T.ax = [T.b2[1] - .1, T.b2[1]]; END = T.b4[1] + HOLD; };
 
   // ---------------------------------------------------------------- data, fetched after the page has loaded (rule 11)
   let D = null, A = null, N = 0, NA = 0, ready = false;
   const load = (src, cb) => { const s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = () => {}; document.head.appendChild(s); };
-  const fetchAll = () => { let got = 0; const one = () => { if (++got < 2) return; D = window.FERRA_FILM; A = window.FERRA_ARM; if (!D || !A) return; prep(); ready = true; layout(); }; load('assets/h-film-data.js?v=3e3c9f6750', one); load('assets/h-arm.js?v=19a6c7bf8f', one); };
+  const fetchAll = () => { let got = 0; const one = () => { if (++got < 2) return; D = window.FERRA_FILM; A = window.FERRA_ARM; if (!D || !A) return; prep(); ready = true; layout(); }; load('assets/h-film-data.js?v=429b0221f5', one); load('assets/h-arm.js?v=19a6c7bf8f', one); };
   if (document.readyState === 'complete') setTimeout(fetchAll, 60); else addEventListener('load', () => setTimeout(fetchAll, 60), { once: true });
 
   // per listing (j < N) and per auction (N + i): where it sits on the arm, in the field, on the chart, its size there, and whether it matches the ringed robot
-  let L = null, F = null;
+  let L = null, F = null, TREND = [];
   const prep = () => { N = D.rows.length; NA = D.aucs.length; const n = N + NA, km = D.makers.indexOf('KUKA');
     L = { n, bx: new Float32Array(n), by: new Float32Array(n), sx2: new Float32Array(n), sy2: new Float32Array(n), sx: new Float32Array(n), sy: new Float32Array(n), fx: new Float32Array(n), fy: new Float32Array(n), cx: new Float32Array(n), cy: new Float32Array(n), r0: new Float32Array(n), rc: new Float32Array(n), g: new Float32Array(n), on: new Uint8Array(n), m: new Uint8Array(n), w: new Float32Array(n), st: new Float32Array(n),
       x: new Float32Array(n), y: new Float32Array(n), r: new Float32Array(n), age: new Float32Array(n), usd: new Float32Array(n) };
@@ -46,6 +49,9 @@
     for (let j = 0; j < N; j++) { d[j] = Math.hypot(D.rows[j][2] - base[0], D.rows[j][3] - base[1]); far = Math.max(far, d[j]); }
     [...Array(N).keys()].map(j => [d[j] / far + (hash(j) - .5) * .25, j]).sort((a, b) => a[0] - b[0]).forEach(([, j], i) => { L.w[j] = i / N; });
     for (let i = 0; i < NA; i++) L.w[N + i] = 1;
+    // the typical asking price at each age (wave 1, the design system's chart rule): the median of the listings within a year of that age, smoothed over three ages; drawn as a line over the dots
+    if (D.curve) TREND = D.curve.slice(0, 31); else { const med = []; for (let a = 0; a <= 30; a++) { const v = []; for (let j = 0; j < N; j++) if (Math.abs(D.rows[j][0] - a) <= 1) v.push(Math.log(D.rows[j][1])); v.sort((x, y) => x - y); med.push(v.length >= 3 ? v[v.length >> 1] : null); }
+      TREND = med.map((v, a) => { const w = [med[a - 1], v, med[a + 1]].filter(x => x !== null && x !== undefined); return w.length ? Math.exp(w.reduce((x, y) => x + y, 0) / w.length) : null; }); }
     // the arm's own dots: x, y, size, trim, and the listing each one flows into
     F = { n: A.length, x: new Float32Array(A.length), y: new Float32Array(A.length), s: new Float32Array(A.length), acc: new Uint8Array(A.length), to: new Uint16Array(A.length) };
     A.forEach((q, i) => { F.x[i] = q[0] + .5; F.y[i] = q[1] + .5; F.s[i] = q[2]; F.acc[i] = q[3]; F.to[i] = q[4]; }); };
@@ -65,7 +71,10 @@
     const inn = $('.h-mfw'), cs = getComputedStyle(inn); gL = parseFloat(cs.paddingLeft) || 20; gR = W - (parseFloat(cs.paddingRight) || 20);
     hb = rel(hstack).b;
     // the four prices stand at the foot of the stage; the chart fills what is between them and the headings
-    const padB = phone ? 24 : 44; panel.style.top = Math.round(H - padB - panel.offsetHeight) + 'px'; const pTop = rel(panel).t;
+    // wave 1: on a wide screen the four prices stand beside the chart, in the grid's last five columns, as its key; on narrower screens under it
+    const xh0 = xls[0].offsetHeight, gg0 = phone ? 16 : 24, cw0 = (gR - gL - 11 * gg0) / 12, side = !phone && W >= 1000 && !reduce; sec.classList.toggle('h-side', side);
+    if (side) { panel.style.left = Math.round(gL + 7 * (cw0 + gg0)) + 'px'; panel.style.right = Math.round(W - gR) + 'px'; } else { panel.style.left = panel.style.right = ''; }
+    const padB = phone ? 24 : 44; panel.style.top = Math.round(side ? (hb + 60 + H - 44 - xh0 - 12) / 2 - panel.offsetHeight / 2 : H - padB - panel.offsetHeight) + 'px'; const pTop = rel(panel).t;
     layoutBars();
     track = bars.length ? [bars[0].l, Math.max(...bars.map(b => b.l + b.w / Math.max(.01, b.f)))] : [gL, gR];
     // the lane for the pour: the bars' own column, which holds no words (the names sit to its left, the figures to its left on a desktop and to its right on a phone)
@@ -74,11 +83,11 @@
     // the plot's two ends stand on the page's 12 column grid (the baseline drawn under it marks them); the dots keep a little air inside
     ylw = Math.max(...yls.map(s => s.offsetWidth)); const gg = phone ? 16 : 24, cw = (gR - gL - 11 * gg) / 12, lines = []; for (let i = 0; i <= 12; i++) { lines.push(gL + i * (cw + gg)); if (i) lines.push(gL + i * (cw + gg) - gg); }
     // two boxes for the chart: tall while it is the whole picture (beats 2 and 3), short above the four prices (beat 4). It moves from one to the other in the swap before beat 4, before the prices show
-    const want = phone ? gL + ylw + 10 : Math.max(track[0], gL + ylw + 16), cl = Math.min(...lines.filter(x => x >= want - 1)), ct = Math.round(hb + (phone ? 48 : 60));
-    CB = { l: cl, r: gR, t: ct, b: Math.round(H - (phone ? 30 : 44) - xh - 12) }; CS = { l: cl, r: gR, t: ct, b: Math.round(pTop - gap - xh - 12) };
+    const want = phone ? gL + ylw + 10 : side ? gL + ylw + 16 : Math.max(track[0], gL + ylw + 16), cl = Math.min(...lines.filter(x => x >= want - 1)), ct = Math.round(hb + (phone ? 48 : 60));
+    CB = { l: cl, r: gR, t: ct, b: Math.round(H - (phone ? 30 : 44) - xh - 12) }; CS = side ? { l: cl, r: Math.round(gL + 7 * cw0 + 6 * gg0), t: ct, b: CB.b } : { l: cl, r: gR, t: ct, b: Math.round(pTop - gap - xh - 12) };
     // a screen too short for both (a phone held sideways) shows the last beat as plain markup instead, as without scripts
-    const wasFlat = flat; flat = !reduce && CS.b - CS.t < 70; if (flat !== wasFlat || flat) { sec.classList.toggle('h-on', !flat && !reduce); if (flat) { sec.style.height = ''; heads.forEach(h => { h.style.opacity = h.style.visibility = h.style.transform = ''; h._a = h._v = h._t = undefined; }); [panel, axis].forEach(h => { h.style.opacity = h.style.visibility = h.style.transform = h.style.top = h.style.pointerEvents = ''; h._a = h._v = h._t = h._live = undefined; }); bars.forEach(b => { b.el.style.transform = ''; }); paint._g = null; return; } else return layout(); }
-    C = CS; xBand = [CS.b + 8, CS.b + 12 + xh]; yg = (xBand[1] + pTop) / 2;
+    const wasFlat = flat; flat = !reduce && CS.b - CS.t < 70; if (flat !== wasFlat || flat) { sec.classList.toggle('h-on', !flat && !reduce); if (flat) { sec.style.height = ''; heads.forEach(h => { h.style.opacity = h.style.visibility = h.style.transform = ''; h._a = h._v = h._t = undefined; }); [panel, axis, box].forEach(h => { h.style.opacity = h.style.visibility = h.style.transform = h.style.top = h.style.pointerEvents = ''; h._a = h._v = h._t = h._live = h._own = undefined; }); bars.forEach(b => { b.el.style.transform = ''; }); paint._g = null; return; } else return layout(); }
+    C = CS; xBand = [CS.b + 8, CS.b + 12 + xh]; yg = side ? Math.min(H - 10, xBand[1] + 18) : (xBand[1] + pTop) / 2;
     xFree = []; xls.forEach(s => { const a = +s.dataset.age, x = X(a), w = s.offsetWidth, l = a === 0 ? x - 2 : a === 30 ? x - w + 2 : x - w / 2; xFree.push([l - 8, l + w + 8]); });
     comp = -1; setComp(reduce ? 1 : Math.max(0, shown[2]));
     // the arm: as tall as the picture area allows, centred under the headings. Before the stage pins it stands at about half that, then grows into place
@@ -88,7 +97,7 @@
     if (ready) place();
     dirty = true; kick();
   }
-  const lerpC = k => ({ l: CB.l, r: CB.r, t: lerp(CB.t, CS.t, k), b: lerp(CB.b, CS.b, k) });
+  const lerpC = k => ({ l: CB.l, r: lerp(CB.r, CS.r, k), t: lerp(CB.t, CS.t, k), b: lerp(CB.b, CS.b, k) });
   // the chart's box for this much of the move, with its axis labels placed by transform, measured from the labels themselves
   function setComp(k) { if (!CB || k === comp) return; comp = k; C = lerpC(k);
     xls.forEach(s => { const a = +s.dataset.age, x = X(a), w = s.offsetWidth, l = a === 0 ? x - 2 : a === 30 ? x - w + 2 : x - w / 2; s.style.transform = `translate(${l.toFixed(1)}px,${(C.b + 10).toFixed(1)}px)`; });
@@ -99,11 +108,11 @@
     let seed = 7; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // the same loose field on every visit
     const rb = phone ? 2.6 : 4.6, fx0 = gL + 6, fx1 = gR - 6, fy0 = hb + 40, fy1 = H - (phone ? 80 : 60);
     for (let j = 0; j < L.n; j++) { const isA = j >= N, q = isA ? null : D.rows[j];
-      if (!isA) { L.sx[j] = arm.x + q[2] * arm.p; L.sy[j] = arm.y + q[3] * arm.p; L.r0[j] = arm.p * .9 * L.g[j]; }
+      if (!isA) { L.sx[j] = arm.x + q[2] * arm.p; L.sy[j] = arm.y + q[3] * arm.p; L.r0[j] = arm.p * .62; }
       // the loose field: spread over the picture area, a little denser toward the middle
       const u = rnd(), v = rnd(), a = u * 6.2832, rr = Math.pow(v, .62);
       L.fx[j] = lerp(fx0, fx1, .5 + Math.cos(a) * rr * .5); L.fy[j] = lerp(fy0, fy1, .5 + Math.sin(a) * rr * .5);
-      C = CB; L.bx[j] = X(L.age[j]); L.by[j] = Y(L.usd[j]); C = CS; L.sx2[j] = X(L.age[j]); L.sy2[j] = Y(L.usd[j]); L.rc[j] = L.on[j] ? rb * Math.pow(L.g[j], .8) : 0;
+      C = CB; L.bx[j] = X(L.age[j]); L.by[j] = Y(L.usd[j]); C = CS; L.sx2[j] = X(L.age[j]); L.sy2[j] = Y(L.usd[j]); L.rc[j] = L.on[j] ? (phone ? 2 : 2.6) : 0;
       // the flight to the chart runs young to old, a little loose
       L.st[j] = L.age[j] / 30 * .26 + hash(j + 3) * .1; }
     C = lerpC(comp); chartAt(comp);
@@ -125,19 +134,26 @@
   // ---------------------------------------------------------------- the scroll, the words and their settle
   const rawS = () => (scrollY - secTop) / (H || 1);
   let dir = 1, idle = true, lastY = scrollY, idleT = 0, sv = null, painted = NaN, dirty = true, on = true, raf = 0, lastNow = 0;
-  const WINS = () => [T.w1, T.w2, T.w3, T.ax, T.w0], latch = [null, null, null, null, null], shown = [-1, -1, -1, -1, -1];
+  const WINS = () => [T.w1, T.w2, T.w3, T.ax, T.w0, T.wh], latch = [null, null, null, null, null, null], shown = [-1, -1, -1, -1, -1, -1];
   // a window part way through when the reader stops finishes in the direction they were going, and stays finished while they carry on that way
   const target = (k, s) => { if (reduce) return 1; const [a, b] = WINS()[k], raw = seg(s, a, b); if (raw <= 0 || raw >= 1) { latch[k] = null; return raw; } if (latch[k] !== null) return latch[k]; if (idle) { latch[k] = dir > 0 ? 1 : 0; return latch[k]; } return raw; };
   const setOp = (el, a, dy) => { const s = a.toFixed(3); if (el._a !== s) { el._a = s; el.style.opacity = s; const v = a > .002 || el === panel; if (el._v !== v) { el._v = v; el.style.visibility = v ? 'visible' : 'hidden'; } } if (dy !== undefined) { const t = dy ? `translateY(${dy.toFixed(1)}px)` : 'none'; if (el._t !== t) { el._t = t; el.style.transform = t; } } };
   function words(s, dt) { let moving = false;
-    for (let k = 0; k < 5; k++) { const tg = target(k, s); let v = shown[k];
+    for (let k = 0; k < 6; k++) { const tg = target(k, s); let v = shown[k];
       if (v < 0 || Math.abs(tg - v) < .004) v = tg; else { const fast = latch[k] === null && !idle; v += (tg - v) * (1 - Math.exp(-dt / (fast ? 40 : 50))); if (Math.abs(tg - v) < .004) v = tg; else moving = true; }
       shown[k] = v; }
     // in each swap the old heading leaves in the first half and the new one arrives in the second, so two headings never share the spot
-    const [w1, w2, w3, ax, w0] = shown, ws = [w1, w2, w3];
-    // the h1, its line and button leave in the first half of the first swap, and beat 1's heading arrives in the second
-    { const o = reduce || flat ? 0 : io3(seg(w0, 0, .5)); setOp(hero, 1 - o); const live = o < .5; if (hero._live !== live) { hero._live = live; hero.style.pointerEvents = live ? '' : 'none'; } }
-    heads.forEach((h, i) => { const inA = i ? seg(ws[i - 1], .5, 1) : reduce ? 0 : seg(w0, .5, 1), outA = i < 3 ? seg(ws[i], 0, .5) : 0; setOp(h, reduce ? (i === 3 ? 1 : 0) : inA * (1 - outA), reduce ? 0 : (1 - out3(inA)) * 14 - in2(outA) * 14); });
+    const [w1, w2, w3, ax, w0, wh] = shown, ws = [w1, w2, w3];
+    // the h1, its line and button leave in the first swap (w0); the band then comes in with the scroll, and beat 1's heading arrives in its own swap (wh) once the band is most of the way in
+    { const o = reduce || flat ? 0 : io3(seg(w0, 0, .5)); setOp(hero, 1 - o); if (CO) { const hf = (reduce || flat ? 1 : 1 - seg(s, .02, .22)).toFixed(3);   /* wave 1: the floor stays whole at the top of the page and through the first scroll, then dissolves as the arm grows */ if (hero._hf !== hf) { hero._hf = hf; hero.style.setProperty('--hf', hf); } }   /* the cobalt hero's floor and the arm's shadow dissolve over the scroll before the stage pins, while the arm still stands on them, so the arm the film takes over never comes loose from its floor */ const live = o < .5; if (hero._live !== live) { hero._live = live; hero.style.pointerEvents = live ? '' : 'none'; }
+      // the cobalt band arrives as the hero leaves (round 3). It follows the scroll exactly, evenly over the first half screen (a light change that size spread over less would read as a cut),
+      // and beat 1's white heading only arrives once the band is most of the way in, so it always reads
+      // the band sweeps up from the foot of the screen, 1.8 times as fast as the page scrolls, and covers the stage after 55% of a screen; a moving edge, never a fade
+      const bt = reduce || flat || CO || LIGHT ? 0 : Math.round(H * clamp(1 - BAND_K * (s - S0))); if (bt !== bandTop) { bandTop = bt; dirty = true; if (mbg) mbg.style.transform = `translate3d(0,${bt}px,0)`; }
+      setOp(box, reduce || flat || s > S0 + .002 ? 1 : 0);
+      // once the hero has gone the stage takes the pointer (the hero's button sits under it while it is live)
+      const own = !reduce && !flat && !live; if (box._own !== own) { box._own = own; box.style.pointerEvents = own ? 'auto' : ''; } }
+    heads.forEach((h, i) => { const inA = i ? seg(ws[i - 1], .5, 1) : reduce ? 0 : wh, outA = i < 3 ? seg(ws[i], 0, .5) : 0; setOp(h, reduce ? (i === 3 ? 1 : 0) : inA * (1 - outA), reduce ? 0 : (1 - out3(inA)) * 14 - in2(outA) * 14); });
     const k = reduce ? 1 : io3(seg(w3, 0, .5)); if (k !== comp) { setComp(k); chartAt(k); }
     const pa = reduce ? 1 : seg(w3, .5, 1); setOp(axis, reduce ? 1 : ax); setOp(panel, pa, reduce ? 0 : (1 - out3(pa)) * 14);
     const live = reduce || w3 > .75; if (panel._live !== live) { panel._live = live; panel.style.pointerEvents = live ? '' : 'none'; }
@@ -146,44 +162,52 @@
 
   // ---------------------------------------------------------------- the hand over of the Factory arm. Off the top of the page the film draws it and the row's own canvas hides; back at the top the row
   // draws it again, picking its loop up on the frame the film showed. SEAT is the pose the film's listing seats were cut from (assets/h-arm.js)
-  let took = -1; const SEAT = 84;
+  let took = -1, y0r = 0; const SEAT = 84, BAND_K = 1.8, mbg = $('.h-mbg'), CO = sec.classList.contains('band-c');   /* CO: the whole section is the cobalt band, hero included (round 3), so the band is in from the start and the arm is white throughout */
   const take = s => { const rb = rowCv && rowCv._row; if (!rb || !rb.frames || reduce || flat) return false;
-    if (s > S0 + .004) { if (took < 0) { took = rb.f; rb.hold = true; rowCv.style.visibility = 'hidden'; rowCv.closest('.h-row').classList.add('h-took'); } return true; }
+    if (s > S0 + .004) { if (took < 0) { took = rb.f; y0r = 0; rb.hold = true; rowCv.style.visibility = 'hidden'; rowCv.closest('.h-row').classList.add('h-took'); } return true; }
     if (took >= 0) { rb.resumeAt(took); rb.hold = false; rowCv.style.visibility = ''; rowCv.closest('.h-row').classList.remove('h-took'); took = -1; } return false; };
-  const drawF = (p, ox, oy) => { for (let part = 0; part < 2; part++) { const path = new Path2D(); for (let i = 0; i < F.n; i++) { if (F.acc[i] !== part) continue; dot(path, ox + F.x[i] * p, oy + F.y[i] * p, Math.max(.45, p * .44 * F.s[i])); } ctx.fillStyle = part ? DEEP : COB; ctx.fill(path); } };
+  const drawF = (p, ox, oy) => { for (let part = 0; part < 2; part++) { const path = new Path2D(); for (let i = 0; i < F.n; i++) { if (F.acc[i] !== part) continue; dot(path, ox + F.x[i] * p, oy + F.y[i] * p, Math.max(.45, p * .44 * F.s[i])); } ctx.fillStyle = part ? tC : aC; ctx.fill(path); } };
   // ---------------------------------------------------------------- painting
   const P = { a: new Path2D(), b: new Path2D() };
-  const dot = (path, x, y, r) => { path.moveTo(x + r, y); path.arc(x, y, r, 0, 6.2832); };
+  const dot = (path, x, y, r) => { path.moveTo(x + r, y); path.arc(x, y, r, 0, 6.2832); }, sq = (path, x, y, r) => { const h = Math.max(phone ? 1.8 : 2.4, r * 1.1); path.rect(x - h, y - h, 2 * h, 2 * h); };
+  let aC = ARM, tC = TRIM, bandTop = 1e9;
+  const two = fn => { const bt = bandTop; if (bt <= .5) { aC = ARM; tC = TRIM; fn(); return; } if (bt >= H) { aC = COB; tC = DEEP; fn(); return; }
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, bt); ctx.clip(); aC = COB; tC = DEEP; fn(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(0, bt, W, H - bt); ctx.clip(); aC = ARM; tC = TRIM; fn(); ctx.restore(); };
+  const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
   function paint(s) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     const q1 = .3 + .7 * seg(s, ...T.b1), q2 = seg(s, ...T.b2), q3 = seg(s, ...T.b3), q4 = seg(s, ...T.b4);
-    const brk = seg(q1, .3, .68), drift = seg(q1, .62, 1), dim = lerp(1, .25, io3(seg(q3, .15, .55))), gBar = reduce ? 1 : barG(q4);
+    const brk = seg(q1, .3, .68), drift = seg(q1, .62, 1), lit = io3(seg(q3, .15, .95)),   /* wave 1: the arms like yours brighten across the whole beat, so the scroll always changes the picture (evenpace; the ring's ties used to fill the second half) */ dim = lerp(1, .55, seg(q2, .55, .95)) * lerp(1, .6, lit), gBar = reduce ? 1 : barG(q4);
     // the chart's own white ground and baseline, from the flight onto it: its two ends stand on the page grid
-    { const a = seg(q2, .35, .9); if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(C.l, C.t - 14, C.r - C.l, C.b - C.t + 18, 8); ctx.fill(); ctx.fillStyle = '#C5CBD6'; ctx.fillRect(C.l, C.b + 3, C.r - C.l, 1); ctx.globalAlpha = 1; } }
+    { const a = seg(q2, .35, .9); if (a > 0) { ctx.globalAlpha = a * (LIGHT ? .1 : .16); ctx.fillStyle = INKC; for (const v of [LO, 10000, 100000]) ctx.fillRect(C.l, Math.round(Y(v)), C.r - C.l, 1); ctx.globalAlpha = a * (LIGHT ? .3 : .6); ctx.fillRect(C.l, C.b + 3, C.r - C.l, 1.5); ctx.globalAlpha = 1; } }
     // 1. the arm, whole while it grows, then each dot runs to the listing it belongs to and is taken in
     // 0. the hero's Factory arm, taken over from the row on the first scroll: it grows from its place in the row (which scrolls up with the hero) into the stage, its loop running on with the
     // scroll to the pose it breaks from. Its dots change from the row's drawing to the film's as it grows, so neither the hand over nor the landing shows a seam
     const gw = (t => t * t * (3 - 2 * t))(seg(s, ...T.g)), rb = rowCv && rowCv._row;
     const tk = take(s);
-    if (brk <= 0 && gw > 0 && tk) { const g = gw; const rc = rowCv.getBoundingClientRect(), bb = box.getBoundingClientRect(), p0 = rb.p, wu = rowCv.clientWidth / p0,
-        x0 = rc.left - bb.left + ((wu - (rb.hi + rb.lo + 1)) / 2 + .5) * p0, y0 = rc.top - bb.top + (rb.dy + .5) * p0, p = lerp(p0, arm.p, g), ox = lerp(x0, arm.x + .5 * arm.p, g), oy = lerp(y0, arm.y + .5 * arm.p, g);
+    // the arm is cobalt on the light ground above the band's top edge and white on the band below it, so the band sweeping up turns it white along its edge (round 3)
+    two(() => {
+    if (brk <= 0 && tk) { const g = gw; const rc = rowCv.getBoundingClientRect(), bb = box.getBoundingClientRect(), p0 = rb.p, wu = rowCv.clientWidth / p0,
+        x0 = rc.left - bb.left + (rb.dx !== undefined ? rb.dx : (wu - (rb.hi + rb.lo + 1)) / 2 + .5) * p0, y0n = rc.top - bb.top + (rb.dy + .5) * p0, y0 = Math.max(Math.min(y0r || (y0r = y0n), hb + 24), y0n),   /* from where it stood at rest: never lower (no jump at the first scroll), never higher than just under the headings (it never crosses a word) */ p = lerp(p0, arm.p, g), ox = lerp(x0, arm.x + .5 * arm.p, g), oy = lerp(y0, arm.y + .5 * arm.p, g);
       const d = (SEAT - took + rb.n) % rb.n, fr = (took + Math.round(g * d)) % rb.n;
       if (fr === SEAT && g >= 1) drawF(arm.p, arm.x, arm.y); else { const a = rb.frames[fr], n = a.length, m = g;
         for (let part = 0; part < 2; part++) { const path = new Path2D();
           for (let i = 0; i < n; i += 3) { const trim = i >= a.n * 1, sv = a[i + 2], deep = trim && !(m >= .5 && sv > .86); if (deep !== !!part) continue;
-            const r = lerp(Math.max(Math.min(.4, p * .3), p * .5 * sv), Math.max(.45, p * .44 * Math.pow(sv, 1 / .72)), m); dot(path, ox + a[i] * p, oy + a[i + 1] * p, r); }
-          ctx.fillStyle = part ? DEEP : COB; ctx.fill(path); } } }
+            const r = Math.max(.45, p * .44 * Math.pow(sv, 1 / .72));   /* from the hero's dot (rad() in assets/p-home.js) to the film's */ dot(path, ox + a[i] * p, oy + a[i + 1] * p, r); }
+          ctx.fillStyle = part ? tC : aC; ctx.fill(path); } } }
     // the row's loop has not arrived yet (a slow network): the film's own arm grows from the row's place instead, centred in the row's canvas and standing on its floor
     else if (brk <= 0 && !tk && gw > 0 && rowCv) { const rc = rowCv.getBoundingClientRect(), bb = box.getBoundingClientRect(), p0 = rc.height / +rowCv.dataset.rows, p = lerp(p0, arm.p, gw);
-      drawF(p, lerp(rc.left - bb.left + rc.width / 2 - 55.5 * p0, arm.x, gw), lerp(rc.bottom - bb.top - 118 * p0, arm.y, gw)); }
+      drawF(p, lerp(rc.left - bb.left + rc.width / 2 - 55.5 * p0, arm.x, gw), lerp((v => Math.max(Math.min(y0r || (y0r = v), hb + 24), v))(rc.bottom - bb.top - 118 * p0), arm.y, gw)); }
     else if (brk > 0 && brk < 1) { const p = arm.p, ox = arm.x, oy = arm.y;
       for (let part = 0; part < 2; part++) { const path = new Path2D(); let any = false;
         for (let i = 0; i < F.n; i++) { if (F.acc[i] !== part) continue; let x = ox + F.x[i] * p, y = oy + F.y[i] * p, r = Math.max(.45, p * .44 * F.s[i]);
           if (brk > 0) { const j = F.to[i], st = L.w[j] * .55, k = io3(seg(brk, st, st + .45)); if (k >= 1) continue; x = lerp(x, L.sx[j], k); y = lerp(y, L.sy[j], k); r *= 1 - k * .6; }
           dot(path, x, y, r); any = true; }
-        if (any) { ctx.fillStyle = part ? DEEP : COB; ctx.fill(path); } } }
+        if (any) { ctx.fillStyle = part ? tC : aC; ctx.fill(path); } } }
+    });
     // 2. the listings: born on the arm as its dots reach them, out to the field, onto the chart, then the bright ones pour into the bars
-    const dimP = new Path2D(), dimA = new Path2D(), brP = new Path2D(), aucP = new Path2D(); let nDim = 0, nDimA = 0, nBr = 0, nAuc = 0;
+    const dimP = new Path2D(), matP = new Path2D(), brP = new Path2D(), aucP = new Path2D(); let nDim = 0, nMat = 0, nBr = 0, nAuc = 0;
     if (brk > 0) for (let j = 0; j < L.n; j++) { const isA = j >= N; let x, y, r;
       if (isA) { // auctions arrive during the flight, dropping a short way into place
         const k = out3(seg(q2, .5 + (j - N) / NA * .2, .78 + (j - N) / NA * .1)); if (k <= 0 || !L.on[j]) { L.r[j] = 0; continue; } x = L.cx[j]; y = L.cy[j] - (1 - k) * 26; r = L.rc[j] * k; }
@@ -193,8 +217,7 @@
         r = lerp(lerp(L.r0[j] * born, lerp(L.r0[j], L.rc[j] || L.r0[j] * .6, .5), dd), L.rc[j], fl); }
       L.x[j] = x; L.y[j] = y; L.r[j] = r; if (r <= .05) continue;
       if (L.m[j] && q4 > 0) continue;   // the pour paints these below
-      if (!L.m[j] && dim < 1) { if (isA) { dot(dimA, x, y, r); nDimA++; } else { dot(dimP, x, y, r); nDim++; } }
-      else if (isA) { dot(aucP, x, y, r); nAuc++; } else { dot(brP, x, y, r); nBr++; } }
+      if (isA) { sq(aucP, x, y, r); nAuc++; } else if (L.m[j]) { dot(matP, x, y, r); nMat++; } else { dot(dimP, x, y, r); nDim++; } }
     // the pour: down out of the chart clear of the age labels, along the open band, then into its bar. It is taken in as it lands
     if (q4 > 0) for (const o of pour) { const j = o.j, t = seg(q4, o.st, o.st + .42); if (t >= 1) { L.r[j] = 0; continue; } const b = bars[o.k]; if (!b) continue;
       const xt = clamp(b.l + o.u * b.w, corr[0], corr[1]); let x, y;
@@ -202,17 +225,24 @@
       else if (t < .62) { x = lerp(o.xa, o.xc, io3(seg(t, .45, .62))); y = yg; }
       else { const k = io3(seg(t, .62, 1)); x = lerp(o.xc, xt, k); y = lerp(yg, b.y, k); }
       const r = L.rc[j] * (1 - seg(t, .86, 1)); L.x[j] = x; L.y[j] = y; L.r[j] = r; if (r > .05) { dot(brP, x, y, r); nBr++; } }
-    if (nDim || nDimA) { ctx.globalAlpha = dim; if (nDim) { ctx.fillStyle = MARK; ctx.fill(dimP); } if (nDimA) { ctx.fillStyle = SALE; ctx.fill(dimA); } ctx.globalAlpha = 1; }
-    if (nAuc) { ctx.fillStyle = SALE; ctx.fill(aucP); }
-    if (nBr) { ctx.fillStyle = COB; ctx.fill(brP); }
-    // 3. the ring lands on the KR 210 from 2020, then the ties grow to the arms most like it; they draw back as the pour starts
-    if (q3 > 0) { const k = io3(seg(q3, 0, .3)), R = ring.R * lerp(2.2, 1, k);
-      ctx.globalAlpha = k; ctx.strokeStyle = BRASS; ctx.lineWidth = phone ? 2 : 2.5; ctx.beginPath(); ctx.arc(ring.x, ring.y, R, 0, 6.2832); ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ring.x, ring.y, Math.max(1, R - (phone ? 3.5 : 4.5)), 0, 6.2832); ctx.fill(); ctx.fillStyle = BRASS; ctx.beginPath(); ctx.arc(ring.x, ring.y, phone ? 2.6 : 3.4, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1;
-      const back = 1 - seg(q4, 0, .15); ctx.lineWidth = phone ? 1.25 : 1.5; ctx.beginPath(); let anyT = false;
-      ties.forEach((j, i) => { const g = io3(seg(q3, .5 + i * .06, .8 + i * .04)) * back; if (g <= 0) return; const dx = L.cx[j] - ring.x, dy = L.cy[j] - ring.y, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, a = ring.R + 3, b = d - L.rc[j] - 3; if (b <= a) return;
-        ctx.moveTo(ring.x + ux * a, ring.y + uy * a); ctx.lineTo(ring.x + ux * lerp(a, b, g), ring.y + uy * lerp(a, b, g)); anyT = true; });
-      if (anyT) ctx.stroke(); }
+    const fa = LIGHT ? lerp(1, .42, seg(q2, .55, .95)) : 1; ctx.globalAlpha = dim * fa; if (nDim) { ctx.fillStyle = LIST; ctx.fill(dimP); } if (nAuc) { ctx.fillStyle = AUC; ctx.fill(aucP); } ctx.globalAlpha = 1;
+    // on white the arms like yours start as faint as the rest and turn solid across beat 3 (on the band they brighten from the tint to white)
+    if (nMat) { ctx.globalAlpha = LIGHT ? lerp(fa, 1, lit) : 1; ctx.fillStyle = lit > 0 ? mix(LIST, BRIGHT, lit) : LIST; ctx.fill(matP); ctx.globalAlpha = 1; }
+    if (nBr) { ctx.fillStyle = BRIGHT; ctx.fill(brP); }
+    // 3. the arms like yours: a soft band over the ages within two years of yours opens out from your point across the beat (the design system's ScatterBand), so every bit of scroll moves the picture
+    if (q3 > 0) { const g = io3(seg(q3, .08, .92)) * (1 - seg(q4, 0, .2)); if (g > 0) { const x0 = X(Math.max(0, RING_AGE - 2)), x1 = X(Math.min(30, RING_AGE + 2)), cx = ring.x, cy = ring.y;
+      ctx.globalAlpha = LIGHT ? .16 : .14; ctx.fillStyle = LIGHT ? COB : '#ffffff'; ctx.fillRect(cx - (cx - x0) * g, cy - (cy - C.t) * g, (x1 - x0) * g, (C.b - C.t) * g); ctx.globalAlpha = 1; } }
+    // the typical asking line over the dots, once they have landed, until the pour
+    { const a = seg(q2, .7, 1) * (1 - seg(q4, 0, .2)); if (a > 0 && TREND.length) { ctx.globalAlpha = a; ctx.strokeStyle = MARKC; ctx.lineWidth = phone ? 1.75 : 2.25; ctx.lineJoin = 'round'; ctx.beginPath(); let on = false;
+      for (let g = 0; g <= 30; g++) { const v = TREND[g]; if (v === null) { on = false; continue; } const x = X(g), y = Y(v); if (!on) { ctx.moveTo(x, y); on = true; } else ctx.lineTo(x, y); } ctx.stroke(); ctx.globalAlpha = 1; } }
+    // 3. yours: a small white dot on the KR 210 from 2020 and a thin leader line up to its label, which sits on a plate of the ground so no dot or line crosses it (no ring, no halo)
+    if (q3 > 0) { const k = io3(seg(q3, 0, .45)) * (1 - seg(q4, 0, .15)); if (k > 0) {
+      ctx.font = `500 ${phone ? 15 : 16}px Geist,'Geist Fallback',system-ui,sans-serif`; const txt = YOURS, tw = ctx.measureText(txt).width, up = phone ? 52 : 70;
+      let lx = ring.x + (phone ? 18 : 28), ly = Math.max(C.t + 18, ring.y - up); if (lx + tw + 10 > C.r) lx = ring.x - (phone ? 18 : 28) - tw;
+      const ex = lx < ring.x ? lx + tw + 6 : lx - 6;
+      ctx.globalAlpha = k; ctx.strokeStyle = INKC; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ring.x, ring.y - 4); ctx.lineTo(ring.x, ly + 4); ctx.lineTo(ex, ly + 4); ctx.stroke();
+      ctx.fillStyle = GROUND; ctx.fillRect(lx - 6, ly - 12, tw + 12, 24); ctx.fillStyle = INKC; ctx.textBaseline = 'middle'; ctx.fillText(txt, lx, ly + 1); ctx.textBaseline = 'alphabetic'; ctx.fillStyle = MARKC;
+      ctx.beginPath(); ctx.arc(ring.x, ring.y, phone ? 3 : 3.6, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1; } }
     // 4. the bars grow from the left, with their figures already beside them
     const g = gBar.toFixed(4); if (g !== paint._g) { paint._g = g; bars.forEach(b => { b.el.style.transform = `scaleX(${g})`; }); }
   }

@@ -168,3 +168,22 @@
     b.addEventListener('click', () => { const open = plot.classList.toggle('vr-open'); b.setAttribute('aria-expanded', String(open)); lab.textContent = open ? 'Show fewer sales' : 'Show all sales'; if (!open) fig.scrollIntoView({ block: 'start' }); });
   }
 })();
+
+// round 3 (R2): the lookup picture at the close. The build year steps from newest to oldest and back, one year every 1.1s, while the picture is on screen; the figure and the
+// marker on the curve follow it (the marker moves by transform only). Reduced motion keeps the year the page was built with.
+(() => {
+  const fig = document.querySelector('.vr-look'); if (!fig) return;
+  let D; try { D = JSON.parse(fig.dataset.look); } catch (e) { return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !D.length) return;
+  const vEl = fig.querySelector('[data-look-v]'), yEl = fig.querySelector('[data-look-y]'), m = fig.querySelector('[data-look-m]'), top = Math.max(...D.map(d => d[1]));
+  const fmt = v => '$' + v.toLocaleString('en-US');
+  let i = D.findIndex(d => vEl && fmt(d[1]) === vEl.textContent.trim()); if (i < 0) i = 4;
+  let dir = 1, timer = null;
+  // the marker keeps the place the page printed (left and top) and moves from there by transform, measured in the chart's own pixels
+  const box = m.parentElement, x0 = parseFloat(m.style.getPropertyValue('--x')), y0 = parseFloat(m.style.getPropertyValue('--y'));
+  const show = () => { const [y, v] = D[i]; vEl.textContent = fmt(v); yEl.textContent = y;
+    const dx = (i / (D.length - 1) * 100 - x0) / 100 * box.clientWidth, dy = ((1 - v / top) * 90 + 5 - y0) / 100 * box.clientHeight;
+    m.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`; };
+  const step = () => { if (i + dir < 0 || i + dir >= D.length) dir = -dir; i += dir; show(); };
+  new IntersectionObserver(es => { for (const en of es) { if (en.isIntersecting && !timer) timer = setInterval(step, 1100); else if (!en.isIntersecting && timer) { clearInterval(timer); timer = null; } } }, { threshold: .3 }).observe(fig);
+})();

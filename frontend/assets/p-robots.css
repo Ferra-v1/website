@@ -442,3 +442,362 @@
 }
 /* 2026-11-28 targets: the series links are 44px tall touch targets */
 .r-c-subs a{display:inline;padding:12px 0}
+
+/* ---------- Round 3 (2026-11-29): charts drawn in code with their words in real type, the shelf's sections, the model pages ---------- */
+/* a chart: the drawing stretches to its box, strokes keep their width, labels are HTML at 16px */
+.r-pl{margin:clamp(24px,3vw,40px) 0 0;--h:clamp(340px,30vw,440px)}
+.r-pl-big{--h:clamp(420px,38vw,560px)}
+.r-pl-h{--h:clamp(320px,26vw,400px);margin-top:0}
+.r-pla{position:relative;height:var(--h);margin:0 0 44px 64px}
+.r-pla svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.r-pla path{fill:none;vector-effect:non-scaling-stroke}
+.r-pla .g{stroke:var(--line);stroke-width:1}
+.r-pla .a{stroke:var(--line3);stroke-width:1.5}
+.r-pla .b{fill:var(--mark);fill-opacity:.42;stroke:none}
+.r-pla .l.ty{stroke:var(--c);stroke-width:3;stroke-linejoin:round}
+.r-pla .l.es{stroke:var(--ans);stroke-width:3;stroke-linejoin:round}
+.r-pla .r-pl-h .l.es,.r-pl-h .r-pla .l.es{stroke:var(--cat);stroke-dasharray:7 6}
+.r-pla .l.fl{stroke:var(--sale);stroke-width:3;stroke-linejoin:round}
+.r-pla .d.ls{stroke:#7C8595;stroke-width:8;stroke-linecap:round}
+.r-pl-big .r-pla .d.ls{stroke:#8E97A6;stroke-width:6}
+.r-pla .d.sl{stroke:var(--sale);stroke-width:11;stroke-linecap:square}
+.r-yl,.r-xl{position:absolute;font:400 16px/1 var(--sans);color:var(--ink2);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.r-yl{right:calc(100% + 12px);transform:translateY(-50%)}
+.r-xl{top:calc(100% + 14px);transform:translateX(-50%)}
+.r-xl.s{transform:none}.r-xl.e{transform:translateX(-100%)}
+.r-mk{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--ans);z-index:2}
+.r-mkl{position:absolute;z-index:3;transform:translate(16px,-130%);padding:4px 8px;background:#fff;border-radius:4px;font:600 18px/1.2 var(--sans);color:var(--ans-d);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.r-mkl.l{transform:translate(calc(-100% - 16px),-130%)}
+/* the key: one line on a wide screen, each item whole */
+.r-key{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 20px;font:400 16px/1.3 var(--sans);color:var(--ink2)}
+.r-key span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.r-key i{display:inline-block;flex:none}
+.r-key .k-dot{width:10px;height:10px;border-radius:50%;background:#7C8595}
+.r-key .k-sale{width:11px;height:11px;background:var(--sale)}
+.r-key .k-line{width:22px;height:3px;background:var(--c)}
+.r-key .k-ans{width:22px;height:3px;background:var(--ans)}
+.r-key .k-navy{width:22px;height:3px;background:var(--sale)}
+.r-key .k-cat{width:22px;height:0;border-top:3px dashed var(--cat)}
+.r-key .k-band{width:22px;height:12px;border-radius:2px;background:var(--mark);opacity:.75}
+.r-key .k-tick{width:4px;height:20px;border-radius:2px;background:var(--c)}
+.r-key .k-on{width:4px;height:20px;border-radius:2px;background:var(--ans)}
+.r-key .k-sdot{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--cat)}
+/* bars: a name, the range as a bar, the typical ask as a tick, the figure at the end */
+.r-bars{margin-top:clamp(24px,3vw,40px)}
+.r-br{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr) minmax(0,2fr);column-gap:var(--g);align-items:center;min-height:52px;border-bottom:1px solid var(--line)}
+.r-br-n{font:500 18px/1.3 var(--sans);color:var(--ink)}
+.r-br-y{font-weight:400;color:var(--ink2)}
+.r-br-t{position:relative;height:28px}
+.r-br-r{position:absolute;top:8px;height:12px;border-radius:6px;background:var(--mark)}
+.r-br-m{position:absolute;top:0;width:4px;height:28px;margin-left:-2px;border-radius:2px;background:var(--c)}
+.r-br-s{position:absolute;top:7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--cat)}
+.r-br-v{justify-self:end;font:600 18px/1 var(--sans);color:var(--ink);white-space:nowrap}
+.r-br.on .r-br-n,.r-br.on .r-br-v{color:var(--ans-d)}
+.r-br.on .r-br-m{background:var(--ans);width:6px;margin-left:-3px}
+.r-br.on .r-br-n{font-weight:600}
+.r-br-x{border-bottom:0;min-height:40px}
+.r-br-x .r-br-t span{position:absolute;top:6px;transform:translateX(-50%);font:400 16px/1 var(--sans);color:var(--ink2);white-space:nowrap}
+.r-br-x .r-br-t span:first-child{transform:none}
+.r-br-x .r-br-t span.e{transform:translateX(-100%)}
+.r-cmp-l{margin-top:12px}
+/* two columns: words and figures on the left five, the picture on the right seven */
+.r-two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center}
+.r-two-t{grid-column:1 / 6;min-width:0}
+.r-two-p{grid-column:6 / 13;min-width:0}
+.r-two-p .r-pl{margin-top:0}
+.r-stack{list-style:none;margin:clamp(20px,2.4vw,28px) 0 0;padding:0}
+.r-stack li{padding:18px 0;border-top:1px solid var(--line)}
+.r-stack li:last-child{border-bottom:1px solid var(--line)}
+.r-stack .fnum{display:block;font:600 var(--t-h2)/1 var(--sans);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.r-stack .fnum.ans{color:var(--ans-d)}
+.r-stack .fl{display:block;margin-top:8px;font:400 16px/1.4 var(--sans);color:var(--ink2)}
+.r-tr-s .r-tr-f > li.card{background:#fff;border-color:#fff}
+/* the model page's first screen: the answer on the left, its chart on the right */
+.r-mh{padding:clamp(40px,5vw,72px) 0 var(--sec)}
+.r-two-h{align-items:end}
+.r-mh-l{margin:20px 0 0;color:var(--ink2);max-width:30em;text-wrap:pretty}
+.r-ans{font-weight:600;color:var(--ans-d)}
+.r-mh-a{margin:clamp(24px,2.6vw,32px) 0 0}
+.r-au0 .r-au-n a,.r-au .r-au-n a{color:var(--c);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* the listings as cards, three to a row */
+.r-lis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);margin-top:clamp(24px,2.8vw,40px)}
+.r-li{display:flex;flex-direction:column;gap:6px;color:var(--ink);transition:border-color .15s ease}
+.r-li:hover{border-color:var(--c)}
+.r-li-n{font:600 var(--t-body)/1.3 var(--sans);color:var(--c)}
+.r-li-p{font:600 var(--t-h3)/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink);margin-top:6px}
+.r-li-m{font:400 16px/1.4 var(--sans);color:var(--ink2)}
+.r-li-more .r-lis{margin-top:var(--gut)}
+.r-li-more summary.btn{margin-top:24px}
+@media (max-width:960px){
+ .r-two{display:block}
+ .r-two-p{margin-top:32px}
+ .r-lis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+ .r-pla{margin-left:52px;margin-bottom:40px}
+ .r-pl{--h:300px}.r-pl-big{--h:380px}.r-pl-h{--h:280px}
+ .r-xl.ph{display:none}
+ .r-yl{right:calc(100% + 8px)}
+ .r-key{gap:8px 20px}
+ .r-br{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:6px;padding:12px 0}
+ .r-br-n{grid-column:1;grid-row:1}
+ .r-br-v{grid-column:2;grid-row:1}
+ .r-br-t{grid-column:1 / -1;grid-row:2}
+ .r-br-x{padding-top:4px}
+ .r-br-x .r-br-n,.r-br-x .r-br-v{display:none}
+ .r-br-x .r-br-t{grid-row:1}
+ .r-lis{grid-template-columns:minmax(0,1fr);gap:12px}
+ .r-mkl{font-size:17px}
+}
+.r-fog{background:var(--alt)}
+/* round 3 fixes: y labels start on the section's left line; figures in Inter; chart rows at the body size */
+.r-pl{--yg:64px}
+.r-pla{margin-left:var(--yg)}
+.r-yl{right:auto;left:calc(-1 * var(--yg))}
+.r-li-p,.r-stack .fnum{font-family:var(--serif)}
+.r-br-n,.r-br-v{font-size:var(--t-body)}
+@media (max-width:720px){.r-pl{--yg:52px}.r-pla{margin-left:var(--yg)}.r-yl{right:auto}}
+/* the line under a heading stays no wider than the heading (subwidth) */
+.r-mh-l{max-width:21em}
+.r-lad .lead-1{max-width:22em}
+@media (max-width:720px){.r-br-x{min-height:28px}.r-cmp,.r-lst{padding-top:40px}.r-mh-l,.r-lad .lead-1{max-width:none}}
+@media (min-width:721px){.page .r-mh .r-mh-l{max-width:21em!important}.page .r-lad p.lead-1{max-width:21em!important}}
+
+/* round 3 (R2): one section per page on the cobalt band (the shelf's scatter, a family's comparison, a model's prices by age). Grid lines and bands in white tints,
+   asking dots in the cobalt tint, auction sales solid white squares, the typical line white, the answer light sky; every label white */
+.r-band .lead-1,.r-band .r-key,.r-band .r-yl,.r-band .r-xl,.r-band .r-br-y,.r-band .r-br-x .r-br-t span{color:#E9EDFC}
+.r-band .r-pla .g{stroke:rgba(255,255,255,.22)}
+.r-band .r-pla .a{stroke:rgba(255,255,255,.6)}
+.r-band .r-pla .b{fill:#fff;fill-opacity:.14}
+.r-band .r-pla .l.ty{stroke:#fff}
+.r-band .r-pla .l.es{stroke:var(--on-3)}
+.r-band .r-pla .d.ls,.r-band .r-pl-big .r-pla .d.ls{stroke:var(--on-2);stroke-width:8}
+.r-band .r-pla .d.sl{stroke:#fff;stroke-width:12}
+.r-band .r-key .k-dot{background:var(--on-2)}.r-band .r-key .k-sale{background:#fff}.r-band .r-key .k-line,.r-band .r-key .k-tick{background:#fff}
+.r-band .r-key .k-band{background:#fff;opacity:.3}.r-band .r-key .k-on{background:var(--on-3)}.r-band .r-key .k-ans{background:var(--on-3)}
+.r-band .r-key .k-sdot{background:#2847ce;box-shadow:inset 0 0 0 3px #D4DEFF}
+.r-band .r-br{border-bottom-color:rgba(255,255,255,.24)}
+.r-band .r-br-n,.r-band .r-br-v{color:#fff}
+.r-band .r-br-r{background:rgba(255,255,255,.4)}
+.r-band .r-br-m{background:#fff}
+.r-band .r-br-s{background:#2847ce;box-shadow:inset 0 0 0 3px #D4DEFF}
+.r-band .r-br.on .r-br-n,.r-band .r-br.on .r-br-v{color:var(--on-3)}
+.r-band .r-br.on .r-br-m{background:var(--on-3)}
+.r-band .r-mk{background:#2847ce;box-shadow:0 0 0 4px var(--on-3)}
+.r-band .r-mkl{background:var(--on-3);color:#0B1630}
+/* round 3 (R2): the shelf's toolbar keeps its room before the script shows it, so the robots under it never jump down when it arrives (phone layout shift 0.055 before) */
+.r-dial.r-pre{visibility:hidden}
+
+/* round 3 wave 2 (R2, critics): the shelf as fewer, larger tiles, each maker drawn as its own arm in a solid slate body with its listings in cobalt. Words at reading size and ink;
+   the families without a drawing of their own sit in one list of figures, the sixth tile */
+.r-shelf .r-c-nm{font:600 var(--t-body)/1.3 var(--sans);color:var(--ink)}
+.r-shelf .r-c-nm.t-lead{font-size:var(--t-lead)}
+.r-shelf .r-c-kd{color:var(--ink2);font-size:16px}
+.r-shelf .r-c-ct{font-size:16px;color:var(--ink2)}
+.r-shelf .r-c-pr{color:var(--ink)}
+.r-cells .r-c-bot{padding-top:12px}
+.r-morearms{display:block;grid-row:auto;align-self:start;background:var(--alt);border-radius:var(--r-card);padding:24px 24px 12px}
+.r-mlist{display:grid}
+.r-mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:14px 0;border-top:1px solid var(--line2);color:var(--ink);min-height:44px}
+.r-mrow:first-child{border-top:0}
+.r-mrow-n{display:flex;flex-direction:column;min-width:0}
+.r-mrow-n b{font:600 var(--t-body)/1.3 var(--sans);color:var(--c)}
+.r-mrow:hover .r-mrow-n b{text-decoration:underline;text-underline-offset:4px}
+.r-mrow .r-c-ct{margin-top:2px;display:grid}
+.r-mrow .r-c-ct>span{grid-area:1 / 1}
+.r-mrow .r-ct-l{opacity:0}
+.r-mrow .r-c-pr{margin:0;min-height:0;justify-self:end;white-space:nowrap}
+@media (max-width:720px){.r-cells .r-morearms{grid-column:1 / -1!important;display:block;margin-bottom:28px}}
+/* the scatter's key: marks large enough to read when the page is seen small */
+.r-key .k-dot{width:14px;height:14px}.r-key .k-sale{width:16px;height:16px}.r-key .k-band{width:28px;height:16px}
+.r-key .k-line,.r-key .k-ans,.r-key .k-navy{width:28px;height:4px}
+/* trust: the mark beside its figure, larger, so the card is one unit */
+.r-tr-s .figrow > li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center}
+.r-tr-s .figrow svg.fm{width:64px;height:64px;margin:0;grid-row:span 2}
+.r-tr-s .figrow .fl{grid-column:2;margin-top:6px}
+@media (max-width:720px){.r-shelf .r-cells .r-cell:not(.r-morearms){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* the four figure cards: name, the price at the shelf's age, the range most ask on one shared scale with the typical ask marked, how far to lean on it */
+.r-fc{display:block;align-self:start;margin-bottom:clamp(44px,5vw,72px)}
+.r-fc-go{display:flex;flex-direction:column;align-items:flex-start;height:100%;padding:28px;border-radius:var(--r-card);background:var(--alt);color:var(--ink)}
+.r-fc-go:hover .r-c-nm{color:var(--c)}
+.r-fc .r-c-pr{margin-top:20px}
+.r-fc-b{position:relative;display:block;width:100%;height:28px;margin-top:8px}
+.r-fc .r-c-at{margin-bottom:0}
+.r-fc-r{position:absolute;top:8px;height:12px;left:var(--lo);width:calc(var(--hi) - var(--lo));border-radius:6px;background:var(--mark)}
+.r-fc-m{position:absolute;top:0;left:var(--mid);width:4px;height:28px;margin-left:-2px;border-radius:2px;background:var(--c)}
+.r-fc-ax{display:flex;justify-content:space-between;width:100%;margin-top:8px;font-size:16px;color:var(--ink2)}
+.r-fc .r-c-ct{margin-top:14px}
+@media (max-width:720px){.r-cells .r-fc{grid-column:1 / -1!important;display:block;margin-bottom:20px}.r-fc-go{padding:20px}}
+.r-fc-sp{position:relative;display:block;width:100%;height:140px;margin:28px 0 40px;border-bottom:1px solid var(--line3)}
+.r-fc-sp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.r-fc-ar{fill:var(--c);fill-opacity:.12}
+.r-fc-ln{fill:none;stroke:var(--c);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.r-fc-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--alt)}
+.r-fc-x{position:absolute;top:calc(100% + 8px);font-size:16px;line-height:1;color:var(--ink2);white-space:nowrap}
+.r-fc-x.s{left:0}.r-fc-x.e{right:0}
+.r-fc-k{font-size:16px;color:var(--ink2)}
+.r-morearms .r-more-h{display:block;font:600 var(--t-body)/1.3 var(--sans);color:var(--ink);margin:0 0 6px}
+.r-fc-vis{display:block;width:100%}
+@media (max-width:720px){.r-fc-sp{height:100px}}
+.r-shelf .r-cells{margin-bottom:0}
+.r-shelf .r-cells > .r-cell{grid-row:auto;margin-bottom:var(--gut)}
+.r-shelf .r-cells > .r-cell:not(.r-fc):not(.r-morearms),.r-shelf .r-cells > .r-cell:not(.r-fc):not(.r-morearms) > .r-c-go{display:block}
+.r-shelf .r-cells > :last-child{margin-bottom:0}
+.page .r-shelf{padding-bottom:40px}
+@media (max-width:720px){.page .r-shelf{padding-bottom:16px}}
+.r-shelf .r-cells > .r-morearms{align-self:stretch;display:flex;flex-direction:column;align-items:stretch}
+.r-morearms .r-mlist{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+
+b.r-li-n{font-weight:600}
+
+/* ================================================================ wave 2 (2026-11-29, design-loop/site-redo-2026-11-29/SPEC.md): no grey cards, no full-width colour; charts in place of word cards.
+   --dr (0 to 1) is set on each [data-dr] by p-robots.js as it comes up the screen, both ways; 1 with reduced motion or before the script runs */
+[data-dr]{--dr:1}
+.w2-w{background:#fff}
+.r-one-r.w2-w{background:#fff;border-left:1px solid var(--line)}
+/* labelled bars: label left, figure right, the bar under them on a light cobalt track; the answer's bar in full cobalt, the others thinned */
+.w2-hbs{display:grid;gap:22px;min-width:0}
+.w2-hb{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:10px;align-items:baseline}
+.w2-hl{font:400 var(--t-body)/1.3 var(--sans);color:var(--ink2)}
+.w2-hv{font:600 var(--t-h3)/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.w2-hb.on .w2-hl{color:var(--ink);font-weight:600}.w2-hb.on .w2-hv{color:var(--c)}
+.w2-ht{grid-column:1 / -1;position:relative;display:block;height:14px;border-radius:2px;background:#E9EEFC;overflow:hidden}
+.w2-ht>i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--c);opacity:.42;transform-origin:0 50%;transform:scaleX(calc(var(--f) * min(1, var(--dr) * 1.25)))}
+.w2-hb.on .w2-ht>i{opacity:1}
+.w2-hbs-s{gap:12px}.w2-hbs-s .w2-hl,.w2-hbs-s .w2-hv{font:500 16px/1.2 var(--sans)}.w2-hbs-s .w2-ht{height:10px}
+/* two columns: words left, chart right */
+.w2-two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center}
+.w2-two-t{grid-column:1 / 6;min-width:0}.w2-two-t .t-lead{margin-top:16px;color:var(--ink2)}
+.w2-two-p{grid-column:7 / 13;min-width:0}
+.w2-two-b{margin-top:clamp(28px,3.4vw,48px);align-items:end}
+.w2-two-b .w2-bot{grid-column:1 / 6;margin:0;aspect-ratio:var(--ar);max-height:380px;display:flex;align-items:flex-end}
+.w2-two-b .w2-bot canvas{width:100%}
+.w2-at{margin:0 0 24px;color:var(--ink2)}
+@media (max-width:900px){.w2-two-t,.w2-two-p,.w2-two-b .w2-bot{grid-column:1 / -1}.w2-two-p{margin-top:28px}.w2-two-b .w2-bot{max-width:420px}}
+/* the contained cobalt panel under its heading (the page's one coloured moment). The marks are white and the light cobalt; the page's own row is set bold */
+.w2-pnl{margin-top:clamp(24px,2.8vw,40px)}
+.w2-pnl .r-pl,.w2-pnl .r-bars{margin-top:0}
+.r-band .r-br.on .r-br-n,.r-band .r-br.on .r-br-v{color:#fff;font-weight:700}
+.r-band .r-br.on .r-br-m{background:#fff;width:6px}
+.r-band .r-br.on .r-br-r{background:rgba(255,255,255,.7)}
+.r-band .r-key .k-on{background:#fff;width:6px}
+.r-band .r-br-s,.r-band .r-key .k-sdot{background:var(--cobalt);box-shadow:inset 0 0 0 3px #AEBCF0}
+.r-band .r-mk{background:#fff;box-shadow:none}
+.r-band .r-mkl{background:var(--cobalt);color:#fff;border:1px solid rgba(255,255,255,.6)}
+.r-band .r-pla .l.es{stroke:#AEBCF0}
+.w2-pnl .r-br-r{transform-origin:0 50%;transform:scaleX(min(1, var(--dr,1) * 1.3))}
+/* a spotlit point: a small solid dot and a thin leader line up to its label, never a ring */
+.r-mk{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--c);box-shadow:none}
+.r-mk::after{content:"";position:absolute;left:4px;bottom:9px;width:1px;height:34px;background:currentColor;color:var(--ink)}
+.r-mkl{transform:translate(-8px,calc(-100% - 46px));border:1px solid var(--line);color:var(--ink);font-weight:600}
+.r-mkl.l{transform:translate(calc(-100% + 8px),calc(-100% - 46px))}
+.r-band .r-mk::after{color:#fff}
+/* faint cobalt dots under the line, one size */
+.r-pla .d.ls,.r-pl-big .r-pla .d.ls{stroke:var(--c);stroke-opacity:.28;stroke-width:6}
+.r-band .r-pla .d.ls,.r-band .r-pl-big .r-pla .d.ls{stroke:#AEBCF0;stroke-opacity:.55;stroke-width:6}
+.r-key .k-dot{background:var(--c);opacity:.35}.r-band .r-key .k-dot{background:#AEBCF0;opacity:.7}
+.r-pla .l.es{stroke:var(--blue-mid,#6F8BE8)}.r-key .k-cat{border-top-color:var(--blue-mid,#6F8BE8)}.r-key .k-sdot{box-shadow:inset 0 0 0 3px var(--blue-mid,#6F8BE8)}
+/* trust: three facts, each led by its own small chart (on the Robots page the chart floats on a cloud card) */
+.w2-trg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);margin:clamp(28px,3.2vw,44px) 0 0;padding:0;list-style:none}
+.w2-trg>li{display:flex;flex-direction:column;min-width:0}
+.w2-trg .fnum{display:block;margin-top:24px;font:600 var(--t-h2)/1 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.w2-trg .fl{display:block;margin-top:10px;font:400 var(--t-body)/1.4 var(--sans);color:var(--ink2)}
+.w2-tp{min-height:150px;display:flex;align-items:flex-end;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.w2-tp>*{width:100%}
+.w2-cl{position:relative;aspect-ratio:5/4;border-radius:var(--r-card);overflow:hidden}
+.w2-cl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.w2-clp{position:absolute;inset:14% 9%;display:flex;align-items:center;background:#fff;border-radius:12px;padding:7%;box-shadow:0 1px 2px rgba(11,22,48,.06)}
+.w2-clp>*{width:100%}
+.w2-cl.k-v .w2-ht>i,.w2-cl.k-v .u1{fill:var(--violet);background:var(--violet)}.w2-cl.k-v .w2-ht{background:#F2EAFF}.w2-cl.k-v .u0{fill:#F2EAFF}
+.w2-cl.k-t .w2-mo i.on{background:var(--teal)}.w2-cl.k-t .w2-mo i{background:#DCF9F5}
+.w2-tr-a{margin-top:clamp(28px,3vw,40px)}
+@media (max-width:900px){.w2-trg{grid-template-columns:minmax(0,1fr);gap:40px}}
+.w2-u{display:block;width:100%;height:auto;overflow:visible}
+.w2-u .u0{fill:#E9EEFC}
+.w2-u .u1{fill:var(--c);opacity:clamp(.12, calc((var(--dr) * 1.15 - var(--i)) * 10), 1)}
+.w2-mo .w2-moc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.w2-mo i{display:block;height:36px;border-radius:2px;background:#E9EEFC}
+.w2-mo i.on{background:var(--c);transform-origin:50% 100%;transform:scaleY(min(1, var(--dr) * 1.25))}
+.w2-mol{display:flex;justify-content:space-between;margin:10px 0 0;font:400 16px/1.2 var(--sans);color:var(--ink2)}
+/* the models: one row each, the name, what it asks at 10 years old as a bar, the figure; the whole row is the link */
+.w2-mdl{margin-top:clamp(24px,2.8vw,40px)}
+.w2-mk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);margin:0 0 6px;font:400 16px/1.2 var(--sans);color:var(--ink2)}
+.w2-mk span:last-child{text-align:right}
+.w2-mds{display:grid}
+.w2-mr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(88px,2fr);align-items:center;column-gap:var(--gut);min-height:56px;border-top:1px solid var(--line);color:var(--ink)}
+.w2-mr b{font:600 var(--t-body)/1.3 var(--sans);color:var(--c)}
+.w2-mr .w2-ht{grid-column:auto;height:10px}
+.w2-mr .w2-ht0{background:transparent;border-top:1px dashed var(--line3);height:0}
+.w2-mv{text-align:right;font:600 var(--t-body)/1 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+.w2-mf{font-weight:400;color:var(--ink2);font-size:16px}
+.w2-mr:hover b{text-decoration:underline;text-underline-offset:4px}
+.w2-mr:hover .w2-ht>i{opacity:.7}
+.w2-mdl .r-mds-more{margin-top:20px}
+@media (max-width:620px){.w2-mr{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:12px 0}.w2-mr .w2-ht{grid-column:1 / -1;grid-row:2}.w2-mk span:first-child{display:none}.w2-mk{grid-template-columns:1fr}.w2-mk span:last-child{text-align:left}}
+/* the listings behind a model's prices: a plain list with hairlines, no boxes */
+.r-lst .r-lis{gap:0 var(--gut)}
+.r-lst .r-li{padding:18px 0;border-top:1px solid var(--line);background:none;border-radius:0}
+.r-lst .r-li:hover .r-li-n{color:var(--c);text-decoration:underline;text-underline-offset:4px}
+.r-li-p{color:var(--ink)}
+/* the family page's price side and the shelf's tiles: on white, no boxes; the figure cards divided by hairlines */
+.r-fc-go{background:none;border-radius:0;padding:24px 0 0;border-top:1px solid var(--line)}
+.r-fc-dot{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;box-shadow:none}
+.r-morearms{background:none;border-radius:0;padding:24px 0 0;border-top:1px solid var(--line)}
+@media (max-width:720px){.r-fc-go{padding:20px 0 0}}
+/* the closing band: its picture, a price tag in cobalt hairline with the page's own asking curve traced on it */
+.w2-cb .cb-g{position:relative}
+.w2-tag{display:block;width:min(280px,60%);height:auto;margin:28px 0 0 auto}
+.w2-tg,.w2-tgl{fill:none;stroke:var(--c);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.w2-tg{fill:#fff}.w2-tgs{fill:none}
+.w2-tgl{stroke:#AEBCF0}
+.w2-tgc{fill:none;stroke:var(--c);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@media (prefers-reduced-motion:reduce){[data-dr]{--dr:1!important}}
+.r-pla .b{fill:#E9EEFC;fill-opacity:1}.r-key .k-band{background:#E9EEFC;opacity:1}
+.r-band .r-pla .b{fill:#fff;fill-opacity:.14}.r-band .r-key .k-band{background:#fff;opacity:.3}
+.r-fc-r{background:#E9EEFC}
+.r-rbar{background:#AEBCF0}
+.r-br-r{background:#AEBCF0;opacity:.7}.r-band .r-br-r{opacity:1}
+.r-br-s{box-shadow:inset 0 0 0 3px var(--blue-mid,#6F8BE8)}
+/* checks pass 1 */
+.w2-hv{font:600 var(--t-body)/1.1 var(--sans);letter-spacing:0}
+.w2-two-b .w2-bot{display:block;aspect-ratio:auto;max-height:none;justify-self:stretch;align-self:end}
+.w2-two-b .w2-bot canvas{display:block;width:100%}
+@media (max-width:900px){.w2-two-b .w2-bot{max-width:none}.w2-tag{margin:28px 0 0;width:240px}}
+.page[data-page^="robots"] section.sec.white + section.sec.white{padding-top:0}
+@media (max-width:900px){.w2-tp{min-height:0}}
+.w2-two-b .w2-bot{overflow:visible}
+.w2-two-b .w2-bot canvas{width:var(--cw,100%);margin-left:var(--cl,0)}
+.w2-cl{background:var(--cobalt)}.w2-cl.k-v{background:var(--violet)}.w2-cl.k-t{background:var(--teal)}
+.w2-tag{width:min(244px,50%)}
+@media (max-width:900px){.w2-tag{width:calc(50% - var(--g,16px) / 2)}}
+.page[data-page^="robots"] section.sec.white + .cb2{padding-top:0}
+/* the model's robot stands on a hairline (a shadow line under its column), which is also its outer box */
+.w2-two-b .w2-bot{box-shadow:0 1px 0 var(--line);padding-bottom:1px}
+.w2-tag{width:calc((100% + var(--gut)) * 3 / 5 - var(--gut))}
+@media (max-width:900px){.w2-tag{width:calc(50% - var(--gut) / 2)}}
+.page[data-page^="robots"] section.sec:has(+ section.cb2){padding-bottom:24px}
+.w2-tag{width:calc((100% - 24px + var(--gut)) * 3 / 10 - var(--gut))}
+@media (max-width:900px){.w2-tag{width:calc((100% + 16px) / 2 - 16px)}}
+.w2-two-b .w2-bot{overflow:hidden}   /* the widened canvas only overhangs empty margin: clip it so a phone never scrolls sideways */
+/* two-tone headline (SPEC.md element 17): the second half of the h1 in grey replaces the line under it */
+.r-h1 .tg,.r-s-h .tg{color:var(--grey)}
+.r-mh .btn-row,.r-top-t .r-s-act{margin-top:clamp(24px,2.6vw,36px)}
+/* fullness: the family's buyer section, three prices at its age beside the split at every age */
+.w2-two-s{margin-top:clamp(28px,3.2vw,44px);align-items:start}
+.w2-two-s .w2-two-t{grid-column:1 / 5}.w2-two-s .w2-two-p{grid-column:6 / 13}
+.w2-two-s .r-bars{margin-top:0}
+@media (max-width:900px){.w2-two-s .w2-two-t,.w2-two-s .w2-two-p{grid-column:1 / -1}.w2-two-s .w2-two-p{margin-top:40px}}
+/* the ages of the arms for sale: a dot histogram, one dot per arm; the dots rise row by row as the chart comes up the screen */
+.w2-hist{margin:clamp(28px,3.2vw,44px) 0 0}
+.w2-hp{position:relative}
+.w2-hist svg{display:block;width:100%;height:auto;overflow:visible}
+.w2-hist circle.on{fill:var(--c)}.w2-hist circle.of{fill:var(--c);fill-opacity:.28}
+.w2-hist circle{opacity:clamp(0, calc((var(--dr) * 1.15 - var(--r)) * 6), 1)}
+.w2-hist .a{stroke:var(--line3);stroke-width:1;vector-effect:non-scaling-stroke}
+.w2-hx{position:relative;height:28px}
+.w2-hx .r-xl{position:absolute;top:8px;transform:translateX(-50%);font:400 16px/1 var(--sans);color:var(--ink2);white-space:nowrap}
+.w2-hx .r-xl.s{transform:none;left:0!important}.w2-hx .r-xl.e{transform:none;left:auto!important;right:0}
+@media (max-width:620px){.w2-hx .r-xl:not(.s):not(.e):nth-child(even){display:none}}
+
+@media (max-width:380px){.r-xl:not(.s):not(.e){display:none}}

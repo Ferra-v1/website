@@ -15,7 +15,9 @@
  /* --alt: the one second colour for every flat band, card and the footer. Change this one value to repaint them all (2026-11-25). Sand #F5F0E7 lives only in the cloud pictures behind the homepage product cards */
  --alt:#F2F4F7;--sand:var(--alt);--peri:var(--alt);--peri2:var(--line2);--peri3:var(--alt);--fair:var(--c);--fair-l:var(--alt);
  /* accents (2026-11-28 overhaul, design-loop/site-rules-2026-11-28/mckinsey-notes.md): cobalt leads; one blue family carries the data; one bright sky mark is the answer (McKinsey's cyan-on-blue move, nudged). Roles: --ans the answer and yours (the --brass names are kept as aliases from the first draft, when the answer was brass: three critics found brass clashed with cobalt, 2026-11-28), --sale (navy) sales and auctions, --cat (steel) a third series and drawing accents, --mark (grey) everything else. At most two accents at full strength per screen; never on buttons, body text or a section ground. The old --peri and --fair names now resolve to neutrals */
- --ans:#1597DA;--ans-d:#0B6DA8;--ans-l:var(--alt);--brass:var(--ans);--brass-d:var(--ans-d);--brass-l:var(--ans-l);--sale:#0C2338;--sale-d:#081827;--cat:#5B7BA6;--cat-d:#3F5F8A;--mark:#B9C0CB;--line3:#B9BFC9;--w:none;--gl:max(clamp(20px,8.34vw,120px),calc((100vw - 1320px) / 2));--gut:24px;--sec:clamp(48px,5vw,72px);
+ --ans:#2847ce;--ans-d:#2847ce;--ans-l:var(--alt);--brass:var(--ans);--brass-d:var(--ans-d);--brass-l:var(--ans-l);--sale:#0C2338;--sale-d:#081827;--cat:#6F8BE8;--cat-d:#4F6FD8;--mark:#B9C0CB;--line3:#B9BFC9;--w:none;--gl:max(clamp(20px,8.34vw,120px),calc((100vw - 1320px) / 2));--gut:24px;--sec:clamp(48px,5vw,72px);
+ /* wave 1 (2026-11-29), the design system's platforms (tokens.json): cobalt leads; violet, teal and fuchsia are small deliberate moments (teal replaced green, Praj 2026-11-29), each a ground with its deep, its line shade and white answers (no light tint grounds: Praj, 2026-11-29) */
+ --cobalt:#2847ce;--cobalt-d:#1e339b;--cobalt-m:#AEBCF0;--violet:#9A3DFF;--violet-d:#7C03D9;--violet-m:#E3D6FE;--teal:#09837C;--teal-d:#01635D;--teal-m:#98E9E1;--fuchsia:#CB1379;--fuchsia-d:#9D015C;--fuchsia-m:#FCBCD4;--blue-mid:#6F8BE8;
  --serif:'Inter','Inter Fallback',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--sans:'Geist','Geist Fallback',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--doc:'Source Serif 4',Georgia,'Times New Roman',serif;
  /* one type scale (Praj, 2026-11-25, B2C): h1 68/40 (Home's headline, every page's top heading), h2 44/30, h3 22/20, body 18/17 at 1.5. Defined here once; pages never set heading sizes */
  --t-h1:clamp(40px,4.7223vw,68px);--t-h2:clamp(30px,3.0556vw,44px);--t-h3:clamp(20px,1.53vw,22px);
@@ -335,7 +337,7 @@ canvas.dotbot{display:block;width:100%}
 @media (max-width:760px){.cb-g{grid-template-columns:minmax(0,1fr);row-gap:24px}.page .cb-h,.cb-r{grid-column:auto}.page .cb .cb-h{text-wrap:balance}.cb .btn{width:100%}}
 /* .cb2, the closing band redrawn (2026-11-13). The band stays white and full width; inside it one soft panel runs the grid's width, and everything in it sits one column in, on the grid's own lines.
    cb-k-form: the heading with what happens next under it in columns 2 to 6, the form in 7 to 11, the list's foot level with the form's. cb-k-pick: the heading across, then the price tool's two picks and its button on one row. cb-k-btn: heading left, button right */
-.cb.cb2{border-top:0;padding-top:0;padding-bottom:32px}   /* the white section above already ends on one section gap */
+.cb.cb2{border-top:0;padding-top:0;padding-bottom:20px}   /* the white section above already ends on one section gap */
 :is(.g-ink,.g-dark,.g-cobalt,.g-grad,.hw-run) + .cb.cb2{padding-top:28px}   /* after a dark section the band brings its own gap */
 .cb2 .cb-g{position:relative;isolation:isolate;padding-block:clamp(40px,4vw,56px) clamp(36px,3.2vw,44px);row-gap:36px}
 .cb2 .cb-g{background:var(--alt);border-radius:var(--r-card)}
@@ -535,7 +537,6 @@ canvas.dotbot{display:block;width:100%}
 .clip{position:relative;margin:0;background:var(--alt);border-radius:var(--r-win);overflow:hidden;aspect-ratio:16/9}
 .clip video,.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* header panel pictures: one Gemini loop per panel (np-scenes.js), cover-fit on the card's fog ground */
-.np-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}   /* contain: the whole machine shows; the clip ground is graded to the card fog, so the sides are seamless */
 /* 2026-11-28 critics: a clip's own fog frame showed as a box edge on white. Every clip now feathers into whatever ground it sits on */
 .clip{border-radius:0;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 
@@ -544,3 +545,96 @@ canvas.dotbot{display:block;width:100%}
 .page .fnum.fword{font-family:var(--sans)!important;font-size:var(--t-h3)!important;letter-spacing:0!important;line-height:1.3!important}
 @media (prefers-reduced-motion:reduce){.btn,.btn .arw{transition:background-color .15s,border-color .15s,color .15s!important}.btn:active,.btn:hover .arw{transform:none!important}}
 .page .fnum.fword{font-size:var(--t-body)!important}
+
+/* ================================================================ coloured bands (Praj, round 3, 2026-11-28; replaces "light grounds only")
+   A full-bleed cobalt band (.band-c, #2847ce) or, now and then, a navy band (.band-n, #0C2338) breaks up the white pages: about one per page, never two coloured sections in a row, never the footer.
+   On a band: words and figures white; chart marks switch to light tints (--on-1 white, --on-2 cobalt tint, --on-3 light sky), so auctions stay distinct from listings; buttons white with cobalt words, the outlined one clear with a white line; links white.
+   Inside a band --c is white, so anything drawn in var(--c) turns white by itself; a button keeps its own cobalt words below. */
+.band-c{background:#2847ce}.band-n{background:#1e339b}   /* wave 1: navy is not a ground (tokens.json); the old navy band paints cobalt deep */
+:is(.band-c,.band-n){color:#fff;--on-1:#fff;--on-2:#AEBCF0;--on-3:#fff;--c:#fff;--ink:#fff;--ink2:#EEF1FC;--grey:#E1E7FA;--muted:#E1E7FA;--cap:#E1E7FA;--hgrey:#E1E7FA;--line:rgba(255,255,255,.3);--line2:rgba(255,255,255,.45);--line3:rgba(255,255,255,.55);--mark:#AEBCF0;--cat:#D4DEFF;--ans:#fff;--ans-d:#fff;--sale:#fff;--alt:rgba(255,255,255,.08)}
+.band-n{--on-2:#AEBCF0;--mark:#AEBCF0}
+:is(.band-c,.band-n) :where(h1,h2,h3,h4,p,li,dt,dd,figcaption,small,span,b,strong,em,label){color:inherit}
+:is(.band-c,.band-n) .btn:not(.btn-o){background:#fff;color:#2847ce;border-color:#fff}
+:is(.band-c,.band-n) .btn:not(.btn-o):hover{background:#E9EDFC;border-color:#E9EDFC}
+:is(.band-c,.band-n) .btn:not(.btn-o):active{background:#D6DEFA;border-color:#D6DEFA}
+:is(.band-c,.band-n) .btn.btn-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+:is(.band-c,.band-n) .btn.btn-o:hover{background:rgba(255,255,255,.12);border-color:#fff}
+:is(.band-c,.band-n) .btn.btn-o:active{background:rgba(255,255,255,.2)}
+:is(.band-c,.band-n) :is(a,button,summary,[tabindex],input,select,textarea):focus-visible,:is(.band-c,.band-n) .btn:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #2847ce}
+:is(.band-c,.band-n) :where(p) a:where(:not(.btn,.tlink)){color:#fff;text-decoration-color:rgba(255,255,255,.8)}
+
+/* ================================================================ wave 1 (2026-11-29): the design system of record (https://claude.ai/artifact/5jHgpsxhpN7a4CNMQ9FffR)
+   The chart kit (core.ck_*): marks take currentColor, cobalt on white and fog, the box's strong shade in a soft card, white on a coloured ground.
+   Dots small, solid, one size, faint; the trend a line over them; a spotlit point a small dot with a thin leader line to a label on a plate of the ground. */
+.ck{display:block;overflow:visible;color:var(--cobalt)}
+.ck-d{fill:currentColor;opacity:.3}
+.ck-sq{fill:var(--sale)}
+.ck-l{fill:none;stroke:currentColor;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ck-ld{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.ck-pl{fill:var(--ck-ground,#fff)}
+.ck-lb{font:500 16px var(--sans);fill:var(--ink)}
+.ck-pt{fill:currentColor}
+.ck-t{fill:currentColor;opacity:.16}
+.ck-b{fill:currentColor}
+.ck-k{stroke:currentColor;stroke-width:2.5}
+.ck-g{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.ck-ax{font:400 16px var(--sans);fill:var(--grey)}
+:is(.band-c,.band-n) .ck{color:#fff;--ck-ground:#2847ce}
+:is(.band-c,.band-n) .ck-ld{stroke:#fff}:is(.band-c,.band-n) .ck-lb{fill:#fff}:is(.band-c,.band-n) .ck-d{fill:#AEBCF0;opacity:.6}
+
+/* Cloud cards in colour (Praj, 2026-11-29: the soft cloud effect, never a light tint ground): the box is a cloud picture recoloured into one colour (dots/clouds/recolour.py), with a
+   crisp white panel floating on it that holds one small chart in that colour's strong shade; the question under the box on white. A row may mix colours, one per box, cobalt first.
+   The whole card is the link */
+.soft{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 0;padding:0;list-style:none}
+.soft>li{min-width:0}
+.soft a{display:flex;flex-direction:column;gap:14px;color:var(--ink);text-decoration:none}
+.soft .sb{position:relative;aspect-ratio:5/4;border-radius:var(--r-card);overflow:hidden;color:var(--k);background-color:var(--k);transition:transform .2s var(--m-ease)}
+.soft .sb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soft .sp{position:absolute;inset:9% 7%;background:#fff;border-radius:10px;padding:6% 6%;box-shadow:0 1px 2px rgba(11,22,48,.06)}
+.soft a:hover .sb{transform:translateY(-2px)}
+.soft a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:var(--r-card)}
+.soft .sp .ck{width:100%;height:100%;color:var(--k)}
+.soft .sb .ck-pl{fill:#fff}
+.soft h3{font:600 var(--t-h3)/1.2 var(--serif);letter-spacing:-.02em;margin:0;color:var(--ink);text-wrap:balance}
+.soft .k-c{--k:var(--cobalt)}.soft .k-v{--k:var(--violet)}.soft .k-t{--k:var(--teal)}.soft .k-f{--k:var(--fuchsia)}
+.soft .ck-l{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k-d,1))}
+.soft .ck-b,.soft .ck-cell{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(var(--k-d,1))}
+.soft .ck-cell{fill:currentColor}.soft .ck-cell0{fill:currentColor;opacity:.16}
+@media (max-width:1000px){.soft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.soft{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (prefers-reduced-motion:reduce){.soft .sb{transition:none}.soft a:hover .sb{transform:none}}
+
+/* contained colour (Praj, 2026-11-29): sections stay white; colour shows as a rounded panel inside the grid under a heading that sits on white.
+   .pnl-c cobalt, .pnl-v violet, .pnl-t teal, .pnl-f fuchsia. Words on a panel are white, its marks the family's line shade, answers white */
+:is(.pnl-c,.pnl-v,.pnl-t,.pnl-f){border-radius:var(--r-card);padding:clamp(24px,3vw,40px);color:#fff;--on-1:#fff;--on-3:#fff;--c:#fff;--ink:#fff;--ink2:#fff;--grey:rgba(255,255,255,.86);--line:rgba(255,255,255,.3)}
+.pnl-c{background:var(--cobalt);--on-2:var(--cobalt-m);--ck-ground:var(--cobalt)}.pnl-v{background:var(--violet);--on-2:var(--violet-m);--ck-ground:var(--violet)}
+.pnl-t{background:var(--teal);--on-2:var(--teal-m);--ck-ground:var(--teal)}.pnl-f{background:var(--fuchsia);--on-2:var(--fuchsia-m);--ck-ground:var(--fuchsia)}
+:is(.pnl-c,.pnl-v,.pnl-t,.pnl-f) .ck{color:#fff}:is(.pnl-c,.pnl-v,.pnl-t,.pnl-f) .ck-ld{stroke:#fff}:is(.pnl-c,.pnl-v,.pnl-t,.pnl-f) .ck-lb{fill:#fff}
+/* wave 1 (Praj, 2026-11-29): each header menu's picture card is dark in its own colour with white artwork and figures (assets/np-scenes.js setCard); no grey cards */
+.np-p[data-np="prices"] .np-card{background:var(--cobalt)}.np-p[data-np="companies"] .np-card{background:var(--violet)}.np-p[data-np="lenders"] .np-card{background:var(--teal)}.np-p[data-np="company"] .np-card{background:var(--fuchsia)}
+.np-card .np-fig{color:#fff}.np-card .np-fig span{color:rgba(255,255,255,.88)}
+/* FOOTER2 (core.FOOTER2, navy by default since 2026-11-29): a quiet dark footer, the link columns spread across the width with air, the Ferra lockup (mark as tall as the capitals, then the
+   wordmark) spanning the content width edge to edge and embossed tone on tone (a light edge above, a shadow below), and four moving dot robots in white standing on one line above it */
+.foot2{color:#fff}
+.foot2.f2-cobalt{background:#1e339b;--f2:#1e339b;--f2-ink:#2139a6;--f2-hi:rgba(255,255,255,.2);--f2-lo:rgba(5,12,48,.7)}
+.foot2.f2-navy{background:#0C2338;--f2:#0C2338;--f2-ink:#10304b;--f2-hi:rgba(255,255,255,.16);--f2-lo:rgba(0,0,0,.75)}
+.foot2 .f2-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding-top:clamp(8px,1.4vw,20px)}
+.foot2 .fbrand{grid-column:1/5}.foot2 .fcols{grid-column:6/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut)}
+.foot2 .brand{color:#fff}
+.foot2 .ftag{margin:20px 0 0;max-width:22em;font:400 var(--t-body)/1.5 var(--sans);color:rgba(255,255,255,.82)}
+.foot2 .fcols div{display:flex;flex-direction:column;gap:14px}
+.foot2 .fcols a{font:400 16px/1.4 var(--sans);color:rgba(255,255,255,.78);text-decoration:none;transition:color .15s ease}
+.foot2 .fcols a:hover{color:#fff}
+.foot2 .fcols a:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px var(--f2)}
+.foot2 .f2-stage{position:relative;margin-top:clamp(40px,5vw,72px);--bh:clamp(72px,8.4vw,124px)}
+.foot2 .f2-fleet{display:flex;align-items:flex-end;justify-content:space-around;border:0;padding:0;margin:0 0 clamp(18px,2.4vw,36px);width:100%}
+.foot2 .f2-bot{flex:none;width:calc(var(--bh) * var(--ra));min-width:0}
+.foot2 .f2-bot canvas{width:100%;aspect-ratio:var(--ar)}
+.foot2 .f2-word{line-height:0}
+.foot2 .f2-svg{display:block;width:100%;height:auto;overflow:visible;fill:var(--f2-ink);filter:drop-shadow(-1.5px -1.5px 0 var(--f2-hi)) drop-shadow(4px 6px 6px var(--f2-lo));user-select:none}
+.foot2 .flegal{display:flex;justify-content:space-between;gap:24px;padding:clamp(20px,2vw,28px) 0 clamp(24px,3vw,40px);border-top:1px solid rgba(255,255,255,.14);margin-top:clamp(28px,3.4vw,48px)}
+.foot2 .flegal p{margin:0;font:400 16px/1.4 var(--sans);color:rgba(255,255,255,.7)}
+@media (max-width:900px){.foot2 .fbrand{grid-column:1/-1}.foot2 .fcols{grid-column:1/-1;margin-top:40px}}
+@media (max-width:600px){.foot2 .fcols{display:block;column-count:2;column-gap:var(--gut)}.foot2 .fcols div{display:contents}.foot2 .fcols a{display:block;margin-bottom:14px;break-inside:avoid}.foot2 .f2-stage{--bh:76px}.foot2 .f2-bot:nth-child(4){display:none}.foot2 .flegal{flex-direction:column;gap:8px}}
+
+.foot2 a:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}

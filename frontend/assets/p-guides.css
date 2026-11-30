@@ -1,167 +1,290 @@
-/* Guides (guides.html, guide-*.html) and model pages (robots-<model>.html), 2026-11-28, pages/guides.py. Plain flow on white with one fog band for questions; one left edge per section. */
-.gd-hero{padding-block:clamp(40px,5vw,80px) clamp(24px,3vw,40px)}
-.gd-hero h1{max-width:20ch;margin:0}
-.gd-ans{max-width:62ch;margin:20px 0 0;color:var(--ink2)}
-.gd-ans + .gd-ans{margin-top:10px}
-.gd-ans a,.gd-prose a,.gd-q a,.gd-fam a,.gd-fig figcaption a{color:var(--c);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.gd-ans a:hover,.gd-prose a:hover,.gd-q a:hover,.gd-fam a:hover{color:var(--deep)}
-.gd-a{color:var(--brass-d);font-weight:600}
+/* Guides (guides.html, guide-*.html) and model pages (robots-<model>.html), pages/guides.py. Round 3 (2026-11-29): the full 12-column grid.
+   Hero words in columns 1 to 6 with the page's key figures in 7 to 12; the chart on its own full-width band; then one section per heading on alternating white and fog bands,
+   words in 1 to 6 and that section's figures, table or bars in 7 to 12. Chart words are HTML at the site's sizes, so they read at any width. Stacked on a phone. */
+
+/* hero */
+.gd-hero{padding-block:clamp(40px,5vw,72px) clamp(24px,3vw,48px)}
+.gd-hg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:clamp(32px,4vw,48px);align-items:center}
+.gd-ht{grid-column:1 / 7;min-width:0}
+.gd-hero h1{margin:0;max-width:none}
+.page .gd-hero p.gd-ans{max-width:34ch!important;margin:20px 0 0;color:var(--ink2)}
+.gd-hpic{grid-column:7 / 13;min-width:0}
+.gd-ans a,.gd-w a,.gd-q a,.gd-fam a,.gd-fig figcaption a{color:var(--c);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.gd-ans a:hover,.gd-w a:hover,.gd-q a:hover,.gd-fam a:hover{color:var(--deep)}
+.gd-a{color:var(--ans-d);font-weight:600}
 .gd-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.gd-sec{padding-block:clamp(24px,3vw,40px)}
-.gd-sec-fig{padding-top:8px}
-.gd-fig{margin:0;max-width:880px}
-.gd-chart{display:block;width:100%;height:auto;overflow:visible}
-.gd-ax line{stroke:var(--line);stroke-width:1}
-.gd-ax text{fill:var(--grey);font:400 13px var(--sans)}
-.gd-ax .gd-axt{fill:var(--ink2)}
-.gd-band{fill:var(--alt);stroke:none}
-.gd-dots circle{fill:var(--mark);stroke:#fff;stroke-width:1}
-.gd-ln,.gd-ln2,.gd-ln3{fill:none;stroke-linejoin:round;stroke-linecap:round}
-.gd-ln{stroke:var(--ink);stroke-width:2.5}
-.gd-ln2{stroke:var(--ink2);stroke-width:2;stroke-dasharray:6 5}
-.gd-ln3{stroke:var(--grey);stroke-width:2}
-.gd-end{fill:var(--ink2);font:500 13px var(--sans)}
-.gd-sales rect{fill:var(--sale);stroke:#fff;stroke-width:1}
-.gd-mark circle{fill:var(--brass);stroke:#fff;stroke-width:2}
-.gd-mark text{fill:var(--brass-d);font:600 15px var(--sans)}
-.gd-ladder{display:grid;gap:12px;max-width:720px}
-.gd-lr{display:grid;grid-template-columns:minmax(9em,auto) 1fr 6em;align-items:center;gap:12px;font-size:var(--t-small)}
-.gd-rl{color:var(--ink2)}
+
+/* big figures: tiles on fog (white on a fog band); the answer sky, a sale navy */
+.gd-tiles{--n:2}
+.gd-tiles .fnum.sale{color:var(--sale)}
+.gd-tiles .fl{color:var(--ink2)}
+.gd-fog .figrow > *{background:#fff}
+
+/* sections */
+.gd-sec{padding-block:clamp(40px,4.6vw,68px)}
+.gd-sec-fig{padding-top:0}
+.gd-fog{background:var(--alt)}
+.gd-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:32px;align-items:start}
+.gd-w{grid-column:1 / 7;min-width:0}
+.gd-s{grid-column:7 / 13;min-width:0;display:grid;gap:20px;align-content:start}
+.gd-one .gd-w{grid-column:1 / 8}
+.gd-w h2,.gd-hh{margin:0}
+.gd-hh{grid-column:1 / -1;max-width:none}
+.gd-w > :first-child{margin-top:0}
+.gd-w :is(p,ul){max-width:26em}
+.gd-rn{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:2px}
+.gd-rn a{display:inline-flex;align-items:center;min-height:44px;color:var(--c);font-size:var(--t-body);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.gd-w p,.gd-w ul{margin:18px 0 0;color:var(--ink2);font-size:var(--t-body);line-height:1.6}
+.gd-w p.gd-next{margin-top:24px}
+.gd-ul{padding-left:1.2em}
+.gd-ul li + li{margin-top:8px}
+.gd-ul b{font-weight:600}
+.gd-hn{margin:0;font-size:16px;line-height:1.45;color:var(--ink2)}
+
+/* the chart: marks in SVG, words in HTML placed on them */
+.gd-fig{margin:0}
+.gd-cv{position:relative;width:100%}
+.gd-cvar{position:relative;width:100%}
+.gd-cvar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.gd-cv-p{display:none}
+.gd-cvar span{position:absolute;font:400 16px/1.2 var(--sans);color:var(--ink2);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.gd-cvar .gd-ly{transform:translateY(calc(-100% - 6px))}
+.gd-cvar .gd-lx{transform:translateX(-50%)}
+.gd-cvar .gd-lt{left:50%;bottom:0;transform:translateX(-50%);color:var(--ink)}
+.gd-cvar .gd-lm{font:600 18px/1.2 var(--sans);color:var(--ans-d);background:#fff;padding:3px 8px;border-radius:4px;transform:translate(16px,calc(-100% - 14px))}
+.gd-cvar .gd-lm.en{transform:translate(calc(-100% - 16px),calc(-100% - 14px))}
+.gd-cvar .gd-le{font-weight:500;color:var(--ink);background:#fff;padding:2px 6px;border-radius:4px;transform:translate(-100%,calc(-100% - 10px))}
+.gd-cvar .gd-le.dn{transform:translate(-100%,10px)}
+.gd-gl line{stroke:#DCE0E6;stroke-width:1;vector-effect:non-scaling-stroke}
+.gd-band{fill:#E3E7ED;stroke:none}
+.gd-dots circle{fill:var(--mark);stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+.gd-ln,.gd-ln2,.gd-ln3{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.gd-ln{stroke:var(--c);stroke-width:3.5}
+.gd-ln2{stroke:var(--ink2);stroke-width:2.5;stroke-dasharray:7 6}
+.gd-ln3{stroke:var(--cat);stroke-width:3}
+.gd-sales rect{fill:var(--sale);stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+.gd-mk circle{fill:var(--ans);stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke}
+.gd-fk{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 40px;margin-top:20px}
+.gd-key{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.gd-key span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.gd-k-dot{fill:var(--mark)}.gd-k-sale{fill:var(--sale)}.gd-k-mark{fill:var(--ans)}.gd-k-band{fill:#E3E7ED}
+.gd-k-line{stroke:var(--c);stroke-width:3}.gd-k-line2{stroke:var(--ink2);stroke-width:2.5;stroke-dasharray:5 3}.gd-k-line3{stroke:var(--cat);stroke-width:3}
+.gd-fig figcaption{margin:0;font-size:16px;line-height:1.45;color:var(--ink2);max-width:52ch}
+
+/* bars with their words in HTML */
+.gd-hb{display:grid;gap:20px}
+.gd-hr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:8px;align-items:baseline}
+.gd-hl{font-size:16px;line-height:1.35;color:var(--ink)}
+.gd-hv{font-size:16px;font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.gd-htk{grid-column:1 / -1;display:block;height:16px;background:#E6E9EE;border-radius:2px}
+.gd-fog .gd-htk{background:#fff}
+.gd-htk i{display:block;height:100%;border-radius:2px;background:var(--c)}
+.gd-htk .k-ans{background:var(--ans)}.gd-htk .k-sale{background:var(--sale)}.gd-htk .k-mark{background:var(--mark)}
+
+/* five prices on one scale (the value guide) */
+.gd-ladder{display:grid;gap:14px}
+.gd-lr{display:grid;grid-template-columns:minmax(9em,auto) 1fr 5.5em;align-items:center;gap:12px;font-size:16px}
+.gd-rl{color:var(--ink)}
 .gd-rb{display:block;height:24px}
 .gd-rb i{display:block;height:100%;border-radius:2px}
 .gd-rv{color:var(--ink);font-weight:600;text-align:right}
-.gd-r-g{background:var(--mark)}.gd-r-i{background:var(--ink2)}.gd-r-a{background:var(--brass)}.gd-r-s{background:var(--sale)}
-.gd-key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;color:var(--ink2)}
-.gd-key span{display:inline-flex;align-items:center;gap:8px}
-.gd-k-dot{fill:var(--mark)}.gd-k-sale{fill:var(--sale)}.gd-k-mark{fill:var(--brass)}.gd-k-band{fill:var(--alt);stroke:var(--line2)}
-.gd-k-line3{stroke:var(--grey);stroke-width:2}.gd-k-line{stroke:var(--ink);stroke-width:2.5}.gd-k-line2{stroke:var(--ink2);stroke-width:2;stroke-dasharray:4 3}
-.gd-fig figcaption{margin-top:8px;color:var(--grey)}
-.gd-prose{max-width:var(--w)}
-.gd-prose > *{max-width:68ch}
-.gd-prose > .gd-tw{max-width:880px}
-.gd-prose h2{margin:48px 0 0}
-.gd-prose h2:first-child{margin-top:0}
-.gd-prose p,.gd-prose ul{margin:16px 0 0;color:var(--ink2);line-height:1.6}
-.gd-ul{padding-left:1.2em}
-.gd-ul li + li{margin-top:8px}
-.gd-tw{margin-top:24px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.gd-tbl{width:100%;border-collapse:collapse;font-size:var(--t-small)}
-.gd-tbl th,.gd-tbl td{padding:12px 16px 12px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.gd-r-g{background:var(--mark)}.gd-r-i{background:var(--c)}.gd-r-a{background:var(--ans)}.gd-r-s{background:var(--sale)}
+
+/* tables */
+.gd-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gd-tbl{width:100%;border-collapse:collapse;font-size:16px}
+.gd-tbl th,.gd-tbl td{padding:12px 14px 12px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.gd-tbl th:last-child,.gd-tbl td:last-child{padding-right:0}
 .gd-tbl thead th{font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink)}
-.gd-tbl tbody th{font-weight:500;color:var(--ink)}
+.gd-tbl tbody th{font-weight:500;color:var(--ink);white-space:nowrap}
+.gd-tbl td{color:var(--ink2)}
 .gd-tbl .r{text-align:right}
 .gd-tbl td.r{white-space:nowrap}
-.gd-tbl-l tbody th a{color:var(--c)}
-.gd-tbl-l tbody th{min-width:14em}
-.gd-faq{background:var(--alt);margin-top:clamp(24px,3vw,40px);padding-block:clamp(48px,5vw,72px)}
+.gd-tbl-l tbody th{white-space:normal}
+.gd-tbl-l tbody th a{color:var(--c);display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:-12px 0}
+
+/* auction sales: a short list led by the share, the rest folded */
+.gd-lh{margin:0 0 4px;font-size:16px;color:var(--ink2)}
+.gd-lots{list-style:none;margin:0;padding:0}
+.gd-lots li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.gd-lp{font:600 22px/1 var(--serif);letter-spacing:-.02em;color:var(--sale)}
+.gd-lb{min-width:0}
+.gd-lb a{font-size:16px;line-height:1.4;color:var(--c);text-decoration:none}
+.gd-lb a:hover{text-decoration:underline}
+.gd-lmeta{display:block;margin-top:2px;font-size:16px;line-height:1.4;color:var(--ink2)}
+.gd-more{margin-top:8px}
+.gd-more summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;font:500 16px/1.25 var(--sans);color:var(--c)}
+.gd-more summary::-webkit-details-marker{display:none}
+.gd-more summary::after{content:"";width:7px;height:7px;margin-top:-3px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg)}
+.gd-more[open] summary::after{transform:translateY(3px) rotate(225deg)}
+
+/* questions: two even columns on a wide screen; a fog band, or white after a fog section */
+.gd-faq{background:var(--alt);padding-block:clamp(28px,3.2vw,48px) clamp(40px,4.6vw,68px)}
+.gd-faq-w{background:#fff}
 .gd-q{max-width:68ch;margin-top:28px}
 .gd-q h3{margin:0}
-.gd-q p{margin:8px 0 0;color:var(--ink2);line-height:1.6}
-.gd-next{padding-top:8px}
-.gd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.gd-card{display:block;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;transition:border-color .15s ease,background .15s ease}
-.gd-card:hover{border-color:var(--line3);background:var(--alt)}
-.page .gd-cards .gd-card h2.gd-card-h{font-size:var(--t-h3)!important;line-height:1.25!important;margin:0;color:var(--c)}
-.gd-card p{margin:10px 0 0;color:var(--ink2);font-size:var(--t-small)}
-.gd-fam{margin:24px 0 0;max-width:68ch;color:var(--ink2)}
-@media (max-width:720px){
- .gd-act .btn{width:100%;justify-content:center}
- .gd-tbl th,.gd-tbl td{padding-right:12px}
-}
-.gd-tbl tbody th{white-space:nowrap}
-.gd-tbl-l tbody th{white-space:normal}
-@media (max-width:720px){
- .gd-ax text,.gd-end{font-size:24px}
- .gd-mark text{font-size:26px}
- .gd-lr{grid-template-columns:8.5em 1fr 4.5em;gap:8px;font-size:14px}
- .gd-mark circle{r:10px}
- .gd-dots circle{r:6px}
- .gd-tbl{font-size:14px}
- .gd-tbl th,.gd-tbl td{padding:10px 10px 10px 0}
-}
-/* 2026-11-28 hero pattern: words and buttons in columns 1 to 5, the chart (or the guides page's curve) in columns 7 to 12, both starting on grid lines; stacked on a phone */
-.gd-hg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:clamp(32px,4vw,48px);align-items:center}
-.gd-ht{grid-column:1 / 7;min-width:0}
-.gd-hero .gd-ht h1{max-width:none}
-.gd-hero .gd-ans{max-width:38ch}
-.gd-hpic{grid-column:7 / 13;min-width:0}
-.gd-hpic .gd-fig{max-width:none}
-.gd-art{display:block;width:100%;height:auto;aspect-ratio:640/420}
-.gd-art-base{stroke:var(--line2);stroke-width:1.5;fill:none}
-.gd-art-ln{fill:none;stroke:var(--c);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.gd-art-ring{fill:none;stroke:var(--brass);stroke-width:3}
-.gd-art-pt{fill:var(--brass)}
-.gd-hero{padding-block:clamp(40px,5vw,80px)}
-@media (max-width:960px){.gd-ht,.gd-hpic{grid-column:1 / -1}}
-/* the chart key: each mark above its words, so every row of the key starts its words on the figure's own edge */
-.gd-key span{flex-direction:column;align-items:flex-start;gap:6px}
-/* tables end on a column line: nine of the twelve */
-.gd-prose > .gd-tw{max-width:calc((100% - 11 * var(--gut)) / 12 * 9 + 8 * var(--gut))}
-@media (max-width:720px){.gd-prose > .gd-tw{max-width:none}.gd-tbl td.r{white-space:normal}}
-/* the one answer label on a chart keeps clear of the marks under it */
-.gd-mark text{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
-/* guide cards: three to a row, each on four columns */
-.gd-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
-@media (max-width:1000px){.gd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.gd-cards{grid-template-columns:minmax(0,1fr)}}
-/* questions in two columns on a wide screen, so the band reads as one block */
-@media (min-width:961px){.gd-faq .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut);align-items:start}.gd-faq h2{grid-column:1 / -1}.gd-faq .gd-q{max-width:none}}
-.page .gd-hero p.gd-ans{max-width:35ch!important}
-/* accent roles on every guide chart: the typical asking line in cobalt like the family charts, listings grey, sales navy, the one answer brass */
-.gd-ln{stroke:var(--c)}.gd-k-line{stroke:var(--c)}
-@media (min-width:721px){.gd-ax text{font-size:15px}}
-@media (max-width:720px){.gd-tbl-l tbody th{min-width:0}}
-@media (max-width:720px){.gd-tbl-l:has(thead th:nth-child(6)) :is(th,td):is(:nth-child(3),:nth-child(4)){display:none}}
-/* ---------- Round 2 (critic notes) ---------- */
-/* the guides picture reads at a glance: a firmer band, labelled axes at a readable size */
-.gd-art .gd-ax text{font:400 16px var(--sans);fill:var(--ink2)}
-.gd-art .gd-ax line{stroke:var(--line)}
-.gd-art-band{fill:#E3E7ED}
-.gd-art-ln{stroke-width:3.5}
-.gd-art-t{font:600 17px var(--sans);fill:var(--ans-d)}
-.gd-dots circle{fill:var(--mark)}
-/* guides index: the first guide leads across both columns, the other six pair up, so no card sits alone; card words at the body size */
-.gd-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-.gd-card-lead{grid-column:1 / -1}
-.gd-card{padding:clamp(24px,2.4vw,32px)}
-.gd-card p{font-size:var(--t-body);line-height:1.5;color:var(--ink2)}
-.page .gd-cards .gd-card-lead h2.gd-card-h{font-size:var(--t-h2)!important;line-height:1.1!important}
-@media (max-width:640px){.gd-cards{grid-template-columns:minmax(0,1fr)!important}}
-/* reading text at the body size in ink; tables at the full content width */
-.gd-prose p,.gd-prose ul,.gd-q p,.gd-ans{color:var(--ink2)}
-.gd-prose p,.gd-prose ul,.gd-q p{font-size:var(--t-body)}
-.gd-prose > .gd-tw{max-width:none!important}
-.gd-tbl{font-size:var(--t-body)}
-.gd-prose h2{margin-top:64px}
-/* the chart key in two even columns, each mark hanging in the gutter so every row's words start on the figure's edge */
+.gd-q p{margin:8px 0 0;color:var(--ink2);font-size:var(--t-body);line-height:1.6;max-width:28em}
 @media (min-width:961px){
- .gd-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut);row-gap:10px;font-size:16px}
- .gd-key span{display:block;position:relative;flex-direction:row}
- .gd-key span svg{position:absolute;left:-22px;top:.32em}
-}
-/* questions: two even columns under the heading; when the count is odd the last one takes the full row, so none sits alone */
-@media (min-width:961px){
- .gd-faq .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:var(--gut);align-items:start}
+ .gd-faq .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut);align-items:start}
  .gd-faq h2{grid-column:1 / -1}
  .gd-faq .gd-q{max-width:none}
  .gd-faq .gd-q:last-child:nth-child(even){grid-column:1 / -1}
 }
-/* a model's listing table on a phone: names on one line, the marketplace column left to the wide screen */
+
+/* guides index: the first guide across the row, the other six in pairs, each led by the figure it answers with */
+.gd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut)}
+.gd-card{display:block;padding:clamp(24px,2.4vw,36px);border:1px solid var(--line);border-radius:var(--r-card);background:#fff;transition:border-color .15s ease,background .15s ease}
+.gd-card:hover{border-color:var(--line3);background:var(--alt)}
+.gd-card-lead{grid-column:1 / -1}
+.gd-card .fnum{display:block;color:var(--c);margin-bottom:16px}
+.page .gd-cards .gd-card .gd-card-h{margin:0;color:var(--ink)}
+.gd-card p{margin:10px 0 0;color:var(--ink2);font-size:var(--t-body);line-height:1.5;max-width:28em}
+.gd-idx{padding-bottom:clamp(24px,3vw,40px)}
+.gd-fam{margin:24px 0 0;max-width:68ch;color:var(--ink2)}
+
+@media (max-width:960px){
+ .gd-ht,.gd-hpic,.gd-w,.gd-s,.gd-one .gd-w{grid-column:1 / -1}
+}
 @media (max-width:720px){
- .gd-tbl-li :is(th,td):nth-child(4){display:none}
- .gd-tbl-li tbody th a{white-space:normal}
- .gd-tbl{font-size:15px}
+ .gd-act .btn{width:100%;justify-content:center}
+ .gd-sec,.gd-faq{padding-block:32px}
+ .gd-cv-d{display:none}
+ .gd-cv-p{display:block}
+ .gd-cvar .gd-lm{font-size:17px}
+ .gd-fk{display:block}
+ .gd-fig figcaption{margin-top:14px}
+ .gd-lr{grid-template-columns:8.5em 1fr 4.6em;gap:8px}
+ .gd-cards{grid-template-columns:minmax(0,1fr)}
+ .gd-lots li{grid-template-columns:3.6em minmax(0,1fr);gap:12px}
+ .gd-lp{font-size:20px}
+ /* a table keeps three columns on a phone: the "Most ask" range waits for the wide screen */
+ .gd-tbl-ma :is(th,td):nth-child(3){display:none}
+ .gd-tbl th,.gd-tbl td{padding:11px 10px 11px 0}
+ .gd-tbl-l tbody th{min-width:0}
+ .gd-tbl-li tbody td:nth-child(4){display:none}
 }
-/* the report layout: reading column 1 to 9, contents rail 10 to 12 (sticky), one rule on its left */
-.gd-pg{display:block}
-.gd-toc{display:none}
-@media (min-width:1061px){
- .gd-pg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start}
- .gd-pg > .gd-prose{grid-column:1 / span 9;min-width:0}
- .gd-toc{display:block;grid-column:10 / -1;position:sticky;top:96px;padding:4px 0 0 24px;border-left:1px solid var(--line)}
- .gd-toc b{display:block;font:600 16px/1.35 var(--sans);color:var(--ink);padding-bottom:8px}
- .gd-toc a{display:block;padding:7px 0;font-size:16px;line-height:1.4;color:var(--ink2);text-decoration:none}
- .gd-toc a:hover{color:var(--c)}
- .gd-toc a.on{color:var(--c);font-weight:600;margin-left:-25px;padding-left:22px;box-shadow:inset 3px 0 0 var(--c)}
-}
-.gd-prose h2{scroll-margin-top:96px}
+
+/* round 3 (R2): one section per page on the cobalt band. Words white, bars and marks in the band's light tints, tiles and tables keep the band showing through */
+.gd-band-c .gd-w p,.gd-band-c .gd-w ul,.gd-band-c .gd-hn,.gd-band-c .gd-tiles .fl,.gd-band-c .gd-fig figcaption,.gd-band-c .gd-lmeta,.gd-band-c .gd-lh{color:#E9EDFC}
+.gd-band-c .gd-w a,.gd-band-c .gd-rn a,.gd-band-c .gd-lb a,.gd-band-c .gd-tbl a{color:#fff;text-decoration-color:rgba(255,255,255,.8)}
+.gd-band-c .gd-w a:hover,.gd-band-c .gd-rn a:hover{color:#fff;text-decoration-thickness:2px}
+.gd-band-c .figrow > *{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.gd-band-c .figrow .fnum,.gd-band-c .gd-tiles .fnum.sale{color:#fff}
+.gd-band-c .figrow .fnum.ans{color:var(--on-3)}
+.gd-band-c .gd-htk{background:rgba(255,255,255,.18)}
+.gd-band-c .gd-htk i{background:#fff}
+.gd-band-c .gd-htk .k-ans{background:var(--on-3)}.gd-band-c .gd-htk .k-mark{background:var(--on-2)}.gd-band-c .gd-htk .k-sale{background:var(--on-2)}
+.gd-band-c .gd-hl,.gd-band-c .gd-hv,.gd-band-c .gd-rl,.gd-band-c .gd-rv,.gd-band-c .gd-key{color:#fff}
+.gd-band-c .gd-r-g{background:var(--on-2)}.gd-band-c .gd-r-i{background:#fff}.gd-band-c .gd-r-a{background:var(--on-3)}.gd-band-c .gd-r-s{background:#C9D3F5}
+.gd-band-c .gd-tbl th,.gd-band-c .gd-tbl td{border-bottom-color:rgba(255,255,255,.3);color:#E9EDFC}
+.gd-band-c .gd-tbl thead th{border-bottom-color:#fff;color:#fff}.gd-band-c .gd-tbl tbody th{color:#fff}
+.gd-band-c .gd-lots li{border-bottom-color:rgba(255,255,255,.3)}.gd-band-c .gd-lp{color:#fff}
+.gd-band-c .gd-gl line{stroke:rgba(255,255,255,.28)}.gd-band-c .gd-band,.gd-band-c .gd-k-band{fill:rgba(255,255,255,.16)}
+.gd-band-c .gd-dots circle{fill:var(--on-2);stroke:#2847ce}.gd-band-c .gd-k-dot{fill:var(--on-2)}
+.gd-band-c .gd-ln,.gd-band-c .gd-k-line{stroke:#fff}.gd-band-c .gd-ln2,.gd-band-c .gd-k-line2{stroke:#C9D3F5}.gd-band-c .gd-ln3,.gd-band-c .gd-k-line3{stroke:var(--on-3)}
+.gd-band-c .gd-sales rect,.gd-band-c .gd-k-sale{fill:#fff;stroke:#2847ce}
+.gd-band-c .gd-mk circle,.gd-band-c .gd-k-mark{fill:var(--on-3);stroke:#2847ce}
+.gd-band-c .gd-cvar span{color:#E9EDFC}.gd-band-c .gd-cvar .gd-lt{color:#fff}
+.gd-band-c .gd-cvar .gd-lm{color:#0B1630;background:var(--on-3)}.gd-band-c .gd-cvar .gd-le{color:#0B1630;background:#fff}
+/* round 3 ship fix: the axis title sits under the chart, so it never meets the middle age tick */
+.gd-cvar{margin-bottom:34px}.gd-cvar .gd-lt{bottom:auto;top:calc(100% + 10px)}
+/* round 3 ship fix: links stand alone in the read-next list, so no line at rest (the gate's rule); the line comes on hover. Buttons never carry one */
+.page .gd-rn a{text-decoration:none}.page .gd-rn a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.page .gd-act .btn,.page .gd-band-c .gd-act .btn{text-decoration:none}
+
+/* ------------------------------------------------------------------ redo wave 3 (2026-11-29), guide pages and the guides index only (model pages share this file and keep their look):
+   every section white; on a guide the chart is the hero's picture on a contained cobalt panel; figures with a hairline above, no tiles; the index's seven guides as dark cobalt cards */
+.page[data-page^="guide"] .gd-fog{background:#fff}
+.page[data-page^="guide"] .figrow > *{background:none;border:0;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0}
+.page[data-page^="guide"] .figrow .fnum{font:600 var(--t-h2)/1.1 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.page[data-page^="guide"] .figrow .fl{margin-top:8px}
+.page[data-page^="guide"] .gd-ht .gd-tiles{margin-top:40px}
+.page[data-page^="guide"] .gd-hero .gd-hg{align-items:start}
+.gd-hp{padding:clamp(20px,2.4vw,32px)}
+.gd-hp .gd-fig{margin:0}
+.gd-hp .gd-key,.gd-hp .gd-key span{color:#fff}
+.gd-hp .gd-gl line{stroke:rgba(255,255,255,.24)}.gd-hp .gd-band,.gd-hp .gd-k-band{fill:rgba(255,255,255,.14)}
+.gd-hp .gd-dots circle{fill:#fff;opacity:.32;stroke:none}.gd-hp .gd-k-dot{fill:rgba(255,255,255,.5)}
+.gd-hp .gd-ln,.gd-hp .gd-k-line{stroke:#fff}.gd-hp .gd-ln2,.gd-hp .gd-k-line2{stroke:var(--cobalt-m)}.gd-hp .gd-ln3,.gd-hp .gd-k-line3{stroke:var(--cobalt-m)}
+.gd-hp .gd-sales rect,.gd-hp .gd-k-sale{fill:var(--cobalt-m);stroke:none}
+.gd-hp .gd-mk circle,.gd-hp .gd-k-mark{fill:#fff;stroke:none}
+.gd-hp .gd-mk circle{r:4px}
+.gd-hp .gd-cvar span{color:rgba(255,255,255,.88)}.gd-hp .gd-cvar .gd-lt{color:#fff}
+.gd-hp .gd-cvar .gd-lm{color:var(--cobalt);background:#fff}.gd-hp .gd-cvar .gd-le{color:var(--cobalt);background:#fff}
+.page[data-page^="guide"] .gd-a{color:var(--c)}
+
+/* the guides index: the seven guides as cards, a dark cobalt box with a fine grain holding one small chart in white, the title under the box on white */
+.page[data-page="guides.html"] .gd-idx h2{margin:0}
+.gd-ix{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px var(--gut)}
+.gd-ix li{min-width:0}
+.gd-ix .gd-ix-lead{grid-column:1 / -1}
+.gd-ix a{display:flex;flex-direction:column;gap:16px;color:var(--ink);text-decoration:none}
+.gd-ixb{position:relative;aspect-ratio:2 / 1;border-radius:var(--r-card);overflow:hidden;padding:7% 8%;color:#fff;--ck-ground:var(--cobalt);
+ background-color:var(--cobalt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--cobalt) 30%,var(--cobalt-d));transition:transform .15s var(--m-ease)}
+.gd-ix-lead .gd-ixb{aspect-ratio:4 / 1;padding:3% 4%}
+.gd-ixb .ck{width:100%;height:100%;color:#fff}
+.gd-ixb .ck-d{fill:#fff;opacity:.32}.gd-ixb .ck-ld{stroke:#fff}.gd-ixb .ck-lb{fill:#fff}.gd-ixb .ck-pl{fill:var(--cobalt)}.gd-ixb .ck-t{fill:#fff;opacity:.2}
+.gd-ix h3{margin:0}
+.gd-ix a:hover .gd-ixb{transform:translateY(-2px)}
+.gd-ix a:focus-visible{outline:none}.gd-ix a:focus-visible .gd-ixb{outline:2px solid var(--c);outline-offset:2px}
+
+/* auctions against asking: a track per age group from the auction share to 100% of asking */
+.page[data-page="guides.html"] .gd-gapsec h2{margin:0}
+.gd-gap{margin-top:40px}
+.gd-gap .ck{display:block;width:100%;height:auto}
+.gd-gp{fill:none;stroke:var(--cobalt);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round}
+.gd-gv{font-weight:600}
+.page[data-page="guides.html"] .gd-gapsec .gd-tiles{margin-top:40px}
+.ck-n{display:none}
+@media (max-width:700px){.ck-w{display:none}.ck-n{display:block}}
+@media (max-width:900px){.gd-ix{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 16px}.gd-ix-lead .gd-ixb{aspect-ratio:2 / 1}.page[data-page^="guide"] .gd-ht .gd-tiles{margin-top:28px}}
+@media (max-width:560px){.gd-ix{grid-template-columns:minmax(0,1fr)}.page[data-page^="guide"] .figrow{grid-template-columns:minmax(0,1fr)}}
+.page[data-page^="guide"] h1 .hg{color:var(--grey)}
+.page[data-page^="guide"] .gd-ht .gd-act{margin-top:32px}
+svg.ck-n{display:none!important}
+@media (max-width:700px){svg.ck-w{display:none!important}svg.ck-n{display:block!important}}
+
+@media (prefers-reduced-motion:reduce){.gd-ixb{transition:none}}
+.gd-ixb{display:flex;flex-direction:column;gap:8px}
+.gd-ixb > b{color:#fff;line-height:1}
+.gd-ixb .ck{flex:1;min-height:0}
+.gd-ix-lead .gd-ixb{flex-direction:row;align-items:stretch;gap:5%}
+.gd-ix-lead .gd-ixb > b{flex:0 0 auto;align-self:flex-end}
+@media (max-width:900px){.gd-ix-lead .gd-ixb{flex-direction:column}.gd-ix-lead .gd-ixb > b{align-self:flex-start}}
+.gd-ix-lead .gd-ixb,.gd-ix-lead .gd-ixb[class]{flex-direction:column;gap:8px}
+.gd-ix-lead .gd-ixb > b{align-self:flex-start}
+.gd-ix-lead .gd-ixb{aspect-ratio:3 / 1}
+.gd-ixb svg.ck{height:0;flex:1 1 auto;min-height:0}
+.gd-ixb{background-image:linear-gradient(180deg,var(--cobalt) 30%,var(--cobalt-d))!important}
+/* the figures at a glance: a white panel floating on the guide's own cloud picture, the figures in the card's colour */
+.gd-cl{padding-block:var(--sec)}
+.gd-cl h2{margin:0}
+.gd-clc{position:relative;margin-top:40px;border-radius:var(--r-card);overflow:hidden;aspect-ratio:1200 / 420;background:var(--kc)}
+.gd-clc.k-v{--kc:var(--violet);--k:var(--violet)}.gd-clc.k-t{--kc:var(--teal);--k:var(--teal)}.gd-clc.k-f{--kc:var(--fuchsia);--k:var(--fuchsia)}
+.gd-clc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gd-sp{position:absolute;left:6%;top:50%;transform:translateY(-50%);width:62%;background:#fff;border-radius:10px;padding:28px 32px;box-shadow:0 1px 2px rgba(11,22,48,.06)}
+.gd-spl{margin:0 0 20px;font:500 16px/1.3 var(--sans);color:var(--ink2)}
+.page[data-page^="guide"] .gd-sp .figrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.page[data-page^="guide"] .gd-sp .figrow .fnum{color:var(--k)}
+@media (max-width:700px){.gd-clc{aspect-ratio:700 / 560}.gd-sp{left:5%;right:5%;width:auto;padding:20px}.page[data-page^="guide"] .gd-sp .figrow{grid-template-columns:minmax(0,1fr);gap:12px}.page[data-page^="guide"] .gd-sp .figrow > *{padding-top:10px}}
+/* the guides index: what to check on any used arm, beside a gripper in cobalt dots */
+.gd-chk{padding-block:var(--sec)}
+.gd-ckg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center}
+.gd-ckg > div:first-child{grid-column:1 / span 6}
+.gd-chk h2{margin:0}
+.gd-ckl{list-style:none;margin:32px 0 0;padding:0}
+.gd-ckl li{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:baseline;padding:18px 0;border-top:1px solid var(--line);color:var(--ink)}
+.gd-ckl li:first-child{border-top:0;padding-top:0}
+.gd-ckn{font:600 var(--t-h3)/1 var(--serif);color:var(--c)}
+.gd-ckb{grid-column:8 / span 5;display:flex;justify-content:center;align-items:center;height:380px}
+.gd-ckb canvas.dotbot{display:block;width:100%;height:auto;max-height:100%}
+@media (max-width:900px){.gd-ckg{grid-template-columns:minmax(0,1fr);row-gap:28px}.gd-ckg > div:first-child,.gd-ckb{grid-column:1}.gd-ckb{height:260px;justify-content:flex-start}}
+.gd-ckb{height:300px;overflow:hidden}.gd-ckb canvas.dotbot{width:min(100%,340px)}
+.gd-ckn{letter-spacing:-.02em}
+/* the gripper stands in a white frame with a hairline, the frame on the grid */
+.gd-ckb{border:1px solid var(--line);border-radius:var(--r-card);padding:24px}
+@media (max-width:900px){.gd-ckb{height:auto;padding:16px;justify-content:center}.gd-ckb canvas.dotbot{width:min(100%,260px)}.gd-chk{padding-bottom:24px}}
+.gd-sp{border-radius:8px}
+.gd-ckb{padding:24px 0}.gd-ckb canvas.dotbot{width:100%}
+
+.gd-ix a:focus-visible{outline:2px solid var(--cobalt);outline-offset:6px;border-radius:var(--r-card)}

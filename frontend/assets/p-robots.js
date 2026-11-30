@@ -21,9 +21,9 @@
   // the robot as faint halftone, shaded the way dotbot.js shades it. Its bounds and one painted bitmap per size.
   const ghost = (name, grid = '-l') => { const g = (window.FERRA_DOTS || {})[name + grid]; if (!g) return null; if (!g.g2) { let pts = g.d.split(';').filter(Boolean).map(s => { const [x, y, L, A, , ed] = s.split(',').map(Number); return [x, y, (A / 100) * Math.min(1, .28 + .72 * Math.pow(L / 100, .9) + (ed / 100) * .35)]; }); pts = flatBase(pts); let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (const p of pts) { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; } g.g2 = { pts, x0, x1, y0, y1 }; } return g.g2; };
   // the pixel robot: one dot on each grid square, sized by the machine's shading
-  const ghostBitmap = (G, cell, alpha, rgb = '30,51,155') => { const r = Math.min(devicePixelRatio || 1, 2), b = document.createElement('canvas'), cols = G.x1 - G.x0 + 1, rows = G.y1 - G.y0 + 1; b.width = Math.ceil(cols * cell * r); b.height = Math.ceil(rows * cell * r); const c = b.getContext('2d'); c.scale(r, r); for (const [x, y, s] of G.pts) { c.fillStyle = `rgba(${rgb},${alpha * (.55 + .45 * s)})`; c.beginPath(); c.arc((x - G.x0 + .5) * cell, (y - G.y0 + .5) * cell, Math.max(.3, cell * .44 * s), 0, 6.2832); c.fill(); } return b; };
+  const ghostBitmap = (G, cell, alpha, rgb = '30,51,155', rf = .44, solid = false) => { const r = Math.min(devicePixelRatio || 1, 2), b = document.createElement('canvas'), cols = G.x1 - G.x0 + 1, rows = G.y1 - G.y0 + 1; b.width = Math.ceil(cols * cell * r); b.height = Math.ceil(rows * cell * r); const c = b.getContext('2d'); c.scale(r, r); for (const [x, y, s] of G.pts) { if (solid) { const d = Math.max(1, Math.round(cell * rf * 2 * r)), px = Math.round((x - G.x0 + .5) * cell * r - d / 2), py = Math.round((y - G.y0 + .5) * cell * r - d / 2); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = s > .62 ? `rgb(${rgb})` : '#5566C4'; c.fillRect(px, py, d, d); c.setTransform(r, 0, 0, r, 0, 0); continue; } c.fillStyle = `rgba(${rgb},${alpha * (.55 + .45 * s)})`; c.beginPath(); c.arc((x - G.x0 + .5) * cell, (y - G.y0 + .5) * cell, Math.max(.3, cell * rf * s), 0, 6.2832); c.fill(); } return b; };
   // the robot's body stays quiet, so each bright dot reads as one listing at a glance
-  const BODY = .34, THIN_DOTS = 20;   // sand build: a faint cobalt body on light grounds
+  const BODY = .5, THIN_DOTS = 20;   // sand build: a faint cobalt body on light grounds
   // nice dollar ticks inside a range
   const TICKS = [300, 1000, 3000, 10000, 30000, 100000, 300000];
   // a tooltip: solid, small, beside what it describes and never on it. It looks for room above, below, right and left of the dot, inside box when there is one, and clear of the bar at the top of the screen.
@@ -117,8 +117,8 @@
       place();
     }
     function draw(now) {
-      const { c } = fit(cv), { X, Y, base } = g, ink = 'rgb(14,22,38)', C = '40,71,206', GR = '150,158,172', NAVY = '#0C2338', BRASS = '#1597DA';
-      const rev = reduce ? 1 : seen ? ease(clamp((now - born) / 1800)) : 0; let moving = seen && rev < 1;
+      const { c } = fit(cv), { X, Y, base } = g, ink = 'rgb(14,22,38)', C = '40,71,206', GR = '40,71,206', NAVY = '#0C2338', BRASS = '#2847ce';
+      const rev = reduce ? 1 : ease(clamp((innerHeight - plot.getBoundingClientRect().top) / (innerHeight * .6))); let moving = false;   // wave 2 (SPEED-RULES 4b): the reveal follows the scroll both ways, finished by the time the chart's top is 60% up the screen
       c.save(); c.beginPath(); c.rect(0, 0, X(0) + rev * (X(30) - X(0)) + 8, g.H); c.clip();
       // the band and the typical price: solid where this robot has listings, quieter and dotted where they are worked out from other ages
       const a0 = clamp(D.range[0] - 1, 0, 30), a1 = clamp(D.range[1] + 1, 0, 30);
@@ -135,12 +135,12 @@
         const t = Math.abs(q.whole - sel) <= 1 ? 1 : 0; q.hi += (t - q.hi) * .2; if (Math.abs(t - q.hi) > .01) moving = true;
         const app = reduce ? 1 : clamp((X(0) + rev * (X(30) - X(0)) - q.x + 6) / 40); if (app <= 0) continue;
         // other listings in grey, the ones near the age being read in cobalt
-        c.fillStyle = q === hover ? ink : `rgba(201,206,214,${app * (hover ? .5 : 1)})`;
+        c.fillStyle = q === hover ? ink : `rgba(${C},${app * (hover ? .14 : .26)})`;   // wave 2: faint cobalt, one size
         c.beginPath(); c.arc(q.x, q.y, g.r + q.hi * .5 + (q === hover ? 1.6 : 0), 0, 6.2832); c.fill();
         if (q !== hover && q.hi > .02) { c.fillStyle = `rgba(${C},${q.hi * app * (hover ? .32 : 1)})`; c.beginPath(); c.arc(q.x, q.y, g.r + q.hi * .5, 0, 6.2832); c.fill(); }
       }
       if (rev > .6) A.forEach(q => { c.fillStyle = q === hover ? ink : NAVY; c.globalAlpha = clamp((rev - .6) / .4); c.beginPath(); c.arc(q.x, q.y, Math.max(g.r, 3.4) + .6 + (q === hover ? 1.4 : 0), 0, 6.2832); c.fill(); c.globalAlpha = 1; });
-      c.fillStyle = '#fff'; c.beginPath(); c.arc(sx, sy, 6.5, 0, 6.2832); c.fill(); c.strokeStyle = BRASS; c.lineWidth = 3; c.stroke();
+      c.fillStyle = BRASS; c.beginPath(); c.arc(sx, sy, 4.5, 0, 6.2832); c.fill();   // wave 2: the spotlit age is a small solid dot on its leader line, never a ring
       ax.style.opacity = reduce ? 1 : clamp(rev * 2);
       return moving;
     }
@@ -194,7 +194,7 @@
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') hideTip(); });
     range.addEventListener('input', () => { sel = +range.value; hideTip(); reading(); kick(); });
     new ResizeObserver(() => { layout(); kick(); }).observe(plot);
-    if (!reduce) { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { io.disconnect(); seen = true; born = performance.now(); kick(); } }), { threshold: .25 }); io.observe(plot); ax.style.opacity = 0; }
+    if (!reduce) { let last = -1; addEventListener('scroll', () => { const v = Math.round(clamp((innerHeight - plot.getBoundingClientRect().top) / (innerHeight * .6)) * 200); if (v !== last && (v < 200 || last < 200)) { last = v; kick(); } }, { passive: true }); }
     layout(); reading(); kick();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); kick(); });
     // the long lists start short
@@ -234,6 +234,8 @@
     let DOTS;
     if (own) { const D = JSON.parse(own.textContent); DOTS = { [D.id]: D.pts.map(p => [p[6], p[7], p[1], p[3], p[4], p[5], p[2], p[8]]) }; }
     else DOTS = JSON.parse(shelf.querySelector('.r-dots').textContent);
+    // the shelf's maker drawings travel in the page (pages/robots.py FAM_SHAPE): add them to the dot sets before anything paints
+    { const fm = shelf.querySelector('.r-fams'); if (fm) Object.assign(window.FERRA_DOTS = window.FERRA_DOTS || {}, JSON.parse(fm.textContent)); }
     const tip = shelf.querySelector(':scope > .r-tip'), [tb, ts, ta] = [tip.querySelector('b'), tip.querySelector('span'), tip.querySelector('a')];
     // the robot stands on the line at the height its listings earn, at the left of its box, or the right of it when the page asks
     const geo = cv => { const G = ghost(cv.dataset.b), w = cv.clientWidth, h = cv.clientHeight, cols = G.x1 - G.x0 + 1, rows = G.y1 - G.y0 + 1, cell = Math.min(w / cols, (h - 2) / rows); return { G, cell, ox: 0, oy: h - 2 - rows * cell, cols, rows }; };
@@ -243,11 +245,11 @@
     const paint = (cv, t, hot) => {
       if (!ghost(cv.dataset.b)) return;
       const { c } = fit(cv), g = geo(cv), list = DOTS[cv.dataset.f] || [];
-      if (cv._cell !== g.cell) { cv._cell = g.cell; cv._bm = ghostBitmap(g.G, g.cell, g.cell < 2.4 ? BODY + .04 : BODY); }
+      if (cv._cell !== g.cell) { cv._cell = g.cell; cv._bm = own ? ghostBitmap(g.G, g.cell, .62, '40,71,206') : ghostBitmap(g.G, g.cell, .62, '40,71,206', .5); }   /* wave 2: the body in thinned true cobalt, so the listings in cobalt deep read as the bright dots */   // the shelf (round 3 wave 2): the halftone body in the darker page tone (dotbot.js strong), fuller dots
       c.globalAlpha = clamp(t * 2.5); c.drawImage(cv._bm, g.ox, g.oy, g.cols * g.cell, g.rows * g.cell); c.globalAlpha = 1;
       // bright dots, one per listing. A robot with very few listings keeps them a touch bigger, so each one can still be found and tapped. They fly to their seats as t runs from 0 to 1.
       const r = clamp(g.cell * .62, list.length < 30 ? 2.6 : 1.9, 3.3), n = list.length, far = [], W = cv.clientWidth, H = cv.clientHeight;
-      c.fillStyle = '#2847ce'; c.beginPath();
+      c.fillStyle = '#1e339b'; c.beginPath();   // on the shelf's darker body the listings take a brighter blue, so each one still reads
       for (let i = 0; i < n; i++) {
         const k = list[(i * 7919) % n];
         let [x, y] = dotXY(g, k), q = r;
@@ -256,17 +258,19 @@
         c.moveTo(x + q, y); c.arc(x, y, q, 0, 6.2832);
       }
       c.fill();
-      if (far.length) { const q = r * .72; c.fillStyle = '#B9C0CB'; c.beginPath(); for (const k of far) { const [x, y] = dotXY(g, k); c.moveTo(x + q, y); c.arc(x, y, q, 0, 6.2832); } c.fill(); }
+      if (far.length) { const q = r * .72; c.fillStyle = '#6F8BE8'; c.beginPath(); for (const k of far) { const [x, y] = dotXY(g, k); c.moveTo(x + q, y); c.arc(x, y, q, 0, 6.2832); } c.fill(); }
       if (hot) { const [x, y] = dotXY(g, hot); c.fillStyle = '#0B1630'; c.beginPath(); c.arc(x, y, r + 1.6, 0, 6.2832); c.fill(); }
     };
     const cvs = [...shelf.querySelectorAll('canvas[data-b]')];
-    // Assemble: each robot's dots fly to their seats over 2200ms, the robots 300ms apart
-    let nextAt = 0;
-    // A robot starts a full screen before it arrives, so the grid is standing when the reader gets there. One still below the screen takes no turn in the queue and builds faster.
-    const run = cv => { if (reduce) { paint(cv, 1); cv.dataset.done = 1; return; } const now0 = performance.now(), below = cv.getBoundingClientRect().top > innerHeight, t0 = below ? now0 : Math.max(now0, nextAt), dur = below ? 1400 : 2200; if (!below) nextAt = t0 + 300; const step = now => { const t = clamp((now - t0) / dur); paint(cv, t); if (t < 1) requestAnimationFrame(step); else cv.dataset.done = 1; }; requestAnimationFrame(step); };
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } }), { rootMargin: '100% 0px' });
-    cvs.forEach(cv => { paint(cv, 0); io.observe(cv); });
-    let rt = 0, rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => cvs.forEach(cv => paint(cv, cv.dataset.done ? 1 : 0)), 120); });
+    // wave 2 (SPEED-RULES 4b): a robot in the first screen stands whole on load; every robot further down builds with the scroll, its dots flying to their seats as it comes up the screen
+    // and back out as it goes down, finished by the time its top is 60% up the screen. paint() takes the share t from 0 to 1.
+    const tOf = cv => clamp((innerHeight - cv.getBoundingClientRect().top) / (innerHeight * .6));
+    const first = cvs.filter(cv => reduce || cv.getBoundingClientRect().top < innerHeight), rest = cvs.filter(cv => !first.includes(cv)), lastT = new Map();
+    first.forEach(cv => { paint(cv, 1); cv.dataset.done = 1; });
+    addEventListener('load', () => first.forEach(cv => paint(cv, 1)), { once: true });
+    const follow = () => { for (const cv of rest) { const t = Math.round(tOf(cv) * 100) / 100; if (lastT.get(cv) === t) continue; lastT.set(cv, t); paint(cv, t); if (t >= 1) cv.dataset.done = 1; else delete cv.dataset.done; } };
+    if (rest.length) { let tk = 0; addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(() => { tk = 0; follow(); }); }, { passive: true }); follow(); }
+    let rt = 0, rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => cvs.forEach(cv => paint(cv, cv.dataset.done ? 1 : (lastT.get(cv) || 0))), 120); });
     // rest on or tap a dot to read its listing
     let hotCv = null, hot = null, wait = 0;
     const find = (cv, ev, reach) => { const b = cv.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top, g = geo(cv); let best = null, bd = reach * reach; for (const d of DOTS[cv.dataset.f] || []) { const [dx, dy] = dotXY(g, d), v = (dx - x) ** 2 + (dy - y) ** 2; if (v < bd) { bd = v; best = d; } } return best; };
@@ -298,9 +302,9 @@
     // one age for the whole shelf: every robot reprices from its own curve, and each figure is set at the size its listings near that age earn. robots.py prints the opening state by the same rule.
     const dial = shelf.querySelector('.r-dial');
     if (dial) {
-      const CUR = JSON.parse(shelf.querySelector('.r-cur').textContent), inp = dial.querySelector('input[type=range]'), out = dial.querySelector('output'), cells = [...shelf.querySelectorAll('.r-cell')];
+      const CUR = JSON.parse(shelf.querySelector('.r-cur').textContent), inp = dial.querySelector('input[type=range]'), out = dial.querySelector('output'), cells = [...shelf.querySelectorAll('.r-cell[data-k],.r-mrow')];
       const yrs = a => a === 1 ? '1 year' : `${a} years`, dots = n => `${n} dot${n === 1 ? '' : 's'}`;
-      dial.hidden = false; shelf.classList.add('aged');
+      dial.hidden = false; dial.classList.remove('r-pre'); shelf.classList.add('aged');
       inp.addEventListener('input', () => {
         const a = sel = +inp.value;
         out.textContent = yrs(a); inp.setAttribute('aria-valuetext', `${yrs(a)} old`);
@@ -312,11 +316,12 @@
           if (!f) continue;
           const c = f.c[a], thin = f.t === 'thin', big = f.t === 'big', pr = ce.querySelector('.r-c-pr'), at = ce.querySelector('.r-c-at');
           const sz = thin || !nr ? 't' : big && nr >= 5 ? 'b' : 'm';
-          pr.className = `r-c-pr ${sz} ${sz === 't' ? 't-lead' : sz === 'b' && ce.classList.contains('r-c-top') ? 'fig-44' : 'fig-24'} num`;
+          pr.className = `r-c-pr ${sz} ${sz === 't' ? 't-lead' : ce.classList.contains('r-mrow') ? 'fig-24' : 'fig-44'} num`;
           pr.textContent = thin ? `${money(c[0])} to ${money(c[2])}` : nr ? money(c[1]) : `About ${money(c[1])}`;
           if (at) at.textContent = `at ${yrs(a)} old`;
+          const bar = ce.querySelector('.r-fc-b'); if (bar) { const P = v => (Math.max(0, Math.min(v, 50000)) / 50000 * 100).toFixed(2) + '%'; bar.style.setProperty('--lo', P(c[0])); bar.style.setProperty('--mid', P(c[1])); bar.style.setProperty('--hi', P(c[2])); } const sp = ce.querySelector('.r-fc-sp'); if (sp) { const dot = sp.querySelector('.r-fc-dot'), top = +sp.dataset.top; dot.style.left = (a / 30 * 100).toFixed(2) + '%'; dot.style.top = ((1 - c[1] / top) * 100).toFixed(2) + '%'; const lo = ce.querySelector('[data-fc-lo]'), hi = ce.querySelector('[data-fc-hi]'); if (lo) lo.textContent = money(c[0]); if (hi) hi.textContent = money(c[2]); }
         }
-        cvs.forEach(cv => paint(cv, cv.dataset.done ? 1 : 0));
+        cvs.forEach(cv => paint(cv, cv.dataset.done ? 1 : (lastT.get(cv) || 0)));
       });
     }
   }
@@ -341,4 +346,9 @@
       else if (started) bots.forEach(c => { if (c.classList.contains('dotbot')) live ? D_.resume(c) : D_.pause(c); }); }), { threshold: [0, .4] });
     seen.observe(row);
   }
+  // wave 2 (2026-11-29): each [data-dr] gets --dr from 0, as its top reaches the bottom of the screen, to 1 by the middle of the screen. It follows the scroll both ways (SPEED-RULES 4b),
+  // writes only when the value changes, and stays at 1 with reduced motion (the CSS default), so the finished chart is what a still reader sees.
+  if (!reduce) { const els = [...document.querySelectorAll('[data-dr]')]; if (els.length) { const last = new Map(); let tick = 0;
+    const run = () => { tick = 0; const h = innerHeight; for (const el of els) { const t = el.getBoundingClientRect().top, v = Math.round(Math.max(0, Math.min(1, (h - t) / (h * .5))) * 100) / 100; if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--dr', v); } } };
+    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(run); }, { passive: true }); run(); } }
 })();
