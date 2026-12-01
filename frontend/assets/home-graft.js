@@ -26,8 +26,20 @@
 
 (() => {
   const steps = [...document.querySelectorAll('.h-steps li')], wins = [...document.querySelectorAll('.h-sw')];
-  if (!steps.length || !wins.length || !('IntersectionObserver' in window)) return;
+  if (!steps.length || !wins.length || !('IntersectionObserver' in window) || matchMedia('(min-width: 901px)').matches) return;   // desktop: the stacking script below drives the steps
   const on = i => steps.forEach((s, k) => s.classList.toggle('on', k === i));
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) on(+en.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' });
   wins.forEach(w => io.observe(w));
+})();
+
+// stacking cards (2026-11-30 10pm): the step list follows the top card, and each card under the stack settles back a little so the pile reads as a pile
+(() => {
+  const cards = [...document.querySelectorAll('.h-s4 .h-sw')], steps = [...document.querySelectorAll('.h-s4 .h-steps li')];
+  if (!cards.length || !matchMedia('(min-width: 901px)').matches) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let raf = 0;
+  const go = () => { raf = 0; let top = 0;
+    cards.forEach((c, i) => { const st = parseFloat(getComputedStyle(c).top) || 0; if (c.getBoundingClientRect().top <= Math.max(st + 2, innerHeight * .5)) top = i; });
+    cards.forEach((c, i) => { const depth = Math.max(0, top - i); c.style.transform = rm || !depth ? '' : `scale(${(1 - depth * .035).toFixed(3)})`; c.style.filter = depth ? `brightness(${(1 - depth * .03).toFixed(3)})` : ''; });
+    steps.forEach((s, k) => s.classList.toggle('on', k === top)); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true }); addEventListener('resize', go); go();
 })();

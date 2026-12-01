@@ -6,7 +6,7 @@
 .page .x-s{position:relative;padding:var(--x-sec) 0;background:var(--x-white);color:var(--x-navy)}
 .page .x-s.x-cloud{background:var(--x-cloud)}
 .page .x-in{max-width:var(--x-w);margin:0 auto;padding:0 var(--x-gl);box-sizing:content-box}
-.page .x-s :is(h1,h2,h3,h4){font-family:'Inter','Inter Fallback',system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;color:inherit;margin:0;text-wrap:balance}
+.page .x-s :is(h1,h2,h3,h4){margin:0;text-wrap:balance}
 .page .x-s h1{font-size:var(--x-h1);line-height:1.04}
 .page .x-s h2{font-size:var(--x-h2);line-height:1.12}
 .page .x-s h3{font-size:var(--x-h3);line-height:1.25}
@@ -52,7 +52,6 @@
 .page .h-swm .h-sn{background:var(--x-cobalt);color:#fff;grid-row:1 / span 2}
 .page .h-swm h3{font-size:20px;align-self:center}
 .page .h-swm p{grid-column:2;margin-top:6px;font-size:14px}}
-:root:root .page .x-s :is(h1,h2,h3,h4){font-family:'Inter','Inter Fallback',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.02em!important;color:inherit}
 :root{font-size:var(--x-h1)!important;line-height:1.04!important}
 :root{font-size:var(--x-h2)!important;line-height:1.12!important}
 .page .h-ds{gap:0}
@@ -129,3 +128,28 @@
 
 /* sections sit flush: no gap where the live page tint could show */
 .page .x-s{margin:0!important}
+
+/* fit the live site (Praj 2026-11-30 10pm: "don't just copy it over, make it fit"): live Home's own headings, grounds, spacing and cards */
+.page section.x-s{padding:var(--sec) 0}
+.page section.x-s :is(h1,h2,h3,h4){font-family:var(--head,Georgia,'Times New Roman',serif)!important;letter-spacing:-.015em!important;color:var(--ink,#0B1630)}
+.page section.x-s h2{font-weight:400!important}
+.page section.x-s .x-head{margin-bottom:clamp(28px,3vw,44px)}
+.page section.x-s p{color:var(--grey,#4F5767)}
+.page section.x-s a.x-link{color:var(--c,#2847ce)}
+/* How the data fits together: the live card */
+.page .h-s5f .h-fb{background:#fff;border:1px solid var(--line,#E2E4E9);border-radius:var(--r-card,12px)}
+
+/* How a price is made: the four cards stack on top of each other as the page scrolls (Praj 10pm). Each card sticks a little lower than the one before,
+   so the next one slides up over it; the step list on the left follows the card on top. Desktop only; phones keep the plain list */
+@media (min-width:901px){
+ .page .h-s4 .h-wins{display:block;padding-bottom:8px}
+ .page .h-s4 .h-sw{position:sticky;top:calc(var(--np-top,72px) + 56px + var(--k,0) * 26px);margin-bottom:34vh;background:#fff;border:1px solid var(--line,#E2E4E9);border-radius:var(--r-card,12px);padding:28px;
+   box-shadow:0 -18px 40px -30px rgba(11,22,48,.35);transform-origin:50% 0;transition:transform .2s ease,filter .2s ease}
+ .page .h-s4 .h-sw:last-child{margin-bottom:0}
+ .page .h-s4 .h-sw:nth-child(1){--k:0}.page .h-s4 .h-sw:nth-child(2){--k:1}.page .h-s4 .h-sw:nth-child(3){--k:2}.page .h-s4 .h-sw:nth-child(4){--k:3}
+ .page .h-s4 .h-sw .h-vis{background:transparent!important;padding:0!important}
+ .page .h-s4 .h-steps{top:calc(var(--np-top,72px) + 56px)}
+}
+@media (min-width:901px) and (prefers-reduced-motion:reduce){.page .h-s4 .h-sw{transition:none}}
+
+.page section.x-s :is(h3,h4){font-weight:700!important}

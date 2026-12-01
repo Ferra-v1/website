@@ -185,7 +185,7 @@ h2.h-c{max-width:none}
 .page .h-bc>p,.page .h-bot figcaption{text-wrap:balance}
 
 
-/* 5. the market film (design-loop/home-motion-2026-11-25/SPEC.md, assets/h-film.js?v=d2d3975a7f). Without scripts it is the last beat in plain flow: its heading, the four bars, the tabs as links.
+/* 5. the market film (design-loop/home-motion-2026-11-25/SPEC.md, assets/h-film.js?v=b7badd29e7). Without scripts it is the last beat in plain flow: its heading, the four bars, the tabs as links.
    .h-on: one pinned stage on the fog ground, the canvas over the words but never on them (the script keeps every dot clear). .h-still (reduced motion): the last beat's finished frame, unpinned. */
 .h-mf{background:var(--alt);padding:0 0 var(--sec)}
 .h-mfs{position:relative}
@@ -443,7 +443,7 @@ h2.h-c{max-width:none}
 .page .h-ap .lead .btn:hover{background:#E9EDFC;border-color:#E9EDFC}
 .page .h-ap .lead .fl input{border-color:#fff;background:#fff;color:var(--ink)}
 .page .h-ap .ldone,.page .h-ap .ldone *{color:#fff}
-.page .h-ap .lead .lerr{color:#FCBCD4}
+.page .h-ap .lead .lerr{color:#D3DDF8}
 .page .h-ap :is(a,button,input):focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #0C2338}
 .h-ap .h-sh{fill:#0C2338;stroke:#fff}
 .h-ap .h-shl{stroke:#AEBCF0}
@@ -455,11 +455,11 @@ h2.h-c{max-width:none}
 @media (max-width:760px){.page .h-ap{padding-bottom:24px}.h-ask{padding-bottom:24px}}
 
 /* round 2 (Praj, 2026-11-29 8:31pm): the film on a cobalt flood (.h-mfb.band-c.band-wide), the four prices under the chart. On the flood each bar carries its meaning in its light line shade:
-   worth today white (cobalt's answer), sellers ask violet #E3D6FE, likely sale teal #98E9E1, at auction fuchsia #FCBCD4; figures white. Under the chart the rows run the chart's width */
+   worth today white (cobalt's answer), sellers ask violet #D3DDF8, likely sale teal #D3DDF8, at auction fuchsia #D3DDF8; figures white. Under the chart the rows run the chart's width */
 .h-mf:is(.band-c,.band-n) .h-mfb .h-mw .h-mbar{background:#fff}
-.h-mf:is(.band-c,.band-n) .h-mfb .h-ma .h-mbar{background:#E3D6FE}
-.h-mf:is(.band-c,.band-n) .h-mfb .h-ml .h-mbar{background:#98E9E1}
-.h-mf:is(.band-c,.band-n) .h-mfb .h-mu .h-mbar{background:#FCBCD4}
+.h-mf:is(.band-c,.band-n) .h-mfb .h-ma .h-mbar{background:#D3DDF8}
+.h-mf:is(.band-c,.band-n) .h-mfb .h-ml .h-mbar{background:#D3DDF8}
+.h-mf:is(.band-c,.band-n) .h-mfb .h-mu .h-mbar{background:#D3DDF8}
 .h-mf:is(.band-c,.band-n) .h-mfb .h-mr dt,.h-mf:is(.band-c,.band-n) .h-mfb .h-mr dd{color:#fff}
 .h-mf:not(.h-on):not(.h-still) .h-mfb{background:transparent}
 
@@ -483,9 +483,9 @@ h2.h-c{max-width:none}
 
 /* round 2c: the film plays on the hero's light ground (--h4g); each of the four prices in its meaning colour: worth today cobalt, sellers ask violet, likely sale teal, at auction fuchsia */
 .h-mf:not(.band-c):not(.band-n) .h-mfb .h-mw .h-mbar{background:#2847ce}
-.h-mf:not(.band-c):not(.band-n) .h-mfb .h-ma .h-mbar{background:#9A3DFF}
-.h-mf:not(.band-c):not(.band-n) .h-mfb .h-ml .h-mbar{background:#09837C}
-.h-mf:not(.band-c):not(.band-n) .h-mfb .h-mu .h-mbar{background:#CB1379}
+.h-mf:not(.band-c):not(.band-n) .h-mfb .h-ma .h-mbar{background:#2847CE}
+.h-mf:not(.band-c):not(.band-n) .h-mfb .h-ml .h-mbar{background:#2847CE}
+.h-mf:not(.band-c):not(.band-n) .h-mfb .h-mu .h-mbar{background:#2847CE}
 
 /* round 2d (Praj, 2026-11-30: no white section grounds): Home runs tint A (hero and film) > tint B (where the prices come from) > tint A (price any robot arm) > tint B (four questions) > tint A (the ask).
    The tinted sections get their full section gap; the cloud cards are framed boxes of their own (a fill under the picture), so the white product slices inside answer to the card's edge (edges check) */

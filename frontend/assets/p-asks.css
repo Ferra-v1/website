@@ -197,8 +197,8 @@
 /* the example loan on teal: a white panel floating on the cloud */
 .aq-cloud{position:relative;isolation:isolate;border-radius:var(--r-card);overflow:hidden;padding:clamp(20px,3.4vw,48px)}
 .aq-cbg{position:absolute;inset:0;z-index:-1}.aq-cbg img{width:100%;height:100%;object-fit:cover;display:block}
-.aq-cp{background:#fff;border-radius:10px;padding:clamp(20px,2.4vw,32px);box-shadow:0 1px 2px rgba(11,22,48,.08),0 10px 28px -14px rgba(1,99,93,.6);color:var(--teal)}
-.aq-cp .aq-lb{background:#E3EFEE}.aq-cp .aq-lb i{background:var(--teal);transform-origin:0 50%;transform:scaleX(var(--k,1))}
+.aq-cp{background:#fff;border-radius:10px;padding:clamp(20px,2.4vw,32px);box-shadow:0 1px 2px rgba(11,22,48,.08),0 10px 28px -14px rgba(30,51,155,.6);color:var(--teal)}
+.aq-cp .aq-lb{background:#EEF2FC}.aq-cp .aq-lb i{background:var(--teal);transform-origin:0 50%;transform:scaleX(var(--k,1))}
 .aq-cp .aq-lt,.aq-cp .aq-lx{color:var(--ink)}.aq-cp b.big-num,.aq-cp .aq-lent b{color:var(--teal-d)}
 /* the failure grid: one dot size, failures navy, robots kept running cobalt, the rest faint; each settles from above as the grid rises (--k from p-asks.js) */
 .aq-fg circle.o{fill:var(--c);opacity:.16}.aq-fg circle.f{fill:var(--sale)}.aq-fg circle.k{fill:var(--c)}
@@ -366,8 +366,8 @@ h1 .tt-g{color:var(--grey)}
 .ct-t{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:20px;align-items:center;width:100%;padding:20px 24px;background:#fff;border-radius:12px;color:#0C2338;text-decoration:none;box-shadow:0 1px 2px rgba(12,35,56,.06)}
 .ct-i{grid-row:1 / 3;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#EEF2FC}
 .ct-i .ck{width:46px;height:auto;--ck-ground:#EEF2FC}
-.ct-i-c{--k:var(--cobalt)}.ct-i-t{--k:var(--teal);background:#E3F6F4}.ct-i-v{--k:var(--violet);background:#F1EAFE}
-.ct-i-t .ck{--ck-ground:#E3F6F4}.ct-i-v .ck{--ck-ground:#F1EAFE}
+.ct-i-c{--k:var(--cobalt)}.ct-i-t{--k:var(--teal);background:#EEF2FC}.ct-i-v{--k:var(--violet);background:#EEF2FC}
+.ct-i-t .ck{--ck-ground:#EEF2FC}.ct-i-v .ck{--ck-ground:#EEF2FC}
 .ct-i .ck-d,.ct-i .ct-dim{fill:var(--k);opacity:.4}.ct-i .ct-on,.ct-i .ck-pt{fill:var(--k)}.ct-i :is(.ck-l,.ck-ld,.ck-k){stroke:var(--k)}.ct-i .ck-b{fill:var(--k)}.ct-i .ck-t{fill:var(--k);opacity:.18}
 .ct-tn{font:600 20px/1.3 var(--sans);color:#0C2338;align-self:end}
 .ct-td{font-size:16px;line-height:1.4;color:#334155;align-self:start;margin-top:4px}
@@ -436,7 +436,7 @@ h1 .tt-g{color:var(--grey)}
 .qx-legal{max-width:none;margin:0 0 clamp(28px,3vw,40px);font-size:var(--t-body)}
 .qx-dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);align-items:stretch}
 .qx-doc{background:#fff;border-radius:var(--r-card);padding:clamp(24px,2.4vw,32px);display:flex;flex-direction:column;color:inherit;text-decoration:none;box-shadow:0 1px 2px rgba(12,35,56,.06),0 10px 24px -16px rgba(12,35,56,.3)}
-.qx-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#E3F7F5;color:var(--teal-d);font:600 15px/1.3 var(--sans)}
+.qx-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#EEF2FC;color:var(--teal-d);font:600 15px/1.3 var(--sans)}
 .qx-doc .qx-h3{margin-top:16px}
 .qx-doc:hover .qx-h3{color:var(--cobalt)}
 .qx-dl{margin:16px 0 0;flex:1}
@@ -448,11 +448,11 @@ h1 .tt-g{color:var(--grey)}
 .page main section.band-wide.band-nv.qx-fail{background-image:none!important;background-color:#0C2338}
 .qx-fg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center}
 .qx-fl{grid-column:1 / 6}.qx-fr{grid-column:7 / 13;min-width:0}
-.qx-big{margin:0;font:400 clamp(26px,2.4vw,34px)/1.3 Georgia,'Times New Roman',serif;letter-spacing:-.01em;color:#fff}
+.qx-big{margin:0;font:700 clamp(26px,2.4vw,34px)/1.3 'Inter','Inter Fallback',system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
 .qx-fail .aq-go{margin-top:clamp(28px,3vw,40px)}
 .qx-fail .aq-fg{max-width:none}
-.qx-fail .aq-fg circle.o{fill:#fff;opacity:.2}.qx-fail .aq-fg circle.f{fill:#FCBCD4}.qx-fail .aq-fg circle.k{fill:#98E9E1}
-.qx-fail .aq-fk{color:#fff}.qx-fail .aq-fk i.f{background:#FCBCD4}.qx-fail .aq-fk i.k{background:#98E9E1}
+.qx-fail .aq-fg circle.o{fill:#fff;opacity:.2}.qx-fail .aq-fg circle.f{fill:#D3DDF8}.qx-fail .aq-fg circle.k{fill:#D3DDF8}
+.qx-fail .aq-fk{color:#fff}.qx-fail .aq-fk i.f{background:#D3DDF8}.qx-fail .aq-fk i.k{background:#D3DDF8}
 @media (max-width:900px){.qx-fg{grid-template-columns:minmax(0,1fr);row-gap:32px}.qx-fl,.qx-fr{grid-column:1}}
 /* sweep fix 2026-11-30 (fc-0235, Contact): the link in "Or price a robot yourself" stays part of its sentence (inline, its 44px reach from padding), so the line keeps one left edge */
 .page[data-page="contact.html"] .ct-alt a{display:inline;padding-block:11px}

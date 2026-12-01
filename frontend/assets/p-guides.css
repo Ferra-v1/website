@@ -437,7 +437,7 @@ a.gd-hr-a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;borde
 .gd-g4 li{padding:36px 28px 40px;border-left:1px solid rgba(12,35,56,.16);min-width:0}
 .gd-g4 li:first-child{border-left:0;padding-left:0}
 .page .gd-g4 .fnum{display:block;font:600 clamp(36px,3.6vw,52px)/1.05 var(--sans);letter-spacing:-.02em;color:#0C2338;font-variant-numeric:lining-nums tabular-nums}
-.page .gd-g4 .fnum.m-c{color:var(--cobalt)}.page .gd-g4 .fnum.m-v{color:var(--violet-d)}.page .gd-g4 .fnum.m-f{color:var(--fuchsia-d,#B0106A)}
+.page .gd-g4 .fnum.m-c{color:var(--cobalt)}.page .gd-g4 .fnum.m-v{color:var(--violet-d)}.page .gd-g4 .fnum.m-f{color:var(--fuchsia-d,#2847CE)}
 .gd-g4 .fl{display:block;margin-top:12px;font-size:17px;line-height:1.4;color:#0C2338}
 .gd-g4a:hover .fl{text-decoration:underline;text-underline-offset:3px}
 .gd-g4a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
@@ -515,7 +515,7 @@ a.gd-hr-a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;borde
 .gd-f4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
 .gd-f4 li{border-left:2px solid var(--cobalt);padding-left:18px}
 .page .gd-f4 .fnum{display:block;font:600 40px/1.05 var(--sans);letter-spacing:-.02em}
-.page .gd-f4 .fnum.m-f{color:var(--fuchsia-d,#B0106A)}.page .gd-f4 .fnum.m-v{color:var(--violet-d)}
+.page .gd-f4 .fnum.m-f{color:var(--fuchsia-d,#2847CE)}.page .gd-f4 .fnum.m-v{color:var(--violet-d)}
 .gd-f4 .fl{display:block;margin-top:6px;font-size:17px;line-height:1.4;color:#334155}
 .gd-gpg .gd-gap .ck{color:#0C2338;--ck-ground:#fff}.gd-gpg .gd-gap .ck-g{stroke:#DCE2EE}.gd-gpg .gd-gap .ck-ax,.gd-gpg .gd-gap .ck-lb{fill:#0C2338}
 .gd-gpg .gd-gap .ck-pt{fill:var(--fuchsia)}.gd-gpg .gd-gap .gd-gp{stroke:var(--fuchsia)}.gd-gpg .gd-gap .ck-k{stroke:var(--violet)}
@@ -524,7 +524,7 @@ a.gd-hr-a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;borde
 /* sweep 2026-11-30 (alignment): topic tabs carry their words centred */
 .gd-tabs button{text-align:center}
 /* sweep 2026-11-30 (fixer): FAQ questions are headings, so Georgia at the h3 size; one drawing per guide; figure labels on the 16px step; the index grid steps down on phones */
-.page .gd-qa summary h3{font:400 22px/1.35 Georgia,'Times New Roman',serif!important;letter-spacing:-.015em!important}
+.page .gd-qa summary h3{font:700 22px/1.35 'Inter','Inter Fallback',system-ui,sans-serif!important;letter-spacing:-.015em!important}
 .gd-draw{margin:32px 0 0;max-width:340px}
 .gd-draw svg{display:block;width:100%;height:auto}
 .gd-dt{font-family:var(--sans)}

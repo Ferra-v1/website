@@ -11,20 +11,20 @@
   const stage = $('.h-mfs'), box = $('.h-mfb'), hero = $('.h-hero'), rowCv = sec.querySelector('.h-bcv[data-loop="hero-arm-loop"]'), cv = $('.h-mcv'), ctx = cv.getContext('2d'), heads = $$('.h-mft'), hstack = $('.h-mfh'), axis = $('.h-max'), panel = $('.h-mp'), tip = $('.h-tip');
   const xls = $$('.h-xl'), yls = $$('.h-yl'), yt = $('.h-yt');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  // Round 3 (Praj, 2026-11-29): the film plays on a full-bleed cobalt band (.h-mfb.band-c, assets/site.css?v=7a27e8813c). On it the marks are light tints: the arm white with a cobalt-tint trim, listings the
+  // Round 3 (Praj, 2026-11-29): the film plays on a full-bleed cobalt band (.h-mfb.band-c, assets/site.css?v=0f084457ef). On it the marks are light tints: the arm white with a cobalt-tint trim, listings the
   // cobalt tint, the arms like yours white, auction sales white squares (a different shape, so they stay apart from listings), your robot's ring light sky. Other marks dim by fading, not by colour.
   // wave 1 (Praj, 2026-11-29: no full-width colour): on the white page (LIGHT, the section is no longer a band) every mark is true cobalt, faint listings by transparency, auction sales navy squares, words ink
   // round 2 (Praj, 2026-11-29 8:31pm: "wouldn't be opposed if this had some sort of flood"): the stage is a cobalt flood again (.h-mfb.band-c.band-wide) while the hero above it may stay light; on the flood the marks
-  // carry the secondary colours' line shades by meaning: listings (asking prices) violet #E3D6FE, auction sales fuchsia #FCBCD4 squares, the arms like yours and the trend line white
+  // carry the secondary colours' line shades by meaning: listings (asking prices) violet #D3DDF8, auction sales fuchsia #D3DDF8 squares, the arms like yours and the trend line white
   // round 2e (Praj, 2026-11-30: "mix it up; why is the whole page one flooded colour"; TASTE.md, McKinsey's blue): the film's ground changes beat by beat. Four layers (.h-gl) rise into the stage
   // with the scroll, each edge moving exactly with the page (no fade, so nothing reads as a cut): beat 1 the soft cobalt cloud, beat 2 a deep-to-bright cobalt band, beat 3 the light cobalt tint,
   // beat 4 the cobalt band again with the four prices on a white card. The canvas draws each band of the stage in that ground's palette: on light grounds listings violet, auctions fuchsia, the arm and
   // the arms like yours cobalt; on the blue, listings and auctions in their light line shades, the arm, the arms like yours and the trend line white.
   const CO = false, NV = false, FB = false, COB = '#2847ce';
-  const PAL = { light: { LIGHT: true, DEEP: '#2847ce', ARM: '#2847ce', TRIM: '#2847ce', LIST: '#2847ce', BRIGHT: '#0C2338', AUC: '#CB1379', MARKC: '#0C2338', INKC: '#0B1630' },   /* Praj 2:19am: charts lean navy and cobalt, one accent (auctions) */
-                dark: { LIGHT: false, DEEP: '#1e339b', ARM: '#ffffff', TRIM: '#CFE6FF', LIST: '#CFE6FF',   /* Praj 2:28am: no lavender on the blue, a clean sky blue */ BRIGHT: '#ffffff', AUC: '#FCBCD4', MARKC: '#ffffff', INKC: '#ffffff' } };
+  const PAL = { light: { LIGHT: true, DEEP: '#2847ce', ARM: '#2847ce', TRIM: '#2847ce', LIST: '#2847ce', BRIGHT: '#0C2338', AUC: '#2847CE', MARKC: '#0C2338', INKC: '#0B1630' },   /* Praj 2:19am: charts lean navy and cobalt, one accent (auctions) */
+                dark: { LIGHT: false, DEEP: '#1e339b', ARM: '#ffffff', TRIM: '#CFE6FF', LIST: '#CFE6FF',   /* Praj 2:28am: no lavender on the blue, a clean sky blue */ BRIGHT: '#ffffff', AUC: '#D3DDF8', MARKC: '#ffffff', INKC: '#ffffff' } };
   const GRD = [null, { pal: 'light', g: '#C9D6F7' }, { pal: 'dark', g: '#173a7a' }, { pal: 'light', g: '#EEF2FC' }, { pal: 'dark', g: '#173a7a' }];
-  let LIGHT = true, DEEP = '#2847ce', ARM = '#2847ce', TRIM = '#2847ce', LIST = '#7C03D9', BRIGHT = '#2847ce', AUC = '#CB1379', MARKC = '#2847ce', INKC = '#0B1630', GROUND = '#C9D6F7';
+  let LIGHT = true, DEEP = '#2847ce', ARM = '#2847ce', TRIM = '#2847ce', LIST = '#1E339B', BRIGHT = '#2847ce', AUC = '#2847CE', MARKC = '#2847ce', INKC = '#0B1630', GROUND = '#C9D6F7';
   const SKY = '#ffffff', setPal = k => { const q = PAL[GRD[k].pal]; ({ LIGHT, DEEP, ARM, TRIM, LIST, BRIGHT, AUC, MARKC, INKC } = q); GROUND = GRD[k].g; };
   const RING_AGE = +sec.dataset.age, RING_ASK = +sec.dataset.ask, YOURS = sec.dataset.yours || 'Yours', LO = 1000, HI = 125000;
   const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, seg = (s, a, b) => clamp((s - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
@@ -195,7 +195,7 @@
   let hBox = { t: 0, b: 0, h: 0 };   // the headings' own extent in the stage, measured once per layout (no reads while scrolling)
   const setStrip = () => { const rs = heads.map(rel); hBox = { t: Math.min(...rs.map(q => q.t)) - 14, b: Math.max(...rs.map(q => q.b)) + 14 }; hBox.h = hBox.b - hBox.t; };
   let gE = [0, 0, 0, 0, 0];
-  const grounds = s => { for (let k = 2; k <= 4; k++) { const e = reduce ? 0 : gEdge(s, k); if (e !== gE[k]) { gE[k] = e; const el = glay[k - 1]; if (el) el.style.transform = `translate3d(0,${e}px,0)`; dirty = true; } }
+  const grounds = s => { for (let k = 2; k <= 4; k++) { const e0 = reduce ? 0 : gEdge(s, k), e = e0 >= H * .5 ? H : 0;   /* 2026-11-30 10pm (Praj: "make it take up the full height"): each ground switches whole at the middle of its rise, so the stage never shows two grounds at once */ if (e !== gE[k]) { gE[k] = e; const el = glay[k - 1]; if (el) el.style.transform = `translate3d(0,${e}px,0)`; dirty = true; } }
     // labels set in the page (axis, its title) take the ink or white of the ground they sit on
     const ws = [shown[0], shown[1], shown[2]], hk = 1 + ws.reduce((n, v) => n + (v >= .5 ? 1 : 0), 0);
     const at = y => { let k = 1; for (let i = 2; i <= 4; i++) if (gE[i] <= y) k = i; return k; };

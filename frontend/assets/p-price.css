@@ -64,7 +64,7 @@ a.pp-mk{display:inline-flex;align-items:center;justify-content:center;min-height
 .pp-cnt{width:calc((100% - 4 * var(--pp-gut)) * .4 + var(--pp-gut))}
 .pp-cnt::after{content:"robots";position:absolute;right:20px;top:0;font:400 var(--t-small)/46px var(--sans);color:var(--muted);pointer-events:none}
 .pp-uc{display:block;font-size:var(--t-small);line-height:1.45;color:var(--muted)}
-.pp-hint{font-size:var(--t-small);line-height:1.45;color:#9a3412}
+.pp-hint{font-size:var(--t-small);line-height:1.45;color:#1E339B}
 
 /* its job, and the options nobody needs first */
 .pp-row2{display:flex;flex-direction:column;gap:6px;margin-top:4px}
@@ -277,7 +277,7 @@ a.pp-mk{display:inline-flex;align-items:center;justify-content:center;min-height
 .pp-covs .bar{opacity:0;width:4px;--bx:9px;transform:translate(var(--bx),5px);transition:opacity .25s var(--m-ease) min(var(--d),.25s),transform .25s var(--m-ease) min(var(--d),.25s)}
 .pp-covc.on .pp-covs .bar{opacity:1;transform:translate(var(--bx),0)}
 .pp-covs .c{display:none}.pp-covs .c2,.pp-covs .gr{fill:#B9C0CB}
-.pp-covs .c2.bad,.pp-covs .gr.bad{fill:#c2410c}
+.pp-covs .c2.bad,.pp-covs .gr.bad{fill:#1E339B}
 .pp-covs .cush{fill:rgba(11,22,48,.06)}
 .pp-pl.cu{fill:#EEF0F3}
 .pp-covs .after{fill:transparent}
@@ -341,7 +341,7 @@ a.pp-mk{display:inline-flex;align-items:center;justify-content:center;min-height
 .pp-sb .sh-t{color:var(--deep)}
 .pp-sheet .sh-h span{font-size:14px}
 .pp-sheet .sh-t{margin-bottom:8px;font-size:var(--t-sub)}
-.pp-warn{color:#9a3412;font-weight:500}
+.pp-warn{color:#1E339B;font-weight:500}
 /* three terms on each sheet until the reader asks for the rest. The other rows keep their place in the page with no height */
 .pp-offer:not(:has(.pp-fullt[open])) .pp-sheet .dr:not(:nth-child(3),:nth-child(6),:nth-child(7),:nth-child(9)){flex:none;height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden;order:9}
 .pp-offer:not(:has(.pp-fullt[open])) .pp-sheet .dr:not(:nth-child(3),:nth-child(6),:nth-child(7),:nth-child(9)) .pp-mk{display:none}

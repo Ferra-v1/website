@@ -12,12 +12,12 @@
 @font-face{font-family:'Geist Fallback';src:local('Arial'),local('ArialMT'),local('Helvetica Neue'),local('Helvetica');font-weight:500 600;font-style:normal;size-adjust:104.3%;ascent-override:96.36%;descent-override:28.28%;line-gap-override:0%}
 :root{color-scheme:light only;
  --ink:#0B1630;--ink2:#2A3347;--grey:#4F5767;--hgrey:#666D7A;--c:#2847ce;--deep:#1e339b;--mist:var(--alt);--paper:var(--alt);--muted:#4F5767;--line:#E2E4E9;--line2:#D3D6DD;--cap:#4F5767;
- /* --alt: the one second colour for every flat band, card and the footer. Change this one value to repaint them all (2026-11-25). Sand #F5F0E7 lives only in the cloud pictures behind the homepage product cards */
+ /* --alt: the one second colour for every flat band, card and the footer. Change this one value to repaint them all (2026-11-25). Sand #EEF2FC lives only in the cloud pictures behind the homepage product cards */
  --alt:var(--tB);--sand:var(--alt);--peri:var(--alt);--peri2:var(--line2);--peri3:var(--alt);--fair:var(--c);--fair-l:var(--alt);
  /* accents (2026-11-28 overhaul, design-loop/site-rules-2026-11-28/mckinsey-notes.md): cobalt leads; one blue family carries the data; one bright sky mark is the answer (McKinsey's cyan-on-blue move, nudged). Roles: --ans the answer and yours (the --brass names are kept as aliases from the first draft, when the answer was brass: three critics found brass clashed with cobalt, 2026-11-28), --sale (navy) sales and auctions, --cat (steel) a third series and drawing accents, --mark (grey) everything else. At most two accents at full strength per screen; never on buttons, body text or a section ground. The old --peri and --fair names now resolve to neutrals */
  --ans:#2847ce;--ans-d:#2847ce;--ans-l:var(--alt);--brass:var(--ans);--brass-d:var(--ans-d);--brass-l:var(--ans-l);--sale:#0C2338;--sale-d:#081827;--cat:#6F8BE8;--cat-d:#4F6FD8;--mark:#B9C0CB;--line3:#B9BFC9;--w:none;--gl:max(clamp(20px,8.34vw,120px),calc((100vw - 1320px) / 2));--gut:24px;--sec:clamp(48px,5vw,72px);
  /* wave 1 (2026-11-29), the design system's platforms (tokens.json): cobalt leads; violet, teal and fuchsia are small deliberate moments (teal replaced green, Praj 2026-11-29), each a ground with its deep, its line shade and white answers (no light tint grounds: Praj, 2026-11-29) */
- --cobalt:#2847ce;--cobalt-d:#1e339b;--cobalt-m:#AEBCF0;--violet:#9A3DFF;--violet-d:#7C03D9;--violet-m:#E3D6FE;--teal:#09837C;--teal-d:#01635D;--teal-m:#98E9E1;--fuchsia:#CB1379;--fuchsia-d:#9D015C;--fuchsia-m:#FCBCD4;--blue-mid:#6F8BE8;
+ --cobalt:#2847ce;--cobalt-d:#1e339b;--cobalt-m:#AEBCF0;--violet:#2847CE;--violet-d:#1E339B;--violet-m:#D3DDF8;--teal:#2847CE;--teal-d:#1E339B;--teal-m:#D3DDF8;--fuchsia:#2847CE;--fuchsia-d:#1E339B;--fuchsia-m:#D3DDF8;--blue-mid:#6F8BE8;
  --serif:'Inter','Inter Fallback',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--sans:'Geist','Geist Fallback',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--doc:'Source Serif 4',Georgia,'Times New Roman',serif;
  /* one type scale (Praj, 2026-11-25, B2C): h1 68/40 (Home's headline, every page's top heading), h2 44/30, h3 22/20, body 18/17 at 1.5. Defined here once; pages never set heading sizes */
  --t-h1:clamp(40px,4.7223vw,68px);--t-h2:clamp(30px,3.0556vw,44px);--t-h3:clamp(20px,1.53vw,22px);
@@ -71,7 +71,7 @@ canvas.dotbot{display:block;width:100%}
 .fig-96,.fig-64,.fig-44,.fig-24,.big-num{font-variant-numeric:lining-nums tabular-nums}
 .big-num{font-family:var(--serif);font-weight:600;font-size:var(--t-statement);line-height:1;letter-spacing:-.028em}
 /* headings take the scale by their tag; a class chooses another allowed size. These win over page styles on purpose: a page that sets its own heading size is how every section came to shout. */
-.page :is(h1,h2,h3,h4,h5,h6):not(:is(.sheet,.l-book,.h-tk,.c-sheet,.pr-lot,.r-lot,.pp-sheet,[data-paper],[data-chart]) *){font-family:var(--head,Georgia,serif);font-weight:400;text-wrap:pretty}
+.page :is(h1,h2,h3,h4,h5,h6):not(:is(.sheet,.l-book,.h-tk,.c-sheet,.pr-lot,.r-lot,.pp-sheet,[data-paper],[data-chart]) *){font-family:var(--head,Georgia,serif);font-weight:700;text-wrap:pretty}
 .page h1:not(.sr):not(:is(.sheet,.l-book,.h-tk,.c-sheet,.pr-lot,.r-lot,.pp-sheet,[data-paper],[data-chart],[data-product]) *){font-size:var(--t-h1)!important;font-weight:400!important;line-height:1.06!important;letter-spacing:-.015em!important;color:var(--ink);text-wrap:balance}
 .page h2:not(.sr):not(:is(.sheet,.l-book,.h-tk,.c-sheet,.pr-lot,.r-lot,.pp-sheet,[data-paper],[data-chart],[data-product]) *){font-size:var(--t-h2)!important;font-weight:400!important;line-height:1.12!important;letter-spacing:-.015em!important;text-wrap:balance}
 .page h3:not(.sr):not(:is(.sheet,.l-book,.h-tk,.c-sheet,.pr-lot,.r-lot,.pp-sheet,[data-paper],[data-chart],[data-product]) *){font-size:var(--t-h3)!important;font-weight:700;line-height:1.25!important;letter-spacing:-.01em!important;text-wrap:balance}
@@ -662,7 +662,7 @@ canvas.dotbot{display:block;width:100%}
 :root:root .page .cb.cb2.cb-art-on .cb-r{grid-column:1 / 8;grid-row:2;align-self:start}
 :root:root .page .cb.cb2.cb-art-on .cb-art{grid-column:9 / 13;grid-row:1 / 3;align-self:center;justify-self:end;width:100%;max-width:300px}
 :root:root .page .cb.cb2 .cb-art .w2-tag{display:block;width:100%;height:auto;margin:0;overflow:visible}
-:root:root .cb2 .cb-art .w2-tg{fill:#1e339b;stroke:#fff}:root:root .cb2 .cb-art .w2-tgs{fill:none}:root:root .cb2 .cb-art .w2-tgl{stroke:#AEBCF0}:root:root .cb2 .cb-art .w2-tgc{stroke:#E3D6FE}   /* the page's asking curve: asking prices are violet */
+:root:root .cb2 .cb-art .w2-tg{fill:#1e339b;stroke:#fff}:root:root .cb2 .cb-art .w2-tgs{fill:none}:root:root .cb2 .cb-art .w2-tgl{stroke:#AEBCF0}:root:root .cb2 .cb-art .w2-tgc{stroke:#D3DDF8}   /* the page's asking curve: asking prices are violet */
 :root:root .page .cb.cb2 .cb-pick{flex-wrap:nowrap;gap:12px}
 :root:root .page .cb.cb2 .cb-pick .tb{flex:1 1 auto;--tb-b:#fff}
 :root:root .page .cb.cb2 :is(.tb,.fl) :is(select,input,textarea){background-color:#fff;color:#0B1630;border-color:#fff}
@@ -673,7 +673,7 @@ canvas.dotbot{display:block;width:100%}
 :root:root .page .cb.cb2 :is(a,button,input,select,textarea):focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #2847ce}
 :root:root .page .cb.cb2 .cb-steps li{border-top-color:rgba(255,255,255,.28);color:#EEF1FC}
 :root:root .page .cb.cb2 .cb-steps b{color:#fff}
-:root:root .page .cb.cb2 .lerr{color:#FCBCD4}
+:root:root .page .cb.cb2 .lerr{color:#D3DDF8}
 :root:root .page .cb.cb2 .ldone ol{border-top-color:rgba(255,255,255,.28)}:root:root .page .cb.cb2 .ldone li{border-bottom-color:rgba(255,255,255,.28)}
 @media (max-width:1100px) and (min-width:761px){:root:root .page .cb.cb2.cb-k-pick:not(.cb-art-on) .cb-l{grid-column:1 / -1}:root:root .page .cb.cb2.cb-k-pick:not(.cb-art-on) .cb-r{grid-column:1 / -1;grid-row:2}
  :root:root .page .cb.cb2.cb-art-on .cb-pick{flex-wrap:wrap}:root:root .page .cb.cb2.cb-art-on .cb-pick .tb{flex:1 1 100%}}
@@ -779,9 +779,9 @@ body::before{background:var(--tA)}
 
 /* Praj, 2026-11-30 1:29am to 1:30am (design-loop/site-redo-2026-11-29/TASTE.md, last sections): every heading in Georgia, McKinsey's serif headlines, regular at the big sizes and bold for small ones,
    tracking a touch tight; body text stays Geist and figures stay Inter. Navy #0C2338 is the main button (navy fill, white words), cobalt stays the bright accent. Set here once for every page */
-:root{--head:Georgia,'Times New Roman',serif;--navy:#0C2338;--navy-h:#173a5c}
-:root:root :is(h1,h2,h3,h4,h5,h6){font-family:var(--head)!important;letter-spacing:-.015em!important}
-:root:root :is(h1,h2){font-weight:400!important}
+:root{--head:'Inter','Inter Fallback',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--navy:#0C2338;--navy-h:#173a5c}
+:root:root :is(h1,h2,h3,h4,h5,h6){font-family:var(--head)!important;letter-spacing:-.02em!important}
+:root:root :is(h1,h2){font-weight:700!important}
 :root:root :is(h3,h4,h5,h6){font-weight:700!important}
 .btn:not(.btn-o){background:var(--navy);border-color:var(--navy)}
 .btn:not(.btn-o):hover{background:var(--navy-h);border-color:var(--navy-h)}
@@ -797,7 +797,7 @@ body::before{background:var(--tA)}
 :root .page main :is(section.band-wide,.band-n) .ck-d{fill:#fff;opacity:.45}
 
 /* white content cards inside a band (McKinsey way, SECTION-PLAN): the band turns words and marks white, so each white card sets the light-ground ink and marks back (sweep 2026-11-30: text read white on white) */
-:root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note){color:#0C2338;--ink:#0C2338;--ink2:#3E4656;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--hgrey:#4F5767;--c:#2847ce;--line:rgba(14,22,38,.14);--line2:rgba(14,22,38,.2);--line3:rgba(14,22,38,.3);--mark:#B9C0CB;--cobalt-m:#AEBCF0;--violet-m:#E3D6FE;--on-1:#0C2338;--on-2:#AEBCF0;--on-3:#2847ce;--ans:#2847ce;--ans-d:#2847ce;--sale:#0C2338;--ck-ground:#fff}
+:root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note){color:#0C2338;--ink:#0C2338;--ink2:#3E4656;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--hgrey:#4F5767;--c:#2847ce;--line:rgba(14,22,38,.14);--line2:rgba(14,22,38,.2);--line3:rgba(14,22,38,.3);--mark:#B9C0CB;--cobalt-m:#AEBCF0;--violet-m:#D3DDF8;--on-1:#0C2338;--on-2:#AEBCF0;--on-3:#2847ce;--ans:#2847ce;--ans-d:#2847ce;--sale:#0C2338;--ck-ground:#fff}
 :root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note) .ck-d{fill:#AEBCF0;opacity:1}
 :root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note) .btn:not(.btn-o){background:#0C2338;color:#fff;border-color:#0C2338}
 :root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note) .btn.btn-o{background:transparent;color:#2847ce;border-color:#2847ce}
@@ -816,3 +816,27 @@ body::before{background:var(--tA)}
 .page .tb-seg button:focus-visible{outline:2px solid #2847ce;outline-offset:2px}
 /* the switch clips anything outside its buttons, so the ring sits inside the button */
 :root .page .tb-seg button:focus-visible{outline:2px solid #2847ce;outline-offset:-3px}
+/* closing cards (Praj 2026-11-30 10:03pm, "fix every issue like this"): the card stood flush against the section above and its form filled half the card.
+   Now: space above, the heading across the card, then one full-width row (the fields side by side, the button at their end). Phones stack */
+:root:root .page .cb.cb2{padding-top:var(--sec)!important}
+:root:root .page .cb.cb2 .cb-g{display:block}
+:root:root .page .cb.cb2 .cb-l{margin-bottom:28px}
+:root:root .page .cb.cb2 .cb-h{max-width:none}
+:root:root .page .cb.cb2 .cb-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+:root:root .page .cb.cb2 form.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:end}
+:root:root .page .cb.cb2 form.lead .lf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0}
+:root:root .page .cb.cb2 form.lead .lf .fl.wide{grid-column:1 / -1}
+:root:root .page .cb.cb2 form.lead .la{margin:0}
+:root:root .page .cb.cb2 form.lead :is(.ldone,.lerr){grid-column:1 / -1}
+:root:root .page .cb.cb2 .cb-pick{display:flex;width:100%;gap:16px}
+:root:root .page .cb.cb2 .cb-pick .tb{flex:1 1 auto}
+:root:root .page .cb.cb2.cb-art-on .cb-g{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:48px;align-items:center}
+:root:root .page .cb.cb2.cb-art-on .cb-art{grid-column:2;grid-row:1 / 3}
+@media (max-width:720px){:root:root .page .cb.cb2 form.lead{grid-template-columns:minmax(0,1fr);row-gap:16px}:root:root .page .cb.cb2 .cb-steps{grid-template-columns:minmax(0,1fr)}:root:root .page .cb.cb2 .cb-pick{flex-direction:column}:root:root .page .cb.cb2.cb-art-on .cb-g{display:block}}
+:root:root .page .cb.cb2{padding-bottom:var(--sec)!important}
+:root:root .page .cb.cb2 .cb-h{margin:0 0 32px!important}
+:root:root .page .cb.cb2 .cb-l{margin-bottom:0}
+:root:root .page .cb.cb2 .cb-pick .tb{display:flex;gap:12px}
+:root:root .page .cb.cb2 .cb-pick .tb label{flex:1 1 0;min-width:0}
+:root:root .page .cb.cb2 .cb-pick .tb select{width:100%}
+:root:root .page .cb.cb2 .cb-r{width:100%!important;max-width:none!important}
