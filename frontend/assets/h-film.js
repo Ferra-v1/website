@@ -96,7 +96,8 @@
     ylw = Math.max(...yls.map(s => s.offsetWidth)); const gg = phone ? 16 : 24, cw = (gR - gL - 11 * gg) / 12, lines = []; for (let i = 0; i <= 12; i++) { lines.push(gL + i * (cw + gg)); if (i) lines.push(gL + i * (cw + gg) - gg); }
     // two boxes for the chart: tall while it is the whole picture (beats 2 and 3), short above the four prices (beat 4). It moves from one to the other in the swap before beat 4, before the prices show
     const want = phone ? gL + ylw + 10 : side ? gL + ylw + 16 : Math.max(track[0], gL + ylw + 16), cl = Math.min(...lines.filter(x => x >= want - 1)), ct = Math.round(hb + (phone ? 48 : 60));
-    CB = { l: cl, r: gR, t: ct, b: Math.round(H - (phone ? 30 : 44) - xh - 12) }; CS = side ? { l: cl, r: Math.round(gL + 7 * cw0 + 6 * gg0), t: ct, b: CB.b } : { l: cl, r: gR, t: ct, b: Math.round(pTop - gap - xh - 12) };
+    const clW = Math.min(...lines.filter(x => x >= gL + ylw + 20 - 1));   /* 2026-12-01 (Praj: "graph is missing a y axis; and could just look better"): the tall chart uses the whole width, with its price axis drawn and its labels beside it */
+    CB = { l: clW, r: gR, t: ct, b: Math.round(H - (phone ? 30 : 44) - xh - 12) }; CS = side ? { l: cl, r: Math.round(gL + 7 * cw0 + 6 * gg0), t: ct, b: CB.b } : { l: cl, r: gR, t: ct, b: Math.round(pTop - gap - xh - 12) };
     // a screen too short for both (a phone held sideways) shows the last beat as plain markup instead, as without scripts
     const wasFlat = flat; flat = !reduce && CS.b - CS.t < 70; if (flat !== wasFlat || flat) { sec.classList.toggle('h-on', !flat && !reduce); if (flat) { sec.style.height = ''; heads.forEach(h => { h.style.opacity = h.style.visibility = h.style.transform = ''; h._a = h._v = h._t = undefined; }); [panel, axis, box].forEach(h => { h.style.opacity = h.style.visibility = h.style.transform = h.style.top = h.style.pointerEvents = ''; h._a = h._v = h._t = h._live = h._own = undefined; }); bars.forEach(b => { b.el.style.transform = ''; }); paint._g = null; return; } else return layout(); }
     C = CS; xBand = [CS.b + 8, CS.b + 12 + xh]; yg = side ? Math.min(H - 10, xBand[1] + 18) : (xBand[1] + pTop) / 2;
@@ -110,12 +111,12 @@
     window.__ferraFilm = { box, get L() { return L; }, get T() { return T; }, get H() { return H; }, get secTop() { return secTop; }, get N() { return N; }, get ready() { return ready && !flat; } };   /* the hero's grains read where each listing's dot will stand */
     dirty = true; kick();
   }
-  const lerpC = k => ({ l: CB.l, r: lerp(CB.r, CS.r, k), t: lerp(CB.t, CS.t, k), b: lerp(CB.b, CS.b, k) });
+  const lerpC = k => ({ l: lerp(CB.l, CS.l, k), r: lerp(CB.r, CS.r, k), t: lerp(CB.t, CS.t, k), b: lerp(CB.b, CS.b, k) });
   // the chart's box for this much of the move, with its axis labels placed by transform, measured from the labels themselves
   function setComp(k) { if (!CB || k === comp) return; comp = k; C = lerpC(k);
     xls.forEach(s => { const a = +s.dataset.age, x = X(a), w = s.offsetWidth, l = a === 0 ? x - 2 : a === 30 ? x - w + 2 : x - w / 2; s.style.transform = `translate(${l.toFixed(1)}px,${(C.b + 10).toFixed(1)}px)`; });
-    /* 2026-11-28 one left edge: the axis title and labels start on the section's left line, under the heading */ yls.forEach(s => { s.style.transform = `translate(${Math.min(gL, C.l - s.offsetWidth - (phone ? 8 : 12)).toFixed(1)}px,${(Y(+s.dataset.usd) - s.offsetHeight / 2).toFixed(1)}px)`; });
-    yt.style.transform = `translate(${Math.min(gL, C.l - ylw - (phone ? 8 : 12)).toFixed(1)}px,${(C.t - (phone ? 34 : 40)).toFixed(1)}px)`; dirty = true; }
+    /* 2026-11-28 one left edge: the axis title and labels start on the section's left line, under the heading */ yls.forEach(s => { s.style.transform = `translate(${(C.l - s.offsetWidth - (phone ? 8 : 14)).toFixed(1)}px,${(Y(+s.dataset.usd) - s.offsetHeight / 2).toFixed(1)}px)`; });
+    yt.style.transform = `translate(${(C.l - ylw - (phone ? 8 : 14)).toFixed(1)}px,${(C.t - (phone ? 36 : 44)).toFixed(1)}px)`; dirty = true; }
   // the fixed places of every dot for this layout
   function place() {
     let seed = 7; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // the same loose field on every visit
@@ -217,7 +218,9 @@
     const q1 = .3 + .7 * seg(s, ...T.b1), q2 = seg(s, ...T.b2), q3 = seg(s, ...T.b3), q4 = seg(s, ...T.b4);
     const brk = seg(q1, .3, .68), drift = seg(q1, .62, 1), lit = io3(seg(q3, .15, .95)),   /* wave 1: the arms like yours brighten across the whole beat, so the scroll always changes the picture (evenpace; the ring's ties used to fill the second half) */ dim = lerp(1, .55, seg(q2, .55, .95)) * lerp(1, .6, lit), gBar = reduce ? 1 : barG(q4);
     // the chart's own white ground and baseline, from the flight onto it: its two ends stand on the page grid
-    { const a = seg(q2, .35, .9); if (a > 0) { ctx.globalAlpha = a * (LIGHT ? .1 : .16); ctx.fillStyle = INKC; for (const v of [LO, 10000, 100000]) ctx.fillRect(C.l, Math.round(Y(v)), C.r - C.l, 1); ctx.globalAlpha = a * (LIGHT ? .3 : .6); ctx.fillRect(C.l, C.b + 3, C.r - C.l, 1.5); ctx.globalAlpha = 1; } }
+    { const a = seg(q2, .35, .9); if (a > 0) { ctx.globalAlpha = a * (LIGHT ? .1 : .16); ctx.fillStyle = INKC; for (const v of [LO, 10000, 100000]) ctx.fillRect(C.l, Math.round(Y(v)), C.r - C.l, 1); ctx.globalAlpha = a * (LIGHT ? .05 : .08); for (const v of [2000, 5000, 20000, 50000]) ctx.fillRect(C.l, Math.round(Y(v)), C.r - C.l, 1);
+      ctx.globalAlpha = a * (LIGHT ? .3 : .6); ctx.fillRect(C.l, C.b + 3, C.r - C.l, 1.5); ctx.fillRect(C.l - 1.5, C.t - 10, 1.5, C.b + 4.5 - (C.t - 10));   /* the price axis */
+      for (const v of [LO, 10000, 100000]) ctx.fillRect(C.l - 7, Math.round(Y(v)), 6, 1.5); for (const g of [0, 10, 20, 30]) ctx.fillRect(Math.round(X(g)), C.b + 4, 1.5, 6); ctx.globalAlpha = 1; } }
     // 1. the arm, whole while it grows, then each dot runs to the listing it belongs to and is taken in
     // 0. the hero's Factory arm, taken over from the row on the first scroll: it grows from its place in the row (which scrolls up with the hero) into the stage, its loop running on with the
     // scroll to the pose it breaks from. Its dots change from the row's drawing to the film's as it grows, so neither the hand over nor the landing shows a seam
