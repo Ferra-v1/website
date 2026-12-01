@@ -3,7 +3,7 @@
    A fourth size, --t-hero (80/40), is for the top heading of Home, Vision and Lenders and Fleets' "0%" only (Round 5 spec section 9). Paper documents are the only other exception.
    Content width: the grid's edges sit --gl in from the screen, and the content between them is at most 1320 wide (1200 and under at 1440 and below). The footer keeps its own margins. */
 /* self-hosted, subset to Latin with arrows, cut from the Google Fonts source. Each fallback is Arial reshaped to the real face's width and line box, measured in the browser against the same sentence at the same weight, so the swap does not move the text. A bold word falls back on Arial Bold, never on a thickened Arial */
-@font-face{font-family:'Inter';src:url(fonts/inter.woff2) format('woff2');font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}@font-face{font-family:'Inter';src:url(fonts/inter.woff2) format('woff2');font-weight:500 700;font-style:normal;font-display:swap}
 @font-face{font-family:'Geist';src:url(fonts/geist.woff2) format('woff2');font-weight:400 600;font-style:normal;font-display:swap}
 @font-face{font-family:'Source Serif 4';src:url(fonts/source-serif.woff2) format('woff2');font-weight:400 600;font-style:normal;font-display:swap}
 @font-face{font-family:'Inter Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Neue Bold'),local('Helvetica Bold');font-weight:600 700;font-style:normal;size-adjust:101.85%;ascent-override:95.11%;descent-override:23.68%;line-gap-override:0%}
@@ -779,7 +779,7 @@ body::before{background:var(--tA)}
 
 /* Praj, 2026-11-30 1:29am to 1:30am (design-loop/site-redo-2026-11-29/TASTE.md, last sections): every heading in Georgia, McKinsey's serif headlines, regular at the big sizes and bold for small ones,
    tracking a touch tight; body text stays Geist and figures stay Inter. Navy #0C2338 is the main button (navy fill, white words), cobalt stays the bright accent. Set here once for every page */
-:root{--head:'Inter','Inter Fallback',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--navy:#0C2338;--navy-h:#173a5c}
+:root{--head:'Space Grotesk','Inter','Inter Fallback',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--navy:#0C2338;--navy-h:#173a5c}
 :root:root :is(h1,h2,h3,h4,h5,h6){font-family:var(--head)!important;letter-spacing:-.02em!important}
 :root:root :is(h1,h2){font-weight:700!important}
 :root:root :is(h3,h4,h5,h6){font-weight:700!important}
@@ -842,3 +842,5 @@ body::before{background:var(--tA)}
 :root:root .page .cb.cb2 .cb-r{width:100%!important;max-width:none!important}
 /* every heading bold (Praj 2026-11-30 10:10pm, "the headers are not bolded properly"): older rules set h1 and h2 to 400 with more specific selectors; this one outranks them all */
 :root:root:root:root .page :is(h1,h2,h3,h4,h5,h6),:root:root:root:root .page :is(h1,h2,h3,h4,h5,h6) *:not(svg):not(svg *){font-weight:700!important}
+/* every heading in Space Grotesk Bold (Praj, 2026-11-30 11:48pm: "use this for all the headers on the website") */
+:root:root:root:root :is(h1,h2,h3,h4,h5,h6),:root:root:root:root :is(h1,h2,h3,h4,h5,h6) *:not(svg):not(svg *){font-family:var(--head)!important}

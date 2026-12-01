@@ -1,0 +1,40 @@
+/* Home hero around the white pixel robot (Praj, 2026-11-30 11:31pm). Plan: design-loop/robot-hero-2026-11-30/PLAN.md.
+   Dark ground in the header's navy with a cobalt glow, the words in one group on the left (heading on two lines, the line, the buttons), the robot on the right.
+   The hero stands in the flow above the film's stage (h-film.js then runs its no-arm-in-the-hero mode by itself). */
+.page[data-page="index.html"] .h-mf .h-hero.rh{position:relative!important;left:auto;right:auto;top:auto;z-index:3;overflow:clip;color:#fff;
+  background:radial-gradient(62vw 78vh at 76% 52%,rgba(40,71,206,.70) 0%,rgba(40,71,206,.30) 40%,rgba(40,71,206,0) 74%),linear-gradient(180deg,#0C2338 0%,#0A1B30 100%)}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-in{position:relative;display:grid;grid-template-columns:minmax(0,54%) minmax(0,46%);grid-template-rows:1fr auto auto 1fr;column-gap:0;
+  box-sizing:border-box;min-height:clamp(600px,calc(100vh - 72px),860px);min-height:clamp(600px,calc(100svh - 72px),860px);padding-top:48px;padding-bottom:48px}
+.page[data-page="index.html"] .h-mf .h-hero.rh h1#h-h1{grid-column:1;grid-row:2;margin:0;max-width:none;font-size:clamp(40px,4.2vw,64px)!important;line-height:1.05!important;letter-spacing:-.03em!important;
+  color:#fff!important;white-space:normal;text-wrap:balance;position:relative;z-index:2}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-copy{grid-column:1;grid-row:3;width:min(480px,44vw);max-width:none;margin-top:24px;position:relative;z-index:2}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-copy .h-sub{margin:0;width:auto;max-width:none;font:400 20px/1.5 var(--sans);letter-spacing:0;color:#D5DEF6!important;text-wrap:pretty}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-acts .btn{margin:0;height:48px}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-pbtn{background:#fff!important;border-color:#fff!important;color:#0C2338!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-pbtn:hover{background:#E9EDFC!important;border-color:#E9EDFC!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-sbtn{background:transparent!important;border-color:rgba(255,255,255,.5)!important;color:#fff!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-sbtn:hover{background:rgba(255,255,255,.10)!important;border-color:#fff!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* the robot: a square on the right, centred on the hero's height */
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{grid-column:2;grid-row:1/-1;align-self:center;justify-self:end;position:relative;z-index:1;mix-blend-mode:screen;
+  width:min(620px,48vw,calc(100vh - 168px));width:min(620px,48vw,calc(100svh - 168px));aspect-ratio:1;margin:0}
+.rh-cv{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 93%,transparent 100%);animation:rh-float 7s ease-in-out infinite;will-change:transform}
+@keyframes rh-float{0%,100%{transform:translateY(-8px)}50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.rh-cv{animation:none}}
+/* tablet: one column, the robot under the words */
+@media (max-width:1099px){
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-in{display:block;min-height:0;padding-top:40px;padding-bottom:48px}
+  .page[data-page="index.html"] .h-mf .h-hero.rh h1#h-h1{font-size:clamp(40px,6.2vw,56px)!important}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-copy{width:auto;max-width:560px;margin-top:20px}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .h-acts{margin-top:24px}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{width:min(100%,440px);margin:32px auto 0}
+  .page[data-page="index.html"] .h-mf .h-hero.rh{background:radial-gradient(95vw 60vh at 50% 76%,rgba(40,71,206,.70) 0%,rgba(40,71,206,.30) 40%,rgba(40,71,206,0) 74%),linear-gradient(180deg,#0C2338 0%,#0A1B30 100%)}
+}
+@media (max-width:699px){
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-in{padding-top:32px;padding-bottom:40px}
+  .page[data-page="index.html"] .h-mf .h-hero.rh h1#h-h1{font-size:38px!important}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-copy{margin-top:16px}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-copy .h-sub{font-size:17px}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{width:min(100%,300px);margin-top:24px}
+}
