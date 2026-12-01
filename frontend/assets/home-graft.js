@@ -36,10 +36,13 @@
 (() => {
   const cards = [...document.querySelectorAll('.h-s4 .h-sw')], steps = [...document.querySelectorAll('.h-s4 .h-steps li')];
   if (!cards.length || !matchMedia('(min-width: 901px)').matches) return;
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let raf = 0;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let raf = 0, lw = 0;
+  // every card the height of the tallest (2026-12-01): a taller card under a shorter one let go of the stack early and showed above the card that should cover it
+  const eq = () => { if (innerWidth === lw) return; lw = innerWidth; cards.forEach(c => { c.style.minHeight = ''; }); const h = Math.max(...cards.map(c => c.offsetHeight)); cards.forEach(c => { c.style.minHeight = h + 'px'; }); };
+  eq(); addEventListener('load', () => { lw = 0; eq(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lw = 0; eq(); });
   const go = () => { raf = 0; let top = 0;
     cards.forEach((c, i) => { const st = parseFloat(getComputedStyle(c).top) || 0; if (c.getBoundingClientRect().top <= Math.max(st + 2, innerHeight * .5)) top = i; });
     cards.forEach((c, i) => { const depth = Math.max(0, top - i); c.style.transform = rm || !depth ? '' : `scale(${(1 - depth * .035).toFixed(3)})`; c.style.filter = depth ? `brightness(${(1 - depth * .03).toFixed(3)})` : ''; });
     steps.forEach((s, k) => s.classList.toggle('on', k === top)); };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true }); addEventListener('resize', go); go();
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true }); addEventListener('resize', () => { eq(); go(); }); go();
 })();

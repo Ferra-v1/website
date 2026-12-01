@@ -153,3 +153,9 @@
 @media (min-width:901px) and (prefers-reduced-motion:reduce){.page .h-s4 .h-sw{transition:none}}
 
 .page section.x-s :is(h3,h4){font-weight:700!important}
+
+/* stacked price-step cards are one height (set by home-graft.js); a shorter card's content sits in the middle */
+@media (min-width:901px){.page .h-s4 .h-sw{display:flex;flex-direction:column;justify-content:center}}
+
+/* the gap between stacked cards sits above the next card, never below a pinned one: a pinned card's bottom margin counts against how long it may stay pinned, which let buried cards go early (2026-12-01) */
+@media (min-width:901px){.page .h-s4 .h-sw{margin-bottom:0!important}.page .h-s4 .h-sw + .h-sw{margin-top:34vh}}
