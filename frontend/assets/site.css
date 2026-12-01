@@ -840,3 +840,5 @@ body::before{background:var(--tA)}
 :root:root .page .cb.cb2 .cb-pick .tb label{flex:1 1 0;min-width:0}
 :root:root .page .cb.cb2 .cb-pick .tb select{width:100%}
 :root:root .page .cb.cb2 .cb-r{width:100%!important;max-width:none!important}
+/* every heading bold (Praj 2026-11-30 10:10pm, "the headers are not bolded properly"): older rules set h1 and h2 to 400 with more specific selectors; this one outranks them all */
+:root:root:root:root .page :is(h1,h2,h3,h4,h5,h6),:root:root:root:root .page :is(h1,h2,h3,h4,h5,h6) *:not(svg):not(svg *){font-weight:700!important}
