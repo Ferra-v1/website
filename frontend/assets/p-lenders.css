@@ -473,7 +473,7 @@ a.l-chip:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* 5: three document cards (Stripe 'More resources'): a teal tag, a title that links, the first lines, the link */
 .lx-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);align-items:stretch}
 .lx-doc{position:relative;background:#fff;border-radius:var(--r-card);padding:clamp(24px,2.4vw,32px);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(12,35,56,.06),0 10px 24px -16px rgba(12,35,56,.3)}
-.lx-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#EEF2FC;color:var(--teal-d);font:600 15px/1.3 var(--sans)}
+.lx-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:var(--teal-d);font:600 15px/1.3 var(--sans)}
 .lx-doc .lx-h3{margin-top:16px}
 a.lx-doc{color:inherit;text-decoration:none}
 a.lx-doc:hover .lx-h3{color:var(--cobalt)}a.lx-doc:hover .lx-lk .arw{transform:translateX(3px)}
@@ -501,4 +501,4 @@ a.lx-doc:hover .lx-h3{color:var(--cobalt)}a.lx-doc:hover .lx-lk .arw{transform:t
 .l-stops button,.l-stops button *{transition:none!important}
 .lx-wc .l-stop[aria-pressed="true"]:hover{background:#0C2338;color:#fff}.lx-wc .l-stop[aria-pressed="true"] :is(b,span){color:#fff}
 /* sweep 2026-11-30 (contrast): the chosen stop keeps navy words and shows itself with a tint and a cobalt underline, so its words read whatever state the slider is in */
-.lx-wc .l-stop[aria-pressed="true"],.lx-wc .l-stop[aria-pressed="true"]:hover{background:#D3DDF8;color:#0C2338;box-shadow:inset 0 -3px 0 #2847ce}.lx-wc .l-stop[aria-pressed="true"] :is(b,span){color:#0C2338}
+.lx-wc .l-stop[aria-pressed="true"],.lx-wc .l-stop[aria-pressed="true"]:hover{background:#F4F5F7;color:#0C2338;box-shadow:inset 0 -3px 0 #2847ce}.lx-wc .l-stop[aria-pressed="true"] :is(b,span){color:#0C2338}

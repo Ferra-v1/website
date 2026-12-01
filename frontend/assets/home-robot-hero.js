@@ -30,9 +30,8 @@
     const quad = (c, i, j, k) => { const p = P(i, j); c.beginPath(); for (const [a, b] of [[-k, -k], [k, -k], [k, k], [-k, k]]) c.lineTo(p[0] - vX + a * u[0] + b * v[0], p[1] - vY + a * u[1] + b * v[1]); c.closePath(); c.fill(); };
     for (const price of PRICES) { const cs = document.createElement('canvas'); cs.width = w; cs.height = h; const c = cs.getContext('2d'), lit = new Set(); let wd = -1; for (const ch of price) wd += GLY[ch][0].length + 1;
       let col = Math.round(-1.5 - wd / 2); for (const ch of price) { const g = GLY[ch]; for (let r = 0; r < 7; r++) for (let q = 0; q < g[r].length; q++) if (g[r][q] === '#' && inV.has((col + q) + ',' + (r - 3))) lit.add((col + q) + ',' + (r - 3)); col += g[0].length + 1; }
-      c.fillStyle = '#0A0D16'; for (const [i, j, f] of VZ.cells) if (f || lit.has(i + ',' + j)) quad(c, i, j, .56);
-      c.fillStyle = '#161A28'; for (const [i, j, f] of VZ.cells) if (f && !lit.has(i + ',' + j)) quad(c, i, j, .4);
-      c.shadowColor = '#2F4BFF'; c.shadowBlur = pitch * 1.5; c.fillStyle = '#EEF2FF'; for (let n2 = 0; n2 < 2; n2++) for (const key of lit) { const q = key.split(','); quad(c, +q[0], +q[1], .44); }
+      c.fillStyle = '#0C2338'; for (const [i, j, f] of VZ.cells) if (f || lit.has(i + ',' + j)) quad(c, i, j, .62);   /* the visor is flat navy in the cobalt picture */
+      c.shadowColor = '#5A76EE'; c.shadowBlur = pitch * 1.5; c.fillStyle = '#FFFFFF'; for (let n2 = 0; n2 < 2; n2++) for (const key of lit) { const q = key.split(','); quad(c, +q[0], +q[1], .44); }
       vL.push(cs); } };
   let map = null, dl = null, am = null, ov = null, octx = null, oW = 0, oH = 0, odpr = 1, fraf = 0;   // the hand-over: each grain's listing, its start delay and its swerve
   const build = () => { const B = box.clientWidth; if (!B || B === lastW) return; lastW = B; dpr = Math.min(2, devicePixelRatio || 1);
@@ -40,7 +39,7 @@
     const cols = B < 380 ? 46 : 92; T = Math.max(2, Math.round(B * dpr / cols)); S = T * cols; O = Math.round((CW - S) / 2); R = S * .2;
     src = document.createElement('canvas'); src.width = src.height = S; { const sc = src.getContext('2d'); sc.drawImage(img, 0, 0, S, S); sc.clearRect(Math.ceil(cols * .965) * T, 0, S, S); } buildVisor();   /* the picture's right edge cuts a few loose pixels in half; they go */
     const tiny = document.createElement('canvas'); tiny.width = tiny.height = cols; const tx = tiny.getContext('2d'); tx.drawImage(img, 0, 0, cols, cols); const d = tx.getImageData(0, 0, cols, cols).data;
-    const keep = []; for (let r = 0; r < cols; r++) for (let c = 0; c < cols; c++) { const q = (r * cols + c) * 4, m = Math.max(d[q], d[q + 1], d[q + 2]); if (m > 22 && c < cols * .965) keep.push(c, r, m); }
+    const keep = []; for (let r = 0; r < cols; r++) for (let c = 0; c < cols; c++) { const q = (r * cols + c) * 4, m = d[q + 3]; if (m > 60 && c < cols * .965) keep.push(c, r, m);   /* the picture is cobalt on a clear ground (2026-12-01): a cell is part of the robot when it is opaque */ }
     n = keep.length / 3; const f = () => new Float32Array(n); hx = f(); hy = f(); px = f(); py = f(); vx = f(); vy = f(); ms = f(); sw = f(); lum = f(); on = new Uint8Array(n); nOn = 0; map = null;
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < n; i++) { hx[i] = px[i] = keep[3 * i] * T; hy[i] = py[i] = keep[3 * i + 1] * T; lum[i] = keep[3 * i + 2] / 255; ms[i] = .55 + rnd() * 1.1; sw[i] = rnd() * 2 - 1; }
@@ -48,8 +47,8 @@
   const draw = () => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, CW, CW); if (!src) return; const a = 1 - seg(hand, 0, .05); if (a <= 0) return;   // once the grains are in flight the fixed canvas draws them
     ctx.globalAlpha = a; ctx.drawImage(src, O, O); if (!nOn) { if (vA > 0 && vL[vK]) { ctx.globalAlpha = a * vA; ctx.drawImage(vL[vK], O + vX, O + vY); } ctx.globalAlpha = 1; return; }
     for (let i = 0; i < n; i++) if (on[i]) ctx.clearRect(O + hx[i], O + hy[i], T, T);
-    ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) if (on[i]) ctx.drawImage(src, hx[i], hy[i], T, T, O + px[i] | 0, O + py[i] | 0, T, T);
-    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; };
+    for (let i = 0; i < n; i++) if (on[i]) ctx.drawImage(src, hx[i], hy[i], T, T, O + px[i] | 0, O + py[i] | 0, T, T);
+    ctx.globalAlpha = 1; };
   // ---- 1. the pointer
   const K = .05, DAMP = .84;
   const step = now => { raf = 0; if (!ready || !n) return;
@@ -82,7 +81,7 @@
     // each grain goes to the listing whose spot on the robot is nearest (the film's robot grid: 101 columns from 5, 75 rows from 26)
     for (let i = 0; i < n; i++) { const gx = 5 + (hx[i] + T / 2 - x0) / (x1 - x0) * 101, gy = 26 + (hy[i] + T / 2 - y0) / (y1 - y0) * 75; let best = 0, bd = 1e9; for (let j = 0; j < N; j++) { const dx = rows[j][2] - gx, dy = rows[j][3] - gy, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = j; } }
       map[i] = best; dl[i] = rnd() * .3 + (hy[i] / S) * .08; am[i] = (rnd() * 2 - 1) * 90; }
-    ov = document.createElement('canvas'); ov.setAttribute('aria-hidden', 'true'); ov.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:25;pointer-events:none;display:none;mix-blend-mode:screen'; (document.querySelector('main') || document.body).appendChild(ov); octx = ov.getContext('2d'); oW = 0; };
+    ov = document.createElement('canvas'); ov.setAttribute('aria-hidden', 'true'); ov.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:25;pointer-events:none;display:none'; (document.querySelector('main') || document.body).appendChild(ov); octx = ov.getContext('2d'); oW = 0; };
   const P3 = [new Path2D(), new Path2D(), new Path2D()];
   const flight = () => { fraf = 0; if (reduce || !ready || !n) return; const F = film(); if (!F) return; if (!map) bind(F);
     const H = F.H || innerHeight, s = (scrollY - F.secTop) / H, s0 = -F.secTop / H + .07, s1 = F.T.b1[1], t = seg(s, s0, s1); const was = hand; hand = t;
@@ -91,16 +90,16 @@
     draw();
     if (innerWidth !== oW || innerHeight !== oH) { oW = innerWidth; oH = innerHeight; odpr = Math.min(2, devicePixelRatio || 1); ov.width = Math.round(oW * odpr); ov.height = Math.round(oH * odpr); }
     ov.style.display = 'block'; octx.setTransform(odpr, 0, 0, odpr, 0, 0); octx.clearRect(0, 0, oW, oH); octx.globalAlpha = seg(t, 0, .05);
-    const b = cv.getBoundingClientRect(), k = b.width / CW, bb = F.box.getBoundingClientRect(), L = F.L, r0 = T * k * .5, paths = [new Path2D(), new Path2D(), new Path2D()];
+    const b = cv.getBoundingClientRect(), k = b.width / CW, bb = F.box.getBoundingClientRect(), L = F.L, r0 = T * k * .5, ink = new Path2D(), pale = new Path2D(), hb = (cv.closest('.h-hero') || cv).getBoundingClientRect().bottom;
     for (let i = 0; i < n; i++) { const j = map[i], ti = io3(seg(t, dl[i], dl[i] + .62));
       const ax = b.left + (O + hx[i] + T / 2) * k, ay = b.top + (O + hy[i] + T / 2) * k, ex = bb.left + L.fx[j], ey = bb.top + L.fy[j];
       const dx = ex - ax, dy = ey - ay, d = Math.hypot(dx, dy) || 1, w = Math.sin(3.14159 * ti) * am[i];
       const x = ax + dx * ti - dy / d * w, y = ay + dy * ti + dx / d * w, re = (L.r0[j] + (L.rc[j] || L.r0[j] * .6)) / 2, r = r0 + (re - r0) * ti;
       if (y < -8 || y > oH + 8 || x < -8 || x > oW + 8) continue;
-      // the first half of a grain's flight is its own piece of the robot's picture (so the robot leaves looking exactly as it stood); then it rounds into the film's dot
-      if (ti < .5) octx.drawImage(src, hx[i], hy[i], T, T, x - r, y - r, 2 * r, 2 * r);
-      else { const p = paths[ti > .85 || lum[i] > .78 ? 0 : lum[i] > .5 ? 1 : 2]; p.moveTo(x + r, y); p.arc(x, y, r, 0, 6.2832); } }
-    octx.fillStyle = '#E4EEFF'; octx.globalAlpha = 1; octx.fill(paths[0]); octx.globalAlpha = .72 + .28 * t; octx.fill(paths[1]); octx.globalAlpha = .5 + .5 * t; octx.fill(paths[2]); octx.globalAlpha = 1; };
+      // over the white hero a grain is its own piece of the robot's picture, then a cobalt dot; once it is over the film's dark stage it is the film's pale dot
+      if (y < hb) { if (ti < .5) octx.drawImage(src, hx[i], hy[i], T, T, x - r, y - r, 2 * r, 2 * r); else { ink.moveTo(x + r, y); ink.arc(x, y, r, 0, 6.2832); } }
+      else if (ti < .5) pale.rect(x - r, y - r, 2 * r, 2 * r); else { pale.moveTo(x + r, y); pale.arc(x, y, r, 0, 6.2832); } }
+    octx.fillStyle = '#2847CE'; octx.fill(ink); octx.fillStyle = '#E4EEFF'; octx.fill(pale); octx.globalAlpha = 1; };
   const onScroll = () => { if (!fraf) fraf = requestAnimationFrame(flight); };
   addEventListener('scroll', onScroll, { passive: true });
   // the film loads after the page; look for it a few times, then on every scroll

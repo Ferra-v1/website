@@ -722,7 +722,7 @@ a.d-nd:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
 .d-srcs .src-v .i-st,.d-srcs .src-v .i-sl{fill:#0C2338;stroke:#0C2338}.d-srcs .src-v .i-f,.d-srcs .src-v .i-l{stroke:#0C2338}
 .d-srcs .src-f .i-st,.d-srcs .src-f .i-sl{fill:var(--cobalt);stroke:var(--cobalt)}.d-srcs .src-f .i-f,.d-srcs .src-f .i-l{stroke:var(--cobalt)}
 /* Methodology's long reference: alternate cards sit on a full-width tint A strip, the part dividers lose their extra top margin, the section ends sooner */
-.d-meth .d-art > .d-sec.d-ga{box-shadow:0 0 0 100vmax #EEF2FC;clip-path:inset(-13px -100vmax)}
+.d-meth .d-art > .d-sec.d-ga{box-shadow:0 0 0 100vmax #FFFFFF;clip-path:inset(-13px -100vmax)}
 .d-meth .d-part{margin-top:0}
 .d-meth{padding-bottom:40px!important}
 @media (max-width:760px){

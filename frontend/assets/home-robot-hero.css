@@ -89,3 +89,37 @@
 .rh-f4{left:84%;top:5%;width:11%;animation-duration:7s;animation-delay:-3.5s}
 @media (prefers-reduced-motion:reduce){.rh-f{animation:none}}
 @media (max-width:1099px){.rh-f3{left:80%}.rh-f4{left:86%}}
+
+/* 2026-12-01 1:45am (Praj: the ticker "can look a lot cooler; maybe with the style of images we have in the banner"): a taller market strip, a voxel arm of the right kind beside each model, the price in the heading face */
+.rh-tick{height:76px;background:linear-gradient(180deg,#0A1A3A,#0B1D40);border-top:1px solid rgba(160,180,255,.28)}
+.rh-tl{background:#0A1B3C;font-size:14px;max-width:11.5em;white-space:normal;line-height:1.25}
+.rh-tl::after{background:linear-gradient(90deg,#0A1B3C,rgba(10,27,60,0))}
+.rh-tt li{align-items:center;gap:14px;padding:0 34px;border-left:1px solid rgba(160,180,255,.16)}
+.rh-tt li img{display:block;flex:none}
+.rh-tt li b{font:500 15px/1 var(--sans);color:#C4D0F6}
+.rh-tt li span{font:700 19px/1 var(--head);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-in{min-height:clamp(540px,calc(100vh - 148px),812px);min-height:clamp(540px,calc(100svh - 148px),812px)}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{width:min(700px,50vw,calc(100vh - 228px));width:min(700px,50vw,calc(100svh - 228px))}
+@media (max-width:1099px){.page[data-page="index.html"] .h-mf .h-hero.rh .rh-in{min-height:0}.page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{width:min(100%,440px)}}
+@media (max-width:699px){.rh-tick{height:64px}.rh-tl{font-size:12px;max-width:8.5em}.rh-tt li{padding:0 20px;gap:10px}.rh-tt li img{transform:scale(.82)}.rh-tt li b{font-size:14px}.rh-tt li span{font-size:17px}.page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{width:min(100%,300px)}}
+
+/* 2026-12-01 1:44am (Praj: "make the hero section be a white background, and the elements our typical colour"): white ground with a faint navy grid, navy words and buttons, the robot and its money objects in cobalt */
+.page[data-page="index.html"] .h-mf .h-hero.rh{background:#fff!important;color:#0C2338}
+.page[data-page="index.html"] .h-mf .h-hero.rh::before{background-image:linear-gradient(rgba(12,35,56,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(12,35,56,.055) 1px,transparent 1px)}
+.page[data-page="index.html"] .h-mf .h-hero.rh h1#h-h1{color:#0C2338!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-copy .h-sub{color:#47536B!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-pbtn{background:#0C2338!important;border-color:#0C2338!important;color:#fff!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-pbtn:hover{background:#16324F!important;border-color:#16324F!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-sbtn{background:transparent!important;border-color:rgba(12,35,56,.3)!important;color:#0C2338!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .h-sbtn:hover{background:rgba(12,35,56,.05)!important;border-color:#0C2338!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .btn:focus-visible{outline-color:#2847CE}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{mix-blend-mode:normal}
+.rh-tick{background:#F4F5F7;border-top:1px solid rgba(12,35,56,.1);color:#0C2338}
+.rh-tl{background:#F4F5F7;color:#5B667C}
+.rh-tl::after{background:linear-gradient(90deg,#F4F5F7,rgba(244,245,247,0))}
+.rh-tt li{border-left-color:rgba(12,35,56,.1)}
+.rh-tt li b{color:#47536B}
+.rh-tt li span{color:#0C2338}
+
+.rh-tl{max-width:none;white-space:nowrap;line-height:1}
+@media (max-width:699px){.rh-tl{max-width:none;font-size:12px}}

@@ -239,7 +239,7 @@
 .rr-dg{width:calc(4 / 12 * 100%)!important}
 .rr-deep .rr-w{width:690px;max-width:100%}.rr-deep .rr-p{width:300px;max-width:100%}
 .rr-deep .rr-c{grid-column:2;position:relative;z-index:1}
-.rr-deep .rr{color:#fff}.rr-deep .rr-f{stroke:#fff}.rr-deep .rr-e{stroke:#D3DDF8}.rr-deep .rr-o{fill:var(--fuchsia-d);stroke:#D3DDF8}.rr-deep .rr-ld{stroke:#fff}
+.rr-deep .rr{color:#fff}.rr-deep .rr-f{stroke:#fff}.rr-deep .rr-e{stroke:#F4F5F7}.rr-deep .rr-o{fill:var(--fuchsia-d);stroke:#F4F5F7}.rr-deep .rr-ld{stroke:#fff}
 .rr-deep .ck-ax,.rr-deep .ck-lb{fill:#fff}.rr-deep .ck-ld{stroke:#fff}.rr-deep .ck-pt{fill:#fff}
 /* under 900px: the words, then the rail, then the giant first reading on its own room at the card's foot, cut by the edge, never behind a label */
 @media (max-width:900px){.rr-deep{grid-template-columns:minmax(0,1fr);row-gap:24px;align-items:start;min-height:0;padding-bottom:clamp(170px,34vw,240px)}.rr-deep .rr-c{grid-column:1;margin-top:8px}.rr-dg{width:100%!important;height:clamp(200px,40vw,280px)!important;top:auto!important;bottom:clamp(-70px,-9vw,-40px)!important}}

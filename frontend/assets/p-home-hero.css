@@ -218,12 +218,12 @@
 }
 
 /* the film's grounds (h-film.js grounds()): the cloud, then a deep-to-bright cobalt band, the light tint, the band again; each layer rises with the scroll (transform only) */
-.page .h-mf{background:#EEF2FC}
+.page .h-mf{background:#FFFFFF}
 .h-gl{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
 .h-gl i{position:absolute;inset:0;margin:0;display:block;will-change:transform;transform:translate3d(0,100%,0)}
 .h-gl .h-gr1{transform:none;background:#C9D6F7 url(../media/home/deep-panel.webp) center/cover}
 .h-gl .h-gr2,.h-gl .h-gr4{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 45%,#2847ce 100%)}   /* navy to cobalt, McKinsey's band (Praj, 2026-11-30 1:29am) */
-.h-gl .h-gr3{background:#EEF2FC}
+.h-gl .h-gr3{background:#FFFFFF}
 .h-still .h-gl i{transform:none}
 .h-mfb{isolation:isolate}
 /* beat headings: ink on the light grounds (beats 1 and 3), white on the blue (2 and 4) */
@@ -272,7 +272,7 @@
 .h-gs{position:absolute;left:0;right:0;top:0;display:block;height:0;z-index:2}
 .h-gs1{background:#C9D6F7 url(../media/home/deep-panel.webp) center top/cover}
 .h-gs2,.h-gs4{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 45%,#2847ce 100%)}
-.h-gs3{background:#EEF2FC}
+.h-gs3{background:#FFFFFF}
 /* the source cards on the navy band: their white product slices keep the page's ink */
 .h-bento.band-n .h-in{--ink:#0B1630;--ink2:#2A3347;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--c:#2847ce;--line:#E2E4E9;--line2:#D3D6DD;--alt:#F2F4F7;color:#0B1630}
 @media (max-width:760px){.h-chip{display:none}}
@@ -285,11 +285,11 @@
    and cobalt marks. The lookup card and the form fields stay white: they are the product, not a graph */
 .h-mfb .h-mpw{background:transparent;box-shadow:none;padding:0}
 .page .h-mfb .h-mr dt,.page .h-mfb .h-mr dd{color:#fff}
-.h-mf .h-mfb .h-mw .h-mbar{background:#fff!important}.h-mf .h-mfb .h-ma .h-mbar{background:rgba(255,255,255,.72)!important}.h-mf .h-mfb .h-ml .h-mbar{background:rgba(255,255,255,.45)!important}.h-mf .h-mfb .h-mu .h-mbar{background:#D3DDF8!important}
+.h-mf .h-mfb .h-mw .h-mbar{background:#fff!important}.h-mf .h-mfb .h-ma .h-mbar{background:rgba(255,255,255,.72)!important}.h-mf .h-mfb .h-ml .h-mbar{background:rgba(255,255,255,.45)!important}.h-mf .h-mfb .h-mu .h-mbar{background:#F4F5F7!important}
 .h-cc{background:#DCE4FA;box-shadow:none}
 .h-mini .h-mg{stroke:#AFC0EE}
-.h-pr .h-wr{background:#EEF2FC;border-radius:0 14px 14px 0}
-.h-pr .h-ch .ck-pl{fill:#EEF2FC}
-.h-bento :is(.h-fd,.h-ix,.h-au){background:#EEF2FC}
+.h-pr .h-wr{background:#FFFFFF;border-radius:0 14px 14px 0}
+.h-pr .h-ch .ck-pl{fill:#FFFFFF}
+.h-bento :is(.h-fd,.h-ix,.h-au){background:#FFFFFF}
 .h-soft .soft .sp{background:#DCE4FA;box-shadow:none}
 @media (max-width:900px){.h-pr .h-wr{border-radius:0 0 14px 14px}}

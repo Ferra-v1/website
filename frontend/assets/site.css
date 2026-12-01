@@ -12,12 +12,12 @@
 @font-face{font-family:'Geist Fallback';src:local('Arial'),local('ArialMT'),local('Helvetica Neue'),local('Helvetica');font-weight:500 600;font-style:normal;size-adjust:104.3%;ascent-override:96.36%;descent-override:28.28%;line-gap-override:0%}
 :root{color-scheme:light only;
  --ink:#0B1630;--ink2:#2A3347;--grey:#4F5767;--hgrey:#666D7A;--c:#2847ce;--deep:#1e339b;--mist:var(--alt);--paper:var(--alt);--muted:#4F5767;--line:#E2E4E9;--line2:#D3D6DD;--cap:#4F5767;
- /* --alt: the one second colour for every flat band, card and the footer. Change this one value to repaint them all (2026-11-25). Sand #EEF2FC lives only in the cloud pictures behind the homepage product cards */
+ /* --alt: the one second colour for every flat band, card and the footer. Change this one value to repaint them all (2026-11-25). Sand #FFFFFF lives only in the cloud pictures behind the homepage product cards */
  --alt:var(--tB);--sand:var(--alt);--peri:var(--alt);--peri2:var(--line2);--peri3:var(--alt);--fair:var(--c);--fair-l:var(--alt);
  /* accents (2026-11-28 overhaul, design-loop/site-rules-2026-11-28/mckinsey-notes.md): cobalt leads; one blue family carries the data; one bright sky mark is the answer (McKinsey's cyan-on-blue move, nudged). Roles: --ans the answer and yours (the --brass names are kept as aliases from the first draft, when the answer was brass: three critics found brass clashed with cobalt, 2026-11-28), --sale (navy) sales and auctions, --cat (steel) a third series and drawing accents, --mark (grey) everything else. At most two accents at full strength per screen; never on buttons, body text or a section ground. The old --peri and --fair names now resolve to neutrals */
  --ans:#2847ce;--ans-d:#2847ce;--ans-l:var(--alt);--brass:var(--ans);--brass-d:var(--ans-d);--brass-l:var(--ans-l);--sale:#0C2338;--sale-d:#081827;--cat:#6F8BE8;--cat-d:#4F6FD8;--mark:#B9C0CB;--line3:#B9BFC9;--w:none;--gl:max(clamp(20px,8.34vw,120px),calc((100vw - 1320px) / 2));--gut:24px;--sec:clamp(48px,5vw,72px);
  /* wave 1 (2026-11-29), the design system's platforms (tokens.json): cobalt leads; violet, teal and fuchsia are small deliberate moments (teal replaced green, Praj 2026-11-29), each a ground with its deep, its line shade and white answers (no light tint grounds: Praj, 2026-11-29) */
- --cobalt:#2847ce;--cobalt-d:#1e339b;--cobalt-m:#AEBCF0;--violet:#2847CE;--violet-d:#1E339B;--violet-m:#D3DDF8;--teal:#2847CE;--teal-d:#1E339B;--teal-m:#D3DDF8;--fuchsia:#2847CE;--fuchsia-d:#1E339B;--fuchsia-m:#D3DDF8;--blue-mid:#6F8BE8;
+ --cobalt:#2847ce;--cobalt-d:#1e339b;--cobalt-m:#AEBCF0;--violet:#2847CE;--violet-d:#1E339B;--violet-m:#F4F5F7;--teal:#2847CE;--teal-d:#1E339B;--teal-m:#F4F5F7;--fuchsia:#2847CE;--fuchsia-d:#1E339B;--fuchsia-m:#F4F5F7;--blue-mid:#6F8BE8;
  --serif:'Inter','Inter Fallback',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--sans:'Geist','Geist Fallback',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--doc:'Source Serif 4',Georgia,'Times New Roman',serif;
  /* one type scale (Praj, 2026-11-25, B2C): h1 68/40 (Home's headline, every page's top heading), h2 44/30, h3 22/20, body 18/17 at 1.5. Defined here once; pages never set heading sizes */
  --t-h1:clamp(40px,4.7223vw,68px);--t-h2:clamp(30px,3.0556vw,44px);--t-h3:clamp(20px,1.53vw,22px);
@@ -662,7 +662,7 @@ canvas.dotbot{display:block;width:100%}
 :root:root .page .cb.cb2.cb-art-on .cb-r{grid-column:1 / 8;grid-row:2;align-self:start}
 :root:root .page .cb.cb2.cb-art-on .cb-art{grid-column:9 / 13;grid-row:1 / 3;align-self:center;justify-self:end;width:100%;max-width:300px}
 :root:root .page .cb.cb2 .cb-art .w2-tag{display:block;width:100%;height:auto;margin:0;overflow:visible}
-:root:root .cb2 .cb-art .w2-tg{fill:#1e339b;stroke:#fff}:root:root .cb2 .cb-art .w2-tgs{fill:none}:root:root .cb2 .cb-art .w2-tgl{stroke:#AEBCF0}:root:root .cb2 .cb-art .w2-tgc{stroke:#D3DDF8}   /* the page's asking curve: asking prices are violet */
+:root:root .cb2 .cb-art .w2-tg{fill:#1e339b;stroke:#fff}:root:root .cb2 .cb-art .w2-tgs{fill:none}:root:root .cb2 .cb-art .w2-tgl{stroke:#AEBCF0}:root:root .cb2 .cb-art .w2-tgc{stroke:#F4F5F7}   /* the page's asking curve: asking prices are violet */
 :root:root .page .cb.cb2 .cb-pick{flex-wrap:nowrap;gap:12px}
 :root:root .page .cb.cb2 .cb-pick .tb{flex:1 1 auto;--tb-b:#fff}
 :root:root .page .cb.cb2 :is(.tb,.fl) :is(select,input,textarea){background-color:#fff;color:#0B1630;border-color:#fff}
@@ -673,7 +673,7 @@ canvas.dotbot{display:block;width:100%}
 :root:root .page .cb.cb2 :is(a,button,input,select,textarea):focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #2847ce}
 :root:root .page .cb.cb2 .cb-steps li{border-top-color:rgba(255,255,255,.28);color:#EEF1FC}
 :root:root .page .cb.cb2 .cb-steps b{color:#fff}
-:root:root .page .cb.cb2 .lerr{color:#D3DDF8}
+:root:root .page .cb.cb2 .lerr{color:#F4F5F7}
 :root:root .page .cb.cb2 .ldone ol{border-top-color:rgba(255,255,255,.28)}:root:root .page .cb.cb2 .ldone li{border-bottom-color:rgba(255,255,255,.28)}
 @media (max-width:1100px) and (min-width:761px){:root:root .page .cb.cb2.cb-k-pick:not(.cb-art-on) .cb-l{grid-column:1 / -1}:root:root .page .cb.cb2.cb-k-pick:not(.cb-art-on) .cb-r{grid-column:1 / -1;grid-row:2}
  :root:root .page .cb.cb2.cb-art-on .cb-pick{flex-wrap:wrap}:root:root .page .cb.cb2.cb-art-on .cb-pick .tb{flex:1 1 100%}}
@@ -689,7 +689,7 @@ canvas.dotbot{display:block;width:100%}
    Tint A (--tA, the light cobalt tint, Home's hero ground) is the page's own ground and every section that was white; tint B (--tB, a visibly deeper cobalt tint) is every section that was fog
    (--alt now points at it, so every flat band, fog section and fill that used the second colour moves with it). White stays on cards, panels, product windows and form fields, which stand out on both.
    Cobalt and deep cobalt floods and the navy footer are unchanged. The checks read both tints as grounds (system.cjs, palette.cjs, grounds.cjs). */
-:root{--tA:#EEF2FC;--tB:#D3DDF8}   /* tB picked over #DCE4FA: the deeper one reads as a separate block at 50% (R2-A/tints/) */
+:root{--tA:#FFFFFF;--tB:#F4F5F7}   /* tB picked over #DCE4FA: the deeper one reads as a separate block at 50% (R2-A/tints/) */
 html,body{background:var(--tA)}
 body::before{background:var(--tA)}
 :root .page{--ck-ground:var(--tA)}
@@ -797,7 +797,7 @@ body::before{background:var(--tA)}
 :root .page main :is(section.band-wide,.band-n) .ck-d{fill:#fff;opacity:.45}
 
 /* white content cards inside a band (McKinsey way, SECTION-PLAN): the band turns words and marks white, so each white card sets the light-ground ink and marks back (sweep 2026-11-30: text read white on white) */
-:root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note){color:#0C2338;--ink:#0C2338;--ink2:#3E4656;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--hgrey:#4F5767;--c:#2847ce;--line:rgba(14,22,38,.14);--line2:rgba(14,22,38,.2);--line3:rgba(14,22,38,.3);--mark:#B9C0CB;--cobalt-m:#AEBCF0;--violet-m:#D3DDF8;--on-1:#0C2338;--on-2:#AEBCF0;--on-3:#2847ce;--ans:#2847ce;--ans-d:#2847ce;--sale:#0C2338;--ck-ground:#fff}
+:root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note){color:#0C2338;--ink:#0C2338;--ink2:#3E4656;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--hgrey:#4F5767;--c:#2847ce;--line:rgba(14,22,38,.14);--line2:rgba(14,22,38,.2);--line3:rgba(14,22,38,.3);--mark:#B9C0CB;--cobalt-m:#AEBCF0;--violet-m:#F4F5F7;--on-1:#0C2338;--on-2:#AEBCF0;--on-3:#2847ce;--ans:#2847ce;--ans-d:#2847ce;--sale:#0C2338;--ck-ground:#fff}
 :root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note) .ck-d{fill:#AEBCF0;opacity:1}
 :root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note) .btn:not(.btn-o){background:#0C2338;color:#fff;border-color:#0C2338}
 :root .page main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note) .btn.btn-o{background:transparent;color:#2847ce;border-color:#2847ce}
@@ -853,3 +853,7 @@ body::before{background:var(--tA)}
 :root .foot.foot2 .fcols.fc4 a{margin:0;padding:0;font:400 16px/1.3 var(--sans);color:#D5DEF6}
 :root .foot.foot2 .fcols.fc4 a:hover{color:#fff}
 @media (max-width:760px){:root:root .foot.foot2 .fcols.fc4{display:grid;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;justify-content:stretch}:root:root .foot.foot2 .fcols.fc4>div{display:flex;gap:0}:root:root .foot.foot2 .fcols.fc4 .fch{margin-bottom:8px}:root:root .foot.foot2 .fcols.fc4 a{display:inline;margin:0;white-space:normal}}
+
+/* 2026-12-01 1:46am (Praj, of the periwinkle #D3DDF8: "i never wanna see this colour on the site, even for a section background"): the page is white, the one alternate ground is a neutral grey #F4F5F7,
+   and a grey section is set off from the white ones by a hairline top and bottom. The navy-to-cobalt bands stay as the strong breaks. Plan: design-loop/grounds-2026-12-01/PLAN.md */
+:root .page :is(section.g-fog,section.gd-fog){box-shadow:inset 0 1px 0 rgba(12,35,56,.07),inset 0 -1px 0 rgba(12,35,56,.07)}

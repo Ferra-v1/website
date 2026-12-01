@@ -126,7 +126,7 @@
 (() => { const box = document.querySelector('.l-ht'); if (!box) return; const cv = box.querySelector('canvas'), U = +box.dataset.u, O = +box.dataset.o, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 0, H = 0, last = -1, q = 0, near = false;
   const size = () => { const r = box.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); cv.getContext('2d').setTransform(d, 0, 0, d, 0, 0); last = -1; };
-  const draw = p => { if (Math.abs(p - last) < .004) return; last = p; const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); c.fillStyle = box.dataset.dot || '#D3DDF8'; c.beginPath();
+  const draw = p => { if (Math.abs(p - last) < .004) return; last = p; const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); c.fillStyle = box.dataset.dot || '#FFFFFF'; c.beginPath();
     const g = 11, base = H - 40, top = Math.min(150, H * .42), maxH = base - top;
     for (let x = 24; x < W - 16; x += g) { const age = 1 + (x - 24) / (W - 40) * 19, sh = age < 10 ? U : O, th = base - maxH * (sh / U) * .92;
       for (let y = base; y > top - 70; y -= g) { let rad = y >= th ? 3.1 - 1.0 * (base - y) / (base - th + 1) : 2.1 * Math.exp(-(th - y) / 34); rad *= p; if (rad < .35) continue; c.moveTo(x + rad, y); c.arc(x, y, rad, 0, 6.2832); } }
