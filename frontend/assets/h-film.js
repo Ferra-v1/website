@@ -23,7 +23,7 @@
   const CO = false, NV = false, FB = false, COB = '#2847ce';
   const PAL = { light: { LIGHT: true, DEEP: '#2847ce', ARM: '#2847ce', TRIM: '#2847ce', LIST: '#2847ce', BRIGHT: '#0C2338', AUC: '#2847CE', MARKC: '#0C2338', INKC: '#0B1630' },   /* Praj 2:19am: charts lean navy and cobalt, one accent (auctions) */
                 dark: { LIGHT: false, DEEP: '#1e339b', ARM: '#ffffff', TRIM: '#CFE6FF', LIST: '#CFE6FF',   /* Praj 2:28am: no lavender on the blue, a clean sky blue */ BRIGHT: '#ffffff', AUC: '#D3DDF8', MARKC: '#ffffff', INKC: '#ffffff' } };
-  const GRD = [null, { pal: 'light', g: '#C9D6F7' }, { pal: 'dark', g: '#173a7a' }, { pal: 'light', g: '#EEF2FC' }, { pal: 'dark', g: '#173a7a' }];
+  const GRD = [null, { pal: 'dark', g: '#173a7a' }, { pal: 'dark', g: '#173a7a' }, { pal: 'dark', g: '#173a7a' }, { pal: 'dark', g: '#173a7a' }];   /* 2026-12-01: one ground, the band, for every beat (Praj: "it shouldn't change to white here out of nowhere") */
   let LIGHT = true, DEEP = '#2847ce', ARM = '#2847ce', TRIM = '#2847ce', LIST = '#1E339B', BRIGHT = '#2847ce', AUC = '#2847CE', MARKC = '#2847ce', INKC = '#0B1630', GROUND = '#C9D6F7';
   const SKY = '#ffffff', setPal = k => { const q = PAL[GRD[k].pal]; ({ LIGHT, DEEP, ARM, TRIM, LIST, BRIGHT, AUC, MARKC, INKC } = q); GROUND = GRD[k].g; };
   const RING_AGE = +sec.dataset.age, RING_ASK = +sec.dataset.ask, YOURS = sec.dataset.yours || 'Yours', LO = 1000, HI = 125000;
@@ -38,7 +38,8 @@
   // the Factory arm from the row: it grows out of its place in the row into the stage (g), finishing its work cycle on the pose it breaks from, and beat 1's heading arrives (the second half of w0).
   // Beat 1 is then the arm breaking and drifting, the last 70% of the old beat 1 (its first 30% was the growth, which now happens here).
   let U = .65, T = {}, END = 3, S0 = 0;
-  const buildT = () => { const SW = .2, HOLD = .33, A = .72, U1 = .7 * U, o = A + U1; T = { g: [Math.max(S0, .42), A - .05],   /* round 2e: the arm rides up with the hero, then grows once the hero's words have mostly gone */ w0: [.02, 1.1], wh: [.92, 1], b1: [A, o], w1: [o, o + SW], b2: [o + SW, o + SW + U], w2: [o + SW + U, o + 2 * SW + U], b3: [o + 2 * SW + U, o + 2 * SW + 2 * U], w3: [o + 2 * SW + 2 * U, o + 3 * SW + 2 * U], b4: [o + 3 * SW + 2 * U, o + 3 * SW + 3 * U] };
+  const HAND = !!document.querySelector('.rh-cv') && !matchMedia('(prefers-reduced-motion: reduce)').matches;   /* 2026-12-01 (Praj: "all these dots should flow directly into the second section ... they should literally be the same ones") */
+  const buildT = () => { const SW = .2, HOLD = .33, U1 = .7 * U, A = HAND ? .1 - U1 : .72, o = A + U1, dT = A - .72; T = { g: [Math.max(S0, .42), A - .05],   /* round 2e: the arm rides up with the hero, then grows once the hero's words have mostly gone */ w0: [.02 + dT, 1.1 + dT], wh: [.92 + dT, 1 + dT], b1: [A, o], w1: [o, o + SW], b2: [o + SW, o + SW + U], w2: [o + SW + U, o + 2 * SW + U], b3: [o + 2 * SW + U, o + 2 * SW + 2 * U], w3: [o + 2 * SW + 2 * U, o + 3 * SW + 2 * U], b4: [o + 3 * SW + 2 * U, o + 3 * SW + 3 * U] };
     T.ax = [T.b2[1] - .1, T.b2[1]]; END = T.b4[1] + HOLD; };
 
   // ---------------------------------------------------------------- data, fetched after the page has loaded (rule 11)
@@ -106,6 +107,7 @@
     { const top = hb + 36, bot = H - (phone ? 70 : 48), p = Math.min((bot - top) / 109, (gR - gL) * (phone ? .9 : .5) / 101), cx = (gL + gR) / 2, cy = (top + bot) / 2; arm = { p, x: cx - 55.5 * p, y: cy - 63 * p }; }
     ring = { R: phone ? 9 : 12, xB: 0, yB: 0, xS: 0, yS: 0 }; C = CB; ring.xB = X(RING_AGE); ring.yB = Y(RING_ASK); C = CS; ring.xS = X(RING_AGE); ring.yS = Y(RING_ASK); C = lerpC(comp);
     if (ready) place();
+    window.__ferraFilm = { box, get L() { return L; }, get T() { return T; }, get H() { return H; }, get secTop() { return secTop; }, get N() { return N; }, get ready() { return ready && !flat; } };   /* the hero's grains read where each listing's dot will stand */
     dirty = true; kick();
   }
   const lerpC = k => ({ l: CB.l, r: lerp(CB.r, CS.r, k), t: lerp(CB.t, CS.t, k), b: lerp(CB.b, CS.b, k) });
@@ -222,7 +224,7 @@
     const gw = (t => t * t * (3 - 2 * t))(seg(s, ...T.g)), rb = rowCv && rowCv._row;
     const tk = take(s);
     // the arm is cobalt on the light ground above the band's top edge and white on the band below it, so the band sweeping up turns it white along its edge (round 3)
-    two(() => {
+    two(() => { if (HAND) return;
     if (brk <= 0 && tk) { const g = gw; const rc = rowCv.getBoundingClientRect(), bb = box.getBoundingClientRect(), p0 = rb.p, wu = rowCv.clientWidth / p0,
         x0 = rc.left - bb.left + (rb.dx !== undefined ? rb.dx : (wu - (rb.hi + rb.lo + 1)) / 2 + .5) * p0, y0n = rc.top - bb.top + (rb.dy + .5) * p0, y0 = Math.max(Math.min(y0r || (y0r = y0n), hb + 24), y0n),   /* from where it stood at rest: never lower (no jump at the first scroll), never higher than just under the headings (it never crosses a word) */ p = lerp(p0, arm.p, g), ox = lerp(x0, arm.x + .5 * arm.p, g), oy = lerp(y0, arm.y + .5 * arm.p, g);
       const d = (SEAT - took + rb.n) % rb.n, fr = (took + Math.round(g * d)) % rb.n;
@@ -247,7 +249,7 @@
     });
     // 2. the listings: born on the arm as its dots reach them, out to the field, onto the chart, then the bright ones pour into the bars
     const dimP = new Path2D(), matP = new Path2D(), brP = new Path2D(), aucP = new Path2D(); let nDim = 0, nMat = 0, nBr = 0, nAuc = 0;
-    if (brk > 0) for (let j = 0; j < L.n; j++) { const isA = j >= N; let x, y, r;
+    if (brk > 0 && !(HAND && q1 < 1)) for (let j = 0; j < L.n; j++) { const isA = j >= N; let x, y, r;
       if (isA) { // auctions arrive during the flight, dropping a short way into place
         const k = out3(seg(q2, .5 + (j - N) / NA * .2, .78 + (j - N) / NA * .1)); if (k <= 0 || !L.on[j]) { L.r[j] = 0; continue; } x = L.cx[j]; y = L.cy[j] - (1 - k) * 26; r = L.rc[j] * k; }
       else { const born = io3(seg(brk, L.w[j] * .55 + .2, L.w[j] * .55 + .45)); if (born <= 0) { L.r[j] = 0; continue; }

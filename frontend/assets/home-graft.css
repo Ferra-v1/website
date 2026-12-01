@@ -158,4 +158,16 @@
 @media (min-width:901px){.page .h-s4 .h-sw{display:flex;flex-direction:column;justify-content:center}}
 
 /* the gap between stacked cards sits above the next card, never below a pinned one: a pinned card's bottom margin counts against how long it may stay pinned, which let buried cards go early (2026-12-01) */
-@media (min-width:901px){.page .h-s4 .h-sw{margin-bottom:0!important}.page .h-s4 .h-sw + .h-sw{margin-top:34vh}}
+@media (min-width:901px){.page .h-s4 .h-sw{margin-bottom:0!important}.page .h-s4 .h-sw + .h-sw{margin-top:13vh}}
+
+/* 2026-12-01 12:26am (Praj): the closing card on Home had too much empty space around one form row */
+.page[data-page="index.html"] .h-ask .h-ap{padding:28px 40px!important}
+.page[data-page="index.html"] .h-ask .h-apr .h-sheets{width:150px;height:auto}
+/* the film's four price bars each get their own look on the dark band ("we need diff colors here"): white, bright cobalt, slate, and an outlined navy */
+.page .h-mf .h-mfb .h-mw .h-mbar{background:#fff!important}
+.page .h-mf .h-mfb .h-ma .h-mbar{background:#6B86FF!important}
+.page .h-mf .h-mfb .h-ml .h-mbar{background:#A9B2C6!important}
+.page .h-mf .h-mfb .h-mu .h-mbar{background:#0C2338!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
+/* the film keeps one ground, the navy-to-cobalt band, from the hero to its last beat ("it shouldn't change to white here out of nowhere") */
+.page .h-mf{background:#0C2338}
+.page .h-mf .h-gl .h-gr1,.page .h-mf .h-gl .h-gr3{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 45%,#2847ce 100%)}
