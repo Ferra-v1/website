@@ -11,7 +11,7 @@
   const stage = $('.h-mfs'), box = $('.h-mfb'), hero = $('.h-hero'), rowCv = sec.querySelector('.h-bcv[data-loop="hero-arm-loop"]'), cv = $('.h-mcv'), ctx = cv.getContext('2d'), heads = $$('.h-mft'), hstack = $('.h-mfh'), axis = $('.h-max'), panel = $('.h-mp'), tip = $('.h-tip');
   const xls = $$('.h-xl'), yls = $$('.h-yl'), yt = $('.h-yt');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  // Round 3 (Praj, 2026-11-29): the film plays on a full-bleed cobalt band (.h-mfb.band-c, assets/site.css?v=c35e20f3e9). On it the marks are light tints: the arm white with a cobalt-tint trim, listings the
+  // Round 3 (Praj, 2026-11-29): the film plays on a full-bleed cobalt band (.h-mfb.band-c, assets/site.css?v=ee767d68da). On it the marks are light tints: the arm white with a cobalt-tint trim, listings the
   // cobalt tint, the arms like yours white, auction sales white squares (a different shape, so they stay apart from listings), your robot's ring light sky. Other marks dim by fading, not by colour.
   // wave 1 (Praj, 2026-11-29: no full-width colour): on the white page (LIGHT, the section is no longer a band) every mark is true cobalt, faint listings by transparency, auction sales navy squares, words ink
   // round 2 (Praj, 2026-11-29 8:31pm: "wouldn't be opposed if this had some sort of flood"): the stage is a cobalt flood again (.h-mfb.band-c.band-wide) while the hero above it may stay light; on the flood the marks
@@ -23,7 +23,7 @@
   const CO = false, NV = false, FB = false, COB = '#2847ce';
   const PAL = { light: { LIGHT: true, DEEP: '#2847ce', ARM: '#2847ce', TRIM: '#2847ce', LIST: '#2847ce', BRIGHT: '#0C2338', AUC: '#2847CE', MARKC: '#0C2338', INKC: '#0B1630' },   /* Praj 2:19am: charts lean navy and cobalt, one accent (auctions) */
                 dark: { LIGHT: false, DEEP: '#1e339b', ARM: '#ffffff', TRIM: '#CFE6FF', LIST: '#CFE6FF',   /* Praj 2:28am: no lavender on the blue, a clean sky blue */ BRIGHT: '#ffffff', AUC: '#FFFFFF', MARKC: '#ffffff', INKC: '#ffffff' } };
-  const GRD = [null, { pal: 'dark', g: '#173a7a' }, { pal: 'dark', g: '#173a7a' }, { pal: 'dark', g: '#173a7a' }, { pal: 'dark', g: '#173a7a' }];   /* 2026-12-01: one ground, the band, for every beat (Praj: "it shouldn't change to white here out of nowhere") */
+  const GRD = [null, { pal: 'dark', g: '#1d38ab' }, { pal: 'dark', g: '#1d38ab' }, { pal: 'dark', g: '#1d38ab' }, { pal: 'dark', g: '#1d38ab' }];   /* 2026-12-01: one ground, the band, for every beat (Praj: "it shouldn't change to white here out of nowhere") */
   let LIGHT = true, DEEP = '#2847ce', ARM = '#2847ce', TRIM = '#2847ce', LIST = '#1E339B', BRIGHT = '#2847ce', AUC = '#2847CE', MARKC = '#2847ce', INKC = '#0B1630', GROUND = '#C9D6F7';
   const SKY = '#ffffff', setPal = k => { const q = PAL[GRD[k].pal]; ({ LIGHT, DEEP, ARM, TRIM, LIST, BRIGHT, AUC, MARKC, INKC } = q); GROUND = GRD[k].g; };
   const RING_AGE = +sec.dataset.age, RING_ASK = +sec.dataset.ask, YOURS = sec.dataset.yours || 'Yours', LO = 1000, HI = 125000;

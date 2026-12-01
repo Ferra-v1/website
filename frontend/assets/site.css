@@ -728,7 +728,7 @@ body::before{background:var(--tA)}
    (resting at 84%, full white with a white rule under the open, current or hovered one), "Price a robot" outlined white, "Talk to us" white with cobalt words. A hairline one
    shade darker closes the bar. The panels stay a white sheet under it; their picture cards are all cobalt with white artwork (np-scenes.js CARD). The phone menu is the same deep cobalt.
    The :root:root:root prefix outranks the page-level button hovers (p-home.css) without touching page files. */
-:root{--hdr:#0C2338;--hdr-edge:#06172a;--hdr-dim:rgba(255,255,255,.82)}
+:root{--hdr:#1C36A6;--hdr-edge:rgba(255,255,255,.12);--hdr-dim:rgba(255,255,255,.82)}
 :root:root:root :is(.nav,.fbar,.nav.on-dark,.nav.np-on,.fbar.np-on,.nav.over){background:var(--hdr);color:#fff;border-bottom:1px solid var(--hdr-edge)}
 :root:root:root :is(.nav,.fbar,.mn) .brand{color:#fff}
 :root:root:root :is(.nav,.fbar) .links a{color:var(--hdr-dim);transition:color .15s ease}
@@ -748,7 +748,7 @@ body::before{background:var(--tA)}
 :root:root:root :is(.nav,.fbar,.mn,.mn-foot) :is(.btn,.brand,.menu,.mn-x,.mn-t,.mn-sub a):focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:none}
 :root:root:root :is(.nav,.fbar) .menu{color:#fff}
 /* the panels: every card one navy-to-cobalt blend, left to right (was one colour per menu) */
-:root:root:root .np-p .np-card{background:#0C2338 linear-gradient(90deg,#0C2338 0%,#2847ce 100%)}   /* navy to cobalt; np-scenes.js matches its label plates to the blend */
+:root:root:root .np-p .np-card{background:#0C2338 linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)}   /* navy to cobalt; np-scenes.js matches its label plates to the blend */
 /* the phone menu: navy like the bar, white words, hairlines white at 16%, the current page underlined in white, robots white (core._mn_bots tone light) */
 :root:root:root .mn{background:var(--hdr);color:#fff}
 :root:root:root .mn-top{border-bottom-color:rgba(255,255,255,.16)}
@@ -769,13 +769,13 @@ body::before{background:var(--tA)}
 .foot2.f2-blue .flegal p{color:rgba(255,255,255,.82)}
 /* footer B2, 2026-11-30 1:30am: the ground blends navy on the left to cobalt on the right (mckinsey.com's blue bands, TASTE.md), so the lockup's tone-on-tone fill
    is white at 7% and stays one shade lighter than the ground all the way across. No small logo at the top (core._footer2): the site line stands alone, level with the link columns */
-.foot2.f2-blue{background-color:#0C2338;background-image:linear-gradient(90deg,#0C2338 0%,#1b3596 52%,#2847ce 100%);--f2-ink:url(#f2-blend);--f2-hi:rgba(255,255,255,.2);--f2-lo:rgba(0,8,30,.55)}
+.foot2.f2-blue{background-color:#1E339B;background-image:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%);--f2-ink:url(#f2-blend);--f2-hi:rgba(255,255,255,.2);--f2-lo:rgba(10,22,90,.5)}
 /* the lockup is filled with its own blend (core._lock2 #f2-blend), the ground one shade lighter at every point across the content width */
 .foot2 .fbrand .ftag:first-child{margin-top:9px}   /* its first line level with the first link of the columns (measured at 1440) */
 
 /* McKinsey bands (Praj, 2026-11-30 1:29am, TASTE.md last section): every full-width band runs from navy #0C2338 on the left into cobalt #2847CE on the right, white type.
    The band keeps its flat colour underneath (background-color) for anything that reads it; the blend lies over it. Header panels, phone menu and footer untouched. */
-:root .page main section.band-wide:is(.band-c,.band-n){background-image:linear-gradient(90deg,#0C2338 0%,#1e339b 45%,#2847CE 100%)!important;--ck-ground:#1e339b}
+:root .page main section.band-wide:is(.band-c,.band-n){background-image:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)!important;--ck-ground:#1e339b}
 
 /* Praj, 2026-11-30 1:29am to 1:30am (design-loop/site-redo-2026-11-29/TASTE.md, last sections): every heading in Georgia, McKinsey's serif headlines, regular at the big sizes and bold for small ones,
    tracking a touch tight; body text stays Geist and figures stay Inter. Navy #0C2338 is the main button (navy fill, white words), cobalt stays the bright accent. Set here once for every page */
@@ -810,7 +810,7 @@ body::before{background:var(--tA)}
 /* sweep 2026-11-30: a band keeps its own flat colour under the navy-to-cobalt blend, so anything reading the band's background colour reads the band, never white */
 :root .page main section.band-wide.band-c{background-color:#2847ce!important}
 :root .page main section.band-wide.band-n:not(.band-nv){background-color:#1e339b!important}
-:root .page main section.band-wide.band-nv{background-color:#0C2338!important}
+:root .page main section.band-wide.band-nv{background-color:#1E339B!important}
 
 /* sweep 2026-11-30 (a11y): the chart/table switch shows a focus ring on a light ground everywhere it is used */
 .page .tb-seg button:focus-visible{outline:2px solid #2847ce;outline-offset:2px}
@@ -865,3 +865,6 @@ body::before{background:var(--tA)}
 .sec-panel{--pp:clamp(12px,3vw,48px);margin:0 calc(max(var(--gl),env(safe-area-inset-left,0px)) - var(--pp));background:#fff;border:1px solid rgba(12,35,56,.11);border-radius:clamp(12px,1.6vw,20px);padding-block:clamp(28px,4vw,56px);box-shadow:0 1px 2px rgba(12,35,56,.04)}
 @media (min-width:1561px){.sec-panel{max-width:calc(1320px + 2 * var(--pp));margin-left:auto;margin-right:auto}}
 :root .page .sec-panel > :is(.in,.x-in){padding-left:var(--pp)!important;padding-right:var(--pp)!important;max-width:none!important;width:auto}
+
+/* 2026-12-01 2:06am (Praj: "bring back the og cobalt-ness instead of making it so navy", "including for the flood backgrounds that are full paged"): the header bar is cobalt, and every flood runs deep cobalt into cobalt. Navy stays for words and buttons on light grounds */
+:root:root:root :is(.nav,.fbar,.nav.on-dark,.nav.np-on,.fbar.np-on,.nav.over){background-image:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)}

@@ -222,7 +222,7 @@
 .h-gl{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
 .h-gl i{position:absolute;inset:0;margin:0;display:block;will-change:transform;transform:translate3d(0,100%,0)}
 .h-gl .h-gr1{transform:none;background:#C9D6F7 url(../media/home/deep-panel.webp) center/cover}
-.h-gl .h-gr2,.h-gl .h-gr4{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 45%,#2847ce 100%)}   /* navy to cobalt, McKinsey's band (Praj, 2026-11-30 1:29am) */
+.h-gl .h-gr2,.h-gl .h-gr4{background:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)}   /* navy to cobalt, McKinsey's band (Praj, 2026-11-30 1:29am) */
 .h-gl .h-gr3{background:#FFFFFF}
 .h-still .h-gl i{transform:none}
 .h-mfb{isolation:isolate}
@@ -271,7 +271,7 @@
 /* the heading strip (h-film.js): across the stage's top, in the ground of the beat whose heading is showing */
 .h-gs{position:absolute;left:0;right:0;top:0;display:block;height:0;z-index:2}
 .h-gs1{background:#C9D6F7 url(../media/home/deep-panel.webp) center top/cover}
-.h-gs2,.h-gs4{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 45%,#2847ce 100%)}
+.h-gs2,.h-gs4{background:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)}
 .h-gs3{background:#FFFFFF}
 /* the source cards on the navy band: their white product slices keep the page's ink */
 .h-bento.band-n .h-in{--ink:#0B1630;--ink2:#2A3347;--grey:#4F5767;--muted:#4F5767;--cap:#4F5767;--c:#2847ce;--line:#E2E4E9;--line2:#D3D6DD;--alt:#F2F4F7;color:#0B1630}

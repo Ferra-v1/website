@@ -185,7 +185,7 @@ h2.h-c{max-width:none}
 .page .h-bc>p,.page .h-bot figcaption{text-wrap:balance}
 
 
-/* 5. the market film (design-loop/home-motion-2026-11-25/SPEC.md, assets/h-film.js?v=4c10d02c52). Without scripts it is the last beat in plain flow: its heading, the four bars, the tabs as links.
+/* 5. the market film (design-loop/home-motion-2026-11-25/SPEC.md, assets/h-film.js?v=a04c3e700b). Without scripts it is the last beat in plain flow: its heading, the four bars, the tabs as links.
    .h-on: one pinned stage on the fog ground, the canvas over the words but never on them (the script keeps every dot clear). .h-still (reduced motion): the last beat's finished frame, unpinned. */
 .h-mf{background:var(--alt);padding:0 0 var(--sec)}
 .h-mfs{position:relative}

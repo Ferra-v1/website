@@ -169,11 +169,11 @@
 .page .h-mf .h-mfb .h-ml .h-mbar{background:#A9B2C6!important}
 .page .h-mf .h-mfb .h-mu .h-mbar{background:#0C2338!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
 /* the film keeps one ground, the navy-to-cobalt band, from the hero to its last beat ("it shouldn't change to white here out of nowhere") */
-.page .h-mf{background:#0C2338}
-.page .h-mf .h-gl .h-gr1,.page .h-mf .h-gl .h-gr3{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 45%,#2847ce 100%)}
+.page .h-mf{background:#15277F}
+.page .h-mf .h-gl .h-gr1,.page .h-mf .h-gl .h-gr3{background:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)}
 
 /* 2026-12-01 1:56am (Praj: "make the data section thingy be navy; and make the one with cards have the cards be more blue") */
-.page .h-s5f{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 55%,#2847CE 100%)!important;--ck-ground:#0C2338;color:#fff}
+.page .h-s5f{background:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)!important;--ck-ground:#1E339B;color:#fff}
 .page .h-s5f h2{color:#fff!important}
 .page .h-s5f .h-fb{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.24)}
 .page .h-s5f .h-fb b,.page .h-s5f .h-fb .x-icon{color:#fff}
@@ -197,7 +197,7 @@
 :root:root .page main section.h-sec.h-bento.band-wide.band-nv{background:#F4F5F7!important;--ck-ground:#F4F5F7;box-shadow:inset 0 1px 0 rgba(12,35,56,.07),inset 0 -1px 0 rgba(12,35,56,.07)}
 .page .h-sec.h-bento::before,.page .h-sec.h-bento::after{background:#F4F5F7!important;background-image:none!important}
 .page .h-sec.h-bento > .in > h2,.page .h-sec.h-bento .h-bc > :is(h3,p,a),.page .h-sec.h-bento .h-bc > :is(h3,p) a,.page .h-sec.h-bento a.h-bcl{color:#0C2338!important}
-.page .h-sec.h-pr{background:linear-gradient(90deg,#0C2338 0%,#1a3a8a 55%,#2847CE 100%)!important;--ck-ground:#0C2338;padding-bottom:var(--sec)!important}
+.page .h-sec.h-pr{background:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)!important;--ck-ground:#1E339B;padding-bottom:var(--sec)!important}
 .page .h-sec.h-pr > .in > h2{color:#fff!important}
 
 :root:root .page main section.h-sec.h-bento.band-wide.band-nv > .in > h2,:root:root .page main section.h-sec.h-bento.band-wide.band-nv .h-bc h3{color:#0C2338!important}
