@@ -83,9 +83,9 @@
 .page[data-page="index.html"] .h-mf .h-hero.rh .rh-in{grid-template-rows:1fr auto auto 1fr}
 .page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{grid-row:1/-1}
 .rh-f{position:absolute;height:auto;z-index:2;animation:rh-float 8s ease-in-out infinite;will-change:transform}
-.rh-f1{left:-13%;top:74%;width:19%;animation-delay:-2s}
+.rh-f1{left:17%;top:75%;width:17%;animation-delay:-2s}   /* under the robot's reaching arm (Praj 2026-12-01 1:14am) */
 .rh-f2{left:1%;top:1%;width:14%;animation-duration:9s;animation-delay:-5s}
 .rh-f3{left:79%;top:71%;width:17%;animation-duration:10s;animation-delay:-1s}
 .rh-f4{left:84%;top:5%;width:11%;animation-duration:7s;animation-delay:-3.5s}
 @media (prefers-reduced-motion:reduce){.rh-f{animation:none}}
-@media (max-width:1099px){.rh-f1{left:-6%}.rh-f3{left:80%}.rh-f4{left:86%}}
+@media (max-width:1099px){.rh-f3{left:80%}.rh-f4{left:86%}}
