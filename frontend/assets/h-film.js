@@ -40,7 +40,7 @@
   let U = .65, T = {}, END = 3, S0 = 0;
   const HAND = !!document.querySelector('.rh-cv') && !matchMedia('(prefers-reduced-motion: reduce)').matches;   /* 2026-12-01 (Praj: "all these dots should flow directly into the second section ... they should literally be the same ones") */
   const buildT = () => { const SW = .2, HOLD = .33, U1 = .7 * U, A = HAND ? .1 - U1 : .72, o = A + U1, dT = A - .72; T = { g: [Math.max(S0, .42), A - .05],   /* round 2e: the arm rides up with the hero, then grows once the hero's words have mostly gone */ w0: [.02 + dT, 1.1 + dT], wh: [.92 + dT, 1 + dT], b1: [A, o], w1: [o, o + SW], b2: [o + SW, o + SW + U], w2: [o + SW + U, o + 2 * SW + U], b3: [o + 2 * SW + U, o + 2 * SW + 2 * U], w3: [o + 2 * SW + 2 * U, o + 3 * SW + 2 * U], b4: [o + 3 * SW + 2 * U, o + 3 * SW + 3 * U] };
-    T.ax = [T.b2[1] - .1, T.b2[1]]; END = T.b4[1] + HOLD; };
+    T.ax = [T.b2[1] - .1, T.b2[1]]; END = (HAND ? T.b3[1] : T.b4[1]) + HOLD; };   /* 2026-12-01 2:10am (Praj, of the four bars: "get rid of it honestly"): the film ends on the chart; the four prices live in the price window further down */
 
   // ---------------------------------------------------------------- data, fetched after the page has loaded (rule 11)
   let D = null, A = null, N = 0, NA = 0, ready = false;
@@ -278,7 +278,17 @@
       ctx.globalAlpha = LIGHT ? .2 : .2; ctx.fillStyle = LIGHT ? COB : '#ffffff'; ctx.fillRect(cx - (cx - x0) * g, cy - (cy - C.t) * g, (x1 - x0) * g, (C.b - C.t) * g); ctx.globalAlpha = 1; } }
     // the typical asking line over the dots, once they have landed, until the pour
     { const a = seg(q2, .7, 1) * (1 - seg(q4, 0, .2)); if (a > 0 && TREND.length) { ctx.globalAlpha = a; ctx.strokeStyle = MARKC; ctx.lineWidth = phone ? 2.75 : 3.75; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); let on = false;
-      for (let g = 0; g <= 30; g++) { const v = TREND[g]; if (v === null) { on = false; continue; } const x = X(g), y = Y(v); if (!on) { ctx.moveTo(x, y); on = true; } else ctx.lineTo(x, y); } ctx.stroke(); ctx.globalAlpha = 1; } }
+      for (let g = 0; g <= 30; g++) { const v = TREND[g]; if (v === null) { on = false; continue; } const x = X(g), y = Y(v); if (!on) { ctx.moveTo(x, y); on = true; } else ctx.lineTo(x, y); } ctx.stroke();
+      // 2026-12-01 ("make the graph itself better; the scatterplot is kinda boring"): a soft fill under the line down to the axis, and the typical asking price written along the line at a few ages
+      if (HAND) { const gr = ctx.createLinearGradient(0, C.t, 0, C.b); gr.addColorStop(0, 'rgba(255,255,255,.22)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); ctx.beginPath(); ctx.moveTo(X(0), C.b); for (let g = 0; g <= 30; g++) if (TREND[g] !== null) ctx.lineTo(X(g), Y(TREND[g])); ctx.lineTo(X(30), C.b); ctx.closePath(); ctx.globalAlpha = a * .7; ctx.fillStyle = gr; ctx.fill();
+        ctx.font = `600 ${phone ? 13 : 15}px Inter,'Inter Fallback',system-ui,sans-serif`; ctx.textBaseline = 'middle';
+        for (const g of (phone ? [0, 20] : [0, 10, 20, 30])) { const v = TREND[g]; if (v === null || v === undefined) continue; const k2 = a * (1 - seg(q3, 0, .3) * (g === 10 ? 1 : 0)); if (k2 <= 0) continue;   /* the label at 10 years gives way to your arm's own label */
+          const txt = '$' + (Math.round(v / 100) * 100).toLocaleString('en-US'), tw = ctx.measureText(txt).width, x = X(g), y = Y(v), pw = tw + 20, ph = phone ? 24 : 28, px = g === 0 ? x - 2 : g === 30 ? x - pw + 2 : x - pw / 2, py = y - 20 - ph;
+          ctx.globalAlpha = k2; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.25; ctx.beginPath(); ctx.moveTo(x, y - 6); ctx.lineTo(x, py + ph); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 6); else ctx.rect(px, py, pw, ph); ctx.fill(); ctx.fillStyle = '#15277F'; ctx.fillText(txt, px + 10, py + ph / 2 + 1);
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, phone ? 4 : 5, 0, 6.2832); ctx.fill(); ctx.fillStyle = '#2140BE'; ctx.beginPath(); ctx.arc(x, y, phone ? 2 : 2.5, 0, 6.2832); ctx.fill(); }
+        ctx.textBaseline = 'alphabetic'; }
+      ctx.globalAlpha = 1; } }
     // 3. yours: a small white dot on the KR 210 from 2020 and a thin leader line up to its label, which sits on a plate of the ground so no dot or line crosses it (no ring, no halo)
     if (q3 > 0) { const k = io3(seg(q3, 0, .45)) * (1 - seg(q4, 0, .15)); if (k > 0) {
       ctx.font = `500 ${phone ? 15 : 16}px Geist,'Geist Fallback',system-ui,sans-serif`; const txt = YOURS, tw = ctx.measureText(txt).width, up = phone ? 52 : 70;
@@ -292,7 +302,7 @@
   }
   // the four bars grow from the left and their figures count up with them, landing on the price page's own figure (round 2e: figures that count)
   const growBars = g => bars.forEach(b => { b.el.style.transform = `scaleX(${g})`; if (!b.dd) return; if (!b.dd.dataset.v) b.dd.dataset.v = b.dd.textContent.replace(/[^\d]/g, ''); const bv = +b.dd.dataset.v, v = +g >= 1 ? bv : Math.round(bv * g / 100) * 100, t = +g < .02 ? '' : '$' + v.toLocaleString('en-US');   /* no row of $0 before the bars start */ if (b.dd._t !== t) { b.dd._t = t; b.dd.textContent = t; } });
-  function frame(now) { raf = 0; if (flat) return; const dt = Math.min(64, now - lastNow || 16); lastNow = now; const s = reduce ? END : rawS();
+  function frame(now) { raf = 0; if (flat) return; const dt = Math.min(64, now - lastNow || 16); lastNow = now; const s = reduce ? END : HAND ? Math.min(rawS(), T.b3[1]) : rawS();
     let busy = words(s, dt); grounds(ready && sv !== null ? clamp(sv, -1.2, END + .2) : s);
     if (ready) { if (sv === null || reduce) sv = s; else { sv += (s - sv) * (1 - Math.exp(-dt / 60)); if (Math.abs(s - sv) < .0004) sv = s; else busy = true; }
       // only the stretch around the stage needs a picture; repaint only when the scroll moved it

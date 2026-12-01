@@ -204,3 +204,9 @@
 /* on a phone the step cards show their own number and title; on the blue card they are white */
 .page .h-s4 .h-sw .h-swm :is(h3,p){color:#fff!important}
 .page .h-s4 .h-sw .h-swm .h-sn{background:#fff!important;color:#1E339B!important;border-color:#fff!important}
+
+/* 2026-12-01 2:10am (Praj: "make these cards actually meaningful"): each step drawing carries real figures: two real listings, the typical asking price new and at 30 years, auctions at 24% of asking, and the KUKA KR 210's worth and loan */
+.page .h-vis .h-vk{fill:#fff}
+.page .h-vis .h-vh{paint-order:stroke;stroke:#2340BC;stroke-width:7px;stroke-linejoin:round}
+.page .h-s4 .h-sw .h-vt{fill:#fff}
+.page .h-vis .h-vt{font-size:17px}
