@@ -11,7 +11,7 @@
   const stage = $('.h-mfs'), box = $('.h-mfb'), hero = $('.h-hero'), rowCv = sec.querySelector('.h-bcv[data-loop="hero-arm-loop"]'), cv = $('.h-mcv'), ctx = cv.getContext('2d'), heads = $$('.h-mft'), hstack = $('.h-mfh'), axis = $('.h-max'), panel = $('.h-mp'), tip = $('.h-tip');
   const xls = $$('.h-xl'), yls = $$('.h-yl'), yt = $('.h-yt');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  // Round 3 (Praj, 2026-11-29): the film plays on a full-bleed cobalt band (.h-mfb.band-c, assets/site.css?v=ee767d68da). On it the marks are light tints: the arm white with a cobalt-tint trim, listings the
+  // Round 3 (Praj, 2026-11-29): the film plays on a full-bleed cobalt band (.h-mfb.band-c, assets/site.css?v=ebc35fc7e3). On it the marks are light tints: the arm white with a cobalt-tint trim, listings the
   // cobalt tint, the arms like yours white, auction sales white squares (a different shape, so they stay apart from listings), your robot's ring light sky. Other marks dim by fading, not by colour.
   // wave 1 (Praj, 2026-11-29: no full-width colour): on the white page (LIGHT, the section is no longer a band) every mark is true cobalt, faint listings by transparency, auction sales navy squares, words ink
   // round 2 (Praj, 2026-11-29 8:31pm: "wouldn't be opposed if this had some sort of flood"): the stage is a cobalt flood again (.h-mfb.band-c.band-wide) while the hero above it may stay light; on the flood the marks

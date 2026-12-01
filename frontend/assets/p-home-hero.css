@@ -291,5 +291,5 @@
 .h-pr .h-wr{background:#FFFFFF;border-radius:0 14px 14px 0}
 .h-pr .h-ch .ck-pl{fill:#FFFFFF}
 .h-bento :is(.h-fd,.h-ix,.h-au){background:#FFFFFF}
-.h-soft .soft .sp{background:#DCE4FA;box-shadow:none}
+.h-soft .soft .sp{background:#fff;box-shadow:0 1px 2px rgba(11,22,48,.08)}
 @media (max-width:900px){.h-pr .h-wr{border-radius:0 0 14px 14px}}

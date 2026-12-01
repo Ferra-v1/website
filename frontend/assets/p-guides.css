@@ -538,3 +538,71 @@ a.gd-hr-a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;borde
 /* figure colours: navy carries the figures, cobalt marks the one answer (Praj 2:19am: no colour meanings, violet and fuchsia only as small accents) */
 .page .gd-g4 .fnum.m-v,.page .gd-g4 .fnum.m-f,.page .gd-f4 .fnum.m-v,.page .gd-f4 .fnum.m-f,.page .gd-mkt .fnum.m-v{color:#0C2338!important}
 .page .gd-g4 .fnum.m-c{color:var(--cobalt)!important}
+
+/* ===== 2026-12-01, Home look (Praj: "fix up the other pages"). Guides index and the seven guides.
+   Hero on the shared .ph pattern (white, faint grid, words left, the chart as one cobalt gradient card right); flat cobalt boxes and the navy band take the cobalt gradients;
+   the "at a glance" figures and the figure tiles are bar visuals (.gd-vb, same figures and words); the dot gripper is the voxel arm. ===== */
+.page[data-page^="guide"] section.gd-hero.ph{padding-block:clamp(36px,5vw,72px) clamp(44px,5.5vw,84px)}
+.page[data-page^="guide"] .gd-hero.ph .gd-hg.ph-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px);row-gap:0;align-items:center;min-height:min(500px,calc(100svh - 260px))}
+.page[data-page^="guide"] .gd-hero.ph .gd-hg > .gd-ht.ph-copy{display:block;grid-column:1;grid-row:1;min-width:0}
+.page[data-page^="guide"] .gd-hero.ph .gd-h1{grid-column:auto;grid-row:auto;margin:0}
+.page[data-page^="guide"] .gd-hero.ph p.gd-ans.ph-sub{grid-column:auto;grid-row:auto;margin:20px 0 0!important;max-width:30em!important;font:400 20px/1.5 var(--sans);color:var(--ink2)}
+.page[data-page^="guide"] .gd-hero.ph .gd-ht .gd-act.ph-act{grid-column:auto;grid-row:auto;margin-top:28px}
+.page[data-page^="guide"] .gd-hero.ph .gd-hpic.ph-art{grid-column:2;grid-row:1;margin-top:0;width:100%;justify-self:stretch}
+.page[data-page="guides.html"] .gd-hero.ph .gd-tabw{grid-column:1 / -1;grid-row:2;margin-top:clamp(40px,5vw,64px)}
+@media (max-width:900px){
+ .page[data-page^="guide"] .gd-hero.ph .gd-hg.ph-in{grid-template-columns:minmax(0,1fr);row-gap:28px;min-height:0}
+ .page[data-page^="guide"] .gd-hero.ph .gd-hg > .gd-ht.ph-copy,.page[data-page^="guide"] .gd-hero.ph .gd-hpic.ph-art{grid-column:1;grid-row:auto;margin-top:0}
+ .page[data-page="guides.html"] .gd-hero.ph .gd-tabw{grid-row:auto;margin-top:8px}
+ .page[data-page^="guide"] .gd-hero.ph p.gd-ans.ph-sub{font-size:var(--t-body)}
+}
+/* cobalt gradients in place of flat cobalt boxes and the navy band */
+:root:root .page[data-page^="guide"] main .pnl-c:not(.nav *){background-color:#2847CE!important;background-image:linear-gradient(135deg,#1E339B 0%,#2847CE 100%)!important;--ck-ground:#2340BC}
+:root:root .page[data-page^="guide"] main .gd-ixb,:root:root .page[data-page^="guide"] main .gd-ixb[class]{background-color:#2847CE!important;background-image:linear-gradient(135deg,#1E339B 0%,#2847CE 100%)!important;--ck-ground:#2340BC}
+:root:root:root .page[data-page^="guide"] main section.band-wide.band-nv.gd-fl{background-color:#1E339B!important;background-image:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)!important;--ck-ground:#1E339B}
+
+/* bar visuals in place of figure tiles: label, figure, one bar on a shared scale */
+.gd-vb{gap:22px}
+.gd-vb .gd-hr{row-gap:10px;align-items:end}
+.gd-vb .gd-hl{font-size:17px;line-height:1.35}
+.page .gd-vb .gd-hv{font:600 28px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.gd-vb .gd-htk{height:12px;border-radius:6px;overflow:hidden}
+.gd-vb .gd-htk i{border-radius:6px}
+.gd-vb .gd-hr-p{margin-top:10px}
+.page[data-page^="guide"] :not(.gd-band-c) .gd-vb .gd-htk i{background:var(--cobalt)}
+/* the "at a glance" visual: one cobalt card, white marks, two bars a row */
+.gd-g4a{margin-top:36px}
+.gd-vb.gd-vb-card{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px);row-gap:36px;padding:clamp(28px,3.6vw,52px);border-radius:var(--r-card);background:linear-gradient(135deg,#1E339B 0%,#2847CE 100%);color:#fff}
+.page .gd-vb.gd-vb-card .gd-hl{color:#fff;font-size:18px}
+.page .gd-vb.gd-vb-card .gd-hv{color:#fff;font-size:clamp(30px,3vw,44px)}
+.page[data-page^="guide"] .gd-vb.gd-vb-card .gd-htk{background:rgba(255,255,255,.18)}
+.page[data-page^="guide"] .gd-vb.gd-vb-card .gd-htk i{background:rgba(255,255,255,.6)}
+.page[data-page^="guide"] .gd-vb.gd-vb-card .gd-htk i.k-ans{background:#fff}
+.gd-vb.gd-vb-card .gd-hr-p{margin-top:0}
+.gd-g4a:hover .gd-hl{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.gd-vb.gd-vb-card{grid-template-columns:minmax(0,1fr);row-gap:26px;padding:24px 20px}.page .gd-vb .gd-hv{font-size:24px}}
+
+/* guides.html: the gripper is the voxel arm */
+.gd-ckb img{display:block;width:auto;height:auto;max-width:100%;max-height:320px;margin-inline:auto}
+/* guides.html: what auctions pay, as bars on one scale (share of the asking price) in one cobalt card */
+.gd-gpv{margin-top:36px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);row-gap:32px;align-items:start;padding:clamp(28px,3.6vw,52px);border-radius:var(--r-card);background:linear-gradient(135deg,#1E339B 0%,#2847CE 100%);color:#fff}
+.page .gd-gpv .gd-hl{color:#fff;font-size:18px}
+.page .gd-gpv .gd-hv{color:#fff;font-size:clamp(28px,2.8vw,40px)}
+.page[data-page^="guide"] .gd-gpv .gd-htk{background:rgba(255,255,255,.18)}
+.page[data-page^="guide"] .gd-gpv .gd-htk i{background:rgba(255,255,255,.6)}
+.page[data-page^="guide"] .gd-gpv .gd-htk i.k-ans{background:#fff}
+.gd-gpv .gd-vb-age{gap:30px}.gd-gpv .gd-vb-age .gd-htk{height:16px;border-radius:8px}
+@media (max-width:900px){.gd-gpv{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
+/* guides.html: the lead guide is one cobalt card, picture and words together */
+.gd-ixl{background:linear-gradient(135deg,#1E339B 0%,#2847CE 100%);border-radius:var(--r-card);padding:clamp(20px,2.4vw,32px);color:#fff;margin-top:36px}
+:root:root .page[data-page^="guide"] main .gd-ixl .gd-ixb{background:transparent!important;background-image:none!important;padding:0 0 0 4px}
+.page .gd-ixl .gd-ixt h3,.page .gd-ixl .gd-ixt p{color:#fff}
+.gd-ixl:hover .gd-ixb{transform:none}
+/* one left edge per section: a white card inside the white panel (or on plain white) loses its own inset, so the words line up under the heading; a window on plain white takes a hairline */
+.page[data-page^="guide"] .gd-k-panel .gd-fcard{background:transparent;box-shadow:none;border-radius:0;padding:0}
+.page[data-page^="guide"] .sec-panel .gd-k-window .gd-s,.page[data-page^="guide"] .gd-k-window.g-fog .gd-s{background:transparent;box-shadow:none;border-radius:0;padding:0}
+.page[data-page^="guide"] .gd-k-window.g-white .gd-s{box-shadow:none;border:1px solid rgba(12,35,56,.11)}
+.page[data-page^="guide"] .gd-gpv .gd-vb-all .gd-htk i{background:rgba(255,255,255,.78)}
+.page .gd-ixl .gd-ixt h3{font-size:clamp(24px,2.2vw,32px)!important}
+.page[data-page^="guide"] .sec-panel .gd-split{margin-top:28px}
+@media (max-width:700px){.gd-ckb img{max-height:220px}}

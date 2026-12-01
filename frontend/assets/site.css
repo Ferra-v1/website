@@ -868,3 +868,18 @@ body::before{background:var(--tA)}
 
 /* 2026-12-01 2:06am (Praj: "bring back the og cobalt-ness instead of making it so navy", "including for the flood backgrounds that are full paged"): the header bar is cobalt, and every flood runs deep cobalt into cobalt. Navy stays for words and buttons on light grounds */
 :root:root:root :is(.nav,.fbar,.nav.on-dark,.nav.np-on,.fbar.np-on,.nav.over){background-image:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)}
+
+/* Page hero, the Home way (2026-12-01, Praj: "fix up the other pages"): white ground with the faint navy grid, the heading, one line and the buttons on the left,
+   one piece of voxel art on the right. For every page hero that is not Home or Vision. Markup: section.ph > .in.ph-in > (.ph-copy > h1 + p.ph-sub + .ph-act) + .ph-art */
+:root .page section.ph{position:relative;background-color:#fff;background-image:linear-gradient(rgba(12,35,56,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(12,35,56,.055) 1px,transparent 1px);background-size:60px 60px;padding-block:clamp(36px,5vw,72px) clamp(44px,5.5vw,84px);overflow:clip;--ck-ground:#fff}
+.ph .ph-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,5vw,80px);align-items:center;min-height:min(500px,calc(100svh - 260px))}
+.ph .ph-copy h1{margin:0}
+.ph .ph-sub{margin:20px 0 0;max-width:32em;font:400 20px/1.5 var(--sans);color:var(--ink2);text-wrap:pretty}
+.ph .ph-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ph .ph-art{position:relative;justify-self:end;width:min(100%,520px)}
+.ph .ph-art > img{display:block;width:100%;height:auto}
+@media (max-width:900px){.ph .ph-in{grid-template-columns:minmax(0,1fr);row-gap:28px;min-height:0}.ph .ph-art{justify-self:start;width:min(100%,340px)}.ph .ph-sub{font-size:var(--t-body)}}
+/* a voxel robot standing where a dot robot stood (2026-12-01) */
+.rstage .rs-bot img.rs-vox{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}
+/* 2026-12-01: on a closing card that holds the two pickers, the tag drawing stood across the year picker; that card carries no drawing */
+:root:root .page .cb.cb2.cb-k-pick.cb-art-on .cb-art{display:none}

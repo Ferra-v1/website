@@ -1158,3 +1158,124 @@ main section[id]{scroll-margin-top:60px}
 @media (min-width:601px){.page .r-tr-n{font-size:18px}.page .r-tr-c b{font-size:18px}}
 @media (max-width:600px){.page .r-mt-n,.page .r-mt-v{font-size:17px}}
 .page .r-mt-v.num{font-family:var(--sans)}
+
+/* ================= 2026-12-01: the robots pages in the Home look =================
+   Praj: "start fixing up the other pages". Hero on the shared .ph pattern (white, faint grid, one voxel arm with the page's headline price on a tag); every dot robot is a voxel arm;
+   the navy trust band is a grey band with one chart; the listings table reads as a wall of tickets. Markup written by scratchpad/fork-robots/apply.py. Figures untouched. */
+
+/* ---- hero ---- */
+.r-ph .ph-copy :is(.r-h1,.r-s-h){white-space:normal;text-wrap:balance}
+.r-ph .ph-copy .r-nb{white-space:nowrap}
+.r-ph .ph-act{margin-bottom:0}
+@media (min-width:901px){.r-ph .ph-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.r-ph .ph-art.r-pa{display:grid;grid-template-rows:minmax(0,100%);place-items:center;width:100%;max-width:560px;height:clamp(280px,31vw,440px)}
+.r-ph .ph-art.r-pa > img{width:auto;height:auto;max-width:59%;max-height:100%;justify-self:end;filter:drop-shadow(0 26px 28px rgba(12,35,56,.16))}
+.r-ph .ph-art.r-pa-reach > img{max-width:64%}
+.r-ptag{position:absolute;left:0;top:12%;display:grid;row-gap:4px;padding:14px 18px 15px;background:#fff;border:1px solid rgba(12,35,56,.13);border-radius:12px;box-shadow:0 16px 34px -22px rgba(12,35,56,.5);text-align:left}
+.r-ptag b{font:600 30px/1 var(--serif);letter-spacing:-.03em;color:#2847CE;font-variant-numeric:lining-nums tabular-nums}
+.r-ptag span{font:400 15px/1.3 var(--sans);color:var(--ink2)}
+.r-pa-off{display:none!important}
+/* the index hero: three kinds of arm standing together */
+.r-ph .ph-art.r-pa3{width:100%;max-width:560px;aspect-ratio:56/44;justify-self:end}
+.r-ph .ph-art.r-pa3 > img{position:absolute;width:auto;height:auto;filter:drop-shadow(0 22px 24px rgba(12,35,56,.15))}
+.r-ph .ph-art.r-pa3 > .r-pa3-a{left:30%;top:0;height:92%}
+.r-ph .ph-art.r-pa3 > .r-pa3-b{left:0;bottom:2%;height:54%}
+.r-ph .ph-art.r-pa3 > .r-pa3-c{right:0;bottom:0;height:42%}
+@media (max-width:900px){
+ .r-ph .ph-art.r-pa{height:250px;max-width:440px;justify-self:start}
+ .r-ph .ph-art.r-pa > img,.r-ph .ph-art.r-pa-reach > img{max-width:52%}
+ .r-ptag{top:6%;padding:10px 14px 11px}.r-ptag b{font-size:24px}
+ .r-ph .ph-art.r-pa3{max-width:340px;justify-self:start}
+}
+@media (max-width:520px){.r-ptag{max-width:148px}.r-ptag span{font-size:14px}.r-ph .ph-art.r-pa > img,.r-ph .ph-art.r-pa-reach > img{max-width:50%}}
+
+/* ---- index, section two: the find box and the age slider sit over the families they change ---- */
+.r-cs .sec-panel > .in > .r-dial{margin:clamp(20px,2.2vw,28px) 0 0;padding:0;background:none;max-width:720px}
+.r-cs .sec-panel > .in > .r-dial .r-bar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:12px;min-height:0;padding:0;position:relative}
+.r-cs .sec-panel > .in > .r-dial .r-bar .r-find,.r-cs .sec-panel > .in > .r-dial .r-agebox{grid-column:auto}
+.r-cs .sec-panel > .in > .r-dial .r-agebox{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:12px;padding:0 14px;align-items:center}
+@media (max-width:720px){.r-cs .sec-panel > .in > .r-dial .r-bar{grid-template-columns:minmax(0,1fr);row-gap:10px}.r-cs .sec-panel > .in > .r-dial .r-agebox .r-dial-k{display:none}.r-cs .sec-panel > .in > .r-dial .r-agebox{grid-template-columns:auto minmax(0,1fr)}}
+/* the two families with a drawing: cobalt cards with a white voxel arm, as Home's step cards */
+@media (min-width:721px){
+ .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms){grid-column:span 6!important;display:block}
+ .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms) > .r-c-go{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:28px;align-items:center;height:100%;min-height:260px;padding:28px 32px;border-radius:var(--r-card);background:linear-gradient(135deg,#1E339B 0%,#2847CE 100%);border:0}
+}
+@media (max-width:720px){
+ .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms){display:block!important}
+ .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms) > .r-c-go{display:grid!important;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:16px;align-items:center;padding:20px;border-radius:var(--r-card);background:linear-gradient(135deg,#1E339B 0%,#2847CE 100%)}
+}
+.r-cs .r-cells .r-c-bot.r-c-vx{display:grid;place-items:center;padding:0;border:0;aspect-ratio:auto}
+.r-cs .r-cells .r-c-bot.r-c-vx img{width:auto;height:auto;max-width:100%;max-height:210px}
+.r-shelf .r-cs .r-cell:not(.r-fc) .r-c-t{padding:0;grid-column:auto;grid-row:auto}
+.r-shelf .r-cs .r-cell:not(.r-fc) :is(.r-c-nm,.r-c-kd,.r-c-pr,.r-c-ct,.r-c-at){color:#fff}
+.r-shelf .r-cs .r-cell:not(.r-fc) .r-c-kd,.r-shelf .r-cs .r-cell:not(.r-fc) .r-c-ct{color:rgba(255,255,255,.86)}
+@media (min-width:1001px){.r-shelf .r-cs .r-cells > .r-cell.r-fc{grid-column:span 3!important}}
+@media (min-width:721px) and (max-width:1000px){.r-shelf .r-cs .r-cells > .r-cell.r-fc{grid-column:span 6!important}}
+/* the families with no chart of their own, as plain tiles under the charts */
+.r-cs .r-cells{order:1!important}
+.r-cs .r-fgrid{order:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:var(--gut,32px);padding:0;background:none;border:0;border-radius:0;width:100%;max-width:none;position:static;overflow:visible;height:auto;max-height:none}
+.r-cs .r-fgrid .r-mrow:is([data-k="kuka-kr"],[data-k="ur"],[data-k="abb-irb-other"],[data-k="yaskawa-motoman"],[data-k="fanuc-arc-lr-mate"],[data-k="fanuc-m-series"]){display:none}
+.r-cs .r-fgrid .r-mrow{display:flex;flex-direction:column;justify-content:space-between;row-gap:18px;min-height:132px;padding:20px;border:1px solid rgba(12,35,56,.13);border-radius:var(--r-card);background:#fff;color:#0C2338}
+.r-cs .r-fgrid .r-mrow:hover{border-color:#2847CE}
+.r-cs .r-fgrid .r-mrow-n{display:block}
+.r-cs .r-fgrid .r-mrow-n b{display:block;font:600 17px/1.3 var(--sans);color:#0C2338}
+.page .r-cs .r-fgrid .r-c-ct{color:var(--ink2);font-size:15px;margin-top:4px}
+.page .r-cs .r-fgrid .r-c-pr{color:#2847CE;font:600 22px/1.15 var(--serif);letter-spacing:-.02em;text-align:left;justify-self:start}
+.page .r-cs .r-fgrid .r-c-pr.t{font-size:18px}
+@media (max-width:1000px){.r-cs .r-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- the trust band: neutral grey, one chart, no navy ---- */
+:root:root .page main section.r-trn.r-trn2{background:#F4F5F7!important;background-image:none!important;color:var(--ink);--ck-ground:#F4F5F7;box-shadow:inset 0 1px 0 rgba(12,35,56,.07),inset 0 -1px 0 rgba(12,35,56,.07)}
+.r-trn2 .h2{text-align:left;color:#0C2338}
+.r-trn2 .r-tf{grid-template-columns:minmax(0,1fr);max-width:860px;margin-top:clamp(24px,2.8vw,40px);padding:6px clamp(20px,2.4vw,32px);border:1px solid rgba(12,35,56,.11);border-radius:clamp(12px,1.6vw,20px);background:#fff}
+.r-trn2 .r-tf li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 4.6em;column-gap:24px;align-items:center;padding:20px 0;border-left:0;border-top:1px solid var(--line);text-align:left}
+.r-trn2 .r-tf li:first-child{border-top:0}
+.r-trn2 .r-tf .fl{order:1;margin:0;max-width:none;font:500 17px/1.35 var(--sans);color:#0C2338}
+.r-trn2 .r-tf .r-tm{order:2;width:100%;height:10px;margin:0;border-radius:5px;background:rgba(12,35,56,.09)}
+.r-trn2 .r-tf .r-tm i{border-radius:5px;background:linear-gradient(90deg,#1E339B,#2D4FDC)}
+.page .r-trn2 .r-tf .fnum{order:3;text-align:right;color:#0C2338;font-size:28px!important}
+.r-trn2 .r-tn-b{justify-content:flex-start}
+@media (max-width:700px){.r-trn2 .r-tf li{grid-template-columns:minmax(0,1fr) auto;row-gap:10px;padding:16px 0}.r-trn2 .r-tf .fl{grid-column:1;grid-row:1}.page .r-trn2 .r-tf .fnum{grid-column:2;grid-row:1}.r-trn2 .r-tf .r-tm{grid-column:1 / -1;grid-row:2}}
+/* the index: one chart, two bars a family, the column names said once */
+.r-trn2 .r-trs{margin-top:clamp(24px,2.8vw,40px);padding:6px clamp(20px,2.4vw,32px);border:1px solid rgba(12,35,56,.11);border-radius:clamp(12px,1.6vw,20px);background:#fff}
+.r-trn2 .r-trs-h,.r-trn2 .r-tr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);column-gap:var(--g,32px);align-items:center}
+.r-trn2 .r-trs-h{margin:0;padding:14px 0 12px;font:500 15px/1.3 var(--sans);color:var(--ink2)}
+.r-trn2 .r-tr{min-height:56px;border-top:1px solid var(--line);border-bottom:0;color:#0C2338}
+.r-trn2 .r-tr-c{grid-template-columns:3.2em minmax(0,1fr)}
+.r-trn2 .r-tr-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page .r-trn2 .r-tr-c b{text-align:left;color:#0C2338;font-family:var(--serif)}
+.r-trn2 .r-tr-b{height:8px;border-radius:4px;background:rgba(12,35,56,.09)}
+.page .r-trn2 .r-tr-b i{background:linear-gradient(90deg,#1E339B,#2D4FDC);border-radius:4px}
+@media (max-width:900px){.r-trn2 .r-trs-h{display:none}.r-trn2 .r-tr{grid-template-columns:minmax(0,1fr);row-gap:8px;padding:14px 0}.r-trn2 .r-tr-k{position:static;width:auto;height:auto;clip-path:none;color:var(--ink2)}.r-trn2 .r-tr-c{grid-template-columns:8.5em 3.2em minmax(0,1fr)}}
+
+/* ---- the listings: a wall of tickets, one a listing, each linked ---- */
+@media (min-width:761px){
+ .r-lsx .r-tbl[data-listings]{display:block;table-layout:auto;margin-top:clamp(24px,2.8vw,36px)}
+ .r-lsx .r-tbl[data-listings] :is(colgroup,thead){display:none}
+ .r-lsx .r-tbl[data-listings] tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ .r-lsx .r-tbl[data-listings] tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"p b" "n n" "w w";align-content:start;row-gap:6px;padding:20px;border:1px solid rgba(12,35,56,.13);border-radius:var(--r-card);background:#fff;cursor:pointer}
+ .r-lsx .r-tbl[data-listings] tbody tr:hover{border-color:#2847CE}
+ .r-lsx .r-tbl[data-listings] tbody :is(th,td),.r-lsx .r-tbl[data-listings] tbody tr:first-child :is(th,td){display:block;padding:0;text-align:left}
+ .r-lsx .r-tbl[data-listings] tbody th{grid-area:n;margin-top:10px;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+ .r-lsx .r-tbl[data-listings] tbody .r-tp{grid-area:p;font:600 24px/1.1 var(--serif);letter-spacing:-.02em;color:#0C2338;text-align:left;padding:0}
+ .r-lsx .r-tbl[data-listings] tbody .r-tb{grid-area:b;align-self:center;font-size:15px;color:var(--ink2);text-align:right}
+ .r-lsx .r-tbl[data-listings] tbody .r-tb::before{content:"Built "}
+ .r-lsx .r-tbl[data-listings] tbody .r-tw{grid-area:w;font-size:15px;color:var(--ink2)}
+}
+@media (min-width:761px) and (max-width:1100px){.r-lsx .r-tbl[data-listings] tbody{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.r-trn2 .r-tn-n{margin:clamp(20px,2.2vw,28px) 0 0;text-align:left;color:var(--ink2);max-width:40em}
+
+/* ---- auction results (three families): tickets too, the share of asking first ---- */
+@media (min-width:761px){
+ .r-au .r-tbl.r-tbl-a{display:block;margin-top:clamp(20px,2.2vw,28px)}
+ .r-au .r-tbl-a thead{display:none}
+ .r-au .r-tbl-a tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+ .r-au .r-tbl-a tbody tr{display:flex;flex-direction:column;row-gap:8px;padding:18px;border:1px solid rgba(12,35,56,.13);border-radius:var(--r-card);background:#fff}
+ .r-au .r-tbl-a tbody :is(th,td):not(.r-au-d),.r-au .r-tbl-a tbody tr:first-child :is(th,td):not(.r-au-d){display:block;padding:0;text-align:left}
+ .r-au .r-tbl-a tbody tr td.r-au-d{display:none}
+ .r-au .r-tbl-a tbody .r-au-p{order:1;font:600 26px/1.1 var(--serif);letter-spacing:-.02em;color:#0C2338;white-space:normal}
+ .r-au .r-tbl-a tbody .r-au-p span{display:block;margin-top:4px;font:400 15px/1.3 var(--sans);letter-spacing:0;color:#3E4656}
+ .r-au .r-tbl-a tbody th{order:2;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+ .r-au .r-tbl-a tbody td.r-au-m{display:block;order:3;font-size:15px;line-height:1.4;color:#3E4656}
+}

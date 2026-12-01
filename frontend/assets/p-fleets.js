@@ -7,7 +7,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = id => document.getElementById(id), usd = v => '$' + Math.round(v).toLocaleString('en-US');
   // the big figure stays on one line in its column whatever is typed: it steps down the same sizes the rest of the site uses
   const big = $('f-big'), cost = $('f-cost'), costL = $('f-cost-l'), own = $('f-own'), sr = $('f-sr'), SIZES = ['fig-96'];
-  const fitBig = () => { if (!big) return; for (const c of SIZES) { big.classList.remove(...SIZES); big.classList.add(c); if (big.scrollWidth <= big.parentElement.clientWidth + 1) return; } };
+  const fitBig = () => { if (!big) return; big.style.fontSize = ''; let fs = parseFloat(getComputedStyle(big).fontSize); const room = big.parentElement.clientWidth + 1; while (big.scrollWidth > room && fs > 30) { fs -= 2; big.style.fontSize = fs + 'px'; } };   // 2026-12-01: the figure steps its own size down until it fits the answer card
   let tick0, shownV = 6250000;
   const showMoney = V => { const lend = Math.round(V * .7), mine = V - lend, one = val(n) === 1, line = (one ? 'The robot costs ' : 'The robots cost ') + usd(V) + '. You pay ' + usd(mine) + ' yourself.'; big.textContent = usd(lend); fitBig(); costL.textContent = one ? 'The robot costs' : 'The robots cost'; cost.textContent = usd(V); own.textContent = usd(mine); sr.textContent = 'You could borrow ' + usd(lend) + '. ' + line; cancelAnimationFrame(tick0); if (still) { shownV = V; return; }
     const a = shownV, t0 = performance.now(), tick = t => { const k = Math.min(1, (t - t0) / 300), e = 1 - Math.pow(1 - k, 3); shownV = a + (V - a) * e; big.textContent = usd(k === 1 ? V * .7 : shownV * .7); if (k < 1) tick0 = requestAnimationFrame(tick); }; tick0 = requestAnimationFrame(tick); };
@@ -72,7 +72,7 @@
   const setBar = k => { bar.style.clipPath = `inset(0 ${((1 - k) * 100).toFixed(2)}% 0 0)`; };
   followers.push(st => { const N = st.n, one = N === 1, rent = rentOf(st.price), comes = N * rent, V = N * st.price, goes = V * ADV / TERM, left = comes - goes;
     mSec.style.setProperty('--pay', (goes / comes).toFixed(4));
-    $('f-m-lead').textContent = 'One month of rent: ' + usd(comes); const tn = $('f-t-n'), tr = $('f-t-r'); if (tn) tn.textContent = N + (one ? ' robot' : ' robots'); if (tr) tr.textContent = usd(rent);
+    $('f-m-lead').textContent = 'One month of rent: ' + usd(comes); const tn = $('f-t-n'), tr = $('f-t-r'); if (tn) tn.textContent = N.toLocaleString('en-US') + (one ? ' robot' : ' robots'); if (tr) tr.textContent = usd(rent);
     const go100 = Math.round(goes / 100) * 100, left100 = comes - go100;   // the same rounding How it works prints
     $('f-m-go').textContent = usd(go100); $('f-m-left').textContent = usd(left100);
     bar.setAttribute('aria-label', 'Of ' + usd(comes) + ' of rent, ' + usd(go100) + ' pays back the loan and ' + usd(left100) + ' stays with you.'); });
@@ -87,8 +87,8 @@
   const page = document.querySelector('[data-page="fleets.html"]');
   const arrive = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; arrive.unobserve(en.target); if (en.target === bar.nextElementSibling) setBar(1); else { startBots(); en.target.classList.add('on'); } }), { threshold: .2 });
   if (still) { setRent(1); startBots(); return; }
-  page.classList.add('f-live'); setBar(0); arrive.observe(bar.nextElementSibling); arrive.observe(document.querySelector('.f-yard'));
-  const near = new IntersectionObserver(es => { if (es.some(en => en.isIntersecting)) { near.disconnect(); startBots(); } }, { rootMargin: '0px 0px 100% 0px' }); near.observe(document.querySelector('.f-yard'));
+  const yard = document.querySelector('.f-yard'); page.classList.add('f-live'); setBar(0); arrive.observe(bar.nextElementSibling); if (yard) arrive.observe(yard);
+  const near = new IntersectionObserver(es => { if (es.some(en => en.isIntersecting)) { near.disconnect(); startBots(); } }, { rootMargin: '0px 0px 100% 0px' }); if (yard) near.observe(yard);
   // wave 2 (2026-11-29): the rent bars follow the scroll (SPEED-RULES 4b). They start as the chart's top enters the screen and stand full by the time it reaches 35% of the way down,
   // so a reader who stops always sees a finished row once the chart is in view; scrolling back up empties them again. One read per frame, only while the chart is near the screen
   const runEl = $('sc-why'), tgt = rc || runEl; setRent(0);

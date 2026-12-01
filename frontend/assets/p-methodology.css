@@ -1,0 +1,44 @@
+/* Methodology only (2026-12-01, Praj: "fix up the other pages"). p-docs.css is shared with Privacy and the 404 page, so the page's Home look lives here.
+   Hero on the shared .ph pattern with the worked example on a cobalt card and a voxel arm in it; the long method reads as one white panel with a hairline between its parts
+   (the parts used to paint full-width white strips over the grid ground and the panel's own frame); no frame inside a frame. No figure or sentence changed. */
+
+/* hero */
+.page section.ph.d-ph{padding-bottom:clamp(28px,3.4vw,44px)}
+.d-ph .ph-in{min-height:0;align-items:center}
+.d-ph .ph-copy h1{margin:0;text-wrap:balance}
+.d-ph .ph-sub.d-miss{color:var(--ink2);font-weight:400}
+.d-ph .d-upd{margin:14px 0 0;font-size:16px;color:#4F5767}
+.d-ph .ph-art.d-pa{width:min(100%,560px)}
+.page[data-page="methodology.html"] .d-ph .d-hpic{margin:0;grid-column:auto;grid-row:auto}
+.d-ph .d-hs.pnl-c{background:linear-gradient(135deg,#1E339B 0%,#2847CE 100%)!important;box-shadow:0 18px 40px -28px rgba(11,22,48,.5);align-items:end}
+.d-ph .d-hs-bot{display:flex;align-items:flex-end;justify-content:center;padding-right:12px}
+.d-ph .d-vox{display:block;width:min(100%,196px);height:auto;margin-bottom:4px}
+.d-ph .d-hs.pnl-c .d-hs-m b{box-shadow:0 0 0 4px #2440BD}
+.d-ph .d-tabs{margin-top:clamp(36px,4.4vw,60px)}
+@media (max-width:900px){.d-ph .ph-art.d-pa{width:100%;max-width:560px;justify-self:start}}
+@media (max-width:720px){.d-ph .d-hs-bot{max-width:none}.d-ph .d-vox{width:150px}}
+
+/* the rule diagram stands straight on its panel */
+.d-rule .d-lgf{border:0;border-radius:0;padding:0;margin-top:clamp(28px,3vw,40px)}
+
+/* how close: the chart first, the way on under it */
+.d-acs > .in:last-child{display:flex;flex-direction:column}
+.d-acs .d-acsh{order:2;margin-top:clamp(24px,2.6vw,32px)}
+.d-acs .d-accard{order:1}
+
+/* where prices come from: the first drawing in cobalt, not navy */
+.page .d-srcs .src-v :is(.i-st,.i-sl){fill:#1E339B;stroke:#1E339B}.page .d-srcs .src-v :is(.i-f,.i-l){stroke:#1E339B}
+
+/* the full method: one panel, a hairline between parts, every part on the panel's own left edge */
+.page .d-meth .d-art > .d-sec.d-ga{box-shadow:none;clip-path:none}
+.page .d-meth .d-art > :is(.d-sec,.d-one):not(.d-band){background:none;border-radius:0;padding:clamp(32px,3.6vw,48px) 0 0;margin:clamp(32px,3.6vw,48px) 0 0;border-top:1px solid #E2E4E9}
+.page .d-meth .d-art > .d-tocx + :is(.d-sec,.d-one):not(.d-band){margin-top:28px}
+.page .d-meth .d-art > .d-part{padding-top:clamp(40px,4.4vw,64px);margin-top:clamp(40px,4.4vw,64px);border-top:1px solid #E2E4E9}
+.page .d-meth .d-art > .d-part + :is(.d-sec,.d-one):not(.d-band){border-top:0;margin-top:0;padding-top:24px}
+.page .d-meth .d-art > .d-sec.d-band{margin-top:clamp(32px,3.6vw,48px);background-image:linear-gradient(135deg,#1E339B 0%,#2847CE 100%)!important}
+.page .d-meth .d-art > .d-sec.d-band + .d-sec{border-top:0}
+.page .d-meth{padding-bottom:var(--sec)!important}
+@media (max-width:760px){.page .d-meth .d-art > :is(.d-sec,.d-one):not(.d-band){padding:28px 0 0;margin-top:28px}}
+/* 2026-12-01: the three sources carry voxel marks like the rest of the site (the line drawings are retired) */
+.page .d-srcs .d-iso img.d-vox{display:block;height:132px;width:auto;margin:0 0 24px}
+.page .d-srcs .d-iso li > a{grid-template-rows:auto auto auto auto}

@@ -471,8 +471,8 @@ h1 .tt-g{color:var(--grey)}
 .qx-doc .qx-h3{margin-top:0}
 .qx-dl dd{text-align:right}
 .qx-big{font:400 22px/1.45 var(--sans);letter-spacing:0;max-width:34ch}
-.qx-fail .aq-fg circle.f{fill:#fff}.qx-fail .aq-fg circle.k{fill:#5FB4FF}.qx-fail .aq-fg circle.o{fill:#fff;opacity:.16}
-.qx-fail .aq-fk i.f{background:#fff}.qx-fail .aq-fk i.k{background:#5FB4FF}
+.qx-fail .aq-fg circle.f{fill:#fff}.qx-fail .aq-fg circle.k{fill:#2140BE;stroke:#fff;stroke-width:1.6}.qx-fail .aq-fg circle.o{fill:#fff;opacity:.16}
+.qx-fail .aq-fk i.f{background:#fff}.qx-fail .aq-fk i.k{background:transparent;box-shadow:inset 0 0 0 2px #fff}
 .qx-rl .qx-lk{padding-block:11px;margin-block:-1px -11px}
 .page section.qx-band,.page section.qx-fail{background-color:#0C2338}
 @media (prefers-reduced-motion:reduce){.qx-lk .arw,.qx-lk svg{transition:none!important}}

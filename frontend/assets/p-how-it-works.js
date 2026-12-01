@@ -161,5 +161,16 @@
     s.querySelectorAll('[data-v="each"]').forEach(e => { e.textContent = money(each); });
     s.querySelectorAll('[data-v="rent"]').forEach(e => { e.textContent = money(rent); });
     s.querySelectorAll('[data-v="left"]').forEach(e => { e.textContent = money(rent - D.pay); });
-    s.querySelectorAll('[data-w="rent"]').forEach(e => { e.setAttribute('width', (+e.dataset.full * rent / D.top).toFixed(1)); }); };
+    s.querySelectorAll('[data-w="rent"]').forEach(e => { e.setAttribute('width', (+e.dataset.full * rent / D.top).toFixed(1)); });
+    s.querySelectorAll('[data-w="left"]').forEach(e => { e.setAttribute('width', Math.max(0, +e.dataset.full * (rent - D.pay) / D.top).toFixed(1)); }); };
   r.addEventListener('input', set); })();
+
+// 2026-12-01: who owns the 50 robots, month by month. The company's arms stand in ink and the lender's rest pale; the months follow the scroll both ways (SPEED-RULES 4b) while the
+// row of arms crosses the middle of the screen. Reduced motion, or no script, keeps the first day: 15 of the 50.
+(() => { const el = document.querySelector('[data-own]'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const D = JSON.parse(el.dataset.own), arms = [...el.querySelectorAll('img')], say = document.querySelector('[data-own-say]'); let last = -1, raf = 0;
+  const set = m => { if (m === last) return; last = m; const share = 1 - D.adv + D.adv * m / D.term, k = Math.round(D.n * share);
+    arms.forEach((a, i) => a.classList.toggle('own', i < k)); el.classList.add('hw-live'); if (say) say.textContent = 'Month ' + m + ' of ' + D.term + ': the company owns ' + Math.round(share * 100) + '%'; };
+  const tick = () => { raf = 0; const r = el.getBoundingClientRect(), vh = innerHeight; if (r.bottom < -vh || r.top > vh * 2) return; set(Math.round(Math.max(0, Math.min(1, (vh * .82 - r.top) / (vh * .5))) * D.term)); };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', ask, { passive: true }); let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; ask(); }); tick(); })();

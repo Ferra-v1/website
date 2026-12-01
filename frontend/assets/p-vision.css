@@ -121,7 +121,7 @@
 
 /* the hero is a film (Praj 2026-12-01 3:50am, "kind of like how Figure does it"): one bright film fills the first screen edge to edge, the header lies clear over it,
    the words sit low and left, the one button low and right. Cuts between five robots at work; reduced motion holds the first frame. */
-.page section.v-hero.v-film{position:relative;height:100svh;min-height:560px;max-height:1100px;padding:0;overflow:hidden;background:#C9D2DE;color:#fff;isolation:isolate}
+.page section.v-hero.v-film{position:relative;height:100svh;min-height:560px;max-height:1100px;padding:0;overflow:hidden;background:#D9DBE0;color:#fff;isolation:isolate}
 .v-film .v-fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;z-index:-2}
 .v-film .v-fsc{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(9,18,46,.46) 0%,rgba(9,18,46,0) 22%,rgba(9,18,46,0) 42%,rgba(9,18,46,.42) 72%,rgba(9,18,46,.74) 100%)}
 .v-film .v-fin{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:var(--gut,32px);padding-bottom:clamp(36px,5vw,64px)}
@@ -132,3 +132,20 @@
 :root:root:root .page .v-film a.btn.v-fbtn:hover{background:#fff!important;color:#0C2338!important}
 :root:root:root .nav.over.v-clear:not(.np-on){background:transparent;background-image:none;border-bottom-color:transparent}
 @media (max-width:700px){.v-film .v-fin{grid-template-columns:minmax(0,1fr);row-gap:20px;padding-bottom:32px}.v-film .v-act{grid-column:1;justify-self:start}}
+
+/* 2026-12-01: the four places robots work are four even cobalt cards with a white voxel robot each (the dot robots are retired); the money diagram's centre is the voxel arm */
+.page[data-page="vision.html"] .v-bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}
+.page[data-page="vision.html"] .v-bn,.page[data-page="vision.html"] .v-bn0,.page[data-page="vision.html"] .v-bn3{grid-column:auto;height:auto;min-height:340px;padding:28px 24px 26px;background:linear-gradient(135deg,#1E339B 0%,#2847CE 100%);border-radius:var(--r-card);flex-direction:column-reverse;justify-content:space-between;gap:20px}
+.page[data-page="vision.html"] .v-bn h3{color:#fff;max-width:none;font-size:20px;line-height:1.25}
+.page[data-page="vision.html"] .v-bn .v-bot{flex:1;min-height:0;padding:0;display:flex;align-items:center;justify-content:center}
+.page[data-page="vision.html"] .v-bn .v-bot img{display:block;width:auto;height:auto;max-width:78%;max-height:170px}
+.v-hubp{background:transparent;padding:0}
+.v-core{width:24%;overflow:visible}
+.v-core img{display:block;width:auto;height:74%}
+.v-nd{border:1px solid rgba(12,35,56,.11);box-shadow:0 1px 2px rgba(12,35,56,.04)}
+@media (max-width:1100px){.page[data-page="vision.html"] .v-bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.page[data-page="vision.html"] .v-bento{grid-template-columns:minmax(0,1fr);gap:12px}
+ .page[data-page="vision.html"] .v-bn,.page[data-page="vision.html"] .v-bn0,.page[data-page="vision.html"] .v-bn3{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;padding:18px 20px}
+ .page[data-page="vision.html"] .v-bn .v-bot{flex:0 0 84px;height:84px}.page[data-page="vision.html"] .v-bn .v-bot img{max-width:100%;max-height:84px}
+ .page[data-page="vision.html"] .v-bn h3{font-size:18px}}
+@media (min-width:561px){.page[data-page="vision.html"] .v-bn h3{min-height:3.75em}}
