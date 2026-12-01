@@ -44,7 +44,7 @@
   // ---------------------------------------------------------------- data, fetched after the page has loaded (rule 11)
   let D = null, A = null, N = 0, NA = 0, ready = false;
   const load = (src, cb) => { const s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = () => {}; document.head.appendChild(s); };
-  const fetchAll = () => { let got = 0; const one = () => { if (++got < 2) return; D = window.FERRA_FILM; A = window.FERRA_ARM; if (!D || !A) return; prep(); ready = true; sec.classList.add('h-ready'); layout(); };   /* round 2b: the still arm (.h-mpo) gives way to the canvas */ load('assets/h-film-data.js?v=429b0221f5', one); load('assets/h-arm.js?v=19a6c7bf8f', one); };
+  const fetchAll = () => { let got = 0; const one = () => { if (++got < 2) return; D = window.FERRA_FILM; A = window.FERRA_ARM; if (!D || !A) return; prep(); ready = true; sec.classList.add('h-ready'); layout(); };   /* round 2b: the still arm (.h-mpo) gives way to the canvas */ load('assets/h-film-data.js?v=8a46d13bf9', one); load('assets/h-arm.js?v=b0527f1152', one); };
   if (document.readyState === 'complete') setTimeout(fetchAll, 60); else addEventListener('load', () => setTimeout(fetchAll, 60), { once: true });
 
   // per listing (j < N) and per auction (N + i): where it sits on the arm, in the field, on the chart, its size there, and whether it matches the ringed robot
