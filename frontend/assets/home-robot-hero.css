@@ -39,3 +39,42 @@
   .page[data-page="index.html"] .h-mf .h-hero.rh .rh-copy .h-sub{font-size:17px}
   .page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{width:min(100%,300px);margin-top:24px}
 }
+
+/* 2026-12-01 12:50am (Praj picked the bigger, fuller hero and asked for "some element of finance"): brighter ground with the banner's grid, a larger heading and robot,
+   the row of robot kinds along the foot of the words, and a market ticker of typical asking prices along the hero's bottom edge */
+.page[data-page="index.html"] .h-mf .h-hero.rh{background:radial-gradient(80vw 90vh at 78% 48%,rgba(40,71,206,.80) 0%,rgba(40,71,206,.36) 42%,rgba(40,71,206,0) 80%),linear-gradient(90deg,rgba(40,71,206,.20),rgba(40,71,206,.30)),#0C2338}
+.page[data-page="index.html"] .h-mf .h-hero.rh::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(118,140,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(118,140,255,.12) 1px,transparent 1px);background-size:60px 60px;background-position:0 -1px}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-in{grid-template-columns:minmax(0,63%) minmax(0,37%);grid-template-rows:1fr auto auto 1fr auto;min-height:clamp(560px,calc(100vh - 120px),812px);min-height:clamp(560px,calc(100svh - 120px),812px);padding-top:44px;padding-bottom:36px}
+.page[data-page="index.html"] .h-mf .h-hero.rh h1#h-h1{font-size:clamp(40px,5.1vw,78px)!important;line-height:1.02!important;letter-spacing:-.035em!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-copy{width:min(520px,44vw);margin-top:28px}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{grid-row:1/-1;width:min(700px,50vw,calc(100vh - 200px));width:min(700px,50vw,calc(100svh - 200px));margin-right:max(-130px,-9vw)}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-types{grid-column:1;grid-row:5;display:flex;align-items:center;gap:clamp(22px,2.6vw,40px);position:relative;z-index:2}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-types img{display:block;flex:none}
+.rh-tick{position:relative;z-index:2;display:flex;align-items:center;height:48px;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(160,180,255,.24);background:#0B1D40;font:500 14px/1 var(--sans);color:#fff}
+.rh-tl{position:relative;z-index:1;flex:none;display:flex;align-items:center;align-self:stretch;padding:0 22px 0 max(20px,8.333vw,calc((100vw - 1320px)/2));background:#0B1D40;color:#9FB2EC;font-weight:400}
+.rh-tl::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:36px;background:linear-gradient(90deg,#0B1D40,rgba(11,29,64,0))}
+.rh-tt{display:flex;flex:none;animation:rh-tick 80s linear infinite;will-change:transform}
+.rh-tt ul{display:flex;flex:none;margin:0;padding:0;list-style:none}
+.rh-tt li{display:flex;align-items:baseline;gap:10px;padding:0 26px}
+.rh-tt li b{font-weight:500}
+.rh-tt li span{font:600 14px/1 'Inter','Inter Fallback',sans-serif;font-variant-numeric:tabular-nums;color:#B9C8FF}
+@keyframes rh-tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.rh-tt{animation:none}}
+@media (max-width:1099px){
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-in{min-height:0;padding-top:40px;padding-bottom:32px}
+  .page[data-page="index.html"] .h-mf .h-hero.rh h1#h-h1{font-size:clamp(38px,6.2vw,56px)!important}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-copy{width:auto;margin-top:20px}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{width:min(100%,440px);margin:28px auto 0}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-types{justify-content:space-between;gap:8px;max-width:520px;margin:20px auto 0}
+  .page[data-page="index.html"] .h-mf .h-hero.rh{background:radial-gradient(110vw 60vh at 50% 72%,rgba(40,71,206,.80) 0%,rgba(40,71,206,.36) 42%,rgba(40,71,206,0) 80%),linear-gradient(90deg,rgba(40,71,206,.22),rgba(40,71,206,.22)),#0C2338}
+}
+@media (max-width:699px){
+  .page[data-page="index.html"] .h-mf .h-hero.rh h1#h-h1{font-size:38px!important}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-bot{width:min(100%,300px);margin-top:20px}
+  .page[data-page="index.html"] .h-mf .h-hero.rh .rh-types img{transform:scale(.72);margin:0 -5px}
+  .rh-tick{height:44px;font-size:13px}.rh-tt li{padding:0 18px}.rh-tl{padding-right:14px}
+}
+
+/* the ticker always sits on the hero's bottom edge, however tall the screen */
+.page[data-page="index.html"] .h-mf .h-hero.rh{display:flex;flex-direction:column}
+.page[data-page="index.html"] .h-mf .h-hero.rh .rh-in{flex:1 0 auto;width:100%}

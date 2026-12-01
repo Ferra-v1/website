@@ -47,7 +47,7 @@
     draw(); if ((moving || rings.length || P) && vis && !document.hidden) raf = requestAnimationFrame(step); };
   const kick = () => { if (!raf && ready && !reduce && vis) raf = requestAnimationFrame(step); };
   const pulse = (x, y, max, kickF, dur) => { if (reduce || !ready || !vis || hand > 0) return; if (rings.length > 2) rings.shift(); rings.push({ x, y, t0: performance.now(), dur, max, kick: kickF, band: S * .09, rad: 0, amp: 0 }); kick(); };
-  const auto = () => { clearTimeout(timer); if (reduce) return; timer = setTimeout(() => { if (vis && !document.hidden && !(ptr && performance.now() - ptrAt < 2600)) pulse(S * .56, S * .56, S * .8, T * .5, 2200); auto(); }, 4200); };
+  const auto = () => { clearTimeout(timer); if (reduce) return; timer = setTimeout(() => { if (vis && !document.hidden && !(ptr && performance.now() - ptrAt < 2600)) pulse(S * .56, S * .56, S * .8, T * .13, 1900); auto(); }, 5600); };
   const where = ev => { const b = cv.getBoundingClientRect(), k = CW / b.width; return { x: (ev.clientX - b.left) * k - O, y: (ev.clientY - b.top) * k - O }; };
   addEventListener('pointermove', ev => { if (!ready || reduce || !vis || hand > 0) return; const p = where(ev); if (p.x < -R || p.y < -R || p.x > S + R || p.y > S + R) { if (ptr) { ptr = null; kick(); } return; } ptr = p; ptrAt = performance.now(); kick(); }, { passive: true });
   addEventListener('pointerdown', ev => { if (!ready || reduce || !vis) return; const p = where(ev); if (p.x > 0 && p.y > 0 && p.x < S && p.y < S) pulse(p.x, p.y, S * .34, T * 1.6, 900); }, { passive: true });
@@ -82,7 +82,7 @@
   addEventListener('scroll', onScroll, { passive: true });
   // the film loads after the page; look for it a few times, then on every scroll
   let tries = 0; const wait = () => { if (film()) { flight(); return; } if (++tries < 40) setTimeout(wait, 250); }; 
-  img.decoding = 'async'; img.onload = () => { ready = true; lastW = 0; build(); wait(); if (!reduce) { setTimeout(() => pulse(S * .56, S * .56, S * .8, T * .5, 2200), 900); auto(); } };
+  img.decoding = 'async'; img.onload = () => { ready = true; lastW = 0; build(); wait(); if (!reduce) { setTimeout(() => pulse(S * .56, S * .56, S * .8, T * .13, 1900), 900); auto(); } };
   img.src = cv.dataset.src; build(); addEventListener('resize', () => { build(); onScroll(); }, { passive: true });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { auto(); kick(); } else clearTimeout(timer); }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && vis) { auto(); kick(); } });
