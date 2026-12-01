@@ -32,17 +32,22 @@
   wins.forEach(w => io.observe(w));
 })();
 
-// stacking cards (2026-11-30 10pm): the step list follows the top card, and each card under the stack settles back a little so the pile reads as a pile
+// the price steps as one pinned stage (2026-12-01, Praj: "this section doesn't need to be so tall; the cards can just come from the bottom of the screen").
+// The step list and the card pile stay put while the page scrolls a little under half a screen per step; each card rises from the bottom edge of the screen onto the pile, following the scroll
+// (so scrolling up sends it back down), and the cards under it settle back a touch. Narrow screens and reduced motion keep the plain list of cards.
 (() => {
-  const cards = [...document.querySelectorAll('.h-s4 .h-sw')], steps = [...document.querySelectorAll('.h-s4 .h-steps li')];
-  if (!cards.length || !matchMedia('(min-width: 901px)').matches) return;
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let raf = 0, lw = 0;
-  // every card the height of the tallest (2026-12-01): a taller card under a shorter one let go of the stack early and showed above the card that should cover it
-  const eq = () => { if (innerWidth === lw) return; lw = innerWidth; cards.forEach(c => { c.style.minHeight = ''; }); const h = Math.max(...cards.map(c => c.offsetHeight)); cards.forEach(c => { c.style.minHeight = h + 'px'; }); };
-  eq(); addEventListener('load', () => { lw = 0; eq(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lw = 0; eq(); });
-  const go = () => { raf = 0; let top = 0;
-    cards.forEach((c, i) => { const st = parseFloat(getComputedStyle(c).top) || 0; if (c.getBoundingClientRect().top <= Math.max(st + 2, innerHeight * .5)) top = i; });
-    cards.forEach((c, i) => { const depth = Math.max(0, top - i); c.style.transform = rm || !depth ? '' : `scale(${(1 - depth * .035).toFixed(3)})`; c.style.filter = depth ? `brightness(${(1 - depth * .03).toFixed(3)})` : ''; });
-    steps.forEach((s, k) => s.classList.toggle('on', k === top)); };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true }); addEventListener('resize', () => { eq(); go(); }); go();
+  const how = document.querySelector('.h-s4 .h-how'), wins = document.querySelector('.h-s4 .h-wins'), cards = [...document.querySelectorAll('.h-s4 .h-sw')], steps = [...document.querySelectorAll('.h-s4 .h-steps li')];
+  if (!how || !wins || !cards.length || !matchMedia('(min-width: 901px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const GAP = 22, ease = t => 1 - Math.pow(1 - t, 3); let raf = 0, lw = 0, step = 0;
+  how.classList.add('h-stage');
+  const lay = () => { if (innerWidth === lw) return; lw = innerWidth; cards.forEach(c => { c.style.minHeight = ''; }); const h = Math.max(...cards.map(c => c.offsetHeight));
+    cards.forEach((c, i) => { c.style.minHeight = h + 'px'; c.style.top = i * GAP + 'px'; }); wins.style.height = h + (cards.length - 1) * GAP + 'px'; step = Math.round(innerHeight * .45); how.style.height = wins.offsetHeight + (cards.length - 1) * step + 'px'; };
+  const go = () => { raf = 0; const wr = wins.getBoundingClientRect(), hr = how.getBoundingClientRect(), stick = parseFloat(getComputedStyle(wins).top) || 0, sc = Math.max(0, stick - hr.top); let top = 0; const ps = cards.map((c, i) => i ? Math.max(0, Math.min(1, (sc - (i - 1) * step) / step)) : 1);
+    ps.forEach((p, i) => { if (p >= .55) top = i; });
+    cards.forEach((c, i) => { const p = ps[i], depth = Math.max(0, top - i), from = Math.max(0, innerHeight - wr.top - i * GAP) + 24;
+      c.style.transform = p >= 1 ? (depth ? `scale(${(1 - depth * .035).toFixed(3)})` : '') : `translate3d(0,${((1 - ease(p)) * from).toFixed(1)}px,0)`; c.style.visibility = p > 0 ? 'visible' : 'hidden'; c.style.filter = depth ? `brightness(${(1 - depth * .05).toFixed(3)})` : ''; });
+    steps.forEach((s2, k) => s2.classList.toggle('on', k === top)); };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(go); };
+  lay(); addEventListener('load', () => { lw = 0; lay(); kick(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lw = 0; lay(); kick(); });
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', () => { lay(); kick(); }); go();
 })();
