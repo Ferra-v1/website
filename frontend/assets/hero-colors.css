@@ -1,0 +1,7 @@
+/* Hero colours pulled into the X banner's range (Praj 2026-12-02: "fade these brighter colours").
+   Banner: #173063 #1C346C #203A80 #2B449A #2F48A4. The old bright run was #15277F > #2140BE > #2D4FDC. Homepage only. */
+:root:root:root:root{--hdr:#1A3168;--hdr-edge:rgba(255,255,255,.10)}
+html body .page[data-page="index.html"] #h-mf.ix-hero{background:linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important}
+html body .page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk{background:radial-gradient(52% 78% at 73% 50%,rgba(6,14,40,.55) 0%,rgba(6,14,40,.3) 46%,rgba(6,14,40,0) 82%),linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important}
+html body .page[data-page="index.html"] .ix-blue{background:linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important}
+:root:root:root:root :is(.nav,.fbar,.nav.on-dark,.nav.np-on,.fbar.np-on,.nav.over){background:linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important}

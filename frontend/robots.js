@@ -1,0 +1,3 @@
+// The site's robots, as realistic cut-outs (Praj 2026-12-01 11:08pm: pixel robots and the mascot are retired). img/<name>.webp is the robot with a clear ground,
+// img/<name>-linew.png its thin white line drawing. Sizes in pixels.
+window.ROBOTS={"humanoid":{"w":499,"h":1218},"arm":{"w":1103,"h":1300},"dog":{"w":1159,"h":1195},"drone":{"w":1300,"h":634},"rover":{"w":1300,"h":1072},"forklift":{"w":1300,"h":877}};

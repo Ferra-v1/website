@@ -1,0 +1,32 @@
+/* Home, round 2026-12-02 (Praj): square corners, sentence case, real places, blueprint question cards. Homepage only. */
+
+/* square corners on every card, panel, picture and button below the hero */
+.page[data-page="index.html"] main section:not(#h-mf) :is(div,a,article,li,figure,picture,img,button,input,select,textarea,form,ul,ol,label,p,span){border-radius:0!important}
+
+/* no all-caps labels */
+.page[data-page="index.html"] :is(.h-pc small,.h-fd small,.h-ix small,.h-pct,.h-au small){text-transform:none!important;letter-spacing:.01em!important}
+
+/* real places: a navy drafting band, six photos with a thin white edge, the place named under each */
+.h-real{position:relative;padding:clamp(72px,9vw,128px) 0;color:#fff;
+  background-color:#173063;
+  background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,#173063 0%,#1C346C 50%,#22397F 100%);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px,100% 100%}
+.h-real .h-h2{color:#fff;margin:0 0 clamp(28px,4vw,48px);max-width:18ch}
+.real-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
+.real-c{margin:0}
+.real-c img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;outline:1.5px solid rgba(255,255,255,.9);outline-offset:0;
+  box-shadow:0 26px 44px -26px rgba(3,9,28,.8);filter:contrast(.97) saturate(1.03)}
+.real-c figcaption{margin-top:14px;font:500 16px/1.3 Geist,system-ui,sans-serif;color:rgba(255,255,255,.9)}
+@media (max-width:760px){.real-g{grid-template-columns:repeat(2,minmax(0,1fr))}.real-c figcaption{font-size:14px;margin-top:10px}}
+
+/* the four question cards: the cloud pictures give way to a blueprint ground, the white panel floats on it */
+.page[data-page="index.html"] .soft .sb picture{display:none!important}
+.page[data-page="index.html"] .soft .sb{background-color:#173063!important;
+  background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)!important;
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px!important}
+
+/* every flood on the homepage in the banner range (Praj 2026-12-02: fade the bright blues); the old run was #15277F > #2140BE > #2D4FDC */
+html body .page[data-page="index.html"] :is(section.h-s5f,section.h-pr,footer.f2-blue,.np-card){background:linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important}
+html body .page[data-page="index.html"] .h-sw{background:linear-gradient(135deg,#1C346C 0%,#2B449A 100%)!important}
+html body .page[data-page="index.html"] .h-ap{background:linear-gradient(90deg,#1C346C 0%,#26408F 100%)!important}
+html body .page[data-page="index.html"] :is(.h-tag-on,.h-sn,i.on){background-color:#2B449A!important}

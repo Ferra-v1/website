@@ -1,0 +1,33 @@
+/* Home hero, the stack (Praj, 2026-12-01). The hero joins the film's blue ground, so the robot, its pixels and the price chart read as one run down the page.
+   Words on the left, the stack of sheets on the right (assets/home-stack-hero.js draws it). */
+/* the ground is the site's blue, deepened behind the stack (Scale puts its stack on a dark ground so thin white lines carry; this is the same move in our colour) */
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk{background:radial-gradient(52% 78% at 73% 50%,rgba(7,13,62,.66) 0%,rgba(7,13,62,.4) 46%,rgba(7,13,62,0) 82%),linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)!important;color:#fff}
+/* a grid of points, like drafting paper and like the X visuals' ground */
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk::before{background-image:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px);background-size:24px 24px;background-position:0 0}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .rh-in{grid-template-columns:minmax(0,46%) minmax(0,54%)}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk h1#h-h1{color:#fff!important;font-size:clamp(40px,4.1vw,60px)!important;line-height:1.05!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .rh-copy{width:min(520px,42vw)}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .rh-copy .h-sub{color:#DCE4FB!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .h-pbtn{background:#fff!important;border-color:#fff!important;color:#0C2338!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .h-pbtn:hover{background:#E9EDFC!important;border-color:#E9EDFC!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .h-sbtn{background:transparent!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .h-sbtn:hover{background:rgba(255,255,255,.10)!important;border-color:#fff!important}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .btn:focus-visible{outline-color:#fff}
+.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .rh-bot.sk{grid-column:2;grid-row:1/-1;align-self:center;justify-self:end;position:relative;z-index:1;pointer-events:none;
+  width:min(880px,60vw,calc((100vh - 150px) * 1.228));width:min(880px,60vw,calc((100svh - 150px) * 1.228));aspect-ratio:860/700;margin:-34px max(-64px,-4.5vw) -34px 0}
+.sk-l{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;will-change:transform}
+.sk-t{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.sk-v{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+/* the price strip under the hero is white (Praj 2026-12-01 9:57pm), with navy words and the cobalt arm pictures */
+.rh-sk .rh-tick{background:#fff;border-top:0;color:#0C2338}
+.rh-sk .rh-tl{background:#fff;color:#5B667C}
+.rh-sk .rh-tl::after{background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.rh-sk .rh-tt li{border-left-color:rgba(12,35,56,.1)}
+.rh-sk .rh-tt li b{color:#47536B}
+.rh-sk .rh-tt li span{color:#0C2338}
+.rh-sk .rh-tt li img{filter:brightness(.8) contrast(1.35);height:44px;width:auto}   /* the realistic arm is white; on the white strip it is toned down so it reads */
+@media (max-width:1099px){
+  .page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .rh-copy{width:auto}
+  .page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .rh-bot.sk{width:min(100%,640px);margin:-16px auto 0}
+}
+@media (max-width:699px){.page[data-page="index.html"] .h-mf .h-hero.rh.rh-sk .rh-bot.sk{width:calc(100% + 28px);margin:-6px -14px 0}}
