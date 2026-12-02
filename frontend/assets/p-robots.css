@@ -1279,3 +1279,26 @@ main section[id]{scroll-margin-top:60px}
  .r-au .r-tbl-a tbody th{order:2;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
  .r-au .r-tbl-a tbody td.r-au-m{display:block;order:3;font-size:15px;line-height:1.4;color:#3E4656}
 }
+
+/* ===== 2026-12-02 cards as tiles (Praj: the X posts' tile language; old boxed and cobalt cards retired). Grey tiles #F4F5F7, navy #1C346C figures, radius 14, packed 8px apart,
+   no borders or shadows; at most one deep blue tile per group with solid white figures. */
+.page .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms) > .r-c-go{background:#F4F5F7!important;background-image:none!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.page .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms):first-child > .r-c-go{background:linear-gradient(135deg,#173063 0%,#203A80 38%,#2944A1 74%,#2D48A3 100%)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.page .r-shelf .r-cs .r-cell:not(.r-fc):not(:first-child) :is(.r-c-nm,.r-c-pr){color:#1C346C!important}
+.page .r-shelf .r-cs .r-cell:not(.r-fc):not(:first-child) :is(.r-c-kd,.r-c-ct,.r-c-at){color:#4F5A6B!important}
+.page .r-shelf .r-cs .r-cells{column-gap:8px!important}
+.page .r-cs .r-fgrid{gap:8px!important}
+.page .r-cs .r-fgrid .r-mrow{background:#F4F5F7!important;background-image:none!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.page .r-cs .r-fgrid .r-mrow-n b{color:#1C346C}
+.page .r-cs .r-fgrid .r-c-pr{color:#1C346C!important;font-weight:800!important;letter-spacing:-.035em!important}
+.page .r-lsx .r-tbl[data-listings] tbody{gap:8px!important}
+.page .r-lsx .r-tbl[data-listings] tbody tr,.page .r-au .r-tbl-a tbody tr{background:#F4F5F7!important;background-image:none!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.page .r-lsx .r-tbl[data-listings] tbody tr:hover{background:#ECEEF2!important}
+.page .r-trn2 :is(.r-tf,.r-trs){background:#F4F5F7!important;background-image:none!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.page main .r-tf{background:#F4F5F7!important;background-image:none!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.page .r-rank .r-br{background:#F4F5F7;border-radius:14px;margin-top:8px}
+.page .r-rank a.r-br:hover{background:#ECEEF2}
+.page .r-rank .r-br.on{background:linear-gradient(135deg,#173063 0%,#203A80 38%,#2944A1 74%,#2D48A3 100%)}
+.page .r-rank .r-br-x{background:transparent}
+.page main .r-tf .fnum,.page .r-trn2 .r-tf .fnum{color:#1C346C!important;font-family:var(--serif);font-weight:800;letter-spacing:-.035em}
+.page main .r-tf .fl{color:#4F5A6B}

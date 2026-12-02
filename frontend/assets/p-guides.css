@@ -595,7 +595,7 @@ a.gd-hr-a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;borde
 @media (max-width:900px){.gd-gpv{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
 /* guides.html: the lead guide is one cobalt card, picture and words together */
 .gd-ixl{background:linear-gradient(135deg,#1E339B 0%,#2847CE 100%);border-radius:var(--r-card);padding:clamp(20px,2.4vw,32px);color:#fff;margin-top:36px}
-:root:root .page[data-page^="guide"] main .gd-ixl .gd-ixb{background:transparent!important;background-image:none!important;padding:0 0 0 4px}
+:root:root .page[data-page^="guide"] main .gd-ixl .gd-ixb:not(.nav *):not(.x){background:transparent!important;background-image:none!important;padding:0 0 0 4px}
 .page .gd-ixl .gd-ixt h3,.page .gd-ixl .gd-ixt p{color:#fff}
 .gd-ixl:hover .gd-ixb{transform:none}
 /* one left edge per section: a white card inside the white panel (or on plain white) loses its own inset, so the words line up under the heading; a window on plain white takes a hairline */
@@ -606,3 +606,52 @@ a.gd-hr-a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;borde
 .page .gd-ixl .gd-ixt h3{font-size:clamp(24px,2.2vw,32px)!important}
 .page[data-page^="guide"] .sec-panel .gd-split{margin-top:28px}
 @media (max-width:700px){.gd-ckb img{max-height:220px}}
+
+/* ===== 2026-12-02 cards as tiles (Praj: the X posts' tile language; old boxed and cobalt cards retired). Grey tiles #F4F5F7 with navy #1C346C figures and slate labels,
+   radius 14, no borders or shadows; at most one deep blue tile in a group (the tab panel, the lead guide, the closing band), solid white figures there. */
+:root:root .page[data-page^="guide"] main :is(.pnl-c,.gd-ixb,.gd-vb-card,.gd-gpv,.gd-s):not(.nav *){background:#F4F5F7!important;background-image:none!important;border:0!important;border-radius:14px!important;box-shadow:none!important;--ck-ground:#F4F5F7;color:#1C346C}
+:root:root .page[data-page^="guide"] main :is(.gd-tp,.gd-ixl):not(.nav *):not(.x){--ck-ground:#203A80;background:linear-gradient(135deg,#173063 0%,#203A80 38%,#2944A1 74%,#2D48A3 100%)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+:root:root .page[data-page^="guide"] main .gd-ixl .gd-ixb:not(.nav *):not(.x){background:transparent!important;--ck-ground:#203A80}
+:root:root .page[data-page^="guide"] main .gd-tp{background-color:#203A80!important}
+.page[data-page^="guide"] .gd-ix{gap:8px!important;row-gap:28px!important}
+.page[data-page^="guide"] .gd-k-window .gd-s,.page[data-page^="guide"] .gd-k-window.g-white .gd-s{padding:clamp(20px,2.4vw,32px)!important}
+/* the guide's own chart, now on a grey tile right under the hero: navy and cobalt marks */
+.page[data-page^="guide"] .gd-hchart{padding-block:0 clamp(32px,4vw,56px)!important;background:#fff!important}
+.page[data-page^="guide"] .gd-hchart .gd-hg{display:block}
+.page[data-page^="guide"] .gd-hchart .gd-hpic{width:100%;max-width:none;margin:0!important}
+.page[data-page^="guide"] main .gd-hp .gd-gl line,.page[data-page^="guide"] main .gd-hpi .gd-gl line{stroke:rgba(28,52,108,.14)}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) :is(.gd-band,.gd-k-band){fill:rgba(33,64,190,.12)}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) .gd-dots circle{fill:#2140BE;opacity:.38}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) .gd-k-dot{fill:#2140BE;opacity:.5}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) :is(.gd-ln,.gd-k-line){stroke:#1C346C}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) :is(.gd-ln2,.gd-k-line2,.gd-ln3,.gd-k-line3){stroke:#2140BE}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) :is(.gd-sales rect,.gd-k-sale){fill:#0C2338}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) :is(.gd-mk circle,.gd-k-mark){fill:#1C346C}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) .gd-cvar span{color:#4F5A6B}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) .gd-cvar .gd-lt{color:#1C346C}
+.page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) .gd-cvar :is(.gd-lm,.gd-le){color:#fff;background:#1C346C}
+.page[data-page^="guide"] main .gd-hk .gd-key span{background:none!important;box-shadow:none!important;padding:0!important;color:#1C346C!important}
+.page[data-page^="guide"] main .gd-hk .gd-key{gap:10px 24px}
+.page[data-page^="guide"] main .gd-hk .gd-key svg *{stroke:#1C346C!important;fill:#1C346C!important}
+.page[data-page^="guide"] main .gd-hk {--hk:#1C346C}
+/* the small guide tiles: navy figure, navy line, cobalt listings */
+.page[data-page^="guide"] main .gd-ix .gd-ixb > b{color:#1C346C;font-family:var(--serif);font-weight:800;letter-spacing:-.035em}
+.page[data-page^="guide"] main .gd-ix .gd-ixb .ck{color:#1C346C}
+.page[data-page^="guide"] main .gd-ix .gd-ixb .ck-d{fill:#2140BE;opacity:.35}
+.page[data-page^="guide"] main .gd-ix .gd-ixb .ck-ld{stroke:#1C346C}
+.page[data-page^="guide"] main .gd-ix .gd-ixb .ck-lb{fill:#1C346C}
+.page[data-page^="guide"] main .gd-ix .gd-ixb .ck-pl{fill:#F4F5F7}
+.page[data-page^="guide"] main .gd-ix .gd-ixb .ck-t{fill:#1C346C;opacity:.16}
+/* figure tiles with bars: navy words, navy bars on a pale grey track */
+.page[data-page^="guide"] main :is(.gd-vb-card,.gd-gpv,.gd-s) :is(.gd-hl,.gd-hv){color:#1C346C!important}
+.page[data-page^="guide"] main :is(.gd-vb-card,.gd-gpv,.gd-s) .gd-hl{color:#4F5A6B!important}
+.page[data-page^="guide"] main :is(.gd-vb-card,.gd-gpv,.gd-s) .gd-hv{font-family:var(--serif)!important;font-weight:800!important;letter-spacing:-.035em!important;font-variant-numeric:tabular-nums}
+.page[data-page^="guide"] main :is(.gd-vb-card,.gd-gpv,.gd-s) .gd-htk{background:rgba(28,52,108,.1)!important}
+.page[data-page^="guide"] main :is(.gd-vb-card,.gd-gpv,.gd-s) .gd-htk i{background:rgba(28,52,108,.45)!important}
+.page[data-page^="guide"] main :is(.gd-vb-card,.gd-gpv,.gd-s) .gd-htk i.k-ans{background:#1C346C!important}
+
+.page[data-page^="guide"] .gd-mkc{gap:8px}
+.page[data-page^="guide"] .gd-mkc a{background:#F4F5F7;border-radius:14px;box-shadow:none;color:#1C346C}
+.page[data-page^="guide"] .gd-mk-s :is(.fig-44,.fig-24,b.num,.num){color:#1C346C}
+.page[data-page^="guide"] .gd-hchart .gd-cv{max-width:760px;margin:0 auto}
+.page[data-page^="guide"] .gd-hchart .gd-fk{max-width:760px;margin-left:auto;margin-right:auto}

@@ -1,0 +1,95 @@
+/* The blueprint hero for the smaller pages (Praj 2026-12-02): words left on the site grid, art right. White ground with a faint navy grid ("no blue on blue").
+   The art is three see-through sheets in real CSS perspective, turned about 29 degrees: a far plain sheet, the robot's blue drafting sheet (the hero's one blue element,
+   a dimmed warehouse inside it and the realistic robot standing on it, rising out of its top edge), and the nearest sheet carrying the robot's navy line drawing,
+   a centre line and two measures. assets/bp-hero.js builds the art from the page's data-bp attribute and drives it from the scroll (transform only). */
+section.bp-hero{position:relative;background:#fff linear-gradient(rgba(12,35,56,.05) 1px,transparent 1px) 0 0/48px 48px!important;color:#0C2338;padding:clamp(40px,5vw,72px) 0 clamp(40px,5vw,64px)!important;margin:0!important;min-height:0!important;overflow:hidden;border:0}
+section.bp-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,35,56,.05) 1px,transparent 1px) 0 0/48px 48px;pointer-events:none}
+section.bp-hero::after{content:none}
+section.bp-hero > .bp-in{position:relative;display:grid;grid-template-columns:minmax(0,46%) minmax(0,54%);align-items:center;column-gap:0;min-height:0}
+section.bp-hero .bp-copy{position:relative;z-index:2;max-width:560px;min-width:0}
+section.bp-hero .bp-copy h1{margin:0;color:#0C2338!important;font-family:var(--head)!important;font-weight:700!important;font-size:clamp(40px,4.1vw,60px)!important;line-height:1.05!important;letter-spacing:-.02em;max-width:none}
+section.bp-hero .bp-copy :is(.ph-sub,.t-lead,p.sv-intro,.d-psub,.nf-sub){margin:20px 0 0;max-width:32em;font:400 20px/1.5 var(--sans);color:#2A3347}
+section.bp-hero .bp-copy p.sv-intro{font-size:18px}
+section.bp-hero .bp-copy .d-upd{margin:14px 0 0;color:#4F5767}
+section.bp-hero .bp-copy :is(.ph-act,.btn-row,.gd-act,.d-act,.nf-act){display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0;padding:0}
+section.bp-hero .bp-copy .nf-t{margin:0}
+section.bp-hero .btn:not(.btn-o){background:#0C2338;border-color:#0C2338;color:#fff}
+section.bp-hero .btn:not(.btn-o):hover{background:#1A3550;border-color:#1A3550}
+section.bp-hero .btn.btn-o{background:#fff;color:#0C2338;border-color:rgba(12,35,56,.28)}
+section.bp-hero .btn.btn-o:hover{background:#F4F5F7;border-color:rgba(12,35,56,.45)}
+/* a robot page's figure stays with the words: the typical asking price and its age */
+section.bp-hero .bp-copy .r-ptag{position:static;display:flex;align-items:baseline;gap:12px;margin:28px 0 0;padding:16px 0 0;border:0;border-radius:0;border-top:1px solid rgba(12,35,56,.16);background:none;box-shadow:none;transform:none;width:auto;max-width:440px}
+section.bp-hero .bp-copy .r-ptag b{font:600 28px/1 var(--serif);color:#2140BE;letter-spacing:-.01em}
+section.bp-hero .bp-copy .r-ptag span{font:400 16px/1.3 var(--sans);color:#2A3347}
+/* the contact form stays in the hero, under the words */
+section.bp-hero .bp-copy .ctx-card{margin:32px 0 0;max-width:520px;width:100%;justify-self:auto;background:#F4F5F7;color:#0C2338;border:0;border-radius:14px;box-shadow:none}
+section.bp-hero .ctx-card .fl span,section.bp-hero .ctx-card .lerr,section.bp-hero .ctx-card .ldone :is(b,span,li),section.bp-hero .ctx-card .ct-alt,section.bp-hero .ctx-card .ct-alt a{color:#0C2338}
+section.bp-hero .ctx-card .fl input,section.bp-hero .ctx-card .fl textarea{background:#fff;color:#0B1630;border-color:#fff}
+:root:root .page section.bp-hero .ctx-card .btn{background:#0C2338!important;color:#fff!important;border-color:#0C2338!important}
+:root:root .page section.bp-hero .ctx-card .btn:hover{background:#1A3550!important;border-color:#1A3550!important}
+
+/* a model page's plain line under its title: what kind of robot this is */
+section.bp-hero .bp-copy .bp-kind{margin:14px 0 0;font:600 20px/1.3 var(--serif);letter-spacing:-.01em;color:#4F5A6B}
+
+/* ---- cards as tiles (Praj 2026-12-02, the X posts' tile language): packed 8px apart, radius 14, no borders, no shadows; grey tiles with navy figures,
+   at most one deep blue tile in a group with solid white figures. Shared wrappers on these pages are restyled here so every page this kit serves matches. */
+.page main .sec-panel{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
+.page main .cb-g{background:linear-gradient(135deg,#173063 0%,#203A80 38%,#2944A1 74%,#2D48A3 100%)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.page .ctx-tiles{gap:8px!important}
+.page .ctx-t{background:#F4F5F7!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.page .ctx-tn{font-family:var(--serif);font-weight:700;color:#1C346C}
+.page .ctx-td{color:#4F5A6B}
+.page .ctx-ns{gap:8px!important}
+.page .ctx-ns li{background:#F4F5F7!important;border-radius:14px!important;box-shadow:none;color:#1C346C}
+.page .ctx-ns li span,.page .ctx-ns li a{color:#1C346C}
+.page[data-page="contact.html"] .ctx-ns li .num{font:800 44px/1 var(--serif);letter-spacing:-.035em;color:#1C346C}
+.page .ctx-ns li:first-child{background:linear-gradient(135deg,#173063 0%,#203A80 38%,#2944A1 74%,#2D48A3 100%)!important}
+.page .ctx-ns li:first-child span,.page[data-page="contact.html"] .ctx-ns li:first-child .num{color:#fff}
+
+/* ---- the art ---- */
+.bp-art{position:relative;z-index:1;justify-self:end;width:min(700px,52vw);aspect-ratio:860/700;margin:-24px max(-48px,-3.5vw) -24px 0;container-type:inline-size;perspective:150cqw;perspective-origin:50% 50%;pointer-events:none;
+  --sw:64cqw;--sh:40cqw;--rw:30cqw;--rh:35cqw;--rx:0cqw;--rb:2cqw}
+.bp-st{position:absolute;left:50%;top:60%;width:0;height:0;transform-style:preserve-3d;transform:rotateY(-29deg)}
+.bp-p{position:absolute;left:0;top:0;width:0;height:0;transform-style:flat;will-change:transform}
+.bp-sh{position:absolute;left:calc(var(--sw) / -2);top:calc(var(--sh) / -2);width:var(--sw);height:var(--sh);border-radius:2.6cqw;box-sizing:border-box}
+.bp-far .bp-sh{border:1px solid rgba(12,35,56,.2)}
+.bp-far .bp-sh::after{content:"";position:absolute;right:3cqw;top:3cqw;width:5cqw;height:calc(var(--sh) - 6cqw);background:radial-gradient(circle,rgba(12,35,56,.3) .14cqw,transparent .2cqw) 0 0/1.35cqw 1.35cqw}
+.bp-mid .bp-sh{overflow:hidden;border:0;background:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)}
+.bp-mid .bp-pl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;mix-blend-mode:luminosity}
+.bp-mid .bp-sh::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) 0 0/8cqw 8cqw,linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) 0 0/8cqw 8cqw,linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/1.6cqw 1.6cqw,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/1.6cqw 1.6cqw}
+.bp-mid .bp-sh::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);background:radial-gradient(70% 80% at 50% 50%,rgba(6,12,60,0) 55%,rgba(6,12,60,.28) 100%)}
+.bp-near .bp-sh{border:1.25px solid rgba(12,35,56,.62)}
+.bp-x{position:absolute;width:2.2cqw;height:2.2cqw;margin:-1.1cqw 0 0 -1.1cqw;background:linear-gradient(rgba(12,35,56,.55),rgba(12,35,56,.55)) 50% 0/1px 100% no-repeat,linear-gradient(rgba(12,35,56,.55),rgba(12,35,56,.55)) 0 50%/100% 1px no-repeat}
+.bp-mid .bp-x{background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)) 50% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)) 0 50%/100% 1px no-repeat}
+/* the robot's box, the same in every plane: centred at --rx across the sheet, its foot --rb above the sheet's bottom edge */
+.bp-box{position:absolute;left:calc(var(--rx) - var(--rw) / 2);top:calc(var(--sh) / 2 - var(--rb) - var(--rh));width:var(--rw);height:var(--rh)}
+.bp-rob{display:block;width:100%;height:100%;object-fit:contain}
+.bp-wipe{overflow:hidden}
+.bp-wipe > div{width:100%;height:100%}
+.bp-dr{display:block;width:100%;height:100%;object-fit:contain;opacity:.8;filter:brightness(0) saturate(100%) invert(11%) sepia(38%) saturate(1700%) hue-rotate(176deg)}
+.bp-ms{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.bp-ms *{vector-effect:non-scaling-stroke;fill:none;stroke:#0C2338;stroke-width:1.25}
+.bp-ms .bp-cl{stroke-dasharray:14 4 2 4;opacity:.55}
+.bp-ms .bp-ext{stroke-dasharray:2 3;opacity:.5}
+/* before the robot picture has decoded, the art holds its space and shows nothing */
+.bp-art:not(.bp-on) .bp-st{visibility:hidden}
+
+/* robots, each in its own box (sizes in the art's width) */
+.bp-art[data-bp="arm"]{--rw:47.5cqw;--rh:56cqw;--rx:-1.5cqw;--rb:2cqw}
+.bp-art[data-bp="humanoid"]{--rw:24.6cqw;--rh:60cqw;--rx:1.5cqw;--rb:2cqw}
+.bp-art[data-bp="dog"]{--rw:44cqw;--rh:45.4cqw;--rx:0cqw;--rb:2.4cqw}
+.bp-art[data-bp="drone"]{--rw:54cqw;--rh:26.3cqw;--rx:0cqw;--rb:16cqw}
+
+@media (max-width:1099px){
+  section.bp-hero > .bp-in{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  section.bp-hero .bp-copy{max-width:640px}
+  .bp-art{justify-self:center;width:min(100%,560px);margin:0 auto -8px}
+}
+@media (max-width:699px){
+  section.bp-hero{padding:32px 0 24px!important}
+  section.bp-hero .bp-copy h1{font-size:clamp(32px,9vw,40px)!important}
+  section.bp-hero .bp-copy :is(.ph-sub,.t-lead,.d-psub,.nf-sub){font-size:17px}
+  section.bp-hero .bp-copy p.sv-intro{font-size:16px}
+  .bp-art{width:min(100%,400px);margin:4px auto -12px}
+}
+@media (prefers-reduced-motion:reduce){.bp-p{will-change:auto}}
