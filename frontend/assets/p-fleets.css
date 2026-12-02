@@ -627,3 +627,178 @@ ul.fx-figs{list-style:none;margin-left:0;margin-right:0;padding:0}
 }
 /* 2026-12-01: the typed sentence's fields and pickers sit on one line to the pixel (a select and an input on the baseline stood 1px apart) */
 .page .f-cl .pf{vertical-align:middle}
+
+/* ===================== 2026-12-02 blueprint rebuild (bp-fleets.js draws the three drawings) =====================
+   Hero on white with a faint navy grid; an exploded drawing on the right: a factory robot arm on a stack of see-through sheets, monthly strips peel off as you scroll.
+   Cards are X-post tiles: grey #F4F5F7, radius 14, 8px apart, no borders; one blue tile per group, solid white figure. */
+.page[data-page="fleets.html"]{--fl-navy:#1C346C;--fl-slate:#4F5A6B;--fl-grey:#F4F5F7;--fl-flood:linear-gradient(135deg,#173063 0%,#203A80 38%,#2944A1 74%,#2D48A3 100%);--fl-fig:'Inter','Inter Fallback',system-ui,sans-serif}
+.page[data-page="fleets.html"] .tl{position:relative;border-radius:14px;background:var(--fl-grey);border:0;box-shadow:none;min-width:0}
+.page[data-page="fleets.html"] .tl.tl-b{background:var(--fl-flood);color:#fff}
+/* ---- hero */
+.page[data-page="fleets.html"] section.ph.f-hero3{background-color:#fff;background-image:linear-gradient(rgba(12,35,56,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(12,35,56,.05) 1px,transparent 1px);background-size:48px 48px;background-position:0 0}
+.page[data-page="fleets.html"] .f-hero3 form.ph-in{grid-template-columns:minmax(0,50fr) minmax(0,50fr);column-gap:clamp(24px,3vw,48px);min-height:0}
+.page[data-page="fleets.html"] .f-hero3 h1.f-h1{font-size:clamp(34px,3.1vw,48px)!important;line-height:1.06!important;letter-spacing:-.03em!important}
+.page[data-page="fleets.html"] .f-hero3 .ph-sub{margin-top:14px;font-size:17px;line-height:1.5;max-width:30em}
+.page[data-page="fleets.html"] .f-hero3 .f-say{margin-top:18px}
+.page[data-page="fleets.html"] .f-hero3 .f-panel{display:block;margin:18px 0 0;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+.page[data-page="fleets.html"] .f-hero3 .f-out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.page[data-page="fleets.html"] .f-hero3 .f-out > .sr{position:absolute}
+.page[data-page="fleets.html"] .f-hero3 .f-o1,.page[data-page="fleets.html"] .f-hero3 .f-o2{margin:0;padding:16px 18px;border:0;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.page[data-page="fleets.html"] .f-hero3 .f-o1 .f-l{font:600 15px/1.2 var(--fl-fig)!important;color:#DCE4FF!important}
+.page[data-page="fleets.html"] .f-hero3 .f-o1 .f-big{margin:12px 0 0!important;font:700 clamp(28px,2.4vw,36px)/1 var(--fl-fig)!important;letter-spacing:-.035em;color:#fff!important;font-variant-numeric:tabular-nums}
+.page[data-page="fleets.html"] .f-hero3 .f-o2 .f-row{display:flex;flex-direction:column;align-items:flex-start;gap:8px;white-space:normal}
+.page[data-page="fleets.html"] .f-hero3 .f-o2 .f-row span{font:600 15px/1.2 var(--fl-fig);color:var(--fl-slate)}
+.page[data-page="fleets.html"] .f-hero3 .f-o2 .f-row b{font:700 clamp(24px,2vw,30px)/1 var(--fl-fig);letter-spacing:-.035em;color:var(--fl-navy)}
+.page[data-page="fleets.html"] .f-hero3 .f-split{display:none}
+.page[data-page="fleets.html"] .f-hero3 .f-legs{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:12px}
+.page[data-page="fleets.html"] .f-hero3 .f-legs p{margin:0;font:400 14px/1.35 var(--sans);color:var(--fl-slate)}
+.page[data-page="fleets.html"] .f-hero3 .f-legs b{color:var(--fl-navy);font-weight:600}
+.page[data-page="fleets.html"] .f-hero3 .f-panel > .la{margin-top:16px}
+.page[data-page="fleets.html"] .f-hero3 .f-panel .btn{width:auto}
+.page[data-page="fleets.html"] .f-hero3 .f-who{margin-top:16px}
+.page[data-page="fleets.html"] .f-hero3 .bx-art{position:relative;justify-self:end;align-self:center;width:min(100%,860px,calc((100svh - 140px) * 1.2286));aspect-ratio:860/700;padding:0;margin:0 max(-48px,-3vw) 0 0}
+.bx{position:absolute;inset:0;pointer-events:none}
+.bx > *{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;box-sizing:border-box}
+.bx-sh{border:1.25px solid rgba(12,35,56,.5);border-radius:var(--r,20px)}
+.bx-gridsh{background-image:linear-gradient(rgba(12,35,56,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(12,35,56,.07) 1px,transparent 1px)}
+.bx-film{background:rgba(236,238,242,.62)}
+.bx-sh > *{position:absolute;left:0;top:0}
+.bx-bot{display:block;opacity:0;transition:opacity .4s ease}
+.bx-bot.on{opacity:1}
+.bx-ln{background:#0C2338;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.bx-cl{border:0;background-image:repeating-linear-gradient(180deg,rgba(12,35,56,.55) 0 14px,transparent 14px 18px,rgba(12,35,56,.55) 18px 20px,transparent 20px 24px);width:1.25px!important}
+.bx-mv{border-left:1.25px solid rgba(12,35,56,.6)}
+.bx-mh{border-top:1.25px solid rgba(12,35,56,.6)}
+.bx-mv::before,.bx-mv::after{content:"";position:absolute;left:-6px;width:11px;border-top:1.25px solid rgba(12,35,56,.6)}
+.bx-mv::before{top:0}.bx-mv::after{bottom:0}
+.bx-mh::before,.bx-mh::after{content:"";position:absolute;top:-6px;height:11px;border-left:1.25px solid rgba(12,35,56,.6)}
+.bx-mh::before{left:0}.bx-mh::after{right:0}
+.bx-x{width:15px;height:15px}
+.bx-x::before,.bx-x::after{content:"";position:absolute;background:rgba(12,35,56,.5)}
+.bx-x::before{left:7px;top:0;width:1.25px;height:15px}.bx-x::after{top:7px;left:0;height:1.25px;width:15px}
+.bx-st{border:1.25px solid rgba(12,35,56,.7);border-radius:6px;opacity:0;will-change:transform,opacity}
+.bx-st i{position:absolute;left:50%;top:12%;bottom:12%;border-left:1.25px solid rgba(12,35,56,.75)}
+.bx-st i::before,.bx-st i::after{content:"";position:absolute;left:-5px;width:9px;border-top:1.25px solid rgba(12,35,56,.75)}
+.bx-st i::before{top:0}.bx-st i::after{bottom:0}
+.bx-st b{position:absolute;left:calc(50% - 5px);width:9px;bottom:calc(12% + 76% * .54);border-top:2px solid #2140BE}
+.bx-row{border-top:1.25px solid rgba(12,35,56,.6);opacity:0}
+.bx-row::before,.bx-row::after{content:"";position:absolute;top:-6px;height:11px;border-left:1.25px solid rgba(12,35,56,.6)}
+.bx-row::before{left:0}.bx-row::after{right:0}
+.bx-lab{position:absolute;left:0;top:0;margin:0;font:500 14px/1.3 var(--sans);color:#0C2338;white-space:nowrap;opacity:0;pointer-events:none}
+@media (min-width:1000px) and (min-height:640px){
+  .page[data-page="fleets.html"] section.ph.f-hero3{padding:0;height:calc(100svh - 72px + 60vh);overflow:visible}
+  .page[data-page="fleets.html"] .f-hero3 form.ph-in{position:sticky;top:0;height:calc(100svh - 72px);align-content:center}
+}
+@media (max-width:999px){
+  .page[data-page="fleets.html"] .f-hero3 form.ph-in{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .page[data-page="fleets.html"] .f-hero3 .bx-art{justify-self:stretch;width:100%;margin:0}
+}
+@media (max-width:480px){.page[data-page="fleets.html"] .f-hero3 .f-out{grid-template-columns:minmax(0,1fr)}
+  .page[data-page="fleets.html"] .f-hero3 .f-o1,.page[data-page="fleets.html"] .f-hero3 .f-o2{min-height:0}}
+/* ---- section grounds: grey for the two drawings' first, white elsewhere with a hairline between white sections */
+.page[data-page="fleets.html"] section.f-why{background:var(--fl-grey);box-shadow:inset 0 1px 0 rgba(12,35,56,.07),inset 0 -1px 0 rgba(12,35,56,.07)}
+.page[data-page="fleets.html"] section.f-month,.page[data-page="fleets.html"] section.fx-keep,.page[data-page="fleets.html"] section.f-fleet,.page[data-page="fleets.html"] section.fx-steps{background:#fff;color:#0C2338;padding-block:var(--sec)}
+.page[data-page="fleets.html"] section.fx-keep,.page[data-page="fleets.html"] section.f-fleet,.page[data-page="fleets.html"] section.fx-steps{box-shadow:inset 0 1px 0 rgba(12,35,56,.08)}
+.page[data-page="fleets.html"] :is(.f-month,.fx-steps) .fx-h2{color:#0C2338}
+/* ---- why: the cost block and the rent row */
+.page[data-page="fleets.html"] .fy-art{min-width:0}
+.page[data-page="fleets.html"] .fy-art .f-run{margin:0}
+.page[data-page="fleets.html"] .fy-art .f-rc{height:auto;aspect-ratio:860/560;background:none;padding:0;border:0}
+.page[data-page="fleets.html"] .fy-art .f-bars{display:none}
+.page[data-page="fleets.html"] .fy-art .f-pl{left:0;right:auto;bottom:auto!important;top:0;border:0;z-index:2}
+.page[data-page="fleets.html"] .fy-art .f-plt{position:static;display:block;background:none;padding:0;color:#3A4558;font:400 var(--t-small)/1.3 var(--sans);white-space:nowrap}
+.page[data-page="fleets.html"] .fy-art .f-plt b,.page[data-page="fleets.html"] .fy-art .f-rx b{color:#0C2338;font:700 20px/1.1 var(--fl-fig);letter-spacing:-.03em;margin-right:4px}
+.page[data-page="fleets.html"] .fy-art .f-rx{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:8px 0 0;color:#3A4558;font:400 var(--t-small)/1.3 var(--sans)}
+/* ---- one month: the rent sheets split */
+.page[data-page="fleets.html"] .fm-art{min-width:0}
+.page[data-page="fleets.html"] .fm-art .fm-h{margin:0;font:700 var(--t-h3)/1.25 var(--head);color:#0C2338;letter-spacing:-.02em}
+.page[data-page="fleets.html"] .fm-art .f-bar{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0}
+.page[data-page="fleets.html"] #bx-month{position:relative;inset:auto;width:100%;aspect-ratio:860/400;margin:8px 0 8px}
+.page[data-page="fleets.html"] .f-month .fx-bp{color:#3A4558}
+.page[data-page="fleets.html"] .f-month .f-mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0}
+.page[data-page="fleets.html"] .f-month .f-mcol{padding:20px 22px;margin:0}
+.page[data-page="fleets.html"] .f-month .f-mn{margin:0;font:700 clamp(30px,3vw,44px)/1 var(--fl-fig);letter-spacing:-.035em;color:var(--fl-navy);font-variant-numeric:tabular-nums}
+.page[data-page="fleets.html"] .f-month .f-mw{margin:8px 0 0;font:600 15px/1.3 var(--fl-fig);color:var(--fl-slate)}
+.page[data-page="fleets.html"] .f-month .f-mcol:first-child{background:var(--fl-flood)}
+.page[data-page="fleets.html"] .f-month .f-mcol:first-child .f-mn{color:#fff}
+.page[data-page="fleets.html"] .f-month .f-mcol:first-child .f-mw{color:#DCE4FF}
+@media (max-width:480px){.page[data-page="fleets.html"] .f-month .f-mg{grid-template-columns:minmax(0,1fr)}}
+/* ---- keep: one blue tile and one robot tile */
+.page[data-page="fleets.html"] .fx-keep .fk-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px;background:none;padding:0;border-radius:0;color:inherit}
+.page[data-page="fleets.html"] .fx-keep .fk-l,.page[data-page="fleets.html"] .fx-keep .fk-r{padding:clamp(20px,2.4vw,32px);min-height:clamp(260px,24vw,340px);display:flex;flex-direction:column;justify-content:flex-end}
+.page[data-page="fleets.html"] .fx-keep .fk-z{display:block;font:700 clamp(72px,9vw,128px)/.9 var(--fl-fig);letter-spacing:-.04em;color:#fff}
+.page[data-page="fleets.html"] .fx-keep .fk-l p{margin:14px 0 0;font:600 clamp(16px,1.4vw,20px)/1.3 var(--fl-fig);color:#DCE4FF;max-width:16em}
+.page[data-page="fleets.html"] .fx-keep .fk-r p{margin:16px 0 0;font:600 clamp(16px,1.4vw,20px)/1.3 var(--fl-fig);color:var(--fl-navy);max-width:24em}
+.page[data-page="fleets.html"] .fx-keep .fk-bots{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(16px,3vw,40px);border:0;padding:0;margin:0}
+.page[data-page="fleets.html"] .fx-keep .fk-bots img{display:block;height:clamp(110px,12vw,170px);width:auto;max-width:30%;object-fit:contain;object-position:bottom}
+@media (max-width:760px){.page[data-page="fleets.html"] .fx-keep .fk-card{grid-template-columns:minmax(0,1fr)}
+  .page[data-page="fleets.html"] .fx-keep .fk-l,.page[data-page="fleets.html"] .fx-keep .fk-r{min-height:0}}
+/* ---- robot tiles */
+.page[data-page="fleets.html"] .f-fleet .fq-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px;align-items:stretch}
+.page[data-page="fleets.html"] .f-fleet .fq-rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.page[data-page="fleets.html"] .rt{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:clamp(18px,2vw,26px);min-height:236px;border:0;background:var(--fl-grey);color:var(--fl-navy);will-change:transform,opacity}
+.page[data-page="fleets.html"] .rt-arm{min-height:480px}
+.page[data-page="fleets.html"] .rt .rb{position:absolute;right:5%;bottom:0;height:72%;max-width:48%;aspect-ratio:var(--ar)}
+.page[data-page="fleets.html"] .rt-arm .rb{height:74%;max-width:52%;right:4%}
+.page[data-page="fleets.html"] .rt-drone .rb{height:auto;width:46%;bottom:auto;top:16%}
+.page[data-page="fleets.html"] .rb > *{position:absolute;inset:0;width:100%;height:100%}
+.page[data-page="fleets.html"] .rb-l{background:#0C2338;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:right bottom;mask-position:right bottom;opacity:.8}
+.page[data-page="fleets.html"] .rb-p{object-fit:contain;object-position:right bottom;opacity:0}
+.page[data-page="fleets.html"] .rt-drone .rb-l{-webkit-mask-position:center;mask-position:center}
+.page[data-page="fleets.html"] .rt-drone .rb-p{object-position:center}
+.page[data-page="fleets.html"] .rt-t{position:relative;z-index:1;max-width:50%}
+.page[data-page="fleets.html"] .rt-arm .rt-t{max-width:48%}
+.page[data-page="fleets.html"] .rt .fx-h3{margin:0;font:600 15px/1.25 var(--fl-fig);color:var(--fl-slate);letter-spacing:-.005em}
+.page[data-page="fleets.html"] .rt-arm .fx-h3{font:700 clamp(20px,1.8vw,24px)/1.2 var(--fl-fig);color:var(--fl-navy);letter-spacing:-.02em}
+.page[data-page="fleets.html"] .rt-arm .fx-p{margin:10px 0 0;color:#3A4558;font-size:var(--t-small);line-height:1.5}
+.page[data-page="fleets.html"] .rt-arm .fx-fgo{margin-top:20px}
+.page[data-page="fleets.html"] .rt .fq-new{margin:6px 0 0;font:700 clamp(26px,2.4vw,34px)/1 var(--fl-fig);letter-spacing:-.035em;color:var(--fl-navy);white-space:nowrap}
+.page[data-page="fleets.html"] .rt .fq-b{margin:8px 0 0;font:600 14px/1.3 var(--fl-fig);color:#2140BE}
+@media (max-width:900px){.page[data-page="fleets.html"] .f-fleet .fq-g{grid-template-columns:minmax(0,1fr)}
+  .page[data-page="fleets.html"] .rt-arm{min-height:420px}}
+@media (max-width:560px){.page[data-page="fleets.html"] .f-fleet .fq-rows{grid-template-columns:minmax(0,1fr)}
+  .page[data-page="fleets.html"] .rt{min-height:200px}.page[data-page="fleets.html"] .rt-arm{min-height:460px}
+  .page[data-page="fleets.html"] .rt-arm .rb{height:46%;max-width:60%}.page[data-page="fleets.html"] .rt-arm .rt-t{max-width:none}}
+/* ---- steps as tiles */
+.page[data-page="fleets.html"] .fx-steps .fs-dia{gap:8px}
+.page[data-page="fleets.html"] .fx-steps .fs-bx{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:var(--fl-grey);border:0;border-radius:14px;padding:clamp(20px,2vw,28px);min-height:200px}
+.page[data-page="fleets.html"] .fx-steps .fs-bx::before{content:none!important}
+.page[data-page="fleets.html"] .fx-steps .fs-n{position:static;display:block;width:auto;height:auto;background:none;border:0;margin:0 0 auto;font:700 40px/1 var(--fl-fig);letter-spacing:-.035em;color:var(--fl-navy)}
+.page[data-page="fleets.html"] .fx-steps .fs-bx b{margin-top:40px;color:var(--fl-navy)!important;font:700 var(--t-h3)/1.25 var(--head)!important}
+.page[data-page="fleets.html"] .fx-steps .fs-bx > span:not(.fs-n){color:var(--fl-slate)!important;margin-top:8px}
+@media (max-width:900px){.page[data-page="fleets.html"] .fx-steps .fs-dia{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){.page[data-page="fleets.html"] .fx-steps .fs-dia{grid-template-columns:minmax(0,1fr)}
+  .page[data-page="fleets.html"] .fx-steps .fs-bx{display:grid;grid-template-columns:48px minmax(0,1fr);padding:18px;min-height:0;column-gap:12px}
+  .page[data-page="fleets.html"] .fx-steps .fs-n{grid-row:1 / span 2;margin:0}
+  .page[data-page="fleets.html"] .fx-steps .fs-bx b{margin-top:0;grid-column:2}
+  .page[data-page="fleets.html"] .fx-steps .fs-bx > span:not(.fs-n){grid-column:2}}
+.page[data-page="fleets.html"] .fx-steps .fx-sgo{margin:clamp(28px,3vw,40px) 0 0}
+.bx-blk{border:1.25px solid rgba(12,35,56,.55)}
+.bx-blkf{background:rgba(255,255,255,.72) repeating-linear-gradient(135deg,rgba(12,35,56,.16) 0 1px,transparent 1px 9px);border-color:#0C2338}
+.bx-lev{border-top:1.25px dashed rgba(12,35,56,.7)}
+.bx-rs{border:1.25px solid rgba(12,35,56,.6);background:rgba(255,255,255,.55);will-change:transform,opacity}
+.bx-rs-last{border-color:#2140BE;background:rgba(33,64,190,.08)}
+.bx-ms{border:1.25px solid rgba(12,35,56,.6);background:rgba(255,255,255,.6);will-change:transform}
+.bx-ml{border-color:#2140BE;background:rgba(33,64,190,.07)}
+.bx-mvc,.bx-mvc::before,.bx-mvc::after{border-color:#2140BE!important}
+.page[data-page="fleets.html"] .f-hero3 .f-say{line-height:58px}
+.page[data-page="fleets.html"] .rt:not(.rt-arm){min-height:270px}
+.page[data-page="fleets.html"] .rt:not(.rt-arm) .rb{top:18px;bottom:auto;right:18px;height:50%;max-width:58%}
+.page[data-page="fleets.html"] .rt:not(.rt-arm) .rb-p{object-position:right top}
+.page[data-page="fleets.html"] .rt:not(.rt-arm) .rb-l{-webkit-mask-position:right top;mask-position:right top}
+.page[data-page="fleets.html"] .rt:not(.rt-arm) .rt-t{max-width:none}
+.page[data-page="fleets.html"] .rt:not(.rt-arm) .fq-new{font-size:clamp(24px,2.1vw,30px)}
+.page[data-page="fleets.html"] .rt-arm .btn{background:#0C2338;border-color:#0C2338;color:#fff}
+.page[data-page="fleets.html"] .rt-arm .btn:hover{background:#16314D;border-color:#16314D}
+.page[data-page="fleets.html"] .cb2 .cb-g{background:var(--fl-flood)!important;border-radius:14px!important;border:0!important;box-shadow:none!important}
+.page[data-page="fleets.html"] .fy-art .f-run{position:relative}
+.page[data-page="fleets.html"] .fy-art .f-rx{position:absolute;left:0;top:0;margin:0;display:block;height:0;pointer-events:none}
+.page[data-page="fleets.html"] .fy-art .f-rx span{position:absolute;left:0;top:0;white-space:nowrap}
+.page[data-page="fleets.html"] .fy-art .f-rc{aspect-ratio:860/600}
+.page[data-page="fleets.html"] .fy-art .f-run{padding-bottom:28px}
+@media (max-width:560px){.page[data-page="fleets.html"] .rt-arm{min-height:560px}
+  .page[data-page="fleets.html"] .rt-arm .rb{top:18px;bottom:auto;right:18px;height:44%;max-width:70%}
+  .page[data-page="fleets.html"] .rt-arm .rb-p{object-position:right top}
+  .page[data-page="fleets.html"] .rt-arm .rb-l{-webkit-mask-position:right top;mask-position:right top}}
+.page[data-page="fleets.html"] .rt-mk{position:absolute;right:clamp(18px,2vw,26px);top:clamp(18px,2vw,26px);width:96px;height:20px;color:rgba(12,35,56,.45)}
+@media (min-width:1000px){.page[data-page="fleets.html"] .f-hero3 h1.f-h1{white-space:nowrap}}

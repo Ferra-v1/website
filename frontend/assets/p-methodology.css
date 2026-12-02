@@ -42,3 +42,145 @@
 /* 2026-12-01: the three sources carry voxel marks like the rest of the site (the line drawings are retired) */
 .page .d-srcs .d-iso img.d-vox{display:block;height:132px;width:auto;margin:0 0 24px}
 .page .d-srcs .d-iso li > a{grid-template-rows:auto auto auto auto}
+/* ---- blueprint hero (Praj 2026-12-02): white ground with a faint navy grid, navy words, one blue sheet; assets/bp-how.js builds and drives the stack */
+.page .ph.bp-ph{padding:0;overflow:visible;background-image:linear-gradient(rgba(12,35,56,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(12,35,56,.05) 1px,transparent 1px);background-size:48px 48px}
+.bp-ph .bp-stick{position:relative}
+.bp-ph.bp-on .bp-stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+.bp-ph .bp-stick>.ph-in{width:100%;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(560px,calc(100svh - 200px));padding-block:clamp(36px,5vw,72px)}
+.bp-ph.bp-on .bp-stick>.ph-in{height:100%;min-height:0;padding-block:40px 64px}
+.bp-ph .ph-art.bp-art{position:relative;justify-self:stretch;width:100%;height:100%;min-height:360px}
+.bp-ph .ph-copy .btn{background:#0C2338;border-color:#0C2338;color:#fff}
+.bp-scene{pointer-events:none}
+.bp-sh{border-radius:14px;box-sizing:border-box;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform}
+.bp-clear{border:var(--lw,1.25px) solid rgba(12,35,56,.5)}
+.bp-c1{border-color:rgba(12,35,56,.3)}
+.bp-c3{border-color:rgba(12,35,56,.85);opacity:0}
+.bp-blue{background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px) 0 0/16px 16px,linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)}
+.bp-sh img{display:block;max-width:none;user-select:none}
+.bp-photo{}
+.bp-draw{opacity:.95}
+.bp-cl,.bp-ml,.bp-tk,.bp-scan,.bp-rl,.bp-rv,.bp-in,.bp-x,.bp-x::after,.bp-slip,.bp-done,.bp-ring,.bp-dot,.bp-lab,.bp-lw,.bp-cell{position:absolute;box-sizing:border-box}
+.bp-cl{width:var(--lw);background:repeating-linear-gradient(to bottom,rgba(255,255,255,.62) 0 14px,transparent 14px 18px,rgba(255,255,255,.62) 18px 21px,transparent 21px 25px)}
+.bp-ml{background:#fff}
+.bp-ml.bp-v{width:var(--lw);transform-origin:50% 100%;transform:scaleY(0)}
+.bp-ml.bp-h{height:var(--lw);transform-origin:0 50%;transform:scaleX(0)}
+.bp-draft .bp-ml{transform:none!important}
+.bp-tk{background:#fff}
+.bp-tk.bp-h{width:12px;height:var(--lw)}
+.bp-tk.bp-v{height:12px;width:var(--lw)}
+.bp-nv{background:#0C2338}
+.bp-scan{height:var(--lw);background:#fff;opacity:0}
+.bp-x{width:0;height:0}
+.bp-x::before,.bp-x::after{content:"";position:absolute;background:rgba(12,35,56,.55)}
+.bp-x::before{left:-7px;top:calc(var(--lw) / -2);width:14px;height:var(--lw)}
+.bp-x::after{top:-7px;left:calc(var(--lw) / -2);height:14px;width:var(--lw)}
+.bp-xw::before,.bp-xw::after{background:rgba(255,255,255,.62)}
+.bp-lock{opacity:0}
+.bp-lock::before,.bp-lock::after{background:#0C2338}
+.bp-slip{border-radius:10px;background:#F4F5F7;display:flex;align-items:center;justify-content:center;opacity:0}
+.bp-slip span{font:700 var(--fs)/1 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:#1C346C;font-variant-numeric:tabular-nums}
+.bp-done{font:600 var(--fs)/1 'Inter',system-ui,sans-serif;color:#0C2338;opacity:0}
+.bp-in{border:var(--lw) solid rgba(255,255,255,.4);border-radius:6px}
+.bp-rl{height:var(--lw);background:rgba(255,255,255,.4)}
+.bp-rl.bp-gl{background:rgba(255,255,255,.75)}
+.bp-rv{width:var(--lw);background:rgba(255,255,255,.4)}
+.bp-cell{display:flex;align-items:center;font:500 var(--fs)/1 'Geist',system-ui,sans-serif;color:rgba(255,255,255,.88)}
+.bp-ring{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:var(--lw) solid #fff;opacity:0}
+.bp-lw{height:6px;margin-top:-3px;transform-origin:0 50%;overflow:hidden}
+.bp-ld{position:absolute;inset:0;background:radial-gradient(circle,#fff 1.3px,transparent 1.6px) 0 50%/6px 6px repeat-x;transform:translateX(-100%)}
+.bp-dot{width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%) scale(0)}
+.bp-lab{white-space:nowrap;color:#fff;opacity:0;transform:translateY(-50%)}
+.bp-lf{font:700 var(--fb)/1.05 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bp-lt{margin-top:.3em;font:400 var(--fs)/1.2 'Geist',system-ui,sans-serif;color:#DCE4FB}
+@media (max-width:900px){
+  .bp-ph .bp-stick>.ph-in{display:flex;flex-direction:column;align-items:stretch;row-gap:16px}
+  .bp-ph.bp-on .bp-stick>.ph-in{padding-block:20px 18px}
+  .bp-ph .ph-art.bp-art{flex:1;min-height:300px}
+}
+/* ---- tiles (Praj 2026-12-02, HARD): the X posts' tile language. Grey tiles packed 8px apart, radius 14, no borders, no shadows; at most one blue tile per group.
+   Sections that hold tiles stand on white; the old bordered white panels, cobalt stat cards and pale panels are retired on this page. */
+.page[data-page="methodology.html"]{--tg:#F4F5F7;--tl:#4F5A6B;--tf:#1C346C;--flood:linear-gradient(135deg,#173063 0%,#203A80 38%,#2944A1 74%,#2D48A3 100%)}
+.page[data-page="methodology.html"] .sec-panel{background:transparent;border:0;box-shadow:none;border-radius:0}
+.page[data-page="methodology.html"] section.g-fog,.page[data-page="methodology.html"] section.d-acs{background:#fff;color:#0C2338}
+.page[data-page="methodology.html"] main>section+section{border-top:1px solid rgba(12,35,56,.1)}
+.page[data-page="methodology.html"] main>section.bp-ph+section{border-top:0}
+/* the rule, from listing to auction: four tiles, the rule itself the one blue tile */
+.page[data-page="methodology.html"] .d-nd{background:var(--tg);border:0;border-radius:14px;box-shadow:none}
+.page[data-page="methodology.html"] .d-nd span{font:600 15px/1.2 'Inter',system-ui,sans-serif;color:var(--tl)}
+.page[data-page="methodology.html"] .d-nd b{font-family:'Inter',system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;color:var(--tf)!important;font-variant-numeric:tabular-nums}
+.page[data-page="methodology.html"] .d-nd i{color:var(--tl)}
+.page[data-page="methodology.html"] .d-nd.rule{background:var(--flood)}
+.page[data-page="methodology.html"] .d-nd.rule span{color:#DCE4FF}
+.page[data-page="methodology.html"] .d-nd.rule i{color:#fff;font-weight:600}
+.page[data-page="methodology.html"] .d-nd.rule b{color:#fff!important}
+.page[data-page="methodology.html"] a.d-nd:hover{box-shadow:none;background:#ECEEF2}
+.page[data-page="methodology.html"] a.d-nd.rule:hover{background:var(--flood);box-shadow:none;filter:brightness(1.08)}
+/* how close: the band becomes white, the chart sits on a grey tile, the two figures are grey tiles beside it */
+.page[data-page="methodology.html"] .d-acs h2{color:#0C2338}
+.page[data-page="methodology.html"] .d-acs .btn-o{color:#0C2338;border-color:rgba(12,35,56,.35);background:transparent}
+.page[data-page="methodology.html"] .d-accard{background:transparent;border:0;box-shadow:none;padding:0;display:grid;gap:8px}
+.page[data-page="methodology.html"] .d-acc{background:var(--tg);border-radius:14px;padding:clamp(18px,2.2vw,30px)}
+.page[data-page="methodology.html"] .d-acf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0}
+.page[data-page="methodology.html"] .d-acf li{background:var(--tg);border-radius:14px;padding:clamp(18px,2.2vw,30px);border:0;margin:0}
+.page[data-page="methodology.html"] .d-acf .fnum,.page[data-page="methodology.html"] .d-nums dd,.page[data-page="methodology.html"] .d-ri-n dd{font-family:'Inter',system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;color:var(--tf);-webkit-text-stroke:0;font-variant-numeric:tabular-nums}
+.page[data-page="methodology.html"] .d-acf .fl,.page[data-page="methodology.html"] .d-nums dt,.page[data-page="methodology.html"] .d-ri-n dt{font:600 15px/1.3 'Inter',system-ui,sans-serif;color:var(--tl)}
+/* where prices come from: three grey tiles, the old pixel icons retired */
+.page[data-page="methodology.html"] .d-iso{gap:8px}
+.page[data-page="methodology.html"] .d-iso li{background:var(--tg);border-radius:14px;border:0}
+.page[data-page="methodology.html"] .d-iso li>a{display:flex;flex-direction:column;height:100%;padding:clamp(18px,2.2vw,30px)}
+.page[data-page="methodology.html"] .d-iso .d-vox{display:none}
+.page[data-page="methodology.html"] .d-iso h3{font:700 clamp(20px,1.8vw,26px)/1.15 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:var(--tf);margin-top:0}
+.page[data-page="methodology.html"] .d-iso p{color:var(--tl)}
+.page[data-page="methodology.html"] .d-iso .d-srl{margin-top:auto;padding-top:18px}
+/* stat figures beside the text: grey tiles */
+.page[data-page="methodology.html"] .d-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.page[data-page="methodology.html"] .d-nums>div{background:var(--tg)!important;border-radius:14px;border:0!important;padding:18px 20px!important;margin:0!important}
+.page[data-page="methodology.html"] .d-nums>div::before{display:none}
+/* the Robot Index: no blue panel with cards inside; four grey tiles, charts on grey tiles, navy lines */
+.page[data-page="methodology.html"] .d-band{background:transparent!important;color:#0C2338;box-shadow:none;border:0;padding:0}
+.page[data-page="methodology.html"] .d-band .d-sh,.page[data-page="methodology.html"] .d-band .d-ld{color:#0C2338}
+.page[data-page="methodology.html"] .d-ri-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.page[data-page="methodology.html"] .d-ri-n>div{background:var(--tg);border:0;border-radius:14px;box-shadow:none}
+.page[data-page="methodology.html"] .d-ri-cs{gap:8px}
+.page[data-page="methodology.html"] .d-ri-f{background:var(--tg);border-radius:14px;border:0;padding:clamp(18px,2vw,26px);margin:0}
+.page[data-page="methodology.html"] .d-ri-f figcaption{color:var(--tf)}
+.page[data-page="methodology.html"] .d-band .btn-o{color:#0C2338;border-color:rgba(12,35,56,.35);background:transparent}
+/* the sums on Lenders: the example as one grey tile, no blue card around a white box */
+.page[data-page="methodology.html"] .d-fxt{background:transparent!important;border:0;box-shadow:none;padding:0}
+.page[data-page="methodology.html"] .d-fxt .d-sheet{background:var(--tg);border:0;border-radius:14px;box-shadow:none}
+@media (max-width:820px){.page[data-page="methodology.html"] .d-ri-n{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the Robot Index charts, redrawn for a grey tile: navy lines and bars, cobalt for the one accent, no pale blue */
+.page[data-page="methodology.html"] .d-ri-cs{border-top:0;padding-top:0;margin-top:8px;row-gap:8px;column-gap:8px}
+.page[data-page="methodology.html"] .d-ri-k{color:var(--tl)!important}
+.page[data-page="methodology.html"] .d-ri-k .k-l,.page[data-page="methodology.html"] .d-ri-k .k-s{background:var(--tf)}
+.page[data-page="methodology.html"] .d-ri-k .k-a{background:#2140BE}
+.page[data-page="methodology.html"] .d-ri-k .k-f{border-top-color:#2140BE}
+.page[data-page="methodology.html"] .d-ri-k .k-g{border-left-color:var(--tf)}
+.page[data-page="methodology.html"] .d-ri-hb .d-ri-hr,.page[data-page="methodology.html"] .d-ri-tn,.page[data-page="methodology.html"] .d-ri-tt b,.page[data-page="methodology.html"] .d-ri-pl{color:var(--tf)}
+.page[data-page="methodology.html"] .d-ri-hb i{background:rgba(28,52,108,.5)}
+.page[data-page="methodology.html"] .d-ri-hb .d-ri-hr.on i{background:var(--tf)}
+.page[data-page="methodology.html"] .d-ri-pa .g{stroke:rgba(12,35,56,.14)}
+.page[data-page="methodology.html"] .d-ri-pa .f{stroke:#2140BE;stroke-width:2}
+.page[data-page="methodology.html"] .d-ri-pa .l{stroke:var(--tf);stroke-width:2.5}
+.page[data-page="methodology.html"] .d-ri-yl,.page[data-page="methodology.html"] .d-ri-xl{color:var(--tl)}
+.page[data-page="methodology.html"] .d-ri-pt{background:var(--tf);box-shadow:inset 0 0 0 3px var(--tg)}
+.page[data-page="methodology.html"] .d-ri-tt i.s{background:var(--tf)}
+.page[data-page="methodology.html"] .d-ri-tt i.a{background:#2140BE}
+.page[data-page="methodology.html"] .d-ri-tt::after{border-left:2px dashed var(--tf)}
+.page[data-page="methodology.html"] .d-rix .d-sh,.page[data-page="methodology.html"] .d-rix .d-ld,.page[data-page="methodology.html"] .d-rix b{color:#0C2338}
+.page[data-page="methodology.html"] .d-ri-cs{align-items:stretch}
+.page[data-page="methodology.html"] .d-ri-k .k-f{display:inline-block!important;width:24px;height:0;border-top:2px dashed #2140BE!important;background:none}
+.page[data-page="methodology.html"] .d-ri-k .k-g{display:inline-block!important;width:0;height:18px;border-left:2px dashed #1C346C!important;background:none}
+/* the closing card: a grey tile with navy words (no blue card just above the blue footer) */
+.page[data-page="methodology.html"] .cb.cb2 .cb-g{background:#F4F5F7!important;color:#0C2338;border:0;box-shadow:none;border-radius:14px}
+.page[data-page="methodology.html"] .cb.cb2 .cb-g :is(.cb-h,h2,label,.fl span,b,span,li,p){color:#0C2338}
+.page[data-page="methodology.html"] .cb.cb2 .cb-g .btn{background:#0C2338!important;border-color:#0C2338!important;color:#fff!important}
+.page[data-page="methodology.html"] .cb.cb2 .cb-g .btn *{color:#fff}
+.page[data-page="methodology.html"] .cb.cb2 .cb-g :is(input,select){background-color:#fff;border-color:rgba(12,35,56,.18);color:#0C2338}
+.page[data-page="methodology.html"] .d-acf .fnum{color:var(--tf)!important}
+.page[data-page="methodology.html"] .d-acc .ck-b{fill:#1C346C}
+.page[data-page="methodology.html"] .d-acc .ck-t{fill:#fff}
+.page[data-page="methodology.html"] .d-acc .ck-lb{fill:#1C346C}
+.page .bp-ph .ph-copy h1{font-size:clamp(38px,3.7vw,58px)!important;text-wrap:balance}
+.page[data-page="methodology.html"] .d-nd:not(:last-child)::after{background:rgba(12,35,56,.35)}
+.page[data-page="methodology.html"] .d-lgs path{stroke:rgba(12,35,56,.45)}

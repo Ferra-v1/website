@@ -501,3 +501,116 @@ svg.ck-n{display:none!important}
 /* with no script the labels have no place yet, so they stay out of sight; with every step open (reduced motion) the list starts level with the card */
 .hw-stage .hw-lab:not([style]){visibility:hidden}
 @media (min-width:1101px){.hw-ch:first-child{padding:0}}
+/* ---- blueprint hero (Praj 2026-12-02): white ground with a faint navy grid, navy words, one blue sheet; assets/bp-how.js builds and drives the stack */
+.page .ph.bp-ph{padding:0;overflow:visible;background-image:linear-gradient(rgba(12,35,56,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(12,35,56,.05) 1px,transparent 1px);background-size:48px 48px}
+.bp-ph .bp-stick{position:relative}
+.bp-ph.bp-on .bp-stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+.bp-ph .bp-stick>.ph-in{width:100%;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(560px,calc(100svh - 200px));padding-block:clamp(36px,5vw,72px)}
+.bp-ph.bp-on .bp-stick>.ph-in{height:100%;min-height:0;padding-block:40px 64px}
+.bp-ph .ph-art.bp-art{position:relative;justify-self:stretch;width:100%;height:100%;min-height:360px}
+.bp-ph .ph-copy .btn{background:#0C2338;border-color:#0C2338;color:#fff}
+.bp-scene{pointer-events:none}
+.bp-sh{border-radius:14px;box-sizing:border-box;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform}
+.bp-clear{border:var(--lw,1.25px) solid rgba(12,35,56,.5)}
+.bp-c1{border-color:rgba(12,35,56,.3)}
+.bp-c3{border-color:rgba(12,35,56,.85);opacity:0}
+.bp-blue{background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px) 0 0/16px 16px,linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%)}
+.bp-sh img{display:block;max-width:none;user-select:none}
+.bp-photo{}
+.bp-draw{opacity:.95}
+.bp-cl,.bp-ml,.bp-tk,.bp-scan,.bp-rl,.bp-rv,.bp-in,.bp-x,.bp-x::after,.bp-slip,.bp-done,.bp-ring,.bp-dot,.bp-lab,.bp-lw,.bp-cell{position:absolute;box-sizing:border-box}
+.bp-cl{width:var(--lw);background:repeating-linear-gradient(to bottom,rgba(255,255,255,.62) 0 14px,transparent 14px 18px,rgba(255,255,255,.62) 18px 21px,transparent 21px 25px)}
+.bp-ml{background:#fff}
+.bp-ml.bp-v{width:var(--lw);transform-origin:50% 100%;transform:scaleY(0)}
+.bp-ml.bp-h{height:var(--lw);transform-origin:0 50%;transform:scaleX(0)}
+.bp-draft .bp-ml{transform:none!important}
+.bp-tk{background:#fff}
+.bp-tk.bp-h{width:12px;height:var(--lw)}
+.bp-tk.bp-v{height:12px;width:var(--lw)}
+.bp-nv{background:#0C2338}
+.bp-scan{height:var(--lw);background:#fff;opacity:0}
+.bp-x{width:0;height:0}
+.bp-x::before,.bp-x::after{content:"";position:absolute;background:rgba(12,35,56,.55)}
+.bp-x::before{left:-7px;top:calc(var(--lw) / -2);width:14px;height:var(--lw)}
+.bp-x::after{top:-7px;left:calc(var(--lw) / -2);height:14px;width:var(--lw)}
+.bp-xw::before,.bp-xw::after{background:rgba(255,255,255,.62)}
+.bp-lock{opacity:0}
+.bp-lock::before,.bp-lock::after{background:#0C2338}
+.bp-slip{border-radius:10px;background:#F4F5F7;display:flex;align-items:center;justify-content:center;opacity:0}
+.bp-slip span{font:700 var(--fs)/1 'Inter',system-ui,sans-serif;letter-spacing:-.02em;color:#1C346C;font-variant-numeric:tabular-nums}
+.bp-done{font:600 var(--fs)/1 'Inter',system-ui,sans-serif;color:#0C2338;opacity:0}
+.bp-in{border:var(--lw) solid rgba(255,255,255,.4);border-radius:6px}
+.bp-rl{height:var(--lw);background:rgba(255,255,255,.4)}
+.bp-rl.bp-gl{background:rgba(255,255,255,.75)}
+.bp-rv{width:var(--lw);background:rgba(255,255,255,.4)}
+.bp-cell{display:flex;align-items:center;font:500 var(--fs)/1 'Geist',system-ui,sans-serif;color:rgba(255,255,255,.88)}
+.bp-ring{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:var(--lw) solid #fff;opacity:0}
+.bp-lw{height:6px;margin-top:-3px;transform-origin:0 50%;overflow:hidden}
+.bp-ld{position:absolute;inset:0;background:radial-gradient(circle,#fff 1.3px,transparent 1.6px) 0 50%/6px 6px repeat-x;transform:translateX(-100%)}
+.bp-dot{width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%) scale(0)}
+.bp-lab{white-space:nowrap;color:#fff;opacity:0;transform:translateY(-50%)}
+.bp-lf{font:700 var(--fb)/1.05 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bp-lt{margin-top:.3em;font:400 var(--fs)/1.2 'Geist',system-ui,sans-serif;color:#DCE4FB}
+@media (max-width:900px){
+  .bp-ph .bp-stick>.ph-in{display:flex;flex-direction:column;align-items:stretch;row-gap:16px}
+  .bp-ph.bp-on .bp-stick>.ph-in{padding-block:20px 18px}
+  .bp-ph .ph-art.bp-art{flex:1;min-height:300px}
+}
+.bp-steps{position:relative;margin-top:32px;padding-top:16px;border-top:1px solid rgba(12,35,56,.16);height:calc(2 * 1.25em + 16px);font:700 clamp(19px,1.7vw,24px)/1.25 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.015em;color:#0C2338;max-width:22em}
+.bp-st{position:absolute;left:0;right:0;top:16px;margin:0;display:flex;gap:.7em;opacity:0;visibility:hidden}
+.bp-st:first-child{opacity:1;visibility:visible}
+.bp-n{color:#2140BE;background:none;min-width:.8em}
+.bp-ph:not(.bp-on) .bp-st{position:static;opacity:1;visibility:visible;font-size:.8em}
+.bp-ph:not(.bp-on) .bp-steps{height:auto;display:grid;gap:6px}
+@media (max-width:900px){.bp-steps{margin-top:20px;padding-top:12px;height:calc(2 * 1.25em + 12px)}.bp-st{top:12px}}
+/* the closing card: a grey tile with navy words (no blue card just above the blue footer) */
+.page[data-page="how-it-works.html"] .cb.cb2 .cb-g{background:#F4F5F7!important;color:#0C2338;border:0;box-shadow:none;border-radius:14px}
+.page[data-page="how-it-works.html"] .cb.cb2 .cb-g :is(.cb-h,h2,label,.fl span,b,span,li,p){color:#0C2338}
+.page[data-page="how-it-works.html"] .cb.cb2 .cb-g .btn{background:#0C2338!important;border-color:#0C2338!important;color:#fff!important}
+.page[data-page="how-it-works.html"] .cb.cb2 .cb-g .btn *{color:#fff}
+.page[data-page="how-it-works.html"] .cb.cb2 .cb-g :is(input,select){background-color:#fff;border-color:rgba(12,35,56,.18);color:#0C2338}
+/* ---- tiles and plain charts (Praj 2026-12-02, HARD): no bordered white panels; charts in navy lines; grey tiles, at most one blue tile per group */
+.page[data-page="how-it-works.html"] .sec-panel{background:transparent;border:0;box-shadow:none;border-radius:0}
+.page[data-page="how-it-works.html"] .hw-mp2,.page[data-page="how-it-works.html"] .pnl-v{border-radius:14px;box-shadow:none;border:0}
+/* what is owed: navy for what the robots are worth, cobalt dashes for what is still owed, on the grey ground */
+.page[data-page="how-it-works.html"] .hw-xo .hw-pnl{background:transparent;padding:0}
+.page[data-page="how-it-works.html"] .hw-xo .hw-w{stroke:#1C346C;stroke-width:2.5}
+.page[data-page="how-it-works.html"] .hw-xo .hw-o{stroke:#2140BE;stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:butt}
+.page[data-page="how-it-works.html"] .hw-xo path.hw-o{stroke-dasharray:7 5}
+.page[data-page="how-it-works.html"] .hw-xo .hw-gap{fill:#1C346C;opacity:.06}
+.page[data-page="how-it-works.html"] .hw-xo .ck-ax{fill:#4F5A6B}
+.page[data-page="how-it-works.html"] .hw-xo .ck-lb{fill:#0C2338}
+.page[data-page="how-it-works.html"] .hw-xo .ck-g{stroke:rgba(12,35,56,.14)}
+.page[data-page="how-it-works.html"] .hw-xo .ck-ld{stroke:#0C2338}
+.page[data-page="how-it-works.html"] .hw-xo .ck-pl{fill:#F4F5F7}
+.page[data-page="how-it-works.html"] .hw-xo .ck-pt{fill:#0C2338;color:#0C2338}
+/* who pays: the fleet as fifty real arms, the company's share in full colour */
+.page[data-page="how-it-works.html"] .hw-fleet:not(.hw-live) img:nth-child(n+16),.page[data-page="how-it-works.html"] .hw-fleet.hw-live img:not(.own){opacity:.22;filter:none}
+.page[data-page="how-it-works.html"] .hw-ok .k-c{background:#1C346C}
+/* the rent: bars in navy and cobalt, no pale blue; a robot tile beside them */
+.page[data-page="how-it-works.html"] .hw-mck rect.ck-b{fill:#1C346C!important}.page[data-page="how-it-works.html"] .hw-mck rect.hw-b2{fill:#4F5A6B!important}.page[data-page="how-it-works.html"] .hw-mck rect.hw-b3{fill:#2140BE!important}
+.page[data-page="how-it-works.html"] .hw-rl b{color:#1C346C}
+.page[data-page="how-it-works.html"] .hw-rl input{accent-color:#1C346C}
+.bp-rt{position:relative;align-self:stretch;min-height:320px;background:#F4F5F7;border-radius:14px;overflow:hidden}
+.bp-rt img{position:absolute;right:6%;bottom:0;height:86%;width:auto;max-width:56%;object-fit:contain;object-position:right bottom}
+.bp-rt p{position:absolute;left:clamp(18px,2.2vw,30px);bottom:clamp(18px,2.2vw,30px);margin:0;display:flex;flex-direction:column;gap:6px;max-width:40%}
+.bp-rt span{font:600 clamp(14px,1.25vw,18px)/1.2 'Inter',system-ui,sans-serif;color:#4F5A6B}
+.bp-rt b{font:700 clamp(40px,5vw,72px)/.95 'Inter',system-ui,sans-serif;letter-spacing:-.035em;color:#1C346C;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.bp-rt{min-height:260px;margin-top:24px}}
+.page[data-page="how-it-works.html"] .hw-ma.bp-rt{display:block;width:auto;aspect-ratio:auto;justify-self:stretch;align-self:stretch}
+.bp-rt img{height:72%;max-width:52%;right:4%}
+.bp-rt p{max-width:48%}
+.page .bp-ph .ph-copy h1{font-size:clamp(38px,3.7vw,58px)!important;text-wrap:balance}
+@media (min-width:901px){
+  .bp-steps{height:auto;display:grid;gap:12px;font-size:clamp(17px,1.45vw,21px)}
+  .bp-st{position:relative;top:0;visibility:visible}
+}
+.bp-plate{position:absolute;inset:0;border-radius:8px;background:rgba(255,255,255,.13);border:var(--lw) solid rgba(255,255,255,.45);box-sizing:border-box}
+.page[data-page="how-it-works.html"] .hw-run .hw-stage{box-shadow:none;border-radius:14px}
+
+/* the many lines into one: drawn by a curtain that slides off with the scroll (a transform, so no repaint of two hundred lines each frame) */
+:root:root .page[data-page="how-it-works.html"] main .hw-mp2.pnl-v{background:#1F3796!important;background-image:none!important}
+.page[data-page="how-it-works.html"] .hw-mp2 [data-chart]{position:relative;overflow:hidden;contain:paint}
+.page[data-page="how-it-works.html"] .hw-mgl path{stroke-dasharray:none;stroke-dashoffset:0}
+.hw-cur{position:absolute;top:0;bottom:0;left:10%;right:0;background:#1F3796;transform:translateX(calc(var(--p,1) * 100%));will-change:transform;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hw-cur{display:none}}

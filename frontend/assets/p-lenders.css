@@ -603,3 +603,120 @@ a.l-a-tag b{font:700 clamp(22px,2vw,28px)/1.15 var(--head,var(--serif));letter-s
 .page .dv-fig:not(.dv-fig-s) b{font-size:clamp(36px,3.3vw,48px);letter-spacing:-.02em}
 @media (max-width:900px){.q-vt{font-size:25px}.q-vs{transform:translateY(12px)}.q-lc{padding:22px 18px 32px}}
 @media (min-width:901px) and (max-width:1240px){.dv-tx{font-size:18px}}
+
+/* ===== Blueprint look (2026-12-02). Both lender pages: the valuation stack in the hero (assets/bp-lenders.js moves it with the scroll) and the three documents as a fanned deck of drafted sheets.
+   The hero is white with a faint navy grid; the one blue thing is the sheet the arm stands on. World units are cqw of the art box (100 wide, 90 tall). */
+:root .page section.ph.vs-hero{background-image:linear-gradient(rgba(12,35,56,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(12,35,56,.05) 1px,transparent 1px);background-size:48px 48px;overflow:clip}
+.vs-hero .ph-copy h1{color:#0C2338}
+.vs-hero .ph-act .btn:not(.btn-o){background:#0C2338;border-color:#0C2338;color:#fff}
+.vs-hero .ph-act .btn:not(.btn-o):hover{background:#1B3550;border-color:#1B3550}
+.vs-run{display:none}
+@media (min-width:901px){.vs-hero .ph-in{position:sticky;top:0}.vs-run{display:block;height:62vh}}
+@media (min-width:901px){.vs-hero .ph-in{grid-template-columns:minmax(0,5.2fr) minmax(0,6.8fr);column-gap:clamp(24px,3vw,48px)}}
+.ph .ph-art.bp-vs{position:relative;container-type:inline-size;width:min(100%,700px);aspect-ratio:1 / .9;justify-self:end;margin-right:max(-56px,-3.5vw)}
+.vs-cam{position:absolute;inset:0;perspective:170cqw;perspective-origin:50% 50%;pointer-events:none}
+.vs-w{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-29deg)}
+.vs-s,.vs-dw,.vs-bot{position:absolute;display:block;backface-visibility:hidden}
+.vs-s{left:1cqw;width:49cqw;bottom:10cqw;height:48cqw;border-radius:1.8cqw;box-sizing:border-box}
+.vs-s1{background:linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%);
+  background-image:linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(90deg,#15277F 0%,#2140BE 52%,#2D4FDC 100%);
+  background-size:2.4cqw 1.5px,1.5px 2.4cqw,2.4cqw 1.5px,1.5px 2.4cqw,2.4cqw 1.5px,1.5px 2.4cqw,2.4cqw 1.5px,1.5px 2.4cqw,100% 100%;
+  background-position:1.6cqw 2.8cqw,2.8cqw 1.6cqw,calc(100% - 1.6cqw) 2.8cqw,calc(100% - 2.8cqw) 1.6cqw,1.6cqw calc(100% - 2.8cqw),2.8cqw calc(100% - 1.6cqw),calc(100% - 1.6cqw) calc(100% - 2.8cqw),calc(100% - 2.8cqw) calc(100% - 1.6cqw),0 0;
+  background-repeat:no-repeat;outline:1px solid rgba(255,255,255,.5);outline-offset:-1.2cqw}
+.vs-s2{border:1.25px solid rgba(12,35,56,.42);background-image:linear-gradient(rgba(12,35,56,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(12,35,56,.07) 1px,transparent 1px);background-size:2.6cqw 2.6cqw;background-position:-1px -1px}
+.vs-s3{border:1.25px solid rgba(12,35,56,.26)}
+.vs-bot{left:11.2cqw;top:34.5cqw;width:37.3cqw;height:44cqw;object-fit:contain}
+.vs-dw{left:11.2cqw;top:34.5cqw;width:37.3cqw;height:44cqw;-webkit-mask:url('../media/bp/arm-linew.png') center/100% 100% no-repeat;mask:url('../media/bp/arm-linew.png') center/100% 100% no-repeat;
+  background:#fff}
+.vs-ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vs-lb{position:absolute;left:0;top:0;margin:0;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1px;white-space:nowrap;padding:2px 0 2px 4px;background:#fff;border-radius:3px;color:#0C2338;will-change:transform}
+.vs-lb.vs-lr{align-items:flex-start;text-align:left;padding:2px 4px 2px 0}
+.vs-lb span{font:400 clamp(12px,2.4cqw,15px)/1.25 var(--sans);color:#47536B}
+.vs-lb b{font:700 clamp(15px,3.1cqw,20px)/1.2 var(--head,var(--sans));color:#0C2338;letter-spacing:-.005em}
+@media (max-width:900px){.ph .ph-art.bp-vs{width:100%;justify-self:stretch;margin:0}}
+
+/* ===== Cards are tiles (Praj 2026-12-02, the X posts' tile language): grey tiles packed 8px apart, radius 14px, no borders or shadows, slate labels, solid navy figures;
+   at most one blue tile in a group. The one hollow figure on these pages is the Lenders page's 24%, its headline fact. */
+.page[data-page^="lender"]{--tile:#F4F5F7;--tnavy:#1C346C;--tslate:#4F5A6B;--tflood:linear-gradient(135deg,#173063 0%,#203A80 38%,#2944A1 74%,#2D48A3 100%);--tfig:"Inter","Inter Fallback",system-ui,sans-serif}
+/* grounds: the sections that held a bordered panel stand on plain white, so grey tiles read */
+.page[data-page^="lender"] section.g-fog{background:#fff!important;background-image:none!important;border:0!important}
+.page[data-page^="lender"] section.g-fog .sec-panel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+:root .page[data-page^="lender"] section.g-fog .sec-panel > .in{max-width:var(--w)!important;margin:0 auto;padding-left:max(var(--gl),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gl),env(safe-area-inset-right,0px))!important}
+.page[data-page^="lender"] section.g-fog .sec-panel::before,.page[data-page^="lender"] section.g-fog .sec-panel::after{content:none!important}
+/* the auction section: the headline figure as the page's one blue tile, the chart in a grey tile beside it */
+.page .lx-resale .lx-rg{column-gap:8px;align-items:stretch}
+.page .lx-resale .lx-rl{display:flex;flex-direction:column;gap:20px}
+.page .lx-resale .lx-one{flex:1;background:var(--tflood);border-radius:14px;padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;color:#fff}
+.page .lx-resale .lx-one b{font:800 clamp(88px,10vw,140px)/.9 var(--tfig);letter-spacing:-.035em;color:transparent;-webkit-text-stroke:clamp(1.8px,.2vw,2.6px) #fff;font-variant-numeric:tabular-nums}
+.page .lx-resale .lx-one span{font:600 clamp(16px,1.3vw,18px)/1.3 var(--tfig);color:#DCE4FF;max-width:22ch}
+.page .lx-resale .lx-rr{background:var(--tile);border-radius:14px;padding:clamp(18px,2.2vw,30px);display:flex;align-items:center}
+.page .lx-resale .lx-rr .l-drop-c{width:100%}
+@media (max-width:900px){.page .lx-resale .lx-rg{row-gap:8px}.page .lx-resale .lx-one{min-height:240px}}
+/* the loan band keeps its blue ground; its chart sits on a grey tile, not a white box */
+.page .lx-wc{background:var(--tile)!important;border:0!important;box-shadow:none!important;border-radius:14px!important}
+.page .lx-wc .l-figs b{font-family:var(--tfig);font-weight:800;letter-spacing:-.035em;color:var(--tnavy)}
+.page .lx-wc .l-figs b[data-lend]{color:#2140BE}
+/* the failure section: two grey tiles */
+.page .lx-ccs{gap:8px!important}
+.page .lx-cc{background:var(--tile)!important;border:0!important;box-shadow:none!important;border-radius:14px!important}
+.page .lx-cc .lx-bt,.page .lx-cc .l-lb{--trk:#fff}
+.page .lx-cc .lx-bt{background:#fff!important}
+.page .lx-cc .lx-bl b,.page .lx-cc .l-lrt b{font-family:var(--tfig);font-weight:800;letter-spacing:-.02em;color:var(--tnavy)}
+.page .lx-cc .l-lr{border-color:rgba(12,35,56,.12)!important}
+
+/* the three documents: grey tiles drawn in navy lines, fanned in 3D as they come into view */
+.page .lx-docs,.page .qx-dg{perspective:1500px;perspective-origin:50% 40%;gap:8px!important}
+.page a.lx-doc,.page a.qx-doc{background:var(--tile);color:var(--tnavy);border:0;border-radius:14px;box-shadow:none;transform-origin:50% 50%;backface-visibility:hidden}
+.page a.lx-doc:hover,.page a.qx-doc:hover{transform:none}
+.page a.lx-doc .lx-h3,.page a.qx-doc .qx-h3,.page a.lx-doc:hover .lx-h3,.page a.qx-doc:hover .qx-h3{color:var(--tslate);font:600 clamp(16px,1.3vw,18px)/1.25 var(--tfig);letter-spacing:-.005em}
+.page a.lx-doc .lx-lk,.page a.qx-doc .qx-lk{color:#2140BE}
+.page a.lx-doc:hover .lx-lk,.page a.qx-doc:hover .qx-lk{color:var(--tnavy)}
+.page .lx-doc .dv,.page .qx-doc .dv{margin-top:clamp(16px,1.6vw,22px)}
+.page .lx-doc .dv-fig b,.page .qx-doc .dv-fig b,.page .lx-doc .dv-fig-s b,.page .qx-doc .dv-fig-s b{color:var(--tnavy);font-family:var(--tfig);font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.page .lx-doc .dv-fig span,.page .qx-doc .dv-fig span{color:var(--tslate)}
+.page .lx-doc .dv-cap,.page .qx-doc .dv-cap{color:var(--tnavy)}
+.page .lx-doc .dv-cap img,.page .qx-doc .dv-cap img{filter:brightness(.8) contrast(1.35)}
+.page .lx-doc .dv-bar,.page .qx-doc .dv-bar{background:#fff;border-radius:3px}
+.page .lx-doc .dv-bar i,.page .qx-doc .dv-bar i{background:var(--tnavy)}
+.page .lx-doc .dv-bl,.page .qx-doc .dv-bl{color:var(--tslate)}
+.page .lx-doc .dv-bl b,.page .qx-doc .dv-bl b{color:var(--tnavy);font-family:var(--tfig);font-weight:700}
+.page .lx-doc .dv-ar,.page .qx-doc .dv-ar{fill:rgba(28,52,108,.07)}
+.page .lx-doc .dv-ax,.page .qx-doc .dv-ax{stroke:rgba(12,35,56,.4)}
+.page .lx-doc .dv-ln,.page .qx-doc .dv-ln{stroke:var(--tnavy);stroke-width:1.75}
+.page .lx-doc .dv-pt,.page .qx-doc .dv-pt{fill:var(--tnavy)}
+.page .lx-doc .dv-tx,.page .qx-doc .dv-tx{fill:var(--tnavy)}
+.page .lx-doc .dv-tx-s,.page .qx-doc .dv-tx-s{fill:var(--tslate)}
+@media (prefers-reduced-motion:reduce){.page a.lx-doc,.page a.qx-doc{transform:none!important}}
+
+/* questions page tiles */
+:root .page[data-page] main .pnl-f.aq-fp{background-color:var(--tile)!important;background-image:none!important;--ck-ground:var(--tile);border:0!important;box-shadow:none!important;border-radius:14px!important}
+.page .aq-fp .xc-dot,.page .aq-fp .xc-key .k-sale{background:var(--tnavy)}
+.page .aq-fp .xc-med{stroke:#2140BE}
+.page .aq-fp .xc-key .k-ans{border-top-color:#2140BE}
+.page .q-flow{gap:8px!important}
+.page .q-fc,.page .q-fr{background:var(--tile)!important;border:0!important;box-shadow:none!important;border-radius:14px!important;color:var(--tnavy)}
+.page .q-fc b.num{font-family:var(--tfig);font-weight:800;letter-spacing:-.035em;color:var(--tnavy)}
+.page .q-lc{background:var(--tile)!important;border:0!important;border-radius:14px!important}
+.page .q-cg{stroke:rgba(12,35,56,.4)}.page .q-wa{fill:rgba(28,52,108,.08)}.page .q-cl{stroke:var(--tnavy);stroke-width:2.5}
+.page .q-vt{fill:var(--tnavy)}.page .q-vs{fill:var(--tslate)}
+.page .aq-fp .xc-g line{stroke:rgba(12,35,56,.14)}
+.page .aq-fp .xc-yl,.page .aq-fp .xc-xl,.page .aq-fp .xc-key{color:var(--tslate)}
+.page .q-fc .q-ft{color:var(--tslate);font:600 var(--t-small)/1.3 var(--tfig)}
+.page .q-fc .q-fl{color:var(--tslate)}
+.page .q-fc .qx-lk{color:#2140BE}
+.page .q-fc img,.page .q-fr img{filter:none}
+/* the age band: grey tile on the blue band */
+.page[data-page="lender-questions.html"] .qx-wc{background:var(--tile)!important;border:0!important;box-shadow:none!important;border-radius:14px!important}
+.page[data-page="lender-questions.html"] .qx-wc .aq-bt{background:#fff!important}
+.page[data-page="lender-questions.html"] .qx-wc .aq-b b{font-family:var(--tfig);font-weight:800;letter-spacing:-.035em;color:var(--tnavy)}
+/* the failure section stands on white (one blue band per page is enough), navy dots */
+:root:root .page[data-page="lender-questions.html"] main section.band-wide.band-nv.qx-fail{background-color:#fff!important;background-image:none!important;color:#0C2338;--ck-ground:#fff}
+.page[data-page="lender-questions.html"] .qx-fail .qx-h2,.page[data-page="lender-questions.html"] .qx-fail .qx-big{color:#0C2338}
+.page[data-page="lender-questions.html"] .qx-fail .btn-o{color:#0C2338;border-color:rgba(12,35,56,.3);background:transparent}
+.page[data-page="lender-questions.html"] .qx-fail .qx-fr{background:var(--tile);border-radius:14px;padding:clamp(22px,2.6vw,36px)}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fg circle.o{fill:var(--tnavy);opacity:.14}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fg circle.f,.page[data-page="lender-questions.html"] .qx-fail .aq-fk i.f{fill:var(--tnavy);background:var(--tnavy)}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fg circle.k{fill:#2140BE}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fk i.k{background:#2140BE}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fk{color:#0C2338}
+@media (min-width:901px){.vs-hero .ph-in{grid-template-columns:minmax(0,6fr) minmax(0,6fr)!important}}

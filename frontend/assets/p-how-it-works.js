@@ -7,7 +7,7 @@
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const ease = t => t * t * (3 - 2 * t);
   const phone = () => innerWidth <= 1100;
-  const held = () => !reduce && innerHeight >= 600;
+  const held = () => false;   // 2026-12-02: the hero now walks through the five steps as you scroll, so this section stands still: every step open, the finished loan on the stage (no second pin)
   const $ = (s, r = run) => r.querySelector(s), $$ = (s, r = run) => [...r.querySelectorAll(s)];
 
   const stage = $('.hw-stage'), dia = $('.hw-dia'), strip = $('.hw-pay'), squares = $$('.hw-pay i');
