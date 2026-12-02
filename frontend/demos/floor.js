@@ -345,10 +345,11 @@
         el.innerHTML = '<img src="' + ENVPIC[ENV[k][0]] + '" alt="" decoding="async" loading="lazy"><span class="env-g"><span class="env-t"><b>' + ENV[k][1] + '</b><small>' + ENV[k][2] + ', ' + K[3] + '</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>';
         ov.appendChild(el); return el; });
       ov.style.pointerEvents = 'none';
+      let WB = 0;   // bottom of the last rest's words, measured in placeWords (a phone stacks words, deck, army)
+      const deckGeo = () => { const n = PRICE.length, CW = NARROW ? Math.min(W * .62, 250, Math.max(150, (Hh * .9 - Math.max(Hh * .26, WB + 18) - Hh * .34) * 1.5 / 1.5)) : clamp(W * .24, 260, 380), CH = CW * 2 / 3, DX = NARROW ? W * .045 : CW * .085, DY = CH * .1;
+        const X0 = NARROW ? (W - CW - DX * (n - 1)) / 2 : Math.max(20, W * .083), Y0 = NARROW ? Math.max(Hh * .26, WB + 18) : Hh * .42; return { n, CW, CH, DX, DY, X0, Y0, bottom: Y0 + CH + DY * (n - 1) }; };
       const placeInd = t => { const n = PRICE.length;
-        // the deck: under the words on the left (a phone: between the words and the army)
-        const CW = NARROW ? Math.min(W * .62, 250) : clamp(W * .24, 260, 380), CH = CW * 2 / 3, DX = NARROW ? W * .045 : CW * .085, DY = NARROW ? CH * .1 : CH * .1;
-        const X0 = NARROW ? (W - CW - DX * (n - 1)) / 2 : Math.max(20, W * .083), Y0 = NARROW ? Hh * .30 : Hh * .42;
+        const { CW, CH, DX, DY, X0, Y0 } = deckGeo();
         const BW = NARROW ? W * .84 : Math.min(W * .36, 560), BH = BW * 2 / 3, BX = NARROW ? W / 2 : W * .3, BY = NARROW ? Hh * .36 : Hh * .5;
         const done = t >= S(10.15), rv = done ? Math.min(n - 1, Math.floor(seg(t, S(10.2), S(10.82)) * n)) : -1;
         PRICE.forEach((k, q) => { const el = indEls[k], a0 = S(7.45 + .43 * q), a1 = a0 + S(.16), b0 = a1 + S(.2), b1 = b0 + S(.26);
@@ -362,7 +363,7 @@
       const placeWords = () => { const s = W / 1280, hs = Math.max(26, Math.min(52, 44 * s)), ps = Math.max(15, Math.min(21, 19 * s)), left = Math.max(20, W * .083);
         for (const g of groups) { g.h.style.fontSize = hs.toFixed(1) + 'px'; g.p.style.fontSize = ps.toFixed(1) + 'px'; g.p.style.marginTop = (hs * .36).toFixed(1) + 'px';
           if (g.b) { g.b.style.marginTop = (hs * .62).toFixed(1) + 'px'; g.b.style.fontSize = Math.max(14, Math.min(17, 16 * s)).toFixed(1) + 'px'; g.b.style.padding = NARROW ? '11px 16px' : (11 * Math.max(.9, s)).toFixed(0) + 'px ' + (18 * Math.max(.9, s)).toFixed(0) + 'px'; }
-          if (NARROW) { g.col.style.left = left + 'px'; g.col.style.right = left + 'px'; g.col.style.width = ''; g.col.style.top = Math.max(84, Hh * .11).toFixed(0) + 'px'; g.p.style.maxWidth = '30em'; }
+          if (NARROW) { g.col.style.left = left + 'px'; g.col.style.right = left + 'px'; g.col.style.width = ''; g.col.style.top = Math.max(84, Hh * .11).toFixed(0) + 'px'; g.p.style.maxWidth = '30em';  if (g.b) { const vis = g.col.style.visibility; g.col.style.visibility = 'hidden'; WB = Math.max(84, Hh * .11) + g.col.offsetHeight; g.col.style.visibility = vis; } }
           else { g.col.style.left = left.toFixed(0) + 'px'; g.col.style.width = (W * .3).toFixed(0) + 'px'; g.col.style.right = ''; g.col.style.top = (g.b ? Hh * .13 : Hh * .5 - (hs * 2.3 + ps * 3.2) / 2).toFixed(0) + 'px'; g.p.style.maxWidth = '24em'; } } };
       const rollWords = t => { for (const g of groups) { const { a, b } = g.w, R = S(.12), u = io(seg(t, a, a + R)) * (1 - io(seg(t, b - R, b))), on = u > 0.001;
         if (on !== (g.o > 0)) g.col.style.visibility = on ? 'visible' : 'hidden'; if (Math.abs(u - g.o) < 1e-4) continue; g.o = u;
@@ -392,7 +393,7 @@
           if (rnew) { if (hr.cv !== P.robot.canvas) { if (hr.tx) hr.tx.dispose(); hr.cv = P.robot.canvas; hr.tx = texOf(hr.cv, false); hr.mat.map = hr.tx; hr.mat.needsUpdate = true; } hr.tx.needsUpdate = true; upload(hr.tx); }
           heroBotCv = P.robot.canvas; HB.w = H.RW; HB.h = H.RH; HR = cellR(6, H.RW, H.RH); DB.w = H.RW; DB.h = H.RH; DB.feet = [H.Lf[0], 0, -Math.max(0, H.Lf[1])]; if (rnew) { paintHero(); PHO.tex.needsUpdate = true; upload(PHO.tex); } }
         H.marks = (P.marks || []).map(mk => ({ from: sub(F(mk.from), hq[0].b), to: sub(F(mk.to), hq[3].b), stops: [sub(F(mk.stops[0]), hq[3].b), sub(F(mk.stops[1]), hq[2].b), sub(F(mk.stops[2]), hq[0].b)] }));
-        LB.sc = Math.max(.82, Math.min(1.1, W / 1280)); TG.sc = Math.max(.82, Math.min(1.12, W / 1280)); paintTags(); paintLabels(); placeWords(); placeArmy();
+        LB.sc = NARROW ? .7 : Math.max(.82, Math.min(1.1, W / 1280)); TG.sc = Math.max(.82, Math.min(1.12, W / 1280)); paintTags(); paintLabels(); placeWords(); placeArmy();
         // ---- the rests, fitted: the overview and the high wide view hold the whole floor right of the words (under them on a tall stage); the army likewise
         const box = NARROW ? [.05 * W, .4 * Hh, .95 * W, .95 * Hh] : [.4 * W, .09 * Hh, .975 * W, .93 * Hh], field = [];
         for (const cd of cards) for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) field.push([cd.cx + dx * PW / 2, 0, cd.cz + dz * PH / 2]);
@@ -402,7 +403,7 @@
         K.HIGH = fit({ T: [0, 0, -5000], yaw: (NARROW ? 14 : 26) * PI / 180, p: (NARROW ? 52 : 46) * PI / 180, D: 16000, fov: 32, sx: 0, sy: 0 }, field, [], 0, box);
         { const pts = [], lab = []; for (const k of PRICE) { const Fm = FORM[k]; pts.push([Fm.x0, 0, Fm.zF + 260], [Fm.x1, 0, Fm.zF + 260], [Fm.x0, 0, Fm.zF - Fm.dep], [Fm.x1, 0, Fm.zF - Fm.dep]);
             for (const b of Fm.list) if (b.rank === 0 || b.rank === AR - 1) pts.push([b.slot[0], b.slot[1] + b.h, b.slot[2]]); lab.push([Fm.cx, ATOP(), Fm.zF - Fm.dep + 200, LB.W]); }
-          const abox = NARROW ? [.06 * W, .62 * Hh, .94 * W, .97 * Hh] : [.47 * W, .34 * Hh, .96 * W, .9 * Hh];
+          const abox = NARROW ? [.06 * W, Math.min(.72 * Hh, deckGeo().bottom + 30), .94 * W, .97 * Hh] : [.47 * W, .34 * Hh, .96 * W, .9 * Hh];
           const AO = { T: [0, 0, -5000], yaw: (NARROW ? -8 : -9) * PI / 180, p: (NARROW ? 26 : 17) * PI / 180, D: 20000, fov: 30, sx: 0, sy: 0 }; K.ARMY = fit(AO, pts, lab, LB.H + 30, abox);
           K.ACLOSE = orbitTo(Object.assign({}, AO, { D: AO.D * .6, yaw: AO.yaw + .28, p: AO.p - .06, sx: AO.sx * .4, sy: AO.sy * .4 }), ST()); }
         // ---- the walk: down into the aisle beside the hero column, on between the robots, round into a cross aisle, then up and back
