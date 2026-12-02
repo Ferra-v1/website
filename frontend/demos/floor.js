@@ -15,7 +15,7 @@
 (() => {
   const { clamp, seg, lerp, ease } = FX, PI = Math.PI, io = ease.io, soft = ease.soft;
   const PIC512 = { humanoid: ['img/humanoid-512.webp?v=7ae9914297', 'img/humanoid-linew-512.png?v=b3d5756555'], arm: ['img/arm-512.webp?v=2bee552a65', 'img/arm-linew-512.png?v=132eb133e2'], dog: ['img/dog-512.webp?v=fb6ebc74d6', 'img/dog-linew-512.png?v=ccbb4ab4d6'], drone: ['img/drone-512.webp?v=6032466136', 'img/drone-linew-512.png?v=aa69a24a24'], rover: ['img/rover-512.webp?v=3cec630d85', 'img/rover-linew-512.png?v=c5b0fff2d1'], forklift: ['img/forklift-512.webp?v=fe39b91eff', 'img/forklift-linew-512.png?v=7358b598ae'] };   // written out in full so the release tools see and fingerprint every file
-  const INDPIC = { factory: 'img/ind/factory.webp?v=f0f4c11c33', warehouse: 'img/ind/warehouse.webp?v=e43315368b', site: 'img/ind/site.webp?v=8bcf3087f7', farm: 'img/ind/farm.webp?v=a967a8a3fe', hospital: 'img/ind/hospital.webp?v=0e42913d4c', port: 'img/ind/port.webp?v=0801df2cc5' };
+  const ENVPIC = { farm: 'img/env/farm.webp?v=8dffd09a43', greenhouse: 'img/env/greenhouse.webp?v=d459df1757', street: 'img/env/street.webp?v=6478e073d9', solar: 'img/env/solar.webp?v=93a38f7427', airport: 'img/env/airport.webp?v=180420e595', lab: 'img/env/lab.webp?v=1d94e41267' };
   const NS = 10.88, S = x => x / NS;                                    // screens of scroll to t
   const PW = 520, PH = 325, PX = 860, PZ = 900, CMIN = -4, CMAX = 4, NR = 12, FOOT = 40, TH = 18, NEAR = 10, FAR = 120000;
   const NAVY = [12 / 255, 35 / 255, 56 / 255], NAVYS = NAVY.join(',');
@@ -338,33 +338,32 @@
           b.style.cssText = 'display:inline-flex;align-items:center;background:#0C2338;color:#fff;text-decoration:none;border-radius:10px;font-family:"Geist",system-ui,sans-serif;font-weight:500;pointer-events:none'; col.appendChild(b); }
         return { w, col, h, p, b, o: -1 }; });
       // ---- industry cards (Praj 2026-12-02): each army block gets a photo card of where that kind of robot works. Cards pop up over their block as it forms and ride with the camera.
-      const IND = { 0: ['warehouse', 'Warehouses'], 1: ['factory', 'Factories'], 2: ['site', 'Building sites'], 3: ['farm', 'Farms'], 4: ['hospital', 'Hospitals'], 5: ['port', 'Ports'] };
-      const indEls = KINDS.map((K, k) => { const el = document.createElement('div'); el.className = 'ind-c ind-3d'; el.style.visibility = 'hidden';
-        el.innerHTML = '<img src="' + INDPIC[IND[k][0]] + '" alt="" decoding="async"><div class="ind-g"><span>' + IND[k][1] + '</span></div>'; ov.appendChild(el); return el; });
-      const PX1 = [0, 0, 0], PX2 = [0, 0, 0];
-      // each card takes a turn BIG as its block forms (flies in, holds, then shrinks into its place over the block); the six end as one even row over the army
-      const placeInd = t => { const Yt = ATOP(), pos = [];
-        PRICE.forEach((k, q) => { const Fm = FORM[k], zb = Fm.zF - Fm.dep + 200; toPx(Fm.cx, Yt, zb, PX1); pos[k] = [PX1[0], PX1[1], PX1[2], q]; });
-        const lines = NARROW ? [PRICE.slice(0, 3), PRICE.slice(3)] : [PRICE], gap = NARROW ? 8 : 12, lift = 7 + LB.H + (NARROW ? 16 : 30);
-        const XL = lines[lines.length - 1], n = XL.length, mid = (pos[XL[0]][0] + pos[XL[n - 1]][0]) / 2;
-        const pitch = Math.abs(pos[XL[n - 1]][0] - pos[XL[0]][0]) / (n - 1), cw = Math.min(NARROW ? 118 : 170, pitch - gap), ch = cw * .66;
-        const gx0 = pos[XL[0]][0], gsp = (pos[XL[n - 1]][0] - gx0) / (n - 1);
-        const base = Math.min(...lines[0].map(k => pos[k][1])) - lift;
-        const BW = NARROW ? W * .84 : Math.min(W * .36, 560), BH = BW * .66, BX = NARROW ? W / 2 : W * .245, BY = NARROW ? Hh * .3 : Hh * .5;
-        lines.forEach((L, li) => { const y = base - ch - (lines.length - 1 - li) * (ch + gap);
-          L.forEach((k, m) => { const el = indEls[k], q = pos[k][3], a0 = S(7.45 + .43 * q), a1 = a0 + S(.16), b0 = a1 + S(.2), b1 = b0 + S(.26);
-            if (t < a0 || pos[k][2] <= 0) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; } el.style.visibility = 'visible';
-            const ui = seg(t, a0, a1), v = ui - 1, pop = 1 + 2.4 * v * v * v + 1.4 * v * v, f = io(seg(t, b0, b1));
-            const sx = gx0 + gsp * m, sy = y + ch / 2, w = lerp(BW, cw, f), h = lerp(BH, ch, f), cx = lerp(BX, sx, f), cy = lerp(BY + 40 * (1 - ui), sy, f), sc = lerp(.86 + .14 * pop, 1, f);
-            el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px'; el.style.opacity = clamp(ui * 1.8).toFixed(3); el.style.zIndex = f < 1 ? 3 : 1;
-            el.style.borderRadius = (8 + w * .025).toFixed(1) + 'px'; el.firstElementChild.nextElementSibling.firstElementChild.style.fontSize = clamp(w * .052, 11, 24).toFixed(1) + 'px';
-            el.lastElementChild.style.padding = '0 ' + clamp(w * .06, 8, 26).toFixed(1) + 'px';
-            el.style.transform = 'translate3d(' + (cx - w / 2).toFixed(1) + 'px,' + (cy - h / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')'; }); }); };
+      // ---- the places (Praj 2026-12-02): one real photograph per kind of robot, each a link. As each block of the army forms its card flies in big, then settles into a deck on the
+      // left, the cards overlapping; hovering (or tapping) a card pulls it fully out, and scrolling through the last rest reveals them one after another.
+      const ENV = { 0: ['lab', 'Labs', 'Humanoids'], 1: ['greenhouse', 'Greenhouses', 'Robot arms'], 2: ['solar', 'Solar farms', 'Four-legged robots'], 3: ['farm', 'Farms', 'Drones'], 4: ['street', 'City streets', 'Delivery robots'], 5: ['airport', 'Airports', 'Robot forklifts'] };
+      const indEls = KINDS.map((K, k) => { const el = document.createElement('a'); el.className = 'env-c'; el.href = 'price-book.html'; el.style.visibility = 'hidden'; el.setAttribute('aria-label', ENV[k][1] + ': ' + ENV[k][2] + ', typical price ' + K[3]);
+        el.innerHTML = '<img src="' + ENVPIC[ENV[k][0]] + '" alt="" decoding="async" loading="lazy"><span class="env-g"><span class="env-t"><b>' + ENV[k][1] + '</b><small>' + ENV[k][2] + ', ' + K[3] + '</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>';
+        ov.appendChild(el); return el; });
+      ov.style.pointerEvents = 'none';
+      const placeInd = t => { const n = PRICE.length;
+        // the deck: under the words on the left (a phone: between the words and the army)
+        const CW = NARROW ? Math.min(W * .62, 250) : clamp(W * .24, 260, 380), CH = CW * 2 / 3, DX = NARROW ? W * .045 : CW * .085, DY = NARROW ? CH * .1 : CH * .1;
+        const X0 = NARROW ? (W - CW - DX * (n - 1)) / 2 : Math.max(20, W * .083), Y0 = NARROW ? Hh * .30 : Hh * .42;
+        const BW = NARROW ? W * .84 : Math.min(W * .36, 560), BH = BW * 2 / 3, BX = NARROW ? W / 2 : W * .3, BY = NARROW ? Hh * .36 : Hh * .5;
+        const done = t >= S(10.15), rv = done ? Math.min(n - 1, Math.floor(seg(t, S(10.2), S(10.82)) * n)) : -1;
+        PRICE.forEach((k, q) => { const el = indEls[k], a0 = S(7.45 + .43 * q), a1 = a0 + S(.16), b0 = a1 + S(.2), b1 = b0 + S(.26);
+          if (t < a0) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; } el.style.visibility = 'visible';
+          const ui = seg(t, a0, a1), v = ui - 1, pop = 1 + 2.4 * v * v * v + 1.4 * v * v, f = io(seg(t, b0, b1));
+          const sx = X0 + DX * q + CW / 2, sy = Y0 + DY * q + CH / 2, w = lerp(BW, CW, f), h = lerp(BH, CH, f), cx = lerp(BX, sx, f), cy = lerp(BY + 40 * (1 - ui), sy, f), sc = lerp(.86 + .14 * pop, 1, f);
+          el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px'; el.style.opacity = clamp(ui * 1.8).toFixed(3); el.style.zIndex = f < 1 ? 20 + q : 10 + q;
+          el.style.transform = 'translate3d(' + (cx - w / 2).toFixed(1) + 'px,' + (cy - h / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
+          const live = f >= 1; el.style.pointerEvents = live ? 'auto' : 'none'; el.tabIndex = live ? 0 : -1; el.classList.toggle('on', live && q === rv); });
+        };
       const placeWords = () => { const s = W / 1280, hs = Math.max(26, Math.min(52, 44 * s)), ps = Math.max(15, Math.min(21, 19 * s)), left = Math.max(20, W * .083);
         for (const g of groups) { g.h.style.fontSize = hs.toFixed(1) + 'px'; g.p.style.fontSize = ps.toFixed(1) + 'px'; g.p.style.marginTop = (hs * .36).toFixed(1) + 'px';
           if (g.b) { g.b.style.marginTop = (hs * .62).toFixed(1) + 'px'; g.b.style.fontSize = Math.max(14, Math.min(17, 16 * s)).toFixed(1) + 'px'; g.b.style.padding = NARROW ? '11px 16px' : (11 * Math.max(.9, s)).toFixed(0) + 'px ' + (18 * Math.max(.9, s)).toFixed(0) + 'px'; }
           if (NARROW) { g.col.style.left = left + 'px'; g.col.style.right = left + 'px'; g.col.style.width = ''; g.col.style.top = Math.max(84, Hh * .11).toFixed(0) + 'px'; g.p.style.maxWidth = '30em'; }
-          else { g.col.style.left = left.toFixed(0) + 'px'; g.col.style.width = (W * .3).toFixed(0) + 'px'; g.col.style.right = ''; g.col.style.top = (Hh * .5 - (hs * 2.3 + ps * 3.2 + (g.b ? hs * 1.6 : 0)) / 2).toFixed(0) + 'px'; g.p.style.maxWidth = '24em'; } } };
+          else { g.col.style.left = left.toFixed(0) + 'px'; g.col.style.width = (W * .3).toFixed(0) + 'px'; g.col.style.right = ''; g.col.style.top = (g.b ? Hh * .13 : Hh * .5 - (hs * 2.3 + ps * 3.2) / 2).toFixed(0) + 'px'; g.p.style.maxWidth = '24em'; } } };
       const rollWords = t => { for (const g of groups) { const { a, b } = g.w, R = S(.12), u = io(seg(t, a, a + R)) * (1 - io(seg(t, b - R, b))), on = u > 0.001;
         if (on !== (g.o > 0)) g.col.style.visibility = on ? 'visible' : 'hidden'; if (Math.abs(u - g.o) < 1e-4) continue; g.o = u;
         g.col.style.opacity = u.toFixed(3); g.col.style.transform = 'translate3d(0,' + (16 * (1 - u)).toFixed(1) + 'px,0)'; if (g.b) g.b.style.pointerEvents = u > .9 ? 'auto' : 'none'; } };
@@ -403,7 +402,7 @@
         K.HIGH = fit({ T: [0, 0, -5000], yaw: (NARROW ? 14 : 26) * PI / 180, p: (NARROW ? 52 : 46) * PI / 180, D: 16000, fov: 32, sx: 0, sy: 0 }, field, [], 0, box);
         { const pts = [], lab = []; for (const k of PRICE) { const Fm = FORM[k]; pts.push([Fm.x0, 0, Fm.zF + 260], [Fm.x1, 0, Fm.zF + 260], [Fm.x0, 0, Fm.zF - Fm.dep], [Fm.x1, 0, Fm.zF - Fm.dep]);
             for (const b of Fm.list) if (b.rank === 0 || b.rank === AR - 1) pts.push([b.slot[0], b.slot[1] + b.h, b.slot[2]]); lab.push([Fm.cx, ATOP(), Fm.zF - Fm.dep + 200, LB.W]); }
-          const abox = NARROW ? [.06 * W, .38 * Hh, .94 * W, .95 * Hh] : [.4 * W, .1 * Hh, .94 * W, .92 * Hh];
+          const abox = NARROW ? [.06 * W, .62 * Hh, .94 * W, .97 * Hh] : [.47 * W, .34 * Hh, .96 * W, .9 * Hh];
           const AO = { T: [0, 0, -5000], yaw: (NARROW ? -8 : -9) * PI / 180, p: (NARROW ? 26 : 17) * PI / 180, D: 20000, fov: 30, sx: 0, sy: 0 }; K.ARMY = fit(AO, pts, lab, LB.H + 30, abox);
           K.ACLOSE = orbitTo(Object.assign({}, AO, { D: AO.D * .6, yaw: AO.yaw + .28, p: AO.p - .06, sx: AO.sx * .4, sy: AO.sy * .4 }), ST()); }
         // ---- the walk: down into the aisle beside the hero column, on between the robots, round into a cross aisle, then up and back

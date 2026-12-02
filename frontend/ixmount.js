@@ -12,6 +12,7 @@
   const D = id => (window.DEMOS || []).find(x => x.id === id), LZ = window.__ixLazy || {}, got = {}, AHEAD = 2;
   const want = id => { const L = LZ[id]; if (!L || got[id]) return; got[id] = 1; let i = 0; const next = () => { if (i >= L.length) { kick(); return; } const u = L[i++];
       if (/three\.min\.js/.test(u) && window.THREE) return next(); const s = document.createElement('script'); s.src = u; s.async = false; s.onload = next; s.onerror = () => { got[id] = 0; }; document.head.appendChild(s); }; next(); };
+  window.__ixWant = id => { want(id); };   // lets a page fetch a lazy scene early, once the page itself has loaded (2026-12-02: phones flicked past the two-screen lead)
   const has = id => D(id) || LZ[id], sh = (v, dy) => Array.isArray(v) ? (typeof v[0] === 'number' ? [v[0], v[1] + dy, v[2]] : v.map(x => sh(x, dy))) : v && typeof v === 'object' && !(v instanceof HTMLElement) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'k' ? x : sh(x, dy)])) : v;
   // the hero's stack as it stands at the top of the page: the hero scrolls away under the pinned layer, so its live position is shifted back by the scroll
   const pose = { pose: () => { const P = window.__skPose && window.__skPose(); return P && sh(P, scrollY); } };

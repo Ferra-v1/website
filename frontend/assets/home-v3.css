@@ -1,0 +1,105 @@
+/* Home below the hero, round 2026-12-02 (Praj: "redesign those completely"): one blueprint system from the card canvas. Navy drafting grids, thin white line work,
+   corner marks, square corners, hollow figures only where a number fills its card, real photographs with the soft finish, sentence case. Homepage only. */
+:root{--bp-navy:#173063;--bp-deep:#132a57;--bp-cob:#2B449A;--bp-line:rgba(255,255,255,.13);--bp-fine:rgba(255,255,255,.05);--bp-ease:cubic-bezier(.2,.7,.2,1)}
+.page[data-page="index.html"] .bpg,
+.page[data-page="index.html"] :is(.h-s3 .h-dsc,.h-q .q-c,.h-src .src-b,.h-ask){
+  background-color:var(--bp-navy);
+  background-image:linear-gradient(var(--bp-line) 1px,transparent 1px),linear-gradient(90deg,var(--bp-line) 1px,transparent 1px),linear-gradient(var(--bp-fine) 1px,transparent 1px),linear-gradient(90deg,var(--bp-fine) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+.page[data-page="index.html"] .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* corner marks, as on a drawing */
+.page[data-page="index.html"] .reg{position:absolute;width:12px;height:12px;border:0 solid rgba(255,255,255,.5);pointer-events:none}
+.page[data-page="index.html"] .reg.tl{left:14px;top:14px;border-width:1px 0 0 1px}.page[data-page="index.html"] .reg.tr{right:14px;top:14px;border-width:1px 1px 0 0}
+.page[data-page="index.html"] .reg.bl{left:14px;bottom:14px;border-width:0 0 1px 1px}.page[data-page="index.html"] .reg.br{right:14px;bottom:14px;border-width:0 1px 1px 0}
+
+/* sections stand on white; the old white panels go */
+.page[data-page="index.html"] :is(.h-s3,.h-s4,.h-q,.h-src) .sec-panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.page[data-page="index.html"] :is(.h-s3,.h-s4,.h-q,.h-src,.h-ask){background:#fff!important}
+.page[data-page="index.html"] .h-src,.page[data-page="index.html"] .h-q{padding:clamp(72px,9vw,128px) 0}
+
+/* ---- Two datasets: two blueprint cards, the drawings in white */
+.page[data-page="index.html"] .h-s3 .h-ds{gap:clamp(16px,2.4vw,32px)!important}
+.page[data-page="index.html"] .h-s3 .h-dsc{position:relative;padding:clamp(28px,3.2vw,44px)!important;color:#fff;border:0!important}
+.page[data-page="index.html"] .h-s3 .h-dsc h3{color:#fff!important}
+.page[data-page="index.html"] .h-s3 .h-dsc p:not(.h-tag){color:rgba(255,255,255,.8)!important}
+.page[data-page="index.html"] .h-s3 .h-dvl{stroke:#fff!important;stroke-width:1.6}
+.page[data-page="index.html"] .h-s3 .h-dvf{fill:#fff!important}
+.page[data-page="index.html"] .h-s3 .h-tag{border-color:rgba(255,255,255,.45)!important;color:#fff!important;background:transparent!important}
+.page[data-page="index.html"] .h-s3 .h-tag.h-tag-on{background:#fff!important;color:var(--bp-navy)!important}
+.page[data-page="index.html"] .h-s3 .x-link{color:#fff!important}
+.page[data-page="index.html"] .h-s3 .h-dsc + .h-dsc,.page[data-page="index.html"] .h-s3 .h-ds > *{border-left:0!important}
+
+/* ---- How the data fits together: outlined boxes on the band, the live one solid, arrows drawn */
+.page[data-page="index.html"] .h-s5f .h-fb{background:transparent!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.page[data-page="index.html"] .h-s5f .h-fb b{color:#fff!important}
+.page[data-page="index.html"] .h-s5f .h-fb .x-icon{color:#fff!important}
+.page[data-page="index.html"] .h-s5f .h-fb.h-fb-k{background:#fff!important;border-color:#fff!important}
+.page[data-page="index.html"] .h-s5f .h-fb.h-fb-k b,.page[data-page="index.html"] .h-s5f .h-fb.h-fb-k .x-icon{color:var(--bp-navy)!important}
+.page[data-page="index.html"] .h-s5f .h-fb.h-fb-c{border-style:dashed!important}
+.page[data-page="index.html"] .h-s5f .h-fa{color:rgba(255,255,255,.8)!important}
+
+/* ---- How a price is made: the step cards become drawings */
+.page[data-page="index.html"] .h-s4 .h-sw{background-color:var(--bp-navy)!important;
+  background-image:linear-gradient(var(--bp-line) 1px,transparent 1px),linear-gradient(90deg,var(--bp-line) 1px,transparent 1px)!important;background-size:96px 96px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 50px -30px rgba(6,14,40,.6)!important}
+.page[data-page="index.html"] .h-s4 .h-steps .h-sn{background:transparent!important;border:1px solid currentColor;color:var(--bp-navy)!important}
+.page[data-page="index.html"] .h-s4 .h-steps li.on .h-sn{background:var(--bp-navy)!important;color:#fff!important;border-color:var(--bp-navy)}
+
+/* ---- Sources: a real photograph over a navy block with one figure */
+.src-g{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
+.src-c{display:flex;flex-direction:column;height:100%;text-decoration:none;color:#fff;outline:1.5px solid transparent;transition:transform .45s var(--bp-ease),box-shadow .45s var(--bp-ease)}
+.src-ph{position:relative;display:block;aspect-ratio:5/3;overflow:hidden;background:var(--bp-navy)}
+.src-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(.35px) contrast(.96) saturate(1.04);transform:scale(1.02);transition:transform .9s var(--bp-ease),filter .4s ease}
+.src-ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 35%)}
+.src-b{position:relative;flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 26px}
+.src-t{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 17px/1.25 "Space Grotesk",system-ui,sans-serif;color:#fff}
+.src-t .arw{width:16px;height:16px;flex:0 0 auto;transition:transform .3s ease}
+.src-n{font:600 clamp(40px,4.2vw,58px)/1 Inter,system-ui,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#fff;margin-top:6px}
+.src-l{font:400 15px/1.45 Geist,system-ui,sans-serif;color:rgba(255,255,255,.78)}
+.src-c:hover{transform:translateY(-4px);box-shadow:0 30px 50px -28px rgba(6,14,40,.55)}
+.src-c:hover .src-ph img{transform:scale(1.07);filter:contrast(1) saturate(1.08)}
+.src-c:hover .src-t .arw{transform:translateX(3px)}
+.src-c:focus-visible{outline:2px solid var(--bp-navy);outline-offset:4px}
+
+/* ---- Four questions: the number is the card, hollow */
+.q-g{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
+.q-c{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(260px,24vw,340px);padding:clamp(26px,3vw,40px);color:#fff;text-decoration:none;overflow:hidden;
+  transition:transform .45s var(--bp-ease),box-shadow .45s var(--bp-ease)}
+.q-n{display:block;font:600 clamp(72px,8.6vw,128px)/.92 Inter,system-ui,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px #fff;white-space:nowrap;margin-left:-4px}
+.q-t{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.q-h{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 clamp(18px,1.6vw,22px)/1.25 "Space Grotesk",system-ui,sans-serif;color:#fff}
+.q-h .arw{width:18px;height:18px;flex:0 0 auto;transition:transform .3s ease}
+.q-s{font:400 15px/1.45 Geist,system-ui,sans-serif;color:rgba(255,255,255,.78)}
+.q-c:hover{transform:translateY(-4px);box-shadow:0 30px 50px -28px rgba(6,14,40,.6)}
+.q-c:hover .q-n{color:rgba(255,255,255,.08)}
+.q-c:hover .q-h .arw{transform:translateX(3px)}
+.q-c:focus-visible{outline:2px solid var(--bp-navy);outline-offset:4px}
+
+/* ---- Closing: a blueprint band, white words, the form in white */
+.page[data-page="index.html"] section.h-ask{padding:clamp(72px,9vw,120px) 0!important;margin:0!important;background-color:var(--bp-navy)!important}
+.page[data-page="index.html"] section.h-ask .h-h2{color:#fff!important;max-width:24ch}
+.page[data-page="index.html"] section.h-ask .h-ap{background:transparent!important;padding:0!important;box-shadow:none!important}
+.page[data-page="index.html"] section.h-ask .h-apr{display:none}
+.page[data-page="index.html"] section.h-ask input{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important}
+.page[data-page="index.html"] section.h-ask input::placeholder{color:rgba(255,255,255,.6)}
+.page[data-page="index.html"] section.h-ask .fl span,.page[data-page="index.html"] section.h-ask label span{color:rgba(255,255,255,.75)!important}
+.page[data-page="index.html"] section.h-ask .btn-c,.page[data-page="index.html"] section.h-ask button[type=submit]{background:#fff!important;color:var(--bp-navy)!important;border-color:#fff!important}
+
+@media (max-width:860px){.src-g{grid-template-columns:1fr}.q-g{grid-template-columns:1fr}.q-c{min-height:220px}}
+
+/* ---- Entrances, the way Stripe, Linear and Vercel do them: a short rise and fade as each thing reaches the screen, siblings 80ms apart; lines draw on; figures count up.
+   Nothing waits on a click, nothing loops, and it is all off for reduced motion. */
+html.js-anim .page[data-page="index.html"] [data-a]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--bp-ease),transform .7s var(--bp-ease);transition-delay:var(--d,0ms)}
+html.js-anim .page[data-page="index.html"] [data-a].is-in{opacity:1;transform:none}
+html.js-anim .page[data-page="index.html"] .src-c[data-a] .src-ph img{transform:scale(1.1)}
+html.js-anim .page[data-page="index.html"] .src-c[data-a].is-in .src-ph img{transform:scale(1.02)}
+html.js-anim .page[data-page="index.html"] [data-draw] path,html.js-anim .page[data-page="index.html"] [data-draw] line,html.js-anim .page[data-page="index.html"] [data-draw] circle,html.js-anim .page[data-page="index.html"] [data-draw] rect{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.4s var(--bp-ease)}
+html.js-anim .page[data-page="index.html"] [data-draw].is-in path,html.js-anim .page[data-page="index.html"] [data-draw].is-in line,html.js-anim .page[data-page="index.html"] [data-draw].is-in circle,html.js-anim .page[data-page="index.html"] [data-draw].is-in rect{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){html.js-anim .page[data-page="index.html"] [data-a]{opacity:1;transform:none;transition:none}html.js-anim .page[data-page="index.html"] [data-draw] *{stroke-dashoffset:0!important;transition:none}}
+html.js-anim .page[data-page="index.html"] :is(.q-c,.src-c).is-in:hover{transform:translateY(-4px)}
+.page[data-page="index.html"] footer.f2-blue{border-top:1px solid rgba(255,255,255,.12)}
+/* the closing band carries the arm's drawing on the right, as a drawing sheet would */
+.page[data-page="index.html"] section.h-ask{position:relative;overflow:hidden}
+.page[data-page="index.html"] section.h-ask::after{content:"";position:absolute;right:max(4vw,calc((100vw - 1200px) / 2));top:50%;width:clamp(220px,24vw,340px);aspect-ratio:1/1.15;transform:translateY(-50%);
+  background:url(../img/arm-linew-512.png) center/contain no-repeat;opacity:.85;pointer-events:none}
+@media (max-width:860px){.page[data-page="index.html"] section.h-ask::after{display:none}}
