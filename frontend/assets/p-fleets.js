@@ -72,7 +72,7 @@
   const setBar = k => { bar.style.clipPath = `inset(0 ${((1 - k) * 100).toFixed(2)}% 0 0)`; };
   followers.push(st => { const N = st.n, one = N === 1, rent = rentOf(st.price), comes = N * rent, V = N * st.price, goes = V * ADV / TERM, left = comes - goes;
     mSec.style.setProperty('--pay', (goes / comes).toFixed(4));
-    $('f-m-lead').textContent = 'One month of rent: ' + usd(comes); const tn = $('f-t-n'), tr = $('f-t-r'); if (tn) tn.textContent = N.toLocaleString('en-US') + (one ? ' robot' : ' robots'); if (tr) tr.textContent = usd(rent);
+    $('f-m-lead').textContent = 'Your robots earn ' + usd(comes) + ' a month'; const tn = $('f-t-n'), tr = $('f-t-r'); if (tn) tn.textContent = N.toLocaleString('en-US') + (one ? ' robot' : ' robots'); if (tr) tr.textContent = usd(rent);
     const go100 = Math.round(goes / 100) * 100, left100 = comes - go100;   // the same rounding How it works prints
     $('f-m-go').textContent = usd(go100); $('f-m-left').textContent = usd(left100);
     bar.setAttribute('aria-label', 'Of ' + usd(comes) + ' of rent, ' + usd(go100) + ' pays back the loan and ' + usd(left100) + ' stays with you.'); });

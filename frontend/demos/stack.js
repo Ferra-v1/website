@@ -37,7 +37,7 @@
   const NS = 'http://www.w3.org/2000/svg', sv = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   // ---- the timeline: five moves between six rests (spot -1 is home, the hero's own place)
-  const MV = [[.075, .17], [.29, .385], [.505, .6], [.715, .81], [.92, 1]], BEAT = [1, 2, 0, 0];   // Praj 2026-12-02 10:31pm: the humanoid comes down and becomes the arm on the left, then the forklift on the right
+  const MV = [[0, .17], [.29, .385], [.505, .6], [.715, .81], [.92, 1]], BEAT = [1, 2, 0, 0];   // Praj 2026-12-02 10:31pm: the humanoid comes down and becomes the arm on the left, then the forklift on the right
   const when = t => { if (t < MV[0][0]) return { m: false, s: -1, r: 0 };
     for (let i = 0; i < 5; i++) { const [a, b] = MV[i]; if (t < a) return { m: false, s: i - 1, r: (t - MV[i - 1][1]) / (a - MV[i - 1][1]) }; if (t < b) return { m: true, i, u: (t - a) / (b - a) }; }
     return { m: false, s: -1, r: 0 }; };
@@ -111,7 +111,7 @@
           for (let x = st; x < PW; x += st) (x % (st * 5) ? a += `M${x} 0V${PH}` : b += `M${x} 0V${PH}`); for (let y = st; y < PH; y += st) (y % (st * 5) ? a += `M0 ${y}H${PW}` : b += `M0 ${y}H${PW}`);
           for (const [x, y] of [[26, 26], [PW - 26, 26], [26, PH - 26], [PW - 26, PH - 26]]) c += `M${x - 7} ${y}h14M${x} ${y - 7}v14`;
           path(g, a, .6, .07); path(g, b, .8, .15); path(g, c, 1, .5); frame(svg(S[1]), .34); }
-        { const film = clip(S[2], 'background:#8E9BC4'), im = el('img', 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block'); im.alt = ''; im.src = 'img/plate-warehouse.webp?v=4ca5e41d16'; film.appendChild(im); im.decode && im.decode().catch(() => {});
+        { const film = clip(S[2], 'background:#8E9BC4'), im = el('img', 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block'); im.alt = ''; im.src = 'img/plate-cleaning-v2.webp?v=373e60025a'; film.appendChild(im); im.decode && im.decode().catch(() => {});
           film.appendChild(el('div', `position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(6,12,60,0) ${f1(PH * .3)}px,rgba(6,12,60,.5) ${f1(PW * .72)}px),rgba(8,16,74,.5)`)); frame(svg(S[2]), .3); } }
       // the robots stand in front of the film; the slot cuts them at the sheet's bottom edge, and a mask cuts them at its top edge while they sink or rise
       const LATE = [];   // the steps' own pictures are fetched on the first scroll frame, never with the first screen (slow-phone gate, 2026-12-02)
@@ -162,7 +162,7 @@
       const mixSt = (A, B, e, i) => { const st = { th: lerp(A.th, B.th, e), rx: lerp(A.rx, B.rx, e), fan: lerp(A.fan, B.fan, e), s: lerp(A.s, B.s, e), tx: lerp(A.tx, B.tx, e), ty: lerp(A.ty, B.ty, e), tz: 0 };
         // a long curve: the stack lifts off the straight line between its spots and comes toward the reader a little on the way
         const dx = B.tx - A.tx, dy = B.ty - A.ty, len = Math.hypot(dx, dy), bump = Math.sin(Math.PI * e);
-        if (len > W * .08) { let px = -dy / len, py = dx / len; if (py > 0) { px = -px; py = -py; } const m = Math.min(len * .24, H * (i === 0 ? .16 : .11)); st.tx += px * m * bump; st.ty += py * m * bump; }
+        if (len > W * .08) { let px = -dy / len, py = dx / len; if (py > 0) { px = -px; py = -py; } const m = 0; /* straight diagonal moves (Praj 2026-12-03) */ st.tx += px * m * bump; st.ty += py * m * bump; }
         else st.tx += (i % 2 ? -1 : 1) * W * .1 * bump;
         st.tz = 90 * k * bump;
         if (i === 1) st.fan += 1.6 * Math.pow(bump, 1.6);   // the exploded moment: each sheet stands clear of the next for a beat
@@ -256,7 +256,7 @@
         for (const [p, w] of strokes) p.setAttribute('stroke-width', f2(w / k));
         fanNow = -1; rig._t = null; ov._cc = -1; ground._t = null; dash._d = ''; cpp._d = ''; if (HERO) pull(); render(lastT); };
       // ---- the places row (Praj 2026-12-02): a big horizontal row of the real places these robots work, sliding sideways under the stack as you scroll; each card opens the price book
-      const PLACES = [['img/env/lab.webp?v=1d94e41267', 'Labs', 'Humanoids', '$13,500'], ['img/env/greenhouse.webp?v=d459df1757', 'Greenhouses', 'Robot arms', '$17,400'], ['img/env/solar.webp?v=93a38f7427', 'Solar farms', 'Four-legged robots', '$2,700'],
+      const PLACES = [['img/env/lab-v2.webp?v=1facf0f18b', 'Labs', 'Humanoids', '$13,500'], ['img/env/greenhouse.webp?v=d459df1757', 'Greenhouses', 'Robot arms', '$17,400'], ['img/env/solar.webp?v=93a38f7427', 'Solar farms', 'Four-legged robots', '$2,700'],
         ['img/env/farm.webp?v=8dffd09a43', 'Farms', 'Drones', '$5,100'], ['img/env/street.webp?v=6478e073d9', 'City streets', 'Delivery robots', '$12,000'], ['img/env/airport.webp?v=180420e595', 'Airports', 'Robot forklifts', '$33,400']];
       const prow = el('div', 'position:absolute;left:0;top:0;width:100%;opacity:0;visibility:hidden;pointer-events:auto'); prow.className = 'pl-row';
       const plab = el('div', 'position:absolute;left:0;top:0'); plab.className = 'pl-lab'; plab.innerHTML = '<div class="pl-h" role="heading" aria-level="3">Where they work</div><div class="pl-p">Real places, with used prices</div>';
@@ -267,7 +267,7 @@
         const g = el('span'); g.className = 'pl-g'; g.innerHTML = '<span class="pl-t"><b></b><small></small></span><svg class="pl-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>';
         g.querySelector('b').textContent = name; g.querySelector('small').textContent = line; a.setAttribute('aria-label', name + ': ' + line + ', typical used price ' + price); a.append(im, g); ptrack.appendChild(a); return a; });
       pcards.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; ptrack.appendChild(k); });   // a second set, so the loop never shows a gap
-      ov.appendChild(prow);
+      ov.insertBefore(prow, scene);   /* the robot glides in front of the cards as it crosses them (Praj 2026-12-03) */
       const tg = sv('g', {}); while (top.firstChild) tg.appendChild(top.firstChild); top.appendChild(tg);   // the lines' layer, so the row can shrink it with the stack
       let PG = null; const placeRow = () => { const w = stage.clientWidth || 960, h = stage.clientHeight || 540, tall = h > w * 1.05 && w < 900;
         const ch = tall ? Math.min(w * .56, h * .25) : Math.max(200, Math.min(h * .28, 300)), cw = ch * 1.5, gap = tall ? 14 : 20, pad = tall ? 20 : Math.max(24, w * .044), labW = 0;
@@ -279,7 +279,7 @@
       addEventListener('resize', () => { if (PG) PG.w = -1; });
       const rowFrame = t => { if (!PG || PG.w !== stage.clientWidth || PG.h !== stage.clientHeight) placeRow();
         // the forklift step (Praj 2026-12-02): the scene scrolls on, the places row rises to the top and keeps running there, the stack lands below it
-        const tall = PG.tall, inn = tall ? seg(t, .28, .36) : seg(t, .07, .15), out = io(seg(t, .93, .985)), on = inn * (1 - out), mv = io(seg(t, .7, .85));
+        const tall = PG.tall, inn = tall ? io(seg(t, .2, .36)) : io(seg(t, .02, .34)), out = io(seg(t, .93, .985)), on = (inn > 0 ? 1 : 0) * (1 - out), mv = io(seg(t, .58, .77));
         const sc0 = tall ? 1 - .25 * io(seg(t, .14, .3)) : 1 - .32 * io(seg(t, .02, .14)), sc = lerp(sc0, tall ? .66 : .6, mv);
         const top1 = Math.max(84, PG.h * .1), rowDy = (top1 - PG.top) * mv, dy = (top1 + PG.ch + (tall ? 18 : 26) - PG.h * .04) * mv;
         PG.scNow = sc; PG.dyNow = dy;
@@ -292,7 +292,7 @@
           tg.setAttribute('transform', tf ? 'translate(' + tx.toFixed(1) + ' ' + dy2.toFixed(1) + ') translate(' + ox.toFixed(1) + ' ' + oy.toFixed(1) + ') scale(' + sc2.toFixed(3) + ') translate(' + (-ox).toFixed(1) + ' ' + (-oy).toFixed(1) + ')' : '');
           blocks.forEach(B => { B.view.style.transformOrigin = (ox - (parseFloat(B.view.style.left) || 0)).toFixed(1) + 'px ' + (oy - (parseFloat(B.view.style.top) || 0)).toFixed(1) + 'px'; B.view.style.transform = tf; }); }
 const ons = on.toFixed(2); if (ons !== PG.on) { PG.on = ons; prow.style.visibility = on > 0 ? 'visible' : 'hidden'; prow.style.opacity = ons; }
-         const ys = ((1 - inn) * 46 + rowDy - out * 40).toFixed(0); if (ys !== PG.y) { PG.y = ys; pclip.style.transform = 'translate3d(0,' + ys + 'px,0)'; } PG.live = on > 0; if (PG.live) runRow(); };
+         const ys = ((1 - inn) * (PG.h - PG.top + 40) + rowDy - out * 40).toFixed(0); if (ys !== PG.y) { PG.y = ys; pclip.style.transform = 'translate3d(0,' + ys + 'px,0)'; } PG.live = on > 0; if (PG.live) runRow(); };
       // the row runs on its own (Praj 2026-12-02): a slow sideways loop while it is on screen, paused under the pointer or keyboard focus, still with reduced motion
       let rowRaf = 0, rowT = 0, rowHold = false; const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
       prow.addEventListener('focusin', e => { rowHold = !!(e.target.matches && e.target.matches(':focus-visible')); }); prow.addEventListener('focusout', () => { rowHold = false; });

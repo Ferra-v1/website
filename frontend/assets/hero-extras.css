@@ -50,3 +50,10 @@
 @media (max-width:760px){.pl-v i{font-size:20px}.pl-v em{font-size:10px}}
 .pl-arr{flex:none;width:20px;height:20px;color:#fff;transition:transform .3s ease}
 .pl-c:hover .pl-arr,.pl-c:focus-visible .pl-arr{transform:translate(2px,-2px)}
+
+
+/* the places deck is an accordion now (Praj 2026-12-03): nothing slides out on hover; the open card is simply the tall one */
+.env-c:hover,.env-c:focus-visible,.env-c.on{translate:none!important}
+.env-c{overflow:hidden}
+.env-c:not(.on) .env-g{top:0;bottom:0;background:linear-gradient(90deg,rgba(14,28,78,.72),rgba(14,28,78,.38))}
+.env-c:not(.on) img{filter:saturate(.9) brightness(.92)}

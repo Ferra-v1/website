@@ -129,7 +129,7 @@ html.sx-on section.sx.sx-in{opacity:1;transform:none}
 :root:root:root:root:root:root:root .np-p[data-np="prices"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/factory.webp?v=f0f4c11c33) 30% 60%/cover no-repeat,#173063!important}
 :root:root:root:root:root:root:root .np-p[data-np="companies"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/warehouse.webp?v=e43315368b) 50% 50%/cover no-repeat,#173063!important}
 :root:root:root:root:root:root:root .np-p[data-np="lenders"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/port.webp?v=0801df2cc5) 50% 60%/cover no-repeat,#173063!important}
-:root:root:root:root:root:root:root .np-p[data-np="company"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/env/lab.webp?v=1d94e41267) 50% 40%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p[data-np="company"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/env/lab-v2.webp?v=1facf0f18b) 50% 40%/cover no-repeat,#173063!important}
 :root:root:root:root:root:root:root .np-p:not([data-np="places"]) .np-card{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)!important}
 
 /* the closing band stands apart from the footer on every page (Praj 2026-12-02 11:19pm, as on Home): an inset panel with white above and below it */
@@ -283,3 +283,40 @@ canvas.dg-bub{-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.62) 0%,rgba(
 :root:root:root:root:root:root:root:root:root .pp-scs circle.pt.me{fill:#fff!important}
 :root:root:root:root:root:root:root:root:root .pp-scs text.lab:not(.ttl){fill:rgba(220,228,247,.85)!important}
 :root:root:root:root:root:root:root:root:root :is(.pp-scs,.pp-covs) :is(text.lab,text.bl,text.uv){stroke:#1E3672!important}
+
+/* Robot Value Report cover (Praj 2026-12-03 2:21am): the sheets sit straight on the navy blueprint, so their titles and mini charts are white,
+   and the download button is the white button with navy words */
+:root:root .bx-sh .bx-tt{color:#fff!important}
+:root:root .bx-sh{border-color:rgba(255,255,255,.22)!important}
+:root:root .bx-mini *{stroke:#fff!important}
+:root:root .bx-mini .f{fill:#fff!important}
+:root:root a.btn.vr-dl{background:#fff!important;color:#173063!important;border-color:#fff!important}
+:root:root a.btn.vr-dl:hover{background:#E9EEFB!important}
+:root:root a.btn.vr-dl *{color:#173063!important;stroke:currentColor}
+
+/* Company, where we are going (Praj 2026-12-03): the two drafting sheets keep their navy blueprint fill, so the white words and line drawings read */
+:root:root .cx-way .cx-tile:not(.cx-ph){background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(150deg,#173063 0%,#1C346C 60%,#203A80 100%)!important;border-radius:0!important;border:0!important}
+:root:root .cx-way .cx-tile:not(.cx-ph) .cx-k{color:rgba(255,255,255,.75)!important}
+:root:root .cx-way .cx-tile:not(.cx-ph) .cx-wn{color:#fff!important}
+:root:root .cx-way .cx-tile:not(.cx-ph) .cx-line{background:#fff!important;opacity:.92!important}
+:root:root .cx-way .cx-tile:not(.cx-ph) .cx-txt{padding:clamp(18px,2vw,26px)}
+
+/* Company, where we are going (Praj 2026-12-03 2:22am): the three cards sit left to right, Today, Next, One day; the one under the pointer widens */
+@media (min-width:800px){
+:root:root .cx-way{display:flex!important;gap:12px!important;height:440px;grid-template-columns:none!important;grid-template-rows:none!important}
+:root:root .cx-way > .cx-tile{flex:1 1 0!important;min-width:0!important;grid-column:auto!important;grid-row:auto!important;min-height:0!important;height:100%;transition:flex-grow .55s cubic-bezier(.22,1,.36,1),transform .2s!important}
+:root:root .cx-way > .cx-tile:hover,:root:root .cx-way > .cx-tile:focus-within{flex-grow:2.2!important}
+:root:root .cx-way:not(:hover):not(:focus-within) > .cx-w1{flex-grow:1.6!important}
+:root:root .cx-way .cx-wl{height:100%;display:flex;flex-direction:column;justify-content:flex-start!important}
+:root:root .cx-way .cx-wl .cx-txt{max-width:30em!important}
+:root:root .cx-way .cx-ph .cx-wl{justify-content:flex-end!important}
+:root:root .cx-way .cx-ph .cx-phi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:root:root .cx-way .cx-tile:not(.cx-ph) .cx-line{width:80%!important;height:58%!important;right:6%!important}
+}
+@media (min-width:800px) and (prefers-reduced-motion:reduce){:root:root .cx-way > .cx-tile{transition:none!important}}
+
+/* Robot makers, one month (Praj 2026-12-03 "why is this rent"): the 36 sheets are the 36 months of the loan; the rows say what each part is */
+.page[data-page="fleets.html"] #bx-month .bx-mk{position:absolute;z-index:3;font:600 14px/1.2 Inter,system-ui,sans-serif;color:#4F5A6B;white-space:nowrap;pointer-events:none}
+.page[data-page="fleets.html"] #bx-month .bx-mk-t{left:80%!important;top:19%!important;bottom:auto!important;transform:none!important}
+.page[data-page="fleets.html"] #bx-month .bx-mk-b{left:80%!important;top:58%!important;bottom:auto!important;transform:none!important;color:#1C346C}
+.page[data-page="fleets.html"] #bx-month .bx-mk-e{left:0!important;top:88%!important;right:auto!important;transform:none!important;color:#8A93A3}

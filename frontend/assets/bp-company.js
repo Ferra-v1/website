@@ -43,13 +43,13 @@
       const ax = lerp(R.x, F.x + I.x, m), ay = lerp(R.y, F.y + I.y, m), aw = lerp(R.w, I.w, m), k = aw / (S * I.w);
       fig.style.transform = `translate(${f1((ax - F.x - tx) / S - I.x)}px,${f1((ay - F.y - ty) / S - I.y)}px) scale(${k.toFixed(4)})`;
       const gv = eo(seg(m, .78, 1)); bg.style.opacity = gv > 0 ? '1' : '0'; bg.style.transform = `scaleY(${gv.toFixed(4)})`;   // the card's ground rises solid behind the robot, never see-through
-      const sw = eo(a), op = 1 - seg(a, .35, .9), n = tiles.length, A0 = phone ? 170 : 165, A1 = phone ? 10 : 15;
-      tiles.forEach((t, i) => { const d = A0 + (A1 - A0) * i / (n - 1), dd = d + (d - 90) * 1.1 * sw, r = (dd) * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), k = 1 + .5 * sw;
-        const x = ring.cx + ring.a * k * c, y = ring.cy - ring.b * k * s, rz = -(90 - dd) * (phone ? .12 : .16);
+      const sw = eo(a), op = 1, n = tiles.length,   /* the tiles leave by flying out past the edges, never by fading (Praj 2026-12-03) */ A0 = phone ? 170 : 165, A1 = phone ? 10 : 15;
+      tiles.forEach((t, i) => { const d = A0 + (A1 - A0) * i / (n - 1), dd = d + (d - 90) * 1.1 * sw, r = (dd) * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), k = 1 + 2.4 * sw * sw;
+        const x = ring.cx + ring.a * k * c, y = ring.cy - ring.b * k * s + (s < .5 ? sw * sw * H * 1.2 : 0), rz = -(90 - dd) * (phone ? .12 : .16);
         t.style.transform = `translate3d(${f1(x - tw / 2)}px,${f1(y - th / 2)}px,${f1(ZD[i % 6] * (1 - sw))}px) rotateY(${f1(-c * 10)}deg) rotateZ(${f1(rz)}deg)`;
         t.style.opacity = f3(op); t.style.visibility = op < .01 ? 'hidden' : ''; });
-      const co = 1 - seg(p, .08, .3); copy.style.opacity = f3(co); copy.style.transform = `translateY(${f1(-28 * seg(p, .08, .3))}px)`; copy.style.visibility = co < .02 ? 'hidden' : '';
-      const sv = seg(p, .3, .35); stat.style.opacity = f3(sv); stat.style.transform = `translateY(${f1((1 - eo(sv)) * 18)}px)`;
+      const cu = io(seg(p, .06, .3)); copy.style.opacity = ''; copy.style.transform = `translateY(${f1(-cu * (copy.offsetTop + copy.offsetHeight + 40))}px)`; copy.style.visibility = cu > .999 ? 'hidden' : '';   /* the words slide up off the screen */
+      stat.style.opacity = gv > 0 ? '1' : '0'; stat.style.transform = ''; stat.style.clipPath = `inset(${f1((1 - gv) * 100)}% 0 0 0)`;   /* the figure wipes up with the card's ground */
       mq.style.opacity = p > .43 ? '1' : '0';
       mqt.style.transform = `translate(${f1(lerp(W, -(mqW - W * .92), seg(p, .43, 1)))}px,-52%)`;
     };

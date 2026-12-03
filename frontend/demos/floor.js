@@ -15,7 +15,7 @@
 (() => {
   const { clamp, seg, lerp, ease } = FX, PI = Math.PI, io = ease.io, soft = ease.soft;
   const PIC512 = { humanoid: ['img/humanoid-512.webp?v=7ae9914297', 'img/humanoid-linew-512.png?v=b3d5756555'], arm: ['img/arm-512.webp?v=2bee552a65', 'img/arm-linew-512.png?v=132eb133e2'], dog: ['img/dog-512.webp?v=fb6ebc74d6', 'img/dog-linew-512.png?v=ccbb4ab4d6'], drone: ['img/drone-512.webp?v=6032466136', 'img/drone-linew-512.png?v=aa69a24a24'], rover: ['img/rover-512.webp?v=3cec630d85', 'img/rover-linew-512.png?v=c5b0fff2d1'], forklift: ['img/forklift-512.webp?v=fe39b91eff', 'img/forklift-linew-512.png?v=7358b598ae'] };   // written out in full so the release tools see and fingerprint every file
-  const ENVPIC = { farm: 'img/env/farm.webp?v=8dffd09a43', greenhouse: 'img/env/greenhouse.webp?v=d459df1757', street: 'img/env/street.webp?v=6478e073d9', solar: 'img/env/solar.webp?v=93a38f7427', airport: 'img/env/airport.webp?v=180420e595', lab: 'img/env/lab.webp?v=1d94e41267' };
+  const ENVPIC = { farm: 'img/env/farm.webp?v=8dffd09a43', greenhouse: 'img/env/greenhouse.webp?v=d459df1757', street: 'img/env/street.webp?v=6478e073d9', solar: 'img/env/solar.webp?v=93a38f7427', airport: 'img/env/airport.webp?v=180420e595', lab: 'img/env/lab-v2.webp?v=1facf0f18b' };
   const NS = 10.88, S = x => x / NS;                                    // screens of scroll to t
   const PW = 520, PH = 325, PX = 860, PZ = 900, CMIN = -4, CMAX = 4, NR = 12, FOOT = 40, TH = 18, NEAR = 10, FAR = 120000;
   const NAVY = [12 / 255, 35 / 255, 56 / 255], NAVYS = NAVY.join(',');
@@ -120,7 +120,7 @@
       back.frustumCulled = false; back.renderOrder = 0; scene.add(back);
 
       // ================= the cards: slabs. A soft shadow on the ground, the slab's edge, then its top (a hairline, a faint face and the drawing traced on) =================
-      const fc = cards.filter(cd => !cd.hero).concat([heroCard(2), heroCard(3)].map(cd => Object.assign(Object.create(cd), { overlay: true })), [Object.assign(Object.create(heroCard(1)), { overlay: true, plain: true })]);
+      const fc = cards.filter(cd => !cd.hero).concat([heroCard(0), heroCard(1), heroCard(2), heroCard(3)].map(cd => Object.assign(Object.create(cd), { overlay: true })), [Object.assign(Object.create(heroCard(1)), { overlay: true, plain: true })]);
       const NCD = fc.length, NSL = NCD + 4, M = 18;                      // slabs: every floor card, plus the hero's four
       const cg = new THREE.InstancedBufferGeometry();
       cg.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-PW / 2 - M, 0, -PH / 2 - M, PW / 2 + M, 0, -PH / 2 - M, PW / 2 + M, 0, PH / 2 + M, -PW / 2 - M, 0, PH / 2 + M]), 3)); cg.setIndex([0, 1, 2, 0, 2, 3]);
@@ -285,7 +285,7 @@
           c.moveTo(x0, dy); c.lineTo(x1, dy); c.moveTo(x0, dy - tk); c.lineTo(x0, dy + tk); c.moveTo(x1, dy - tk); c.lineTo(x1, dy + tk); c.stroke(); c.globalAlpha = 1; }
         { const c = SY.rob.getContext('2d'); SY.rob.width = Math.max(2, Math.round(RW * R)); SY.rob.height = Math.max(2, Math.round(RH * R)); if (SY.photo.naturalWidth) { c.imageSmoothingQuality = 'high'; c.drawImage(SY.photo, 0, 0, SY.rob.width, SY.rob.height); } }
         texDirty = true; if (drawn) frame(lastT); };
-      SY.photo.onload = SY.line.onload = SY.plate.onload = paintSynth; if (typeof opts.pose !== 'function') SY.photo.src = FX.art('humanoid').src, SY.line.src = FX.art('humanoid').line, SY.plate.src = 'img/plate-warehouse.webp?v=4ca5e41d16';
+      SY.photo.onload = SY.line.onload = SY.plate.onload = paintSynth; if (typeof opts.pose !== 'function') SY.photo.src = FX.art('humanoid').src, SY.line.src = FX.art('humanoid').line, SY.plate.src = 'img/plate-cleaning-v2.webp?v=373e60025a';
       const synth = (rect, w, h) => { const { ML, MR, MT, MB } = HS, k = Math.min(.72 * h / 560, .86 * w / 680), ox = rect.left + (w > h * 1.15 ? .66 : .5) * w - 12 * k, oy = rect.top + h / 2 + 98 * k;
         const R = Math.min(2.6, Math.max(1, k * Math.min(2, window.devicePixelRatio || 1) * 1.3)), cw = Math.round((PW + ML + MR) * R), ch = Math.round((PH + MT + MB) * R);
         if (!SY.cvs) SY.cvs = HS.ids.map(() => document.createElement('canvas'));
@@ -346,25 +346,24 @@
         ov.appendChild(el); return el; });
       ov.style.pointerEvents = 'none';
       let WB = 0;   // bottom of the last rest's words, measured in placeWords (a phone stacks words, deck, army)
-      const deckGeo = () => { const n = PRICE.length, CW = NARROW ? Math.min(W * .7, 290, Math.max(170, (Hh * .9 - Math.max(Hh * .26, WB + 18) - Hh * .34) * 1.5 / 1.5)) : clamp(W * .3, 300, 470), CH = CW * 2 / 3, DX = 0, DY = CH * .13;
-        const X0 = NARROW ? (W - CW) / 2 : Math.max(20, W * .083), Y0 = NARROW ? Math.max(Hh * .26, WB + 18) : Hh * .2; return { n, CW, CH, DX, DY, X0, Y0, bottom: Y0 + CH + DY * (n - 1) }; };
-      const placeInd = t => { const n = PRICE.length;
-        const { CW, CH, DX, DY, X0, Y0 } = deckGeo();
-        const BW = NARROW ? W * .84 : Math.min(W * .36, 560), BH = BW * 2 / 3, BX = NARROW ? W / 2 : W * .3, BY = NARROW ? Hh * .36 : Hh * .5;
-        // the deck is a top to bottom carousel (Praj 2026-12-02): the cards stand in a column, the ones behind peeking above; scrolling through the last rest
-        // brings the top card down to the front while the front card drops away and comes back in at the top
-        const c = io(seg(t, S(10.4), .985)) * (n - 1);
-        PRICE.forEach((k, q) => { const el = indEls[k], a0 = S(10.12) + q * S(.015), a1 = a0 + S(.22), b0 = 0, b1 = 0;   // Praj 2026-12-02 11:18pm: the whole deck comes in at once, straight up, once the army has formed and the left is clear
-          if (t < a0) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; } el.style.visibility = 'visible';
-          const ui = io(seg(t, a0, a1)), pop = 1, f = 1;
-          let sp = (q + c) % n, leave = 0, enter = 1; if (sp > n - 1) { leave = sp - (n - 1); sp = n - 1; } if (sp < 1 && c > 0 && q + c >= n) enter = clamp(sp * 1.6);
-          const ks = 1 - .055 * (n - 1 - sp), sx = X0 + CW / 2, sy = Y0 + DY * sp + CH / 2 + leave * CH * .3;
-          const w = CW, h = CH, cx = sx, cy = sy + 34 * (1 - ui), sc = lerp(.86 + .14 * pop, 1, f) * lerp(1, ks, f);
-          el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px'; el.style.opacity = (clamp(ui * 1.8) * clamp(1 - leave * 1.8) * enter).toFixed(3);
-          el.style.zIndex = f < 1 ? 20 + q : 10 + Math.round(sp * 3);
-          el.style.transform = 'translate3d(' + (cx - w / 2).toFixed(1) + 'px,' + (cy - h / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
-          const live = f >= 1 && leave < .5; el.style.pointerEvents = live ? 'auto' : 'none'; el.tabIndex = live ? 0 : -1; el.classList.remove('on'); });
+      // the places deck (Praj 2026-12-03): an accordion. The cards stand top to bottom as strips; the one last hovered (or focused) is open to its full picture and
+      // stays open after the pointer leaves, until another is hovered. It comes in once, all together, and never reshuffles.
+      let deckAct = 0, deckT = 0;
+      const deckGeo = () => { const n = PRICE.length, GAP = NARROW ? 6 : 8, HS = NARROW ? 40 : 56;
+        const CW = NARROW ? Math.min(W * .84, 360) : clamp(W * .34, 340, 540), X0 = NARROW ? (W - CW) / 2 : Math.max(20, W * .083);
+        const Y0 = NARROW ? Math.max(Hh * .26, WB + 18) : Hh * .14, TOT = NARROW ? Math.min(Hh * .44, CW * .66 + (n - 1) * (HS + GAP)) : Math.min(Hh * .74, 680);
+        const HA = TOT - (n - 1) * (HS + GAP); return { n, CW, HS, HA, GAP, X0, Y0, bottom: Y0 + TOT }; };
+      const placeInd = t => { deckT = t; const { n, CW, HS, HA, GAP, X0, Y0 } = deckGeo();
+        PRICE.forEach((k, q) => { const el = indEls[k], a0 = S(10.12), a1 = a0 + S(.22);
+          if (t < a0) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; el.style.transition = 'none'; return; } el.style.visibility = 'visible';
+          const ui = io(seg(t, a0, a1)), open = q === deckAct, h = open ? HA : HS, y = Y0 + q * (HS + GAP) + (q > deckAct ? HA - HS : 0) + 34 * (1 - ui);
+          el.style.transition = ui >= 1 ? 'transform .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1)' : 'none';
+          el.style.width = CW.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px'; el.style.opacity = clamp(ui * 1.8).toFixed(3); el.style.zIndex = 10 + q;
+          el.style.transform = 'translate3d(' + X0.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+          const live = ui >= 1; el.style.pointerEvents = live ? 'auto' : 'none'; el.tabIndex = live ? 0 : -1; el.classList.toggle('on', open); });
         };
+      PRICE.forEach((k, q) => { const el = indEls[k], pick = () => { if (deckAct === q) return; deckAct = q; placeInd(deckT); };
+        el.addEventListener('pointerenter', pick); el.addEventListener('focus', pick); });
       const placeWords = () => { const s = W / 1280, hs = Math.max(26, Math.min(52, 44 * s)), ps = Math.max(15, Math.min(21, 19 * s)), left = Math.max(20, W * .083);
         for (const g of groups) { g.h.style.fontSize = hs.toFixed(1) + 'px'; g.p.style.fontSize = ps.toFixed(1) + 'px'; g.p.style.marginTop = (hs * .36).toFixed(1) + 'px';
           if (g.b) { g.b.style.marginTop = (hs * .62).toFixed(1) + 'px'; g.b.style.fontSize = Math.max(14, Math.min(17, 16 * s)).toFixed(1) + 'px'; g.b.style.padding = NARROW ? '11px 16px' : (11 * Math.max(.9, s)).toFixed(0) + 'px ' + (18 * Math.max(.9, s)).toFixed(0) + 'px'; }
@@ -478,13 +477,13 @@
         for (let j = 0; j < 4; j++) { const h = hq[j], f = io(seg(t, tip0(j), tip0(j) + TIP)), a = f * PI / 2, cd = heroCard(j), Fm = FORM[cd.kind], g = io(seg(t, cd.g0 + S(.04), cd.g0 + S(.04) + cd.gd)), P = sp[j];
           P[0] = lerp(h.b[0], 0, f); P[1] = lerp(h.b[1], 0, f); P[2] = lerp(h.b[2], -j * PZ, f); if (g > 0) { P[0] = lerp(P[0], Fm.cx, g); P[2] = lerp(P[2], Fm.cz + PH / 2, g); } th[j] = a;
           h.mesh.position.set(P[0], P[1], P[2]); h.mesh.rotation.x = -a; const want = eCam > .35 ? h.tm : h.tx; if (h.mat.map !== want && want) h.mat.map = want;
-          const o = (1 - seg(g, .45, 1)) * (j === 1 ? 1 - seg(t, S(6.7), S(6.95)) : 1), nv = whiteAt(P[2] - PH / 2, t); h.mesh.visible = o > 0;
+          const o = (1 - seg(g, .45, 1)) * (1 - seg(t, S(1.35), S(1.8))), nv = whiteAt(P[2] - PH / 2, t); h.mesh.visible = o > 0;
           h.mat.color.setRGB(lerp(1, NAVY[0], nv) * o, lerp(1, NAVY[1], nv) * o, lerp(1, NAVY[2], nv) * o); h.mat.opacity = o * lerp(1, .5, nv);
           const k4 = (NCD + j) * 4, sl = seg(t, tip0(j) + TIP * .85, tip0(j) + TIP + S(.08)) * o; sP[k4] = P[0]; sP[k4 + 1] = 0; sP[k4 + 2] = P[2] - PH / 2; sP[k4 + 3] = sl; }
         const gF = io(seg(t, tip0(1), tip0(1) + TIP)); hr.mesh.visible = H.robot && t < SWAP;
         if (hr.mesh.visible) { PQ[0] = lerp(H.Lf[0], 0, gF); PQ[1] = lerp(H.Lf[1], FOOT, gF); PQ[2] = H.Lf[2] * (1 - gF); onSheet(1, PQ, PA); hr.mesh.position.set(PA[0], PA[1], PA[2]); }
         // ---- the floor's cards
-        const finW = seg(t, S(7.0), S(7.3)), waveA = lerp(2000, -13000, seg(t, S(6.0), S(6.35))), waveB = lerp(2000, -13000, seg(t, S(6.35), S(6.7)));
+        const finW = seg(t, S(7.0), S(7.3)), waveA = lerp(2000, -17500, seg(t, S(6.0), S(6.7))), waveB = waveA + 4500;   /* one line crosses the field, the blueprint band trails it (Praj 2026-12-03) */
         const wave = z => soft(clamp((z - waveA) / -900 + .5)) * (1 - soft(clamp((z - waveB) / -900 + .5)));   // 1 between the two fronts: the field drawn as its blueprint
         for (let i = 0; i < NCD; i++) { const cd = fc[i]; let x, z, al, sx = 1, sz = 1, draw = .8, rev = 0, face = 1;
           if (cd.overlay) { x = 0; z = -cd.r * PZ - PH / 2; al = cd.plain ? seg(t, S(6.7), S(6.95)) * (1 - seg(t, cd.g0, cd.g0 + S(.2))) : 1; face = cd.plain ? 1 : 0; if (cd.plain) draw = 0; }
@@ -492,7 +491,7 @@
           rev = seg(t, cd.tr0, cd.tr0 + S(.2)); draw *= (1 - finW) * (1 + 1.2 * wave(z));
           const Fm = FORM[cd.kind], g = io(seg(t, cd.g0 + S(.04), cd.g0 + S(.04) + cd.gd)), lead = Fm.leadCd === cd;
           if (g > 0 && !cd.overlay) { x = lerp(x, Fm.cx, g); z = lerp(z, Fm.cz, g); if (lead) { sx = lerp(1, Fm.wid / PW, g); sz = lerp(1, Fm.dep / PH, g); } else al *= 1 - seg(g, .55, 1); }
-          cP[i * 3] = x; cP[i * 3 + 1] = 0; cP[i * 3 + 2] = z; cA[i * 4] = cd.overlay && !cd.plain ? 0 : .62 + .38 * wave(z) + (lead ? .3 * g : 0); cA[i * 4 + 1] = al; cA[i * 4 + 2] = rev > 0 ? Math.min(1, draw) : 0; cA[i * 4 + 3] = rev; cS[i * 2] = sx; cS[i * 2 + 1] = sz; cF[i] = face;
+          cP[i * 3] = x; cP[i * 3 + 1] = 0; cP[i * 3 + 2] = z; cA[i * 4] = .62 + .38 * wave(z) + (lead ? .3 * g : 0); cA[i * 4 + 1] = al; cA[i * 4 + 2] = rev > 0 ? Math.min(1, draw) : 0; cA[i * 4 + 3] = rev; cS[i * 2] = sx; cS[i * 2 + 1] = sz; cF[i] = face;
           if (!cd.overlay) { const k4 = i * 4; sP[k4] = x; sP[k4 + 1] = 0; sP[k4 + 2] = z; sP[k4 + 3] = al; sS[i * 2] = sx; sS[i * 2 + 1] = sz; } else { sP[i * 4 + 3] = 0; } }
         cPa.needsUpdate = cAa.needsUpdate = cSa.needsUpdate = cFa.needsUpdate = sPa.needsUpdate = sSa.needsUpdate = true;
         // ---- the robots
@@ -514,7 +513,7 @@
         const gOn = seg(t, S(.4), S(.8)) * (1 - seg(t, S(7.6), S(8.0))); groundM.material.uniforms.uMul.value = gOn; groundM.visible = gOn > 0;
         { const du = io(seg(t, S(1.4), S(2.0))) * bpOut; if (du > 0) for (let di = 0; di < DIMS.length; di++) { const D_ = DIMS[di], x0 = D_[0], z0 = D_[1], x1 = D_[2], z1 = D_[3], across = D_[4], xe = lerp(x0, x1, du), ze = lerp(z0, z1, du), y = -TH + 2, tx = across ? 0 : 60, tz = across ? 60 : 0;
           bp.add(x0, y, z0, xe, y, ze, .55, .55, 0); bp.add(x0 - tx, y, z0 - tz, x0 + tx, y, z0 + tz, .55, .55, 0); if (du > .98) bp.add(x1 - tx, y, z1 - tz, x1 + tx, y, z1 + tz, .55, .55, 0); } }
-        for (const wz0 of [waveA, waveB]) { const wa = (wz0 < 1900 && wz0 > -12900 ? 1 : 0) * .85; if (wa > 0) { const N = 12, x0 = (CMIN - .7) * PX, x1 = (CMAX + .7) * PX; for (let q = 0; q < N; q++) { const xa = lerp(x0, x1, q / N), xb = lerp(x0, x1, (q + 1) / N), ea = Math.sin(PI * q / N), eb = Math.sin(PI * (q + 1) / N); bp.add(xa, 2, wz0, xb, 2, wz0, wa * ea, wa * eb, 0); } } }
+        for (const wz0 of [waveA]) { const wa = (wz0 < 1900 && wz0 > -17400 ? 1 : 0) * .85; if (wa > 0) { const N = 12, x0 = (CMIN - .7) * PX, x1 = (CMAX + .7) * PX; for (let q = 0; q < N; q++) { const xa = lerp(x0, x1, q / N), xb = lerp(x0, x1, (q + 1) / N), ea = Math.sin(PI * q / N), eb = Math.sin(PI * (q + 1) / N); bp.add(xa, 2, wz0, xb, 2, wz0, wa * ea, wa * eb, 0); } } }
         bp.end();
         // ---- the dashed lines: through the stack, then along the ground; gone before the march
         marks.begin(); const lw = seg(t, S(.4), S(.55)), lineOut = 1 - seg(t, S(7.2), S(7.6)); marksA.material.uniforms.uMul.value = lw * lineOut; marksB.material.uniforms.uMul.value = 1 - lw; triA.material.uniforms.uMul.value = lw * lineOut; triB.material.uniforms.uMul.value = 1 - lw;
