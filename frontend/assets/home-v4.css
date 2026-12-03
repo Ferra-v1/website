@@ -386,3 +386,38 @@ html,body{overflow-x:clip}
 /* data sources (Praj 2026-12-03): the link buttons hug their words */
 html body .ds-t .x-link{width:auto!important;max-width:max-content!important;display:inline-flex!important;align-self:flex-start!important;padding-left:24px!important;padding-right:22px!important;gap:12px}
 /* how the data fits together: all white cards again (Praj 2026-12-03 3:57am) */
+/* "What lenders read" as a place-style spec card (Praj 2026-12-03 3:57pm) */
+html body .h-s5f .fl-fr.fl-sp{fill:#fff!important;stroke:none!important;filter:drop-shadow(0 18px 26px rgba(6,14,40,.38))}
+html body .h-s5f .fl-spg path{stroke:rgba(23,48,99,.08);stroke-width:1;fill:none}
+html body .h-s5f .fl-spc{stroke:rgba(23,48,99,.5);stroke-width:1.4;fill:none}
+html body .h-s5f .fl-d image.fl-spt{filter:url(#flCob) contrast(1.05)!important}
+html body .h-s5f .fl-d image.fl-spl{filter:brightness(0) saturate(1) invert(.14) sepia(.52) saturate(24) hue-rotate(212deg) brightness(.9)!important;opacity:.7}
+html body .h-s5f .fl-sph{font:600 17px/1 var(--serif,"Space Grotesk",sans-serif);fill:#0C2338;letter-spacing:-.01em}
+html body .h-s5f .fl-sps{font:400 12.5px/1 var(--sans,Inter,sans-serif);fill:#4F5A6B}
+/* the six data cards in the spec-card style: white grid card, corner marks, cobalt-shaded drawings (Praj 2026-12-03 4:03pm) */
+html body .h-s5f .fl-fr.fl-dsh{fill:#F6F8FD!important;stroke:rgba(23,48,99,.55)!important;stroke-width:1.2!important;stroke-dasharray:6 5}
+html body .h-s5f .fl-sph{font-size:15px}
+html body .h-s5f .fl-sph.fl-sphL{font-size:17px}
+html body .h-s5f .fl-ax{stroke:rgba(23,48,99,.4);stroke-width:1.1;fill:none}
+html body .h-s5f .fl-sphr{fill:url(#flSph);stroke:#173063;stroke-width:.7}
+html body .h-s5f .fl-ring{fill:#fff;stroke:#2B449A;stroke-width:1.5}
+html body .h-s5f .fl-band{fill:url(#flBand)}
+html body .h-s5f .fl-tr{stroke:#173063;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+html body .h-s5f .fl-col{fill:url(#flCol);stroke:#173063;stroke-width:.7}
+html body .h-s5f .fl-col.dn{fill:#E6EBF9;stroke:rgba(23,48,99,.35)}
+html body .h-s5f .fl-cols{fill:#2B449A;opacity:.55}
+html body .h-s5f .fl-cols.dn{opacity:.12}
+html body .h-s5f .fl-avg2{stroke:#173063;stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+html body .h-s5f .fl-tagb{fill:#DDE5FA;stroke:rgba(23,48,99,.5);stroke-width:.9}
+html body .h-s5f .fl-tagf{fill:url(#flSheet);stroke:#173063;stroke-width:1.1;stroke-linejoin:round}
+html body .h-s5f .fl-hole{fill:#fff;stroke:#173063;stroke-width:1.1}
+html body .h-s5f .fl-str2{stroke:#173063;stroke-width:1.1;fill:none}
+html body .h-s5f .fl-tagt{font:600 17px/1 var(--sans,Inter,sans-serif);fill:#173063;letter-spacing:-.01em}
+html body .h-s5f .fl-tagr{stroke:rgba(23,48,99,.45);stroke-width:1.4;fill:none}
+html body .h-s5f .fl-docb{fill:#DDE5FA;stroke:rgba(23,48,99,.45);stroke-width:.9}
+html body .h-s5f .fl-docf{fill:url(#flSheet);stroke:#173063;stroke-width:1.1;stroke-linejoin:round}
+html body .h-s5f .fl-fold{fill:#8FA5EA;stroke:#173063;stroke-width:1.1;stroke-linejoin:round}
+html body .h-s5f .fl-area{fill:url(#flBand)}
+html body .h-s5f .fl-chip rect{fill:#fff!important}
+html body .h-s5f .fl-chip.on rect{fill:#173063!important}
+html body .h-s5f .fl-chip text{font-size:12px}

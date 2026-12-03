@@ -2,7 +2,7 @@
 (() => {
   const sec = document.getElementById('h-mf'), pin = sec && sec.querySelector('.ix-pin'); if (!sec || !pin) return;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), seg = (v, a, b) => clamp((v - a) / (b - a));
-  const SPLIT = +(sec.dataset.splits || .3343), LEAD = +(sec.dataset.lead || .0015), NS = 10.88, F = s => SPLIT + (s / NS) * (1 - SPLIT), ST = u => LEAD + u * (SPLIT - LEAD);
+  const SPLIT = +(sec.dataset.splits || .4255), LEAD = +(sec.dataset.lead || .0015), NS = 10.88, F = s => SPLIT + (s / NS) * (1 - SPLIT), ST = u => LEAD + u * (SPLIT - LEAD);
   const prog = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   // ---- scroll that settles on each scene: when the reader stops inside the hero, ease to the nearest rest if it is within about half a screen
   // one rest per section (Praj 2026-12-03): the arm with its words, the forklift with its words, then each floor rest; s here is floor screens past the hand-over

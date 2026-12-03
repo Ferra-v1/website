@@ -118,6 +118,9 @@
       const slot = el('div', `position:absolute;left:-400px;top:-700px;width:${PW + 800}px;height:${PH + 700}px;overflow:hidden`); S[2].appendChild(slot);
       const bots = BOT.map((b, i) => { const hero = HERO && i === 0, im = el(hero ? 'canvas' : 'img', `position:absolute;left:${f1(b.x + 400)}px;top:${f1(b.y + 700)}px;width:${f1(b.w)}px;height:${f1(b.h)}px;display:block;opacity:0;will-change:transform,opacity`);
         if (!hero) { im.alt = ''; LATE.push(() => { im.src = b.src; im.decode && im.decode().catch(() => {}); }); } slot.appendChild(im); return im; });
+      // four invisible corner marks that ride with the forklift, so the floor can read exactly where its picture's corners land on screen (Praj 2026-12-03: an invisible swap)
+      const fkM = el('div', `position:absolute;left:${f1(BOT[2].x + 400)}px;top:${f1(BOT[2].y + 700)}px;width:${f1(BOT[2].w)}px;height:${f1(BOT[2].h)}px;pointer-events:none;visibility:hidden`);
+      [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([u, v]) => fkM.appendChild(el('i', `position:absolute;width:1px;height:1px;left:${f1(u * BOT[2].w - .5)}px;top:${f1(v * BOT[2].h - .5)}px`))); slot.appendChild(fkM);
       // the drawing sheet: one layer per robot's drawing (on the page the first is the hero's own drawing sheet, whole), then this file's own hairline, centre line and measures
       const lines = BOT.map((b, i) => { if (HERO && i === 0) { const c = heroSheet(3); c.style.visibility = 'hidden'; nc[3].style.visibility = 'hidden'; return { el: c, tw: nc[3], top: -300, h: 669, a: 1 }; }
         const im = el('img', `position:absolute;left:${f1(b.lx)}px;top:${f1(b.ly)}px;width:${f1(b.lw)}px;height:${f1(b.lh)}px;display:block;visibility:hidden`); im.alt = ''; S[3].appendChild(im);
@@ -267,6 +270,7 @@
         const g = el('span'); g.className = 'pl-g'; g.innerHTML = '<span class="pl-t"><b></b><small></small></span><svg class="pl-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>';
         g.querySelector('b').textContent = name; g.querySelector('small').textContent = line; a.setAttribute('aria-label', name + ': ' + line + ', typical used price ' + price); a.append(im, g); ptrack.appendChild(a); return a; });
       pcards.forEach((c, i) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; ptrack.appendChild(k); const ki = k.querySelector('img'); LATE.push(() => { ki.src = PLACES[i][0]; }); });   /* the copies get their pictures too, so the loop never shows a blank (Praj 2026-12-03) */   // a second set, so the loop never shows a gap
+      pcards.forEach((c, i) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; ptrack.appendChild(k); const ki = k.querySelector('img'); LATE.push(() => { ki.src = PLACES[i][0]; }); });   /* a third set for very wide screens */
       ov.insertBefore(prow, scene);   /* the robot glides in front of the cards as it crosses them (Praj 2026-12-03) */
       const tg = sv('g', {}); while (top.firstChild) tg.appendChild(top.firstChild); top.appendChild(tg);   // the lines' layer, so the row can shrink it with the stack
       let PG = null; const placeRow = () => { const w = stage.clientWidth || 960, h = stage.clientHeight || 540, tall = h > w * 1.05 && w < 900;
@@ -274,12 +278,12 @@
         const top = tall ? h * .7 : h * .675, cy = top, clipL = 0;
         prow.style.height = h + 'px'; plab.style.display = 'none'; plab.style.left = pad + 'px'; plab.style.top = (tall ? top : top + 8) + 'px'; plab.style.width = (tall ? w - 2 * pad : labW) + 'px';
         pclip.style.left = clipL + 'px'; pclip.style.top = (cy - 10) + 'px'; pclip.style.width = (w - clipL) + 'px'; pclip.style.height = (ch + 40) + 'px'; ptrack.style.top = '10px'; ptrack.style.left = pad + 'px'; ptrack.style.gap = gap + 'px';
-        pcards.forEach(a => { a.style.width = cw + 'px'; a.style.height = ch + 'px'; });
+        [...ptrack.children].forEach(a => { a.style.width = cw + 'px'; a.style.height = ch + 'px'; a.style.flex = '0 0 auto'; });   /* the copies too, so Labs follows Airports with no gap (Praj 2026-12-03) */
         const mx0 = PG ? PG.mx : 0; PG = { w, h, tall, loop: PLACES.length * (cw + gap), mx: mx0 % (PLACES.length * (cw + gap)), top, ch }; };
       addEventListener('resize', () => { if (PG) PG.w = -1; });
       const rowFrame = t => { if (!PG || PG.w !== stage.clientWidth || PG.h !== stage.clientHeight) placeRow();
         // the forklift step (Praj 2026-12-02): the scene scrolls on, the places row rises to the top and keeps running there, the stack lands below it
-        const tall = PG.tall, inn = tall ? io(seg(t, .2, .36)) : io(seg(t, .02, .34)), out = io(seg(t, .93, .985)), on = (inn > 0 ? 1 : 0) * (1 - out), mv = io(seg(t, .58, .77));
+        const tall = PG.tall, inn = tall ? io(seg(t, .2, .36)) : io(seg(t, .02, .34)), out = 0, on = (inn > 0 ? 1 : 0) * (1 - out), mv = io(seg(t, .58, .77));
         const sc0 = tall ? 1 - .25 * io(seg(t, .14, .3)) : 1 - .32 * io(seg(t, .02, .14)), sc = lerp(sc0, tall ? .66 : .6, mv);
         const hdr = document.querySelector('header.nav, header'), top1 = hdr ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0,   /* the row rises until its top meets the top of the screen, under the bar (Praj 2026-12-03) */ rowDy = (top1 - PG.top) * mv, dy = (top1 + PG.ch + (tall ? 18 : 26) - PG.h * .04) * mv;
         PG.scNow = sc; PG.dyNow = dy;
@@ -305,11 +309,11 @@ const ons = on.toFixed(2); if (ons !== PG.on) { PG.on = ons; prow.style.visibili
       fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
       let lw = W, lh = H; return { frame: t => { t = t >= 1 ? 1 : t < 0 ? 0 : t; LATE.length && LATE.splice(0).forEach(f => f()); /* 2026-12-02 (Praj: no flicker back to the first robot): the stack ends on its third robot, the forklift, and fades out there; the fourth stop and the flight home are gone */ rowFrame(t); const r = draw(t * .5);
         // the end (2026-12-02): the words leave, the forklift and its sheets hold full strength, and the stack tells the floor where the forklift stands so the floor can open from it
-        const wo = (1 - seg(t, .93, .985)).toFixed(3); blocks.forEach(B => { if (B.view.style.opacity !== wo) B.view.style.opacity = wo; }); tg.style.opacity = wo;
-        { const eo = 1 - soft2(seg(t, .9, .992)), fo = eo < .999 ? 'opacity(' + eo.toFixed(3) + ')' : ''; if (fo !== rig._fo) { rig._fo = fo; [...rig.children].forEach(c => { if (c !== S[2]) c.style.filter = fo; }); [...S[2].children].forEach(c => { if (c !== slot) c.style.filter = fo; }); } }   /* the drawing and the photo card dissolve before the floor comes, so only the forklift is left to travel (Praj 2026-12-03 3:17pm) */
+        const wo = '1';   /* everything stays; only the forklift leaves (Praj 2026-12-03 3:53pm) */ blocks.forEach(B => { if (B.view.style.opacity !== wo) B.view.style.opacity = wo; }); tg.style.opacity = wo;
+        { const eo = 1, fo = eo < .999 ? 'opacity(' + eo.toFixed(3) + ')' : ''; if (fo !== rig._fo) { rig._fo = fo; [...rig.children].forEach(c => { if (c !== S[2]) c.style.filter = fo; }); [...S[2].children].forEach(c => { if (c !== slot) c.style.filter = fo; }); } }   /* the drawing and the photo card dissolve before the floor comes, so only the forklift is left to travel (Praj 2026-12-03 3:17pm) */
         if (t > .8 && t < .9 && PG) { const b = bots[2] && bots[2].getBoundingClientRect(), sr = stage.getBoundingClientRect(); if (b && b.width) { PG.fp = [b.left + b.width / 2 - sr.left, b.top + b.height * .55 - sr.top]; PG.fsc = PG.scNow; PG.fdy = PG.dyNow; window.__ixFocus = PG.fp; } }
         if (t < .999 && window.__ixLand && window.__ixLand.style.visibility !== 'hidden') window.__ixLand.style.visibility = 'hidden';
         if (t < .995 && bots[2] && bots[2].style.visibility === 'hidden') bots[2].style.visibility = '';   /* scrolling back up from the floor: the forklift comes back (Praj 2026-12-03) */
-        if (t > .9 && bots[2]) { const b = bots[2].getBoundingClientRect(); if (b.width) window.__ixFk = { x: b.left, y: b.top, w: b.width, h: b.height, src: bots[2].currentSrc || bots[2].src || 'img/forklift.webp?v=fa0c5057cb', el: bots[2] }; const Ld = window.__ixLand, fs = window.__ixFk.src; if (Ld && Ld.getAttribute('src') !== fs) { Ld.src = fs; if (Ld.decode) Ld.decode().catch(() => {}); } }   // the floor lands this exact forklift on its card (2026-12-02)
+        if (t > .9 && bots[2]) { const b = bots[2].getBoundingClientRect(); if (b.width) { fkM.style.transform = bots[2].style.transform; fkM.style.transformOrigin = bots[2].style.transformOrigin; const q = [...fkM.children].map(c => { const r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); window.__ixFk = { x: b.left, y: b.top, w: b.width, h: b.height, q, src: bots[2].currentSrc || bots[2].src || 'img/forklift.webp?v=fa0c5057cb', el: bots[2] }; } const Ld = window.__ixLand, fs = window.__ixFk.src; if (Ld && Ld.getAttribute('src') !== fs) { Ld.src = fs; if (Ld.decode) Ld.decode().catch(() => {}); } }   // the floor lands this exact forklift on its card (2026-12-02)
         return r; }, fit: () => { const w = stage.clientWidth, h = stage.clientHeight; if (w === lw && Math.abs(h - lh) < 120 && fresh <= 0) return; lw = w; lh = h; fresh = Math.max(fresh, 2); fit(); } }; } });
 })();
