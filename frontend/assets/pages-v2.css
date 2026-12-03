@@ -320,3 +320,21 @@ canvas.dg-bub{-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.62) 0%,rgba(
 .page[data-page="fleets.html"] #bx-month .bx-mk-t{left:80%!important;top:19%!important;bottom:auto!important;transform:none!important}
 .page[data-page="fleets.html"] #bx-month .bx-mk-b{left:80%!important;top:58%!important;bottom:auto!important;transform:none!important;color:#1C346C}
 .page[data-page="fleets.html"] #bx-month .bx-mk-e{left:0!important;top:88%!important;right:auto!important;transform:none!important;color:#8A93A3}
+
+/* footer dot field (Praj 2026-12-03) */
+footer.foot{position:relative;isolation:isolate}
+footer.foot > .ff-cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+footer.foot > :not(.ff-cv){position:relative;z-index:1}
+
+/* place pages, "more on" (Praj 2026-12-03: blue on blue does not read): the band goes light grey so the navy tile drawings stand out */
+:root:root .page section.pg-next{background:linear-gradient(rgba(12,35,56,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(12,35,56,.05) 1px,transparent 1px) 0 0/48px 48px,#F4F5F7!important}
+:root:root .page section.pg-next .pg-hd h2{color:#0C2338!important}
+:root:root .page section.pg-next .pg-tile{box-shadow:0 0 0 1px rgba(12,35,56,.08),0 24px 40px -30px rgba(6,14,40,.35)}
+
+/* Robot makers hero drawing (Praj 2026-12-03 "could make a lil more sense"): the gauge beside the arm is the robot's price, and the blue part is the 70% a lender pays */
+.page[data-page="fleets.html"] #bx-hero .bx-st ~ .bx-st{display:none!important}
+.page[data-page="fleets.html"] #bx-hero .bx-st b{left:calc(50% - 4px)!important;width:8px!important;bottom:12%!important;height:calc(76% * .7)!important;border:0!important;background:#2140BE!important}
+.page[data-page="fleets.html"] #bx-hero .bx-st::before,.page[data-page="fleets.html"] #bx-hero .bx-st::after{position:absolute;left:calc(100% + 10px);font:600 13px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
+.page[data-page="fleets.html"] #bx-hero .bx-st::before{content:"Price";top:10%;color:#4F5A6B}
+.page[data-page="fleets.html"] #bx-hero .bx-st::after{content:"70% lent";top:50%;color:#2140BE}
+.page[data-page="fleets.html"] #bx-l36{display:none!important}

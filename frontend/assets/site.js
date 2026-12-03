@@ -209,3 +209,30 @@
   const go = () => setTimeout(() => vids.forEach(v => io.observe(v)), 600);
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 })();
+
+
+// Footer dot field (Praj 2026-12-03): an abstract field of small white dots on the footer's blue, rippling slowly like light moving through a grid,
+// brighter round the pointer. Draws only while the footer is on screen; a still field with reduced motion.
+(() => {
+  const foot = document.querySelector('footer.foot'); if (!foot || foot.__ff) return; foot.__ff = 1;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, cv = document.createElement('canvas'), cx = cv.getContext('2d');
+  cv.className = 'ff-cv'; cv.setAttribute('aria-hidden', 'true'); foot.prepend(cv);
+  let W = 0, H = 0, R = 1, G = 18, on = false, raf = 0, mx = -1e4, my = -1e4, pts = [];
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const size = () => { const r = foot.getBoundingClientRect(); R = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * R); cv.height = Math.round(H * R);
+    G = W < 700 ? 14 : 18; pts = []; for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) pts.push([x, y, hash(x, y), hash(y, x)]); draw(performance.now()); };
+  const draw = now => { const t = RM ? 0 : now / 1000; cx.setTransform(R, 0, 0, R, 0, 0); cx.clearRect(0, 0, W, H);
+    for (const [x, y, h, k] of pts) {
+      const w1 = Math.sin(x * .006 - t * .55 + Math.sin(y * .004 + t * .2) * 1.6), w2 = Math.sin((x + y) * .0045 + t * .35), wave = Math.max(0, w1 * .6 + w2 * .4);
+      const tw = h > .965 ? .5 + .5 * Math.sin(t * (1.2 + k * 2) + h * 40) : 0;   // a few dots twinkle on their own
+      const d = Math.hypot(x - mx, y - my), near = d < 190 ? (1 - d / 190) ** 2 : 0;
+      const fade = Math.min(1, y / (H * .35));   // quiet near the top edge, where the links sit
+      const a = (.09 + .55 * wave * wave * wave + .55 * tw + .7 * near) * (.4 + .6 * fade) * (.6 + .4 * k);
+      if (a < .03) continue; const s = 1.3 + 1.2 * wave * wave + 1.3 * near + .8 * tw;
+      cx.fillStyle = 'rgba(255,255,255,' + Math.min(.95, a).toFixed(3) + ')'; cx.fillRect(x - s / 2, y - s / 2, s, s); } };
+  const loop = now => { raf = 0; if (!on) return; draw(now); if (!RM) raf = requestAnimationFrame(loop); };
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(foot);
+  foot.addEventListener('pointermove', e => { const r = foot.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (RM) draw(0); }, { passive: true });
+  foot.addEventListener('pointerleave', () => { mx = my = -1e4; if (RM) draw(0); });
+  new ResizeObserver(size).observe(foot); size();
+})();
