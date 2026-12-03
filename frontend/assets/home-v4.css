@@ -385,13 +385,4 @@ html,body{overflow-x:clip}
 
 /* data sources (Praj 2026-12-03): the link buttons hug their words */
 html body .ds-t .x-link{width:auto!important;max-width:max-content!important;display:inline-flex!important;align-self:flex-start!important;padding-left:24px!important;padding-right:22px!important;gap:12px}
-/* how the data fits together: the first and third columns are blue cards with white drawings */
-html body .h-s5f .fl-fr.fb{fill:#2D4FDC!important;stroke:none!important}
-html body .h-s5f .fb.fl-l{fill:#fff!important}
-html body .h-s5f .fb.fl-dot,html body .h-s5f .fb.fl-bar{fill:#fff!important}
-html body .h-s5f .fb.fl-bar.dn{fill:rgba(255,255,255,.35)!important}
-html body .h-s5f .fb.fl-tag{fill:#fff!important}
-html body .h-s5f .fb.fl-ho{fill:#2D4FDC!important}
-html body .h-s5f .fb.fl-tt{fill:#173063!important}
-html body .h-s5f .fb.fl-doc,html body .h-s5f .fb.fl-ln,html body .h-s5f .fb.fl-str{stroke:#fff!important}
-html body .h-s5f .fb.fl-rl{stroke:rgba(255,255,255,.6)!important}
+/* how the data fits together: all white cards again (Praj 2026-12-03 3:57am) */

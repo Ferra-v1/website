@@ -458,11 +458,12 @@
       document.body.appendChild(LAND); window.__ixLand = LAND; const LV = new THREE.Vector3();
       const landBot = () => bots.find(b => b.cd.hero && b.cd.r === 0);
       const landAt = t => { const F = window.__ixFk, u = seg(t, 0, .05); const fkEl = F && F.el; if (fkEl) { const hv = u > 0 ? 'hidden' : ''; if (fkEl.style.visibility !== hv) fkEl.style.visibility = hv; }
+        if (F && LAND.getAttribute('src') !== F.src) { LAND.src = F.src; if (LAND.decode) LAND.decode().catch(() => {}); }   /* loaded before it is needed, so it never blinks (Praj 2026-12-03) */
         if (!F || u <= 0 || u >= 1) { if (LAND.style.visibility !== 'hidden') LAND.style.visibility = 'hidden'; return; }
         if (LAND.getAttribute('src') !== F.src) LAND.src = F.src; const b = landBot(); if (!b) return; const r = stEl.getBoundingClientRect();
         LV.set(b.feet[0], 0, b.feet[2]).project(camera); const fx = r.left + (LV.x + 1) / 2 * W, fy = r.top + (1 - LV.y) / 2 * Hh;
         LV.set(b.feet[0], b.h + (b.hov || 0), b.feet[2]).project(camera); const ty = r.top + (1 - LV.y) / 2 * Hh, th = Math.max(4, fy - ty), tw = th * F.w / F.h;
-        const em = io(seg(u, .2, .9)), es = io(seg(u, .45, .97)), w = lerp(F.w, tw, es), hh = w * F.h / F.w, cxp = lerp(F.x + F.w / 2, fx, em), bot = lerp(F.y + F.h, fy, em), x = cxp - w / 2, y = bot - hh, op = 1 - seg(u, .88, 1);   // it comes down first, then settles to its card's size
+        const em = io(seg(u, .2, .9)), es = io(seg(u, .45, .97)), w = lerp(F.w, tw, es), hh = w * F.h / F.w, cxp = lerp(F.x + F.w / 2, fx, em), bot = lerp(F.y + F.h, fy, em), x = cxp - w / 2, y = bot - hh, op = 1 - seg(u, .7, .97);   // it comes down first, then settles to its card's size
         LAND.style.visibility = 'visible'; LAND.style.width = F.w.toFixed(1) + 'px'; LAND.style.height = F.h.toFixed(1) + 'px'; LAND.style.opacity = op.toFixed(3);
         LAND.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (w / F.w).toFixed(4) + ')'; };
       const frame = t => { t = clamp(t); lastT = t; { const u0 = seg(t, 0, .05), u = 1 - (1 - u0) * (1 - u0); if (u >= 1) { if (stEl.style.clipPath || stEl.style.maskImage) { stEl.style.clipPath = ''; stEl.style.maskImage = stEl.style.webkitMaskImage = ''; } } else { const F = Hh * .35, e = Hh * (1 - u) + F * (1 - u), mk = 'linear-gradient(180deg,transparent ' + (e - F).toFixed(1) + 'px,#000 ' + e.toFixed(1) + 'px)'; stEl.style.clipPath = ''; stEl.style.maskImage = stEl.style.webkitMaskImage = mk; } stEl.style.opacity = '';   /* a soft edge, not a hard line (Praj 2026-12-03 3:33am) */
