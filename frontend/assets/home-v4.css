@@ -355,3 +355,26 @@ html body .page[data-page="index.html"] :is(.q-c,.gc):hover :is(.q-h,.gc-h) .arw
 footer.foot{position:relative;isolation:isolate}
 footer.foot > .ff-cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 footer.foot > :not(.ff-cv){position:relative;z-index:1}
+
+/* How the data fits together (Praj 2026-12-03 "white cards with blue on them"): white cards on the blue band, every drawing in navy */
+html body .h-s5f .fl-fr{fill:#fff!important;stroke:none!important}
+html body .h-s5f .fl-fr.k{stroke:#9FB2F0!important;stroke-width:3!important}
+html body .h-s5f .fl-fr.c{fill:#F4F6FB!important;stroke:#173063!important;stroke-width:1.4!important;stroke-dasharray:6 5}
+html body .h-s5f .fl-l{fill:#0C2338!important}
+html body .h-s5f .fl-dot{fill:#2B449A!important}
+html body .h-s5f .fl-ln{stroke:#173063!important}
+html body .h-s5f .fl-bar{fill:#2B449A!important}
+html body .h-s5f .fl-bar.dn{fill:#C9D3EC!important}
+html body .h-s5f .fl-avg{stroke:#173063!important}
+html body .h-s5f .fl-str{stroke:#173063!important}
+html body .h-s5f .fl-tag{fill:#173063!important}
+html body .h-s5f .fl-ho{fill:#fff!important}
+html body .h-s5f .fl-tt{fill:#fff!important}
+html body .h-s5f .fl-doc{stroke:#173063!important}
+html body .h-s5f .fl-rl{stroke:rgba(23,48,99,.5)!important}
+html body .h-s5f .fl-chip rect{fill:none!important;stroke:#173063!important}
+html body .h-s5f .fl-chip text{fill:#173063!important}
+html body .h-s5f .fl-chip.on rect{fill:#173063!important}
+html body .h-s5f .fl-chip.on text{fill:#fff!important}
+html body .h-s5f .fl-d image{filter:brightness(0) invert(16%) sepia(48%) saturate(2600%) hue-rotate(214deg) brightness(.9)}
+html body .h-s5f .fl-m image{filter:brightness(0) invert(16%) sepia(48%) saturate(2600%) hue-rotate(214deg) brightness(.9)}
