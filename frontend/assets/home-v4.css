@@ -333,3 +333,20 @@ html body .page[data-page="index.html"] :is(.q-h,.gc-h) .arw{box-sizing:content-
 html body .page[data-page="index.html"] .q-c.qd .q-h .arw{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
 html body .page[data-page="index.html"] :is(.q-c.ql .q-h,.gc-h) .arw{background:rgba(23,48,99,.07);border-color:rgba(23,48,99,.35)}
 html body .page[data-page="index.html"] :is(.q-c,.gc):hover :is(.q-h,.gc-h) .arw{transform:none;background:rgba(128,140,160,.28)}
+
+/* ---- the carousel cards carry designed pictures in the card canvas style, not page screenshots (Praj 11:50pm) */
+.gc-v.gc-x{padding:0!important;background:linear-gradient(135deg,#203A80 0%,#1C346C 60%,#173063 100%)}
+.gc-x .gx{display:block;width:100%;height:100%}
+.gx-bg{fill:transparent}
+.gx-tag{fill:#fff}
+.gx-tk{font:700 28px Inter,system-ui,sans-serif;fill:#173063;letter-spacing:-.02em}
+.gx-ts{font:500 12px Geist,system-ui,sans-serif;fill:#4F5A6B}
+.gx-in rect{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.55);stroke-width:1}
+.gx-bub{font:800 150px Inter,system-ui,sans-serif;letter-spacing:-5px;fill:#000}
+.gx-pt{fill:#fff}.gx-o{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.2}
+.gx-v{font:700 20px Inter,system-ui,sans-serif;fill:#fff}
+.gx-h{font:700 20px "Space Grotesk",system-ui,sans-serif;fill:#fff}
+
+/* footer wordmark: centred and a little bigger, with the footer height unchanged (Praj 11:52pm): the extra height is taken back by negative margins */
+:root:root:root:root:root:root:root .foot2 .f2-word{text-align:center}
+:root:root:root:root:root:root:root .foot2 .f2-svg{display:block!important;width:min(100%,clamp(300px,54vw,760px))!important;margin:calc(min(100vw,1408px) * -.0135) auto!important}

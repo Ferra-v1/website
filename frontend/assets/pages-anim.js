@@ -38,3 +38,21 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+// The "Typical asking price by age" cards answer the pointer (Praj 2026-12-02 11:50pm: "would be nice if these were interactable"): move across the chart and the nearest
+// age lights up with its price; leave and it goes back to ten years. The figures come from the chart's own label, so nothing new is invented here.
+(() => {
+  document.querySelectorAll('.f-cv-p').forEach(P => {
+    const dots = [...P.querySelectorAll('.f-cv-d')], lab = P.querySelector('.f-cv-pl'); if (!dots.length || !lab) return;
+    const pts = [...(P.getAttribute('aria-label') || '').matchAll(/\$([\d,]+) at (\d+) years/g)].map(m => ({ p: '$' + m[1], a: m[2] }));
+    if (pts.length !== dots.length) return;
+    const home = dots.findIndex(d => d.classList.contains('on'));
+    const guide = document.createElement('i'); guide.className = 'f-cv-g'; P.appendChild(guide);
+    const show = k => { dots.forEach((d, i) => d.classList.toggle('on', i === k)); const d = dots[k]; lab.style.left = d.style.left; lab.style.top = d.style.top;
+      lab.innerHTML = '<b>' + pts[k].p + '</b> at ' + pts[k].a + ' years'; guide.style.left = d.style.left; guide.style.opacity = '1'; };
+    P.addEventListener('pointermove', e => { const r = P.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100; let k = 0, best = 1e9;
+      dots.forEach((d, i) => { const dx = Math.abs(parseFloat(d.style.left) - x); if (dx < best) { best = dx; k = i; } }); show(k); });
+    P.addEventListener('pointerleave', () => { if (home >= 0) show(home); guide.style.opacity = '0'; });
+    P.style.cursor = 'crosshair';
+  });
+})();

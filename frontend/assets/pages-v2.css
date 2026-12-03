@@ -150,3 +150,66 @@ html.sx-on section.sx.sx-in{opacity:1;transform:none}
 canvas.dg-bub{-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.62) 42%,#000 50%,rgba(0,0,0,.62) 58%,rgba(0,0,0,.62) 100%);mask-image:linear-gradient(100deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.62) 42%,#000 50%,rgba(0,0,0,.62) 58%,rgba(0,0,0,.62) 100%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:dg-sweep 5.5s ease-in-out infinite}
 @keyframes dg-sweep{0%{-webkit-mask-position:100% 0;mask-position:100% 0}60%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
 @media (prefers-reduced-motion:reduce){canvas.dg-bub{animation:none;-webkit-mask-image:none;mask-image:none}}
+/* the white spec card's robot as a blue blueprint (Praj 11:52pm): the render toned navy to cobalt, its own line drawing in navy laid exactly over it */
+:root:root:root:root:root:root:root:root:root .pg-spec.bp-card .pg-spec-i{position:relative}
+:root:root:root:root:root:root:root:root:root .pg-spec.bp-card img.pg-spec-tone{filter:grayscale(1) contrast(1.15) brightness(1.02) sepia(1) hue-rotate(185deg) saturate(3.2) brightness(.92)!important;opacity:1!important;mix-blend-mode:multiply}
+:root:root:root:root:root:root:root:root:root .pg-spec.bp-card img.pg-spec-line{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0) saturate(100%) invert(15%) sepia(38%) saturate(2100%) hue-rotate(205deg)!important;opacity:.85!important}
+
+/* footer wordmark: centred and a little bigger, with the footer height unchanged (Praj 11:52pm): the extra height is taken back by negative margins */
+:root:root:root:root:root:root:root .foot2 .f2-word{text-align:center}
+:root:root:root:root:root:root:root .foot2 .f2-svg{display:block!important;width:min(100%,clamp(300px,54vw,760px))!important;margin:calc(min(100vw,1408px) * -.0135) auto!important}
+/* the listings on model pages (Praj 11:51pm: names and prices had gone pale): navy words on light grey cards, the price bold */
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-lsx .r-tbl[data-listings] tbody tr{background:#F4F5F7!important;box-shadow:inset 0 0 0 1px #E4E6EB!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-lsx .r-tbl[data-listings] tbody tr :is(th,td,span){color:#0C2338!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-lsx .r-tbl[data-listings] tbody tr .r-tw span{color:#4F5A6B!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-lsx .r-tbl th a{color:#173063!important;border-color:rgba(23,48,99,.35)!important;background:#fff!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-lsx .r-tp{font-weight:700!important;font-size:1.3em!important;color:#173063!important}
+
+/* model pages, "What sellers ask ... year by year" (Praj 11:51pm: "messy, design and structure it well"): one strip of three figures across the top, separated by hairlines,
+   the button at the strip's end, and the chart full width under it */
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-ch-g{display:block!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-ch-l{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;background:#fff;box-shadow:0 0 0 1px #E4E6EB;margin:clamp(20px,2.4vw,32px) 0 clamp(18px,2vw,28px);max-width:none!important;width:100%!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-read{padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:12px;margin:0!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-rrow{display:flex;align-items:center;gap:clamp(16px,2vw,28px);flex-wrap:wrap}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-rg{flex:1;min-width:220px}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-rs:empty,:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-rs:has(.r-rb:empty){display:none}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-ch-b{margin:4px 0 0!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 ul.r-ch-f{display:contents!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 ul.r-ch-f > li{display:flex!important;flex-direction:column;justify-content:center;gap:8px;padding:clamp(20px,2.2vw,30px)!important;margin:0!important;border:0!important;border-left:1px solid #E4E6EB!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 ul.r-ch-f > li::before{display:none!important}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-plot{width:100%!important;max-width:none!important;margin:0!important}
+@media (max-width:860px){:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-ch-l{grid-template-columns:1fr 1fr}:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 .r-read{grid-column:1 / -1;border-bottom:1px solid #E4E6EB}:root:root:root:root:root:root:root .page[data-page^="robots"] .r-ch2 ul.r-ch-f > li:first-child{border-left:0!important}}
+:root:root:root:root:root:root:root .page[data-page^="robots"] .r-lsx summary{display:inline-flex!important;align-items:center;gap:10px;padding:11px 16px!important;border:1.5px solid #173063!important;color:#173063!important;font-weight:600!important;text-decoration:none!important;cursor:pointer;list-style:none}
+.f-cv-p .f-cv-g{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(255,255,255,.55);opacity:0;pointer-events:none;transition:left .15s ease,opacity .2s ease}
+.f-cv-p .f-cv-pl{transition:left .15s ease,top .15s ease;pointer-events:none}
+.f-cv-p .f-cv-d{transition:transform .15s ease}
+
+/* "More on ..." link tiles (Praj 2026-12-03 12:40am: "could look better"): the picture area is a navy drafting panel with white line work; no dotted pixel robot, no foil */
+:root:root:root:root:root:root:root .pg-g .pg-tiles .tv{background:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(135deg,#203A80,#173063)!important;color:#fff!important;overflow:hidden}
+:root:root:root:root:root:root:root .pg-g .tv-riso .tv-dots{display:none!important}
+:root:root:root:root:root:root:root .pg-g .tv-riso::after{content:"";position:absolute;right:10px;top:10px;bottom:0;width:48%;background:url(/img/arm-linew-512.png?v=132eb133e2) right bottom/contain no-repeat;opacity:.95}
+:root:root:root:root:root:root:root .pg-g .tv-riso .tv-fig b{color:#fff!important;text-shadow:none!important}
+:root:root:root:root:root:root:root .pg-g .tv-riso .tv-fig small{color:rgba(220,228,247,.85)!important}
+:root:root:root:root:root:root:root .pg-g .tv-split > span{background:transparent!important;color:#fff!important;text-shadow:none!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+:root:root:root:root:root:root:root .pg-g .tv-split > span.tv-foil{background:#fff!important;color:#173063!important;box-shadow:none}
+:root:root:root:root:root:root:root .pg-g .tv-split > span::before{display:none!important}
+:root:root:root:root:root:root:root .pg-g .tv-split small{color:inherit!important;opacity:.8}
+:root:root:root:root:root:root:root .pg-g .tv-steps .tv-foil{display:none!important}
+:root:root:root:root:root:root:root .pg-g .tv-steps ol{border-top-color:rgba(255,255,255,.75)!important;bottom:36%!important}
+:root:root:root:root:root:root:root .pg-g .tv-steps li{color:#fff!important}
+:root:root:root:root:root:root:root .pg-g .tv-steps li::before{border-color:#fff!important;background:#173063!important}
+:root:root:root:root:root:root:root .pg-g .tv-steps li:last-child::before{background:#fff!important}
+:root:root:root:root:root:root:root .pg-g .pg-tile > svg.arw{box-sizing:content-box;width:16px;height:16px;padding:9px;border:1px solid rgba(23,48,99,.35);background:rgba(23,48,99,.07);color:#173063}
+/* the asking-to-auction figures (r-br2) keep their own stacked layout; the model-page strip rule must not reach them */
+:root:root:root:root:root:root:root:root .page[data-page^="robots"] .r-br2.r-ch2 .r-ch-l{display:block!important;background:transparent;box-shadow:none;margin:0!important}
+:root:root:root:root:root:root:root:root .page[data-page^="robots"] .r-br2.r-ch2 .r-ch-g{display:grid!important}
+:root:root:root:root:root:root:root:root .page[data-page^="robots"] .r-br2.r-ch2 ul.r-ch-f{display:grid!important;grid-template-columns:1fr;gap:0}
+:root:root:root:root:root:root:root:root .page[data-page^="robots"] .r-br2.r-ch2 ul.r-ch-f > li{border-left:0!important;border-top:1px solid #E4E6EB!important;padding:18px 0!important}
+:root:root:root:root:root:root:root:root .page[data-page^="robots"] .r-br2.r-ch2 .r-plot,:root:root:root:root:root:root:root:root .page[data-page^="robots"] .r-br2.r-ch2 .r-ch-p{width:auto!important}
+/* the chart's reading sits in the clear space at the top of the plot, above every line, lined up with its point (no line runs through it) */
+:root:root:root:root:root:root:root .r-br2 .r-pl .r-mkl{top:27%!important}
+:root:root:root:root:root:root:root .r-br2 .r-pl .r-mkl::after{content:"";position:absolute;left:0;top:100%;height:var(--mkh,0);border-left:1px dashed rgba(23,48,99,.45)}
+/* the blueprint robot in the brand's own cobalt (Praj 12:43am): an exact duotone, navy #173063 shadows to cobalt #2B449A to white */
+:root:root:root:root:root:root:root:root:root:root .pg-spec.bp-card img.pg-spec-tone{filter:url(#fcob) contrast(1.05)!important;mix-blend-mode:normal!important}
+:root:root:root:root:root:root:root:root:root:root .pg-spec.bp-card img.pg-spec-line{filter:brightness(0) saturate(100%) invert(14%) sepia(52%) saturate(2400%) hue-rotate(212deg) brightness(.9)!important;opacity:.7!important}
+:root:root:root:root:root:root:root .pg-g .pg-tiles .tv{width:auto!important;max-width:none!important;align-self:stretch!important;margin-left:0!important;margin-right:0!important}

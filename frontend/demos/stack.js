@@ -275,8 +275,8 @@
         prow.style.height = h + 'px'; plab.style.display = 'none'; plab.style.left = pad + 'px'; plab.style.top = (tall ? top : top + 8) + 'px'; plab.style.width = (tall ? w - 2 * pad : labW) + 'px';
         pclip.style.left = clipL + 'px'; pclip.style.top = (cy - 10) + 'px'; pclip.style.width = (w - clipL) + 'px'; pclip.style.height = (ch + 40) + 'px'; ptrack.style.top = '10px'; ptrack.style.left = pad + 'px'; ptrack.style.gap = gap + 'px';
         pcards.forEach(a => { a.style.width = cw + 'px'; a.style.height = ch + 'px'; });
-        PG = { w, h, tall, loop: PLACES.length * (cw + gap), mx: PG ? PG.mx : 0, top, ch }; };
-      addEventListener('resize', () => { PG = null; });
+        const mx0 = PG ? PG.mx : 0; PG = { w, h, tall, loop: PLACES.length * (cw + gap), mx: mx0 % (PLACES.length * (cw + gap)), top, ch }; };
+      addEventListener('resize', () => { if (PG) PG.w = -1; });
       const rowFrame = t => { if (!PG || PG.w !== stage.clientWidth || PG.h !== stage.clientHeight) placeRow();
         // the forklift step (Praj 2026-12-02): the scene scrolls on, the places row rises to the top and keeps running there, the stack lands below it
         const tall = PG.tall, inn = tall ? seg(t, .28, .36) : seg(t, .07, .15), out = io(seg(t, .93, .985)), on = inn * (1 - out), mv = io(seg(t, .7, .85));
@@ -295,7 +295,7 @@ const ons = on.toFixed(2); if (ons !== PG.on) { PG.on = ons; prow.style.visibili
          const ys = ((1 - inn) * 46 + rowDy - out * 40).toFixed(0); if (ys !== PG.y) { PG.y = ys; pclip.style.transform = 'translate3d(0,' + ys + 'px,0)'; } PG.live = on > 0; if (PG.live) runRow(); };
       // the row runs on its own (Praj 2026-12-02): a slow sideways loop while it is on screen, paused under the pointer or keyboard focus, still with reduced motion
       let rowRaf = 0, rowT = 0, rowHold = false; const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      prow.addEventListener('pointerenter', () => { rowHold = true; }); prow.addEventListener('pointerleave', () => { rowHold = false; }); prow.addEventListener('focusin', () => { rowHold = true; }); prow.addEventListener('focusout', () => { rowHold = false; });
+      prow.addEventListener('focusin', e => { rowHold = !!(e.target.matches && e.target.matches(':focus-visible')); }); prow.addEventListener('focusout', () => { rowHold = false; });
       const rowStep = now => { rowRaf = 0; if (!PG || !PG.live || document.hidden) { rowT = 0; return; } const dt = rowT ? Math.min(64, now - rowT) : 0; rowT = now;
         if (!rowHold) { PG.mx = (PG.mx + dt * .045) % PG.loop; ptrack.style.transform = 'translate3d(' + (-PG.mx).toFixed(1) + 'px,0,0)'; } rowRaf = requestAnimationFrame(rowStep); };
       const runRow = () => { if (!RM && !rowRaf) rowRaf = requestAnimationFrame(rowStep); };
