@@ -37,7 +37,7 @@
   const NS = 'http://www.w3.org/2000/svg', sv = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   // ---- the timeline: five moves between six rests (spot -1 is home, the hero's own place)
-  const MV = [[.075, .17], [.29, .385], [.505, .6], [.715, .81], [.92, 1]], BEAT = [0, 1, 2, 0];
+  const MV = [[.075, .17], [.29, .385], [.505, .6], [.715, .81], [.92, 1]], BEAT = [1, 2, 0, 0];   // Praj 2026-12-02 10:31pm: the humanoid comes down and becomes the arm on the left, then the forklift on the right
   const when = t => { if (t < MV[0][0]) return { m: false, s: -1, r: 0 };
     for (let i = 0; i < 5; i++) { const [a, b] = MV[i]; if (t < a) return { m: false, s: i - 1, r: (t - MV[i - 1][1]) / (a - MV[i - 1][1]) }; if (t < b) return { m: true, i, u: (t - a) / (b - a) }; }
     return { m: false, s: -1, r: 0 }; };
@@ -45,12 +45,12 @@
   // over the rest, and where its words go. Landscape stages, then upright ones (a phone: the stack up top, the words below).
   const SPEC_L = [
     { th: -29, rx: 0, fan: 1.15, box: [.05, .1, .5, .9], smax: 1.2, dth: 2, wx: [.565, .917], wy: 'mid' },
-    { th: 31, rx: 0, fan: 2, box: [.46, .08, .97, .92], smax: 1.12, dth: -2, wx: [.083, .4], wy: 'mid' },
+    { th: 24, rx: 9, fan: 1.6, box: [.45, .07, .97, .94], smax: 1.2, dth: -2, wx: [.083, .4], wy: 'mid' },
     { th: -21, rx: 11, fan: 1.25, box: [.035, .06, .59, .95], smax: 1.24, dth: -2, wx: [.62, .92], wy: 'mid' },   // the forklift goes left, words right (Praj 2026-12-02: no two steps on the same side)
     { th: -24, rx: 0, fan: .42, box: [.06, .12, .5, .88], smax: 1.15, dth: -2, wx: [.565, .917], wy: 'mid' } ];
   const SPEC_P = [
     { th: -29, rx: 0, fan: 1.15, box: [.05, .07, .95, .5], smax: 1.2, dth: 9 },
-    { th: 31, rx: 0, fan: 1.9, box: [.04, .07, .96, .5], smax: 1.12, dth: -9 },
+    { th: 24, rx: 9, fan: 1.5, box: [.04, .07, .96, .5], smax: 1.2, dth: -9 },
     { th: 21, rx: 11, fan: 1.25, box: [.03, .06, .97, .52], smax: 1.3, dth: 9 },
     { th: -24, rx: 0, fan: .42, box: [.05, .08, .95, .5], smax: 1.15, dth: -9 } ];
   const NAVY = [12, 35, 56], NA = .62, col = c => `rgb(${Math.round(lerp(255, NAVY[0], c))},${Math.round(lerp(255, NAVY[1], c))},${Math.round(lerp(255, NAVY[2], c))})`;   // white lines on blue, navy at hairline strength on white
@@ -302,9 +302,11 @@ const ons = on.toFixed(2); if (ons !== PG.on) { PG.on = ons; prow.style.visibili
       // on the page the hero's pictures are taken again on the first frames and now and then while the stack still sits on the hero (its clip and its plate may land late)
       const draw = t => { if (HERO && !busy) { busy = true; if (fresh > 0) { fresh--; lastT = t; fit(); busy = false; return; } if (t < .05 && ++calls % 24 === 0) pull(); busy = false; } render(t); };
       fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-      let lw = W, lh = H; return { frame: t => { t = t >= 1 ? 1 : t < 0 ? 0 : t; LATE.length && LATE.splice(0).forEach(f => f()); /* 2026-12-02 (Praj: no flicker back to the first robot): the stack ends on its third robot, the forklift, and fades out there; the fourth stop and the flight home are gone */ rowFrame(t); const r = draw(t * .705);
+      let lw = W, lh = H; return { frame: t => { t = t >= 1 ? 1 : t < 0 ? 0 : t; LATE.length && LATE.splice(0).forEach(f => f()); /* 2026-12-02 (Praj: no flicker back to the first robot): the stack ends on its third robot, the forklift, and fades out there; the fourth stop and the flight home are gone */ rowFrame(t); const r = draw(t * .5);
         // the end (2026-12-02): the words leave, the forklift and its sheets hold full strength, and the stack tells the floor where the forklift stands so the floor can open from it
         const wo = (1 - seg(t, .93, .985)).toFixed(3); blocks.forEach(B => { if (B.view.style.opacity !== wo) B.view.style.opacity = wo; }); tg.style.opacity = wo;
         if (t > .8 && t < .9 && PG) { const b = bots[2] && bots[2].getBoundingClientRect(), sr = stage.getBoundingClientRect(); if (b && b.width) { PG.fp = [b.left + b.width / 2 - sr.left, b.top + b.height * .55 - sr.top]; PG.fsc = PG.scNow; PG.fdy = PG.dyNow; window.__ixFocus = PG.fp; } }
+        if (t < .999 && window.__ixLand && window.__ixLand.style.visibility !== 'hidden') window.__ixLand.style.visibility = 'hidden';
+        if (t > .9 && bots[2]) { const b = bots[2].getBoundingClientRect(); if (b.width) window.__ixFk = { x: b.left, y: b.top, w: b.width, h: b.height, src: bots[2].currentSrc || bots[2].src || 'img/forklift.webp?v=fa0c5057cb', el: bots[2] }; }   // the floor lands this exact forklift on its card (2026-12-02)
         return r; }, fit: () => { const w = stage.clientWidth, h = stage.clientHeight; if (w === lw && Math.abs(h - lh) < 120 && fresh <= 0) return; lw = w; lh = h; fresh = Math.max(fresh, 2); fit(); } }; } });
 })();

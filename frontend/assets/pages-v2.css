@@ -96,3 +96,53 @@ footer.foot2{padding-top:clamp(40px,4.4vw,64px)!important;padding-bottom:clamp(2
 .page .pg-uc .is-me .pg-rt > i{background:#fff!important}
 html:root body .page table.r-tbl[data-listings] tbody tr,html:root body .page table.r-tbl[data-listings] tbody tr[class]{background:rgba(255,255,255,.045)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important}
 html:root body .page table.r-tbl[data-listings] tbody tr:hover{background:rgba(255,255,255,.1)!important}
+
+/* header menu pictures sit on the blueprint sheet, like the rest of the site (Praj 2026-12-02: the cobalt card "does not match the new design scheme") */
+:root:root:root:root:root:root .np-p:not([data-np="places"]) .np-card{background:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,#173063!important;border-radius:0!important}
+
+/* section entrances (2026-12-02): a short rise and fade, once */
+html.sx-on section.sx{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+html.sx-on section.sx.sx-in{opacity:1;transform:none}
+
+/* buttons (Praj 2026-12-02 10:31pm, hard: "every time there is a button it cannot just be underlined, there needs to be a box around it"): every standalone link is a boxed,
+   square-cornered button with its arrow; links that name a model in a table become small boxed chips. Links inside a sentence stay text. */
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub){display:inline-flex!important;align-items:center;gap:10px;width:auto!important;padding:11px 16px!important;border:1.5px solid currentColor!important;border-radius:0!important;text-decoration:none!important;font-weight:600!important;line-height:1.2!important;background-image:none!important;box-shadow:none!important;transition:background-color .2s ease}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub):hover{background-color:rgba(128,140,160,.16)!important}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub) svg{flex:none;transition:transform .25s ease}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub):hover svg{transform:translateX(3px)}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub)::after{display:none!important}
+:root:root:root:root:root:root:root :is(th > a,td.pp-tln > a){display:inline-block;padding:3px 9px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:0;text-decoration:none!important;transition:background-color .2s ease}
+:root:root:root:root:root:root:root :is(th > a,td.pp-tln > a):hover{background-color:rgba(128,140,160,.16)}
+
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub) :not(svg):not(path){text-decoration:none!important;border-bottom:0!important;background-image:none!important}
+:root:root:root:root:root:root:root .gd-rn li + li{margin-top:10px}
+
+/* buttons, round 2 (Praj 10:57pm): no line of any kind inside a button; paired buttons sit side by side */
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub,.btn) :is(span,b,i,em)::after,:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub,.btn) :is(span,b,i,em)::before{display:none!important;content:none!important}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub,.btn) :is(span,b,i,em){box-shadow:none!important;border:0!important;text-decoration:none!important;background-image:none!important}
+:root:root:root:root:root:root:root .btn{text-decoration:none!important}
+:root:root:root:root:root:root:root .pg-act{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:12px!important}
+:root:root:root:root:root:root:root .pg-act > *{margin:0!important}
+:root:root:root:root:root:root:root .pg-act > a{font:600 16px/1.2 Inter,system-ui,sans-serif!important;padding:13px 20px!important}
+
+/* header menu pictures: a real place behind each infographic, with the soft finish (Praj 2026-12-02 10:47pm: "real world with infographic combination") */
+:root:root:root:root:root:root:root .np-p[data-np="prices"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/factory.webp?v=f0f4c11c33) 30% 60%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p[data-np="companies"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/warehouse.webp?v=e43315368b) 50% 50%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p[data-np="lenders"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/port.webp?v=0801df2cc5) 50% 60%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p[data-np="company"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/env/lab.webp?v=1d94e41267) 50% 40%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p:not([data-np="places"]) .np-card{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)!important}
+
+/* the closing band stands apart from the footer on every page (Praj 2026-12-02 11:19pm, as on Home): an inset panel with white above and below it */
+:root:root:root:root:root:root:root :is(section.cb,section.pb-end,section.pa-pband){margin:clamp(24px,3vw,48px) max(16px,calc((100vw - 1320px) / 2)) clamp(72px,8vw,120px)!important;width:auto!important;border-radius:0!important}
+@media (max-width:760px){:root:root:root:root:root:root:root :is(section.cb,section.pb-end,section.pa-pband){margin:16px 12px 56px!important}}
+/* where the band's navy is an inner panel, the section itself stays full width and clear, so no grey frame shows around the panel */
+:root:root:root:root:root:root:root:root section.cb:not(.pc-close){margin:0!important;background:transparent!important;padding-bottom:clamp(72px,8vw,120px)!important}
+
+/* the robot's spec card on each place page, in white (Praj 2026-12-02 11:24pm): white sheet, a faint navy drafting grid, the robot drawn in navy line work, navy words, square corners, corner marks */
+:root:root:root:root:root:root:root:root .pg-spec.bp-card{background:linear-gradient(rgba(23,48,99,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(23,48,99,.07) 1px,transparent 1px) 0 0/24px 24px,#fff!important;border:0!important;border-radius:0!important;box-shadow:0 1px 0 rgba(12,35,56,.05),0 28px 50px -24px rgba(6,14,40,.45),0 0 0 1px rgba(23,48,99,.14)!important;color:#0C2338!important}
+:root:root:root:root:root:root:root:root .pg-spec.bp-card img{filter:brightness(0) saturate(100%) invert(15%) sepia(38%) saturate(2100%) hue-rotate(205deg)!important;opacity:.9}
+:root:root:root:root:root:root:root:root .pg-spec.bp-card b{color:#0C2338!important}
+:root:root:root:root:root:root:root:root .pg-spec.bp-card span{color:#4F5A6B!important}
+:root:root:root:root:root:root:root:root .pg-spec.bp-card::before,:root:root:root:root:root:root:root:root .pg-spec.bp-card::after{border-color:rgba(23,48,99,.45)!important}
+/* the robot on the white spec card is the solid picture, so it reads against the grid (Praj 11:25pm) */
+:root:root:root:root:root:root:root:root .pg-spec.bp-card img{filter:drop-shadow(0 10px 14px rgba(12,35,56,.22)) contrast(1.02)!important;opacity:1!important}

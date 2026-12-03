@@ -24,3 +24,17 @@
   const io = new IntersectionObserver(es => { for (const e of es) { if (!e.isIntersecting) continue; const el = e.target; el.classList.add('is-in'); io.unobserve(el); el.querySelectorAll('[data-pn]').forEach(count); if (el.dataset.pn) count(el); } }, { rootMargin: '0px 0px -10% 0px', threshold: .1 });
   main.querySelectorAll('[data-pa],[data-pdraw]').forEach(el => io.observe(el));
 })();
+// Section entrances, every page (Praj 2026-12-02 10:31pm: "a really quick slight fade in when you scroll to it, as Scale AI does"): each section's content rises 22px and fades in
+// once, the first time it reaches the screen. Sections holding a pinned (sticky) scene, the hero and the first section of a page are left alone; reduced motion shows everything.
+(() => {
+  if (window.__sx || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return; window.__sx = 1;
+  const go = () => {
+    const secs = [...document.querySelectorAll('main section, .page > section, .page section')].filter((s, i, a) => a.indexOf(s) === i);
+    const pinned = s => s.matches('[data-ix], .ix-hero, .h-s4') || s.querySelector('[data-ix], .h-pin, canvas.np-cv') || [...s.querySelectorAll('*')].some(e => getComputedStyle(e).position === 'sticky');
+    const list = secs.filter((s, i) => i > 0 && !s.closest('header, footer, .np') && !pinned(s) && !s.parentElement.closest('section') && s.getBoundingClientRect().top > innerHeight * .9);
+    if (!list.length) return; document.documentElement.classList.add('sx-on');
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('sx-in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+    list.forEach(s => { s.classList.add('sx'); io.observe(s); });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();

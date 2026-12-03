@@ -1,0 +1,310 @@
+/* Home round 2026-12-02 night (Praj: "these sections look bad"). Four sections rebuilt so each has its own ground and its own visual:
+   datasets = real photographs with the data drawn on them, on white; the data flow = one drawn pipeline on the blue band with data moving along it;
+   the auction step = square bars where the gap is the point; sources = grey tiles, each with its own drawing. Square corners everywhere. */
+.page[data-page="index.html"] section.h-s3{background:#fff!important}
+
+/* ---- 1. Two datasets */
+.ds2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(24px,3vw,40px)}
+.ds{display:flex;flex-direction:column;gap:clamp(18px,2vw,26px)}
+.ds-ph{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#173063;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;color:#fff;text-decoration:none}
+.ds-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(.3px) contrast(.97) saturate(1.02);transform:scale(1.02);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ds-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,20,50,.28),rgba(10,20,50,0) 34%,rgba(10,20,50,0) 52%,rgba(10,20,50,.62))}
+.ds-ph:hover img{transform:scale(1.06)}
+.ds-st{position:absolute;z-index:2;left:clamp(16px,2vw,24px);top:clamp(16px,2vw,24px);font:600 13px/1 Inter,system-ui,sans-serif;padding:8px 12px;border:1px solid rgba(255,255,255,.75);color:#fff;background:rgba(10,20,50,.25)}
+.ds-st.on{background:#fff;color:#173063;border-color:#fff}
+/* the price tag hangs from the top edge and sways a little */
+.ds-tag{position:absolute;z-index:2;right:clamp(18px,6%,56px);top:0;width:clamp(140px,30%,210px);height:auto;overflow:visible}
+.ds-str{stroke:#fff;stroke-width:1.6;fill:none}
+.ds-tg{fill:#fff;stroke:#173063;stroke-width:1.2}
+.ds-ho{fill:none;stroke:#173063;stroke-width:1.6}
+.ds-tk{font:700 27px Inter,system-ui,sans-serif;fill:#173063;letter-spacing:-.02em}
+.ds-tl{font:500 13px Geist,system-ui,sans-serif;fill:#4F5A6B}
+.ds-sw{transform-origin:100px 40px;transform-box:view-box;animation:ds-sway 5.5s ease-in-out infinite}
+@keyframes ds-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+/* one day of hours, drawn across the bottom of the warehouse */
+.ds-run{position:absolute;z-index:2;left:clamp(16px,2vw,24px);right:clamp(16px,2vw,24px);bottom:clamp(14px,2vw,22px);display:flex;flex-direction:column;gap:8px}
+.ds-run svg{width:100%;height:auto;display:block}
+.ds-run .up{fill:#fff}
+.ds-run .dn{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:2 2}
+.ds-base{stroke:rgba(255,255,255,.7);stroke-width:1}
+.ds-rl{font:500 13px Geist,system-ui,sans-serif;color:rgba(255,255,255,.9)}
+.ds-run rect{transform-box:fill-box;transform-origin:50% 100%}
+html.js-anim .ds:not(.is-in) .ds-run rect{transform:scaleY(0)}
+html.js-anim .ds.is-in .ds-run rect{transform:none;transition:transform .7s cubic-bezier(.2,.7,.2,1) calc(300ms + var(--i) * 28ms)}
+.ds-t{display:flex;flex-direction:column;gap:10px;max-width:46ch}
+.ds-t h3{font:700 clamp(22px,2vw,28px)/1.15 "Space Grotesk",system-ui,sans-serif;color:#0C2338;margin:0}
+.ds-t p{font:400 16px/1.55 Geist,system-ui,sans-serif;color:#4F5A6B;margin:0}
+.ds-t .x-link{margin-top:6px;color:#173063!important}
+
+/* ---- 2. How the data fits together */
+.fl{margin-top:clamp(28px,3.4vw,48px)}
+.fl svg{display:block;width:100%;height:auto;overflow:visible}
+.fl-m{display:none!important}
+.fl-src circle{fill:rgba(255,255,255,.7)}
+.fl-src rect{fill:rgba(255,255,255,.7)}
+.fl-n rect{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.2}
+.fl-n.on rect{fill:#fff;stroke:#fff}
+.fl-n.k rect{fill:#fff;stroke:#fff}
+.fl-l{font:600 19px "Space Grotesk",system-ui,sans-serif;fill:#fff}
+.fl-n.on .fl-l,.fl-n.k .fl-l{fill:#173063}
+.fl-n.k .fl-l{font-size:22px}
+.fl-s{font:600 13px Inter,system-ui,sans-serif;fill:#2B449A}
+.fl-n.cl .fl-s{fill:#4F5A6B}
+.fl-w{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.4}
+.fl-p{fill:none;stroke:#fff;stroke-width:2.4;stroke-dasharray:6 34;animation:fl-run 2.6s linear infinite;animation-delay:calc(var(--k) * -.43s)}
+@keyframes fl-run{to{stroke-dashoffset:-40}}
+@media (max-width:760px){.fl-d{display:none!important}.fl-m{display:block!important}.fl-l{font-size:20px}.fl-n.k .fl-l{font-size:24px}.fl-s{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.fl-p{animation:none;stroke-dasharray:none;stroke:rgba(255,255,255,.35)}.ds-sw{animation:none}}
+
+/* ---- 3. The auction step: square bars, the asking bar drawn open, the auction bar solid */
+.page[data-page="index.html"] .h-s4 .h-sw .h-vb1{fill:rgba(255,255,255,.06)!important;stroke:#fff;stroke-width:1.6}
+.page[data-page="index.html"] .h-s4 .h-sw .h-vb2{fill:#fff!important}
+.page[data-page="index.html"] .h-s4 .h-sw .h-vgap{stroke:rgba(255,255,255,.55);stroke-width:1.2;stroke-dasharray:4 5;fill:none}
+.page[data-page="index.html"] .h-s4 .h-sw .h-varr{stroke:#fff;stroke-width:1.6;fill:none}
+/* labels on the drawing hide the grid behind them with the panel's own colour, never a coloured blob */
+.page[data-page="index.html"] .h-s4 .h-vis :is(.h-vh,.h-vlb,.h-vt){paint-order:stroke;stroke:#173063!important;stroke-width:8px;stroke-linejoin:round}
+
+/* ---- 4. Sources: grey tiles with their own drawings */
+.sc-g{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sc{display:flex;flex-direction:column;height:100%;background:#F4F5F7;color:#0C2338;text-decoration:none;transition:background .3s ease}
+.sc:hover{background:#ECEEF2}
+.sc:focus-visible{outline:2px solid #173063;outline-offset:3px}
+.sc-v{display:block;padding:clamp(22px,2.4vw,32px) clamp(22px,2.4vw,32px) 0}
+.sc-v svg{display:block;width:100%;height:auto;overflow:visible}
+.sc-b{display:flex;flex-direction:column;gap:8px;padding:clamp(18px,2vw,26px) clamp(22px,2.4vw,32px) clamp(24px,2.6vw,34px);border-top:1px solid #E4E6EB;margin-top:clamp(18px,2vw,24px)}
+.sc-h{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 19px/1.25 "Space Grotesk",system-ui,sans-serif;color:#0C2338}
+.sc-h .arw{width:17px;height:17px;flex:none;color:#173063;transition:transform .3s ease}
+.sc:hover .sc-h .arw{transform:translateX(3px)}
+.sc-l{font:400 15px/1.45 Geist,system-ui,sans-serif;color:#4F5A6B}
+.sc-str{stroke:#173063;stroke-width:1.4;fill:none}
+.sc-tg path{fill:#fff;stroke:#173063;stroke-width:1.4}
+.sc-tg.b path{fill:#E4E6EB}
+.sc-tg circle{fill:none;stroke:#173063;stroke-width:1.6}
+.sc-k{font:700 28px Inter,system-ui,sans-serif;fill:#173063;letter-spacing:-.02em}
+.sc-k.w{fill:#fff}
+.sc-s{font:500 13px Geist,system-ui,sans-serif;fill:#4F5A6B}
+.sc-ax{stroke:#173063;stroke-width:1.4}
+.sc-ax.f{stroke:#C9CED8;stroke-dasharray:3 5}
+.sc-fut{fill:none;stroke:#173063;stroke-width:1.6;stroke-dasharray:5 6;opacity:.5}
+.sc-pt{fill:#173063}
+.sc-half.s{fill:#173063}
+.sc-half.o{fill:none;stroke:#173063;stroke-width:1.6;stroke-dasharray:5 5}
+.sc-hole{fill:#F4F5F7}
+.sc .sc-tg.f{transform-origin:160px 18px;transform-box:view-box;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sc:hover .sc-tg.f{transform:rotate(-4deg)}
+@media (max-width:860px){.ds2,.sc-g{grid-template-columns:1fr}}
+@media (max-width:760px){.ds-tk{font-size:24px}.ds-tag{width:36%}}
+.page[data-page="index.html"] .h-s3 .ds-t .x-link{color:#173063!important}
+.ds-tk{font-size:26px}
+.ds-run .dn{fill:rgba(255,255,255,.35);stroke:none}
+/* the loan step's label sits on the pale area, so it takes no halo */
+.page[data-page="index.html"] .h-s4 .h-sw[data-i="3"] .h-vis :is(.h-vh,.h-vlb,.h-vt){stroke:none!important}
+.sc-k.w{font-size:24px}
+/* resale photo: the price chart drawn across it, the same way the run bars cross the warehouse (Praj 2026-12-02 10pm) */
+.ds-px .pd{fill:rgba(255,255,255,.62)}
+.ds-px .pl{stroke:#fff;stroke-width:2;fill:none}
+.ds-px .ph{fill:#fff;stroke:rgba(10,20,50,.5);stroke-width:2}
+.ds-px .pt{font:700 15px Inter,system-ui,sans-serif;fill:#fff;letter-spacing:-.01em}
+.ds-px circle{transform-box:fill-box;transform-origin:50% 50%}
+html.js-anim .ds:not(.is-in) .ds-px circle{transform:scale(0)}
+html.js-anim .ds.is-in .ds-px circle{transform:none;transition:transform .5s cubic-bezier(.2,.7,.2,1) calc(250ms + var(--i,0) * 30ms)}
+.ds-px .pl{stroke-dasharray:400;stroke-dashoffset:0}
+html.js-anim .ds:not(.is-in) .ds-px .pl{stroke-dashoffset:400}
+html.js-anim .ds.is-in .ds-px .pl{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1) .9s}
+html.js-anim .ds:not(.is-in) .ds-px .pt{opacity:0}
+html.js-anim .ds.is-in .ds-px .pt{opacity:1;transition:opacity .5s ease 1.6s}
+
+/* header menu pictures sit on the blueprint sheet, like the rest of the site (Praj 2026-12-02: the cobalt card "does not match the new design scheme") */
+:root:root:root:root:root:root .np-p:not([data-np="places"]) .np-card{background:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,#173063!important;border-radius:0!important}
+
+/* ---- round 2 (Praj 10:07pm "could be better"): the flow and the source cards move onto the blueprint sheet, every box carries a drawing */
+.page[data-page="index.html"] section.h-s5f{background:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,#173063!important}
+.fl-fr{fill:#173063;stroke:rgba(255,255,255,.55);stroke-width:1.2}
+.fl-fr.k{stroke:#fff;stroke-width:2}
+.fl-fr.c{stroke-dasharray:6 5}
+.fl-tk{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1}
+.fl-dot{fill:rgba(255,255,255,.75)}
+.fl-ln{fill:none;stroke:#fff;stroke-width:2}
+.fl-bar{fill:rgba(255,255,255,.85)}.fl-bar.dn{fill:rgba(255,255,255,.3)}
+.fl-avg{stroke:#fff;stroke-width:1.2;stroke-dasharray:3 4}
+.fl-str{stroke:rgba(255,255,255,.7);stroke-width:1.2}
+.fl-tag{fill:#fff}
+.fl-ho{fill:#173063}
+.fl-tt{font-weight:700;font-family:Inter,system-ui,sans-serif;fill:#173063}
+.fl-doc{fill:none;stroke:#fff;stroke-width:1.4}
+.fl-rl{stroke:rgba(255,255,255,.5);stroke-width:1.2}
+.fl-l{font:600 17px "Space Grotesk",system-ui,sans-serif;fill:#fff!important}
+.fl-chip rect{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1}
+.fl-chip.on rect{fill:#fff;stroke:#fff}
+.fl-chip text{font:600 12px Inter,system-ui,sans-serif;fill:#fff}
+.fl-chip.on text{fill:#173063}
+.fl-w{stroke:rgba(255,255,255,.3)}
+@media (max-width:760px){.fl-l{font-size:17px}}
+
+.sc-g{gap:clamp(16px,2vw,24px)}
+.sc.bpg{color:#fff;position:relative}
+.sc.bpg:hover{background-color:#1a3570}
+.sc.bpg .sc-b{border-top:1px solid rgba(255,255,255,.16)}
+.sc.bpg .sc-h{color:#fff}.sc.bpg .sc-h .arw{color:#fff}
+.sc.bpg .sc-l{color:rgba(255,255,255,.78)}
+.sc.bpg .sc-k{fill:#fff}.sc.bpg .sc-s{fill:rgba(255,255,255,.72)}
+.sc-str{stroke:rgba(255,255,255,.75)!important;stroke-width:1.2}
+.sc-tag{fill:#fff}
+.sc-ho{fill:#173063}
+.sc.bpg .sc-tag ~ .sc-k{fill:#173063;font-size:22px}
+.sc.bpg .sc-tag ~ .sc-s{fill:#4F5A6B;font-size:12px}
+.sc-sw{transform-origin:250px 0px;transform-box:view-box;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sc:hover .sc-sw{transform:rotate(-5deg)}
+.sc-gr{stroke:rgba(255,255,255,.12);stroke-width:1}
+.sc.bpg .sc-ax{stroke:rgba(255,255,255,.7)}
+.sc.bpg .sc-fut{stroke:#fff;opacity:.55}
+.sc.bpg .sc-pt{fill:#fff}
+.sc-ring{fill:none;stroke:#fff;stroke-width:1.2;opacity:.5;transform-box:fill-box;transform-origin:50% 50%;animation:sc-pulse 2.4s ease-out infinite}
+@keyframes sc-pulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.sc-ghost{opacity:.22}
+.sc-cut{stroke:#fff;stroke-width:1.4;stroke-dasharray:4 5}
+@media (prefers-reduced-motion:reduce){.sc-ring{animation:none}}
+html body .page[data-page="index.html"] section.h-s5f{background:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,#173063!important}
+.sc.bpg .sc-v svg .sc-k:not(.sc-tag ~ .sc-k){font-size:30px}
+.ds-ph::after{background:linear-gradient(180deg,rgba(10,20,50,.3),rgba(10,20,50,0) 30%,rgba(10,20,50,.35) 50%,rgba(10,20,50,.78))}
+
+/* ---- round 3 (Praj 10:25pm "not everything should be the same framework"): How a price is made becomes an editorial chart: light grey sheet, navy ink, one cobalt highlight, no grid */
+html body .page[data-page="index.html"] .h-s4 .h-sw{background:#F4F5F7!important;background-image:none!important;box-shadow:inset 0 0 0 1px #E4E6EB!important;color:#0C2338!important;
+  --x-navy:#0C2338;--x-cobalt:#2847CE;--x-slate:#4F5A6B;--x-mist:#C9CED8;--x-cloud:transparent}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-swm :is(h3,p){color:#0C2338!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-swm .h-sn{background:#0C2338!important;color:#fff!important;border-color:#0C2338!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-vis .h-cd circle{fill:#0C2338!important;opacity:.22!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-vis .h-cdk circle{fill:#2847CE!important;opacity:1!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-cl{stroke:#0C2338!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-cld{stroke:#2847CE!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-cg{stroke:#C9CED8!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-vt{fill:#4F5A6B!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw :is(.h-vlb,.h-clb){fill:#2847CE!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-vh{fill:#0C2338!important}
+html body .page[data-page="index.html"] .h-s4 .h-vis :is(.h-vh,.h-vlb,.h-vt){stroke:#F4F5F7!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-vb1{fill:#fff!important;stroke:#0C2338!important;stroke-width:1.4}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-vb2{fill:#2847CE!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-vgap{stroke:#8C95A6!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-varr{stroke:#2847CE!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-wa{fill:rgba(40,71,206,.16)!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw[data-i="3"] .h-vlb{fill:#2847CE!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-vk{fill:#2847CE!important}
+
+/* ---- Sources become product glimpses (round 3): a real crop of the page each card opens, on a grey tile, with the soft finish and a thin white edge */
+.page[data-page="index.html"] section.h-src{background:#fff!important}
+.gc-g{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,20px)}
+.gc{display:flex;flex-direction:column;height:100%;background:#F4F5F7;color:#0C2338;text-decoration:none;overflow:hidden;transition:background .3s ease}
+.gc:hover{background:#ECEEF2}
+.gc:focus-visible{outline:2px solid #173063;outline-offset:3px}
+.gc-v{position:relative;display:block;height:clamp(210px,19vw,270px);overflow:hidden;padding:clamp(22px,2.4vw,32px) 0 0 clamp(22px,2.4vw,32px)}
+.gc-v img{display:block;width:150%;max-width:none;height:auto;background:#fff;outline:1.5px solid rgba(255,255,255,.95);
+  box-shadow:0 1px 0 rgba(12,35,56,.06),0 24px 48px -20px rgba(12,35,56,.32);filter:blur(.25px) contrast(.98);transform:translate(0,0);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.gc:hover .gc-v img{transform:translate(-14px,-10px)}
+.gc-b{display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2.2vw,28px) clamp(22px,2.4vw,32px) clamp(24px,2.6vw,32px);border-top:1px solid #E4E6EB}
+.gc-h{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 19px/1.25 "Space Grotesk",system-ui,sans-serif;color:#0C2338}
+.gc-h .arw{width:17px;height:17px;flex:none;color:#173063;transition:transform .3s ease}
+.gc:hover .gc-h .arw{transform:translateX(3px)}
+.gc-l{font:400 15px/1.45 Geist,system-ui,sans-serif;color:#4F5A6B}
+@media (max-width:860px){.gc-g{grid-template-columns:1fr}.gc-v{height:230px}}
+@media (prefers-reduced-motion:reduce){.gc-v img{transition:none}}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-wa{fill:rgba(12,35,56,.10)!important}
+
+/* section entrances (2026-12-02): a short rise and fade, once */
+html.sx-on section.sx{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+html.sx-on section.sx.sx-in{opacity:1;transform:none}
+
+/* buttons (Praj 2026-12-02 10:31pm, hard: "every time there is a button it cannot just be underlined, there needs to be a box around it"): every standalone link is a boxed,
+   square-cornered button with its arrow; links that name a model in a table become small boxed chips. Links inside a sentence stay text. */
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub){display:inline-flex!important;align-items:center;gap:10px;width:auto!important;padding:11px 16px!important;border:1.5px solid currentColor!important;border-radius:0!important;text-decoration:none!important;font-weight:600!important;line-height:1.2!important;background-image:none!important;box-shadow:none!important;transition:background-color .2s ease}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub):hover{background-color:rgba(128,140,160,.16)!important}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub) svg{flex:none;transition:transform .25s ease}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub):hover svg{transform:translateX(3px)}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub)::after{display:none!important}
+:root:root:root:root:root:root:root :is(th > a,td.pp-tln > a){display:inline-block;padding:3px 9px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:0;text-decoration:none!important;transition:background-color .2s ease}
+:root:root:root:root:root:root:root :is(th > a,td.pp-tln > a):hover{background-color:rgba(128,140,160,.16)}
+
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub) :not(svg):not(path){text-decoration:none!important;border-bottom:0!important;background-image:none!important}
+:root:root:root:root:root:root:root .gd-rn li + li{margin-top:10px}
+
+/* buttons, round 2 (Praj 10:57pm): no line of any kind inside a button; paired buttons sit side by side */
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub,.btn) :is(span,b,i,em)::after,:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub,.btn) :is(span,b,i,em)::before{display:none!important;content:none!important}
+:root:root:root:root:root:root:root :is(.x-link,.f-arw,.pa-link,.pg-al,.qx-lk,.pb-a,.pd-arl,.pc-arrow,.pb-al,.r-dl,.x-more a,.gd-rn li > a,.v-rw > a,.d-sub,.btn) :is(span,b,i,em){box-shadow:none!important;border:0!important;text-decoration:none!important;background-image:none!important}
+:root:root:root:root:root:root:root .btn{text-decoration:none!important}
+:root:root:root:root:root:root:root .pg-act{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:12px!important}
+:root:root:root:root:root:root:root .pg-act > *{margin:0!important}
+
+/* ---- How a price is made, round 4 (Praj 10:31pm: the steps get the card canvas identity: instruments, a big figure, mono captions, corner marks, grain) */
+html body .page[data-page="index.html"] .h-s4 .h-sw{background:linear-gradient(135deg,#203A80 0%,#1C346C 60%,#173063 100%)!important;background-image:linear-gradient(135deg,#203A80 0%,#1C346C 60%,#173063 100%)!important;box-shadow:0 30px 50px -30px rgba(6,14,40,.55)!important;color:#fff!important;padding:0!important;overflow:hidden}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-swm :is(h3,p){color:#fff!important}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-swm{padding:20px 22px 0}
+html body .page[data-page="index.html"] .h-s4 .h-sw .h-swm .h-sn{background:#fff!important;color:#173063!important;border-color:#fff!important}
+.sx-v{padding:0!important;background:transparent!important}
+.sx-card{display:block;width:100%;height:auto}
+.sx-bg{fill:transparent}
+.sc-cn{fill:none;stroke:rgba(220,228,247,.7);stroke-width:1.1}
+.sx-mt{font:500 10.5px/1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fill:rgba(220,228,247,.82);letter-spacing:.01em;paint-order:normal!important;stroke:none!important}
+.sx-big{font:700 46px/1 Inter,system-ui,sans-serif;fill:#fff;letter-spacing:-.03em;stroke:none!important}
+.sx-mid{font:700 19px/1 Inter,system-ui,sans-serif;fill:#fff;letter-spacing:-.01em;stroke:none!important}
+.sx-tk rect{fill:rgba(220,228,247,.75)}
+.sx-ax{stroke:rgba(220,228,247,.55);stroke-width:1}
+.sx-mk{stroke:#fff;stroke-width:2}
+.cw .t{fill:#fff}.cw .l{fill:#C9D3EE}.cw .r{fill:#8FA2D8}
+.cl .t{fill:#4F68C4}.cl .l{fill:#2F48A4}.cl .r{fill:#203A80}
+.cw path,.cl path{stroke:#173063;stroke-width:.6}
+@media (max-width:700px){.sx-mt{font-size:13px}.sx-mid{font-size:22px}}
+
+/* header menu pictures: a real place behind each infographic, with the soft finish (Praj 2026-12-02 10:47pm: "real world with infographic combination") */
+:root:root:root:root:root:root:root .np-p[data-np="prices"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/factory.webp?v=f0f4c11c33) 30% 60%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p[data-np="companies"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/warehouse.webp?v=e43315368b) 50% 50%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p[data-np="lenders"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/port.webp?v=0801df2cc5) 50% 60%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p[data-np="company"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/env/lab.webp?v=1d94e41267) 50% 40%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p:not([data-np="places"]) .np-card{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)!important}
+.sx-h{font:700 18px/1 "Space Grotesk",system-ui,sans-serif;fill:#fff;stroke:none!important}
+.sx-sm{font:700 13px/1 Inter,system-ui,sans-serif;fill:#fff;stroke:none!important}
+.sx-ln{fill:none;stroke:#fff;stroke-width:2}
+.sx-ln2{fill:none;stroke:rgba(220,228,247,.6);stroke-width:1;stroke-dasharray:3 4}
+.sx-loan{stroke:#fff;stroke-width:2}
+.sx-br{fill:none;stroke:rgba(220,228,247,.7);stroke-width:1.2}
+
+/* ---- Four questions, big-number cards (Praj 11:08pm): the hollow figure nearly fills the card, a robot stands behind it and shows through the letters; blue and white cards alternate */
+.page[data-page="index.html"] section.h-q{background:#F4F5F7!important}
+html body .page[data-page="index.html"] .q-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html body .page[data-page="index.html"] .q-c{position:relative;display:block;aspect-ratio:600/380;min-height:0!important;padding:0!important;overflow:hidden;background-image:none!important;text-decoration:none}
+html body .page[data-page="index.html"] .q-c.qd{background:linear-gradient(135deg,#203A80 0%,#1C346C 60%,#173063 100%)!important;color:#fff}
+html body .page[data-page="index.html"] .q-c.ql{background:#fff!important;color:#0C2338;box-shadow:0 0 0 1px #E4E6EB}
+html body .page[data-page="index.html"] .q-c .reg{display:none}
+.qv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.qv-n{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.045em;stroke-width:2.2;paint-order:fill}
+.qd .qv-n{stroke:#fff}
+.ql .qv-n{stroke:#173063}
+.qv-r{filter:blur(.3px) contrast(.97);opacity:.92;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ql .qv-ln{filter:brightness(0) saturate(100%) invert(15%) sepia(38%) saturate(2100%) hue-rotate(205deg);opacity:.5}
+.q-c:hover .qv-r{transform:translate(-8px,-6px)}
+html body .page[data-page="index.html"] .q-c .q-t{position:absolute;left:clamp(20px,2.4vw,30px);right:clamp(20px,2.4vw,30px);bottom:clamp(18px,2.2vw,28px);margin:0;z-index:2}
+html body .page[data-page="index.html"] .q-c.ql :is(.q-h){color:#0C2338!important}
+html body .page[data-page="index.html"] .q-c.ql .q-s{color:#4F5A6B!important}
+html body .page[data-page="index.html"] .q-c.qd .q-h{color:#fff!important}
+html body .page[data-page="index.html"] .q-c.qd .q-s{color:rgba(255,255,255,.8)!important}
+@media (max-width:860px){html body .page[data-page="index.html"] .q-g{grid-template-columns:1fr}}
+html body .page[data-page="index.html"] .q-c.qd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,rgba(23,48,99,0),rgba(23,48,99,.92) 70%);z-index:1;pointer-events:none}
+html body .page[data-page="index.html"] .q-c.ql::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 62%);z-index:1;pointer-events:none}
+/* the number is the picture (Praj 11:11pm: no robot when there is a big number): blue cards look through the figure at a real place, white cards at the drafting grid */
+html body .page[data-page="index.html"] .q-c::after{display:none!important}
+.qd .qv-n{stroke:#fff;stroke-width:2.4}
+.ql .qv-n{stroke:#173063;stroke-width:2.4}
+.q-c:hover .qv-n{stroke-width:3.2}
+
+/* ---- the sources, as a 3D carousel */
+.cf{position:relative;margin-top:clamp(28px,4vw,48px);perspective:1700px;perspective-origin:50% 40%}
+.cf-t{list-style:none;margin:0 auto;padding:0;position:relative;width:min(560px,82vw);height:clamp(400px,36vw,470px);transform-style:preserve-3d}
+.cf-t > li{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s ease;will-change:transform,opacity;backface-visibility:hidden}
+.cf-t .gc{height:100%;box-shadow:0 30px 60px -30px rgba(12,35,56,.35),0 0 0 1px #E4E6EB}
+.cf-t .gc-v{height:62%}
+.cf-ctl{display:flex;justify-content:center;gap:12px;margin-top:clamp(22px,3vw,34px)}
+.cf-b{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid #173063;background:transparent;color:#173063;cursor:pointer;border-radius:0;transition:background-color .2s ease}
+.cf-b:hover{background:rgba(128,140,160,.16)}
+.cf-b svg{width:18px;height:18px}
+.cf-b:focus-visible{outline:2px solid #173063;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cf-t > li{transition:none}}
+html body .page[data-page="index.html"] .btn,html body .page[data-page="index.html"] .ix-hero a[class*="btn"]{border-radius:0!important}
+html body a.btn,html body button.btn{border-radius:0!important}

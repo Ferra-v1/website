@@ -14,7 +14,7 @@
   // mark what enters: section headings, the cards of every rebuilt section, the dataset cards, the flow boxes, the step list
   const mark = (sel, step) => page.querySelectorAll(sel).forEach((el, i) => { if (!el.hasAttribute('data-a')) el.setAttribute('data-a', ''); el.style.setProperty('--d', ((i % 4) * step) + 'ms'); });
   mark('.h-s3 .x-head, .h-s5f .x-head, .h-s4 .x-head, .h-pr .h-h2, .h-ask .h-h2', 0);
-  mark('.h-s3 .h-dsc', 90); mark('.h-s5f .h-fb', 70); mark('.src-g .src-c', 90); mark('.q-g .q-c', 90); mark('.h-ask .h-ap', 0);
+  mark('.h-s3 .h-dsc', 90); mark('.h-s5f .h-fb', 70); mark('.src-g .src-c', 90); mark('.ds2 .ds', 110); mark('.sc-g .sc', 90); mark('.gc-g .gc', 90); mark('.q-g .q-c', 90); mark('.h-ask .h-ap', 0);
   page.querySelectorAll('.h-s3 .h-dv').forEach(svg => { svg.setAttribute('data-draw', ''); svg.querySelectorAll('path,line,circle,rect').forEach(s => { try { const L = Math.ceil(s.getTotalLength()); s.style.setProperty('--len', L); } catch (e) {} }); });
   document.documentElement.classList.add('js-anim');
   const count = el => { const end = +el.dataset.n, txt = el.textContent, pre = txt.match(/^[^0-9]*/)[0], post = txt.match(/[^0-9]*$/)[0], t0 = performance.now(), D = 900;
@@ -23,4 +23,38 @@
   const io = new IntersectionObserver(es => { for (const e of es) { if (!e.isIntersecting) continue; const el = e.target; el.classList.add('is-in'); io.unobserve(el);
       el.querySelectorAll('[data-n]').forEach(count); } }, { rootMargin: '0px 0px -12% 0px', threshold: .12 });
   page.querySelectorAll('[data-a], [data-draw]').forEach(el => io.observe(el));
+})();
+// Section entrances, every page (Praj 2026-12-02 10:31pm: "a really quick slight fade in when you scroll to it, as Scale AI does"): each section's content rises 22px and fades in
+// once, the first time it reaches the screen. Sections holding a pinned (sticky) scene, the hero and the first section of a page are left alone; reduced motion shows everything.
+(() => {
+  if (window.__sx || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return; window.__sx = 1;
+  const go = () => {
+    const secs = [...document.querySelectorAll('main section, .page > section, .page section')].filter((s, i, a) => a.indexOf(s) === i);
+    const pinned = s => s.matches('[data-ix], .ix-hero, .h-s4') || s.querySelector('[data-ix], .h-pin, canvas.np-cv') || [...s.querySelectorAll('*')].some(e => getComputedStyle(e).position === 'sticky');
+    const list = secs.filter((s, i) => i > 0 && !s.closest('header, footer, .np') && !pinned(s) && !s.parentElement.closest('section') && s.getBoundingClientRect().top > innerHeight * .9);
+    if (!list.length) return; document.documentElement.classList.add('sx-on');
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('sx-in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+    list.forEach(s => { s.classList.add('sx'); io.observe(s); });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+// The sources carousel (Praj 2026-12-02 11:11pm: "cards in a 3D animated carousel"): the cards stand in a shallow arc, the front one faces you, the rest turn away
+// and step back; it turns on its own every few seconds, pauses under the pointer or keyboard focus, and the two buttons turn it by hand. Transform and opacity only.
+(() => {
+  const cf = document.querySelector('.cf'); if (!cf) return;
+  const items = [...cf.querySelectorAll('.cf-t > li')], n = items.length, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let at = 0, hold = false, timer = 0, seen = false;
+  const place = () => { const narrow = cf.clientWidth < 700;
+    items.forEach((li, i) => { let d = ((i - at) % n + n) % n; if (d > n / 2) d -= n; const a = Math.abs(d);
+      li.style.transform = `translateX(${d * (narrow ? 72 : 58)}%) translateZ(${-a * (narrow ? 160 : 230)}px) rotateY(${-Math.sign(d) * Math.min(a, 2) * 30}deg)`;
+      li.style.opacity = a > 2 ? '0' : a > 1.5 ? '.6' : '1'; li.style.filter = a > .5 ? 'brightness(' + (a > 1.5 ? .86 : .94) + ')' : ''; li.style.zIndex = String(10 - a); li.style.pointerEvents = a > .5 ? 'none' : '';
+      li.querySelector('a').tabIndex = a > .5 ? -1 : 0; li.setAttribute('aria-hidden', a > .5 ? 'true' : 'false'); }); };
+  const go = d => { at = (at + d + n) % n; place(); };
+  const tick = () => { clearTimeout(timer); if (RM || !seen) return; timer = setTimeout(() => { if (!hold && !document.hidden) go(1); tick(); }, 3600); };
+  cf.querySelectorAll('.cf-b').forEach(b => b.addEventListener('click', () => { go(+b.dataset.d); tick(); }));
+  cf.addEventListener('pointerenter', () => { hold = true; }); cf.addEventListener('pointerleave', () => { hold = false; });
+  cf.addEventListener('focusin', () => { hold = true; }); cf.addEventListener('focusout', () => { hold = false; });
+  new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); tick(); }, { threshold: .2 }).observe(cf);
+  place(); addEventListener('resize', place);
 })();

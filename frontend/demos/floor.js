@@ -23,10 +23,10 @@
   const PRICE = [2, 3, 4, 0, 1, 5];                                   // cheapest to dearest
   const GAPX = [PX / 2, 3 * PX / 2, -PX / 2], STOPZ = [-7.5 * PZ, -4.5 * PZ, -1.5 * PZ];
   const TIP = S(.32), tip0 = j => S(.02 + (3 - j) * .06), SWAP = S(.56), HAND = S(.55);
-  const AB = 4, AR = 12, ARZ = 340;                                     // the army: four abreast, twelve deep
+  const AB = 5, AR = 12, ARZ = 340;                                     // the army: four abreast, twelve deep
   // the camera's moves between rests (screens), and the rests' words
   const MV = [[1.0, 1.55], [2.3, 2.85], [3.2, 3.75], [4.2, 4.75], [5.15, 5.7], [7.0, 7.55], [7.55, 8.1], [8.1, 8.65], [8.65, 10.15]].map(([a, b]) => [S(a), S(b)]);
-  const WORDS = [{ a: S(1.5), b: S(2.3), h: 'A floor of real robots', p: 'Each card is one robot for sale, drawn from its own listing', ink: '#fff' },
+  const WORDS = [{ a: S(1.78), b: S(2.3), h: 'A floor of real robots', p: 'Each card is one robot for sale, drawn from its own listing', ink: '#fff' },
     { a: S(5.72), b: S(6.98), h: 'Every price on the record', p: 'Asking prices next to what each kind of robot sold for at auction', ink: '#fff' },
     { a: S(10.15), b: 2, h: 'Every robot, priced', p: 'Asking and auction prices for every kind of robot, read from real listings and sales', ink: '#0C2338', btn: 'Price a robot' }];
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(a[0], a[1], a[2]);
@@ -78,9 +78,9 @@
         const wmax = K[1] * A.aspect, sx = Math.max(250, wmax + 70); FORM[k] = { k, list: L, sx, rz: ARZ, wid: AB * sx + 120, dep: AR * ARZ + 120, top: K[2] + K[1] + (k === 3 ? 160 : 0) };
         L.forEach((b, i) => { b.rank = (i / AB) | 0; b.file = i % AB; b.slotI = i; }); FORM[k].leadCd = L.find(b => b.cd && !b.cd.hero).cd; });
       const NB = bots.length;
-      const placeArmy = () => { const G = NARROW ? 700 : 1150, lines = NARROW ? [PRICE.slice(0, 3), PRICE.slice(3)] : [PRICE], xs = [], zs = [];
+      const placeArmy = () => { const G = NARROW ? 700 : 1150, lines = [PRICE.slice(0, 3), PRICE.slice(3)], xs = [], zs = [];   // two rows of three on every screen (Praj 2026-12-02 11:20pm: more ambitious than one row of six)
         const P = Math.max(...PRICE.map(k => FORM[k].wid)) + G * .75;   // block centres evenly spaced (2026-12-02) so the industry cards, prices and blocks share one grid
-        lines.forEach((ln, li) => { const zF = -3200 - (lines.length - 1 - li) * (AR * ARZ + 9000); ln.forEach((k, m) => { xs[k] = (m - (ln.length - 1) / 2) * P - FORM[k].wid / 2; zs[k] = zF; FORM[k].line = li; }); });
+        lines.forEach((ln, li) => { const zF = -3200 - (lines.length - 1 - li) * (AR * ARZ + 15000); ln.forEach((k, m) => { xs[k] = (m - (ln.length - 1) / 2) * P - FORM[k].wid / 2; zs[k] = zF; FORM[k].line = li; }); });
         PRICE.forEach((k, q) => { const F = FORM[k]; let x = xs[k]; const zF = zs[k]; F.cx = x + F.wid / 2; F.zF = zF; F.cz = zF + 60 - F.dep / 2; F.x0 = F.cx - F.wid / 2; F.x1 = F.cx + F.wid / 2; F.q = q;
           F.list.forEach(b => { b.slot = [F.cx + (b.file - (AB - 1) / 2) * F.sx, k === 3 ? 150 + 160 * (b.rank % 2) : 0, zF - 120 - b.rank * F.rz];
             if (b.extra) { const side = q < 3 ? -1 : 1; b.from = [b.slot[0] + side * 7000, 0, b.slot[2] - 7000]; b.m0 = S(7.95 + .19 * (b.rank - 4) + .03 * b.file + .04 * (q % 3)); b.md = S(.55); }
@@ -335,7 +335,7 @@
         h.style.cssText = 'margin:0;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;color:' + w.ink;
         p.style.cssText = 'margin:0;font-family:"Geist",system-ui,sans-serif;font-weight:400;line-height:1.45;opacity:.84;color:' + w.ink; col.append(h, p); let b = null;
         if (w.btn) { b = document.createElement('a'); b.href = 'price.html'; b.innerHTML = w.btn + ' <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="margin-left:8px"><path d="M2 7h9.5M7.5 3l4 4-4 4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-          b.style.cssText = 'display:inline-flex;align-items:center;background:#0C2338;color:#fff;text-decoration:none;border-radius:10px;font-family:"Geist",system-ui,sans-serif;font-weight:500;pointer-events:none'; col.appendChild(b); }
+          b.style.cssText = 'display:inline-flex;align-items:center;background:#0C2338;color:#fff;text-decoration:none;border-radius:0;font-family:"Geist",system-ui,sans-serif;font-weight:500;pointer-events:none'; col.appendChild(b); }
         return { w, col, h, p, b, o: -1 }; });
       // ---- industry cards (Praj 2026-12-02): each army block gets a photo card of where that kind of robot works. Cards pop up over their block as it forms and ride with the camera.
       // ---- the places (Praj 2026-12-02): one real photograph per kind of robot, each a link. As each block of the army forms its card flies in big, then settles into a deck on the
@@ -346,20 +346,20 @@
         ov.appendChild(el); return el; });
       ov.style.pointerEvents = 'none';
       let WB = 0;   // bottom of the last rest's words, measured in placeWords (a phone stacks words, deck, army)
-      const deckGeo = () => { const n = PRICE.length, CW = NARROW ? Math.min(W * .62, 250, Math.max(150, (Hh * .9 - Math.max(Hh * .26, WB + 18) - Hh * .34) * 1.5 / 1.5)) : clamp(W * .24, 260, 380), CH = CW * 2 / 3, DX = 0, DY = CH * .13;
+      const deckGeo = () => { const n = PRICE.length, CW = NARROW ? Math.min(W * .7, 290, Math.max(170, (Hh * .9 - Math.max(Hh * .26, WB + 18) - Hh * .34) * 1.5 / 1.5)) : clamp(W * .3, 300, 470), CH = CW * 2 / 3, DX = 0, DY = CH * .13;
         const X0 = NARROW ? (W - CW) / 2 : Math.max(20, W * .083), Y0 = NARROW ? Math.max(Hh * .26, WB + 18) : Hh * .2; return { n, CW, CH, DX, DY, X0, Y0, bottom: Y0 + CH + DY * (n - 1) }; };
       const placeInd = t => { const n = PRICE.length;
         const { CW, CH, DX, DY, X0, Y0 } = deckGeo();
         const BW = NARROW ? W * .84 : Math.min(W * .36, 560), BH = BW * 2 / 3, BX = NARROW ? W / 2 : W * .3, BY = NARROW ? Hh * .36 : Hh * .5;
         // the deck is a top to bottom carousel (Praj 2026-12-02): the cards stand in a column, the ones behind peeking above; scrolling through the last rest
         // brings the top card down to the front while the front card drops away and comes back in at the top
-        const c = io(seg(t, S(10.12), .985)) * (n - 1);
-        PRICE.forEach((k, q) => { const el = indEls[k], a0 = S(7.45 + .43 * q), a1 = a0 + S(.16), b0 = a1 + S(.2), b1 = b0 + S(.26);
+        const c = io(seg(t, S(10.4), .985)) * (n - 1);
+        PRICE.forEach((k, q) => { const el = indEls[k], a0 = S(10.12) + q * S(.015), a1 = a0 + S(.22), b0 = 0, b1 = 0;   // Praj 2026-12-02 11:18pm: the whole deck comes in at once, straight up, once the army has formed and the left is clear
           if (t < a0) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; } el.style.visibility = 'visible';
-          const ui = seg(t, a0, a1), v = ui - 1, pop = 1 + 2.4 * v * v * v + 1.4 * v * v, f = io(seg(t, b0, b1));
+          const ui = io(seg(t, a0, a1)), pop = 1, f = 1;
           let sp = (q + c) % n, leave = 0, enter = 1; if (sp > n - 1) { leave = sp - (n - 1); sp = n - 1; } if (sp < 1 && c > 0 && q + c >= n) enter = clamp(sp * 1.6);
           const ks = 1 - .055 * (n - 1 - sp), sx = X0 + CW / 2, sy = Y0 + DY * sp + CH / 2 + leave * CH * .3;
-          const w = lerp(BW, CW, f), h = lerp(BH, CH, f), cx = lerp(BX, sx, f), cy = lerp(BY + 40 * (1 - ui), sy, f), sc = lerp(.86 + .14 * pop, 1, f) * lerp(1, ks, f);
+          const w = CW, h = CH, cx = sx, cy = sy + 34 * (1 - ui), sc = lerp(.86 + .14 * pop, 1, f) * lerp(1, ks, f);
           el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px'; el.style.opacity = (clamp(ui * 1.8) * clamp(1 - leave * 1.8) * enter).toFixed(3);
           el.style.zIndex = f < 1 ? 20 + q : 10 + Math.round(sp * 3);
           el.style.transform = 'translate3d(' + (cx - w / 2).toFixed(1) + 'px,' + (cy - h / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
@@ -452,9 +452,23 @@
       const fogA = (x, y, z) => 1 - soft(clamp((Math.hypot(x - camera.position.x, y - camera.position.y, z - camera.position.z) - uFog.value.x) / (uFog.value.y - uFog.value.x)));
       const PA = [0, 0, 0], PB = [0, 0, 0], PQ = [0, 0, 0];
       const stEl = canvas.parentElement;
-      const frame = t => { t = clamp(t); lastT = t; { const u = io(seg(t, 0, .075)); if (u >= 1) { if (stEl.style.clipPath) stEl.style.clipPath = ''; } else { const F = window.__ixFocus || [W * .3, Hh * .55], R = Math.hypot(Math.max(F[0], W - F[0]), Math.max(F[1], Hh - F[1])) * 1.02; stEl.style.clipPath = 'circle(' + (R * u).toFixed(1) + 'px at ' + F[0].toFixed(0) + 'px ' + F[1].toFixed(0) + 'px)'; } stEl.style.opacity = ''; }
-        t = S(1.75) + t * (1 - S(1.75));   // starts on the finished floor, every robot already standing on its card (2026-12-02), so the first thing the opening shows is the whole floor; the floor opens as a growing circle from where the stack's forklift stands (2026-12-02), over the stack, which stays on screen beneath it   // starts on the built floor: the hand-over from the hero is skipped (2026-12-02), it fades in over the stack's fade-out
- frames++; setCam(t); uCam.value.copy(camera.position); uSw.value = sweepZ(t);
+      // the landing (Praj 2026-12-02 10:31pm: the forklift must visibly turn into the floor): the stack's forklift, as a picture, glides from where the stack left it down onto
+      // the front card of the floor while the floor opens around it, then hands over to the floor's own forklift standing there. Pure function of t; nothing shows past t = .16.
+      const LAND = document.createElement('img'); LAND.alt = ''; LAND.decoding = 'async'; LAND.setAttribute('aria-hidden', 'true');
+      LAND.style.cssText = 'position:fixed;left:0;top:0;z-index:30;pointer-events:none;transform-origin:0 0;will-change:transform,opacity;opacity:0;visibility:hidden;filter:drop-shadow(0 24px 30px rgba(6,14,40,.35))';
+      document.body.appendChild(LAND); window.__ixLand = LAND; const LV = new THREE.Vector3();
+      const landBot = () => bots.find(b => b.cd.hero && b.cd.r === 0);
+      const landAt = t => { const F = window.__ixFk, u = seg(t, 0, .05); const fkEl = F && F.el; if (fkEl) { const hv = u > 0 ? 'hidden' : ''; if (fkEl.style.visibility !== hv) fkEl.style.visibility = hv; }
+        if (!F || u <= 0 || u >= 1) { if (LAND.style.visibility !== 'hidden') LAND.style.visibility = 'hidden'; return; }
+        if (LAND.getAttribute('src') !== F.src) LAND.src = F.src; const b = landBot(); if (!b) return; const r = stEl.getBoundingClientRect();
+        LV.set(b.feet[0], 0, b.feet[2]).project(camera); const fx = r.left + (LV.x + 1) / 2 * W, fy = r.top + (1 - LV.y) / 2 * Hh;
+        LV.set(b.feet[0], b.h + (b.hov || 0), b.feet[2]).project(camera); const ty = r.top + (1 - LV.y) / 2 * Hh, th = Math.max(4, fy - ty), tw = th * F.w / F.h;
+        const em = io(seg(u, 0, .75)), es = io(seg(u, .4, .95)), w = lerp(F.w, tw, es), hh = w * F.h / F.w, cxp = lerp(F.x + F.w / 2, fx, em), bot = lerp(F.y + F.h, fy, em), x = cxp - w / 2, y = bot - hh, op = 1 - seg(u, .88, 1);   // it comes down first, then settles to its card's size
+        LAND.style.visibility = 'visible'; LAND.style.width = F.w.toFixed(1) + 'px'; LAND.style.height = F.h.toFixed(1) + 'px'; LAND.style.opacity = op.toFixed(3);
+        LAND.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (w / F.w).toFixed(4) + ')'; };
+      const frame = t => { t = clamp(t); lastT = t; { const u = io(seg(t, 0, .05)); if (u >= 1) { if (stEl.style.clipPath) stEl.style.clipPath = ''; } else { stEl.style.clipPath = 'inset(' + (Hh * (1 - u)).toFixed(1) + 'px 0 0 0)'; } stEl.style.opacity = ''; }   // Praj 2026-12-02 10:52pm: the blue rises from below, under the forklift as it comes down
+        const t0 = t; t = S(1.3) + t * (1 - S(1.3));   // 2026-12-02 10:50pm: starts as the overview settles, so the forklift lands, then the words roll in   // starts on the finished floor, every robot already standing on its card (2026-12-02), so the first thing the opening shows is the whole floor; the floor opens as a growing circle from where the stack's forklift stands (2026-12-02), over the stack, which stays on screen beneath it   // starts on the built floor: the hand-over from the hero is skipped (2026-12-02), it fades in over the stack's fade-out
+ frames++; setCam(t); landAt(t0); uCam.value.copy(camera.position); uSw.value = sweepZ(t);
         { const fw = soft(seg(t, S(7.0), S(7.6))), ai = soft(seg(t, S(2.3), S(2.85))) * (1 - soft(seg(t, S(5.15), S(5.7)))), fn = lerp(32000, 9000, ai), ff = lerp(60000, 21000, ai); uFog.value.set(lerp(fn, 600000, fw), lerp(ff, 1200000, fw)); uGFog.value.set(lerp(30000, 3500, ai), lerp(60000, 8500, ai)); }
         uBack.value = soft(seg(t, S(.2), S(.55)));
         back.material.uniforms.uInv.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert(); back.visible = t > S(.2);
