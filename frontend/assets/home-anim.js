@@ -94,3 +94,12 @@
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+/* price sources row (Praj 2026-12-03): the card last hovered, focused or tapped stays open */
+(() => { const row = document.querySelector('.h-src .xr'); if (!row) return; const items = [...row.children];
+  const open = li => { if (li.classList.contains('on')) return false; items.forEach(x => x.classList.toggle('on', x === li)); return true; };
+  items.forEach(li => { const a = li.querySelector('a'); let touch = false;
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(li); });
+    a.addEventListener('focus', () => open(li));
+    a.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
+    a.addEventListener('click', e => { if (touch && open(li)) e.preventDefault(); touch = false; }); });
+})();

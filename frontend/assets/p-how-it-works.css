@@ -614,3 +614,26 @@ svg.ck-n{display:none!important}
 .page[data-page="how-it-works.html"] .hw-mgl path{stroke-dasharray:none;stroke-dashoffset:0}
 .hw-cur{position:absolute;top:0;bottom:0;left:10%;right:0;background:#1F3796;transform:translateX(calc(var(--p,1) * 100%));will-change:transform;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.hw-cur{display:none}}
+/* "What is one of these robot arms worth?": the arm on a spec card, asked price against likely sale (Praj 2026-12-03 4:06pm) */
+.hw-mgs .hw-w{position:relative;margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(24px,3.4vw,48px);color:#fff;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#173063 0%,#1C346C 55%,#203A80 100%)}
+.hw-mgs .hw-wc{position:relative;display:flex;flex-direction:column;padding:26px 24px 24px;background:linear-gradient(rgba(23,48,99,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(23,48,99,.07) 1px,transparent 1px) 0 0/24px 24px,#fff;box-shadow:0 28px 50px -24px rgba(6,14,40,.6)}
+.hw-mgs .hw-wc::before,.hw-mgs .hw-wc::after{content:"";position:absolute;width:14px;height:14px;border:0 solid rgba(23,48,99,.5)}
+.hw-mgs .hw-wc::before{left:12px;top:12px;border-left-width:1.5px;border-top-width:1.5px}
+.hw-mgs .hw-wc::after{right:12px;bottom:12px;border-right-width:1.5px;border-bottom-width:1.5px}
+.hw-mgs .hw-wi{position:relative;aspect-ratio:434/470;margin-bottom:16px;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.hw-mgs .hw-wi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0}
+.hw-mgs .hw-wi img.t{filter:url(#fcob) contrast(1.05)}
+.hw-mgs .hw-wi img.l{filter:brightness(0) saturate(100%) invert(14%) sepia(52%) saturate(2400%) hue-rotate(212deg) brightness(.9);opacity:.7}
+.hw-mgs .hw-wc b{font:600 19px/1.2 var(--serif);color:#0C2338}
+.hw-mgs .hw-wc span{margin-top:4px;font:400 15px/1.3 var(--sans);color:#4F5A6B}
+.hw-mgs .hw-wl{display:flex;flex-direction:column;gap:clamp(28px,3.6vw,48px);min-width:0}
+.hw-mgs .hw-wr{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 16px}
+.hw-mgs .hw-wr span{font:500 var(--t-body)/1.2 var(--sans);color:rgba(255,255,255,.82)}
+.hw-mgs .hw-wr b{font:600 clamp(26px,2.6vw,36px)/1 var(--serif);letter-spacing:-.02em;color:rgba(255,255,255,.9)}
+.hw-mgs .hw-wr.on span{color:#fff}
+.hw-mgs .hw-wr.on b{font-size:clamp(48px,6.4vw,88px);letter-spacing:-.03em;color:#fff}
+.hw-mgs .hw-wr i{grid-column:1/-1;display:block;height:14px;box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.6)}
+.hw-mgs .hw-wr u{display:block;height:100%;width:var(--w);background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 1.2px,transparent 1.2px 7px);text-decoration:none}
+.hw-mgs .hw-wr.on i{height:22px}
+.hw-mgs .hw-wr.on u{background:#fff}
+@media (max-width:760px){.hw-mgs .hw-w{grid-template-columns:1fr}.hw-mgs .hw-wc{max-width:260px}}
