@@ -79,16 +79,17 @@
         .sh-ru span{position:absolute;top:calc(var(--tk) + var(--fs)*.7);transform:translateX(-50%);font-weight:500;font-size:var(--fs);letter-spacing:.06em;color:${INK};opacity:.7;white-space:nowrap;font-variant-numeric:tabular-nums}
         .sh-ru em{position:absolute;top:0;left:0;width:calc(var(--tk)*1.5);height:calc(var(--tk)*1.5);margin:calc(var(--tk)*-.75) 0 0 calc(var(--tk)*-.75);border-radius:50%;background:${NAVY};will-change:transform}`;
       let html = `<style>${css}</style><canvas class="sh-dots"></canvas>`;
-      html += `<div class="sh-corner sh-cl"><span>FERRA</span><i></i><span>EVERY KIND OF ROBOT</span></div><div class="sh-corner sh-cr"><span>PRICES</span></div>`;
+      // (Praj 2026-12-03 1:53am: the corner words, the case marks, the one-line description and its rule are gone)
+      html += `<div class="sh-corner sh-cl" style="visibility:hidden"><span></span><i></i><span></span></div><div class="sh-corner sh-cr" style="visibility:hidden"><span></span></div>`;   // kept empty and hidden: the layout measures them
       html += `<div class="sh-floor"></div><div class="sh-world">`;
       KINDS.forEach((name, i) => {
         const pic = PICS.find(q => q.i === i), c = CASE[pic ? (PAT[i] === 'grey' ? 'navy' : PAT[i]) : PAT[i]], g = c === CASE.grey, A = pic && { src: 'img/' + pic.img + '-512.webp', line: 'img/' + pic.img + '-linew-512.png' };   // the cases are small: the 512 px pictures (slow-phone gate 2026-12-02)
-        const side = pic ? `<div class="sh-f sh-cv %S" style="background:linear-gradient(135deg,#173063,#2944A1)"><div class="tp"></div><img class="ln" src="${A.line}" alt=""><img class="bot" src="${A.src}" alt=""><div class="nm">${name}</div><u>FERRA</u><div class="sh-sh"></div></div>`
+        const side = pic ? `<div class="sh-f sh-cv %S" style="background:linear-gradient(135deg,#173063,#2944A1)"><div class="tp"></div><img class="ln" src="${A.line}" alt=""><img class="bot" src="${A.src}" alt=""><div class="nm">${name}</div><div class="sh-sh"></div></div>`
           : `<div class="sh-f sh-cv %S" style="background:${c[1]}"></div>`;
-        html += `<div class="sh-bx" data-i="${i}"><div class="sh-f sh-sp${g ? ' g' : ''}" style="background:${c[0]};color:${c[2]}">` + (pic ? `<img src="${A.line}" alt="">` : '') + `<b>${name}</b><u>FERRA</u></div>` + side.replace('%S', 'l') + side.replace('%S', 'r') + `</div>`;
+        html += `<div class="sh-bx" data-i="${i}"><div class="sh-f sh-sp${g ? ' g' : ''}" style="background:${c[0]};color:${c[2]}">` + (pic ? `<img src="${A.line}" alt="">` : '') + `<b>${name}</b></div>` + side.replace('%S', 'l') + side.replace('%S', 'r') + `</div>`;
       });
       html += `</div>`;
-      PICS.forEach((q, k) => { html += `<div class="sh-t" data-k="${k}" style="opacity:0"><div class="h">${KINDS[q.i]}</div><div class="d">${q.does}</div><div class="r"></div><div class="pr">TYPICAL PRICE ABOUT ${money(q.price)}</div></div>`; });
+      PICS.forEach((q, k) => { html += `<div class="sh-t" data-k="${k}" style="opacity:0"><div class="h">${KINDS[q.i]}</div><div class="pr" style="margin-top:calc(var(--fs)*1.1)">TYPICAL PRICE ABOUT ${money(q.price)}</div></div>`; });
       const arrow = d => `<svg class="sh-ar sh-ar${d}" viewBox="0 0 44 12" preserveAspectRatio="none" aria-hidden="true"><path d="${d === 'l' ? 'M43,6H1.5M7,1L1.5,6L7,11' : 'M1,6H42.5M37,1L42.5,6L37,11'}" fill="none" stroke="${NAVY}" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       html += arrow('l') + arrow('r');
       html += `<div class="sh-ru"><svg aria-hidden="true"><path class="sh-rl" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="1.25" vector-effect="non-scaling-stroke"/></svg><em></em></div>`;

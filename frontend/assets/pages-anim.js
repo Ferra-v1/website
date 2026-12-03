@@ -56,3 +56,31 @@
     P.style.cursor = 'crosshair';
   });
 })();
+
+// The Places menu's photograph follows the place under the pointer (Praj 2026-12-03 1:50am). The new photo comes in block by block on the card's own 48px drafting grid,
+// each block fading in at its own moment, so it never swaps all at once. Reduced motion swaps it straight away.
+(() => {
+  if (window.__npPlaces) return; window.__npPlaces = 1;
+  const PIC = { 'place-labs': 'lab', 'place-greenhouses': 'greenhouse', 'place-solar-farms': 'solar', 'place-farms': 'farm', 'place-city-streets': 'street', 'place-airports': 'airport' };
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, G = 48;
+  const bg = src => 'linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(180deg,rgba(23,48,99,0) 40%,rgba(23,48,99,.55)),url(/img/env/' + src + '.webp) center/cover';
+  const init = () => document.querySelectorAll('.np-p[data-np="places"]').forEach(P => {
+    const card = P.querySelector('.np-card'); if (!card || card.__pl) return; card.__pl = 1;
+    let now = 'airport', run = 0; Object.values(PIC).forEach(n => { const i = new Image(); i.src = '/img/env/' + n + '.webp'; });
+    const layer = document.createElement('div'); layer.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden'; card.appendChild(layer);
+    const go = name => { if (!name || name === now) return; now = name; const id = ++run; const r = card.getBoundingClientRect(); if (!r.width) { card.style.setProperty('background', bg(name), 'important'); return; }
+      if (RM) { card.style.setProperty('background', bg(name), 'important'); return; }
+      layer.innerHTML = ''; const cols = Math.ceil(r.width / G), rows = Math.ceil(r.height / G), frag = document.createDocumentFragment(), tiles = [];
+      // the photo is laid out as the card would show it (cover, centred), then each block shows its own piece
+      const im = new Image(); im.src = '/img/env/' + name + '.webp'; const iw = im.naturalWidth || 1280, ih = im.naturalHeight || 853, s = Math.max(r.width / iw, r.height / ih), W = iw * s, H = ih * s, ox = (r.width - W) / 2, oy = (r.height - H) / 2;
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const t = document.createElement('i');
+        t.style.cssText = `position:absolute;left:${x * G}px;top:${y * G}px;width:${G}px;height:${G}px;background:url(/img/env/${name}.webp) ${ox - x * G}px ${oy - y * G}px/${W}px ${H}px no-repeat;opacity:0;transition:opacity .32s ease`;
+        const d = Math.random() * 260 + (x + y) * 14; t.dataset.d = d; frag.appendChild(t); tiles.push(t); }
+      layer.appendChild(frag); requestAnimationFrame(() => tiles.forEach(t => { t.style.transitionDelay = t.dataset.d + 'ms'; t.style.opacity = '1'; }));
+      const end = Math.max(...tiles.map(t => +t.dataset.d)) + 340;
+      setTimeout(() => { if (id !== run) return; card.style.setProperty('background', bg(name), 'important'); layer.innerHTML = ''; }, end); };
+    P.querySelectorAll('.np-l a').forEach(a => { const k = (a.getAttribute('href') || '').replace(/^\//, '').replace(/\.html$/, ''); const n = PIC[k]; if (!n) return;
+      a.addEventListener('pointerenter', () => go(n)); a.addEventListener('focus', () => go(n)); });
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
