@@ -10,7 +10,7 @@
   window.FerraNP = { pick(a, N) { if (ready) ready.pick(a, N); else queued = [a, N]; }, stop() { queued = null; if (ready) ready.stop(); } };
   window.FerraScenes = { scan() { if (ready) ready.scan(); } };
   const boot = () => { ready = main(); if (queued) { ready.pick(queued[0], queued[1]); queued = null; } ready.scan(); };
-  if (window.FERRA_NP_DATA) boot(); else { const t = document.createElement('script'); t.src = 'media/nav/np-data.js'; t.onload = boot; document.head.appendChild(t); }
+  if (window.FERRA_NP_DATA) boot(); else { const t = document.createElement('script'); t.src = 'media/nav/np-data.js?v=1203b'; t.onload = boot; document.head.appendChild(t); }
 function main() {
   const D = window.FERRA_NP_DATA, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, lite = () => !!(window.FerraLite && window.FerraLite.on);
   const TAU = Math.PI * 2, clamp = v => v < 0 ? 0 : v > 1 ? 1 : v, smooth = t => t * t * (3 - 2 * t), out3 = t => 1 - Math.pow(1 - t, 3), lerp = (a, b, k) => a + (b - a) * k;
@@ -28,7 +28,7 @@ function main() {
   const F16 = "400 16px Geist,'Geist Fallback',system-ui,sans-serif";
   const disc = (c, x, y, r) => { c.moveTo(x + r, y); c.arc(x, y, r, 0, TAU); };
   // a label on a solid plate of the ground colour, so whatever sits under it gives way
-  const label = (c, text, x, y, a, align, col) => { c.font = F16; const tw = c.measureText(text).width, lx = align === 'right' ? x - tw : align === 'center' ? x - tw / 2 : x; c.globalAlpha = a; c.fillStyle = plateAt(c); c.fillRect(lx - 6, y - 16, tw + 12, 23); c.fillStyle = col || T(.86); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(text, lx, y); c.globalAlpha = 1; };
+  const label = (c, text, x, y, a, align, col) => { c.font = F16; const tw = c.measureText(text).width, lx = align === 'right' ? x - tw : align === 'center' ? x - tw / 2 : x; c.globalAlpha = a; c.save(); c.shadowColor = 'rgba(6,14,40,.55)'; c.shadowBlur = 6; c.fillStyle = col || T(.86); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(text, lx, y); c.restore(); c.globalAlpha = 1; };   /* no boxes behind the words (Praj 2026-12-03) */
   // the film's arm, one dot per listing, measured on its visible dots: its left edge at x, its top at y, H tall
   const BOX = (() => { const b = { a: 1e9, r: -1e9, t: 1e9, u: -1e9 }; for (const s of D.seats) { if (s[0] < b.a) b.a = s[0]; if (s[0] > b.r) b.r = s[0]; if (s[1] < b.t) b.t = s[1]; if (s[1] > b.u) b.u = s[1]; } return b; })();
   const armAt = (x, y, H) => { const k = H / (BOX.u - BOX.t); return D.seats.map(s => ({ x: x + (s[0] - BOX.a) * k, y: y + (s[1] - BOX.t) * k, r: s[2] * k * .86 })); };
@@ -74,8 +74,8 @@ function main() {
     drain: { setup(S) { const top = 6, H = S.h - top - 3, lx = S.snap(H * ROBO_R + S.g); S.state = { H, top, lx }; S.f = S.fig({ left: S.line(5), bottom: 12 }, '100%', 'of asking, paid at auction'); },
       paint(c, t, S) { const st = S.state, p = smooth(clamp((t - .7) / 2.6)), share = lerp(1, S.N.pct / 100, p), wave = t > 3.3 ? Math.sin(t * 1.4) * 1.2 : 0, line = st.top + st.H * (1 - share) + wave; const a = smooth(clamp(t / .5));
         const RW = st.H * ROBO_R; c.save(); c.beginPath(); c.rect(0, 0, RW + 4, line); c.clip(); drawRobo(c, 2, st.top, st.H, a * .32, 'grayscale(1) blur(.35px) contrast(.9)'); c.restore(); c.save(); c.beginPath(); c.rect(0, line, RW + 4, S.h); c.clip(); drawRobo(c, 2, st.top, st.H, a); c.restore();
-        const end = st.lx - 12; c.lineWidth = 1; c.strokeStyle = W(.28); c.beginPath(); c.moveTo(0, st.top + .5); c.lineTo(end, st.top + .5); c.stroke(); c.strokeStyle = C(.9); c.beginPath(); c.moveTo(0, Math.round(line) + .5); c.lineTo(end, Math.round(line) + .5); c.stroke();
-        label(c, 'Asking', st.lx, st.top + 6, a, 'left', T(.72)); if (line > st.top + 26) label(c, 'At auction', st.lx, line + 6, smooth(clamp((line - st.top - 26) / 30)), 'left', C(1));
+        const end = st.lx - 12; c.lineWidth = 1; c.strokeStyle = W(.28); c.beginPath(); c.moveTo(0, st.top + .5); c.lineTo(end, st.top + .5); c.stroke(); c.strokeStyle = W(.85); c.beginPath(); c.moveTo(0, Math.round(line) + .5); c.lineTo(end, Math.round(line) + .5); c.stroke();
+        label(c, 'Asking', st.lx, st.top + 6, a, 'left', T(.72)); if (line > st.top + 26) label(c, 'At auction', st.lx, line + 6, smooth(clamp((line - st.top - 26) / 30)), 'left', T(.95));
         S.f.b(Math.round(share * 100) + '%'); } },
     // dots fall onto the price line
     fall: { setup(S) { const f = chart(S); S.state = { f, pts: D.pts.map((p, i) => ({ x: f.X(p[0]), y: f.Y(p[1]), d: R(i) * 1.5 })), line: D.curve.map((u, a) => [f.X(a), f.Y(u)]) }; },

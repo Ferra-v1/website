@@ -98,7 +98,7 @@
   addEventListener('scroll', () => { if (nearRun && !rq) rq = requestAnimationFrame(fill); }, { passive: true });
 })();
 // round 3: the page's code-drawn scenes (.dsc[data-sc]) are drawn by assets/np-scenes.js, which loads once the first scene nears the screen (the header panels share the same file)
-(() => { const els = document.querySelectorAll('.dsc[data-sc]'); if (!els.length) return; const go = () => { if (window.FerraScenes) { window.FerraScenes.scan(); return; } const s = document.createElement('script'); s.src = 'assets/np-scenes.js'; document.head.appendChild(s); };
+(() => { const els = document.querySelectorAll('.dsc[data-sc]'); if (!els.length) return; const go = () => { if (window.FerraScenes) { window.FerraScenes.scan(); return; } const s = document.createElement('script'); s.src = 'assets/np-scenes.js?v=1203b'; document.head.appendChild(s); };
   const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '600px 0px' }); els.forEach(x => io.observe(x)); })();
 // wave 2 element 13 (2026-11-29): the steps' rail fills with the scroll, both ways (SPEED-RULES 4b): empty as the list's top enters the lower third of the screen, full as its
 // bottom passes 40% from the top. The step the fill has reached turns ink and its slice crossfades in. With reduced motion everything stands finished.

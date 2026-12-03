@@ -6,7 +6,7 @@
   const prog = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   // ---- scroll that settles on each scene: when the reader stops inside the hero, ease to the nearest rest if it is within about half a screen
   // one rest per section (Praj 2026-12-03): the arm with its words, the forklift with its words, then each floor rest; s here is floor screens past the hand-over
-  const RESTS = [0, ST(.46), ST(.88), F(.78), F(1.93), F(3.03), F(4.15), F(6.3), F(10.5)];
+  const RESTS = [0, ST(.46), ST(.88), F(10.5)];   /* no magnets on the robot floor (Praj 2026-12-03): it scrolls at one even pace */
   let idle = 0, anim = 0, busy = false, touching = false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stopAnim = () => { if (anim) cancelAnimationFrame(anim); anim = 0; busy = false; };

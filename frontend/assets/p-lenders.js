@@ -112,7 +112,7 @@
 })();
 
 // round 3: the page's code-drawn scenes (.dsc[data-sc]) are drawn by assets/np-scenes.js, which loads once the first scene nears the screen (the header panels share the same file)
-(() => { const els = document.querySelectorAll('.dsc[data-sc]'); if (!els.length) return; const go = () => { if (window.FerraScenes) { window.FerraScenes.scan(); return; } const s = document.createElement('script'); s.src = 'assets/np-scenes.js'; document.head.appendChild(s); };
+(() => { const els = document.querySelectorAll('.dsc[data-sc]'); if (!els.length) return; const go = () => { if (window.FerraScenes) { window.FerraScenes.scan(); return; } const s = document.createElement('script'); s.src = 'assets/np-scenes.js?v=1203b'; document.head.appendChild(s); };
   const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '600px 0px' }); els.forEach(x => io.observe(x)); })();
 // wave 2 (2026-11-29): the drops beside "Auctions pay far less than sellers ask" draw down with the scroll (SPEED-RULES 4b): --k runs 0 to 1 as the chart's top travels from the bottom
 // of the screen to 40% of the way down, so the chart stands finished whenever it is fully in view, and empties again on the way back up. With reduced motion it stands finished.

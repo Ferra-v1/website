@@ -178,6 +178,29 @@
           const key = o.toFixed(3) + '|' + y.toFixed(1); if (el._k === key) return; el._k = key; el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${y.toFixed(1)}px)`; el.style.visibility = o > 0 ? 'visible' : 'hidden'; });
         const price = lerp(PICS[a].price, PICS[b].price, e), dt = `translateX(${(price / MAXP * RW).toFixed(1)}px)`; if (dot._k !== dt) { dot._k = dt; dot.style.transform = dt; }
       };
+      // Praj 2026-12-03: scrolling down never turns the shelf. It turns on its own, back and forth through the six pictured kinds; the reader can take over with the arrows,
+      // a sideways drag or swipe, or a sideways scroll, and it carries on by itself a few seconds later.
+      const sec = stage.closest('section');
+      if (sec && sec.dataset.auto !== undefined) {
+        const RESTS = []; { let r0 = 0; for (let k = 0; k < 6; k++) { const len = k ? REST : REST0; RESTS.push(r0 + len * .5); r0 += len + MOVE; } }
+        const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, SPEED = 1 / 26;
+        let pos = RESTS[0], dir = 1, target = null, hold = 0, last = 0, vis = false, raf = 0, wheelAt = 0;
+        const tick = now => { raf = 0; if (!vis) { last = 0; return; } const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+          if (target != null) { const d = target - pos; pos += d * Math.min(1, dt * 4.5); if (Math.abs(d) < .0006) { pos = target; target = null; } }
+          else if (!RM && now > hold) { pos += dir * SPEED * dt; if (pos >= 1) { pos = 1; dir = -1; } if (pos <= 0) { pos = 0; dir = 1; } }
+          frame(pos); raf = requestAnimationFrame(tick); };
+        const kick = () => { if (!raf && vis) raf = requestAnimationFrame(tick); };
+        const go = sgn => { const w = at(pos); let k = w.a + (sgn > 0 ? 1 : (w.p > 0 ? 0 : -1)); if (k > 5) k = 0; if (k < 0) k = 5;
+          target = RESTS[k]; dir = sgn > 0 ? 1 : -1; hold = performance.now() + 5000; kick(); };
+        ov.querySelectorAll('.sh-ar').forEach(el => { el.style.pointerEvents = 'auto'; el.style.cursor = 'pointer'; el.style.padding = '18px 0'; el.style.boxSizing = 'content-box';
+          el.addEventListener('click', () => go(el.classList.contains('sh-arl') ? -1 : 1)); });
+        stage.style.touchAction = 'pan-y'; let sx = null, sy = 0;
+        stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+        stage.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); });
+        stage.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return; e.preventDefault(); const now = performance.now(); if (now - wheelAt < 650) return; wheelAt = now; go(e.deltaX > 0 ? 1 : -1); }, { passive: false });
+        new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) kick(); }).observe(sec);
+        return { frame: () => {}, fit: () => { fit(); frame(pos); } };
+      }
       return { frame, fit };
     }
   });
