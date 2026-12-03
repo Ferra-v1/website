@@ -308,3 +308,28 @@ html body .page[data-page="index.html"] .q-c::after{display:none!important}
 @media (prefers-reduced-motion:reduce){.cf-t > li{transition:none}}
 html body .page[data-page="index.html"] .btn,html body .page[data-page="index.html"] .ix-hero a[class*="btn"]{border-radius:0!important}
 html body a.btn,html body button.btn{border-radius:0!important}
+
+/* ---- big-number cards, round 3 (Praj 11:37pm "these suck"): the card canvas's hollow cards. A thin outlined figure in the middle of an open card, one small honest
+   graphic under it, a mono caption, corner marks; blue cards on the drafting grid, white cards on a faint navy grid */
+html body .page[data-page="index.html"] .q-c.qd{background:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,#173063!important}
+html body .page[data-page="index.html"] .q-c.ql{background:linear-gradient(rgba(23,48,99,.07) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(23,48,99,.07) 1px,transparent 1px) 0 0/96px 96px,#fff!important}
+html body .page[data-page="index.html"] .q-c .reg{display:block!important;border-color:rgba(255,255,255,.55)!important}
+html body .page[data-page="index.html"] .q-c.ql .reg{border-color:rgba(23,48,99,.45)!important}
+.qv .qv-n{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.04em;fill:none!important;stroke-width:1.5}
+.qd .qv .qv-n{stroke:#fff}.ql .qv .qv-n{stroke:#173063}
+.qv-m{fill:none;stroke-width:1.2}.qd .qv-m{stroke:rgba(255,255,255,.7)}.ql .qv-m{stroke:rgba(23,48,99,.6)}
+.qd .qv-f rect,.qd .qv-fill{fill:#fff}.ql .qv-f rect,.ql .qv-fill{fill:#173063}
+.qv-o{fill:none;stroke-width:1.2}.qd .qv-o{stroke:rgba(255,255,255,.8)}.ql .qv-o{stroke:#173063}
+.qv-t{font:500 13px/1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.01em}.qd .qv-t{fill:rgba(220,228,247,.85)}.ql .qv-t{fill:#4F5A6B}
+.q-c:hover .qv .qv-n{stroke-width:2.2}
+html body .page[data-page="index.html"] .q-c{aspect-ratio:600/400!important}
+/* the figure is drawn solid and only its outer edge kept (an svg filter), so overlapping glyph contours never show as stray lines */
+.qv .qv-n{fill:#000!important;stroke:none!important}
+.qd .qv-ink{flood-color:#fff}.ql .qv-ink{flood-color:#173063}
+/* the X posts' bubble figures: Inter extra bold, tight, a thick outline (Praj 11:40pm) */
+
+/* card arrows sit in a small shaded box (Praj 11:41pm) */
+html body .page[data-page="index.html"] :is(.q-h,.gc-h) .arw{box-sizing:content-box;width:16px!important;height:16px!important;padding:10px;flex:none;border:1px solid currentColor;transition:transform .3s ease,background-color .2s ease}
+html body .page[data-page="index.html"] .q-c.qd .q-h .arw{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
+html body .page[data-page="index.html"] :is(.q-c.ql .q-h,.gc-h) .arw{background:rgba(23,48,99,.07);border-color:rgba(23,48,99,.35)}
+html body .page[data-page="index.html"] :is(.q-c,.gc):hover :is(.q-h,.gc-h) .arw{transform:none;background:rgba(128,140,160,.28)}

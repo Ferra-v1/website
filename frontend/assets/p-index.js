@@ -113,11 +113,13 @@
   const draw = c => { const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (!r.width) return; c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
     // the ink starts on the card's padding edge and runs past its right edge, so the figure is cut by the card and both its drawn edges sit on the card's own lines
     const x = c.getContext("2d"), card = c.parentElement, pad = parseFloat(getComputedStyle(card).paddingLeft) || 0; x.setTransform(d, 0, 0, d, 0, 0);
-    let px = r.height * .82; const f = () => { x.font = "600 " + px + "px Inter, system-ui, sans-serif"; return x.measureText(c.dataset.giant); }; let m = f();
+    let px = r.height * .82; const f = () => { x.font = "800 " + px + "px Inter, system-ui, sans-serif"; try { x.letterSpacing = (-.035 * px).toFixed(1) + "px"; } catch (e) {} return x.measureText(c.dataset.giant); }; let m = f();
     if (pad + m.actualBoundingBoxLeft + m.actualBoundingBoxRight < r.width + 24) { px *= (r.width + 24 - pad) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight); m = f(); }
     // round 2: where the canvas holds only part of the card (the readings card, with the months rail beside it), the figure fits that part whole instead of running under the rail
     if (c.dataset.fit && r.width < card.clientWidth - 40) { const avail = r.width - pad - 8, tw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight; if (tw > avail) { px *= avail / tw; m = f(); } }
-    x.lineWidth = 1.4; x.strokeStyle = "rgba(" + c.dataset.stroke + ",.8)"; x.textBaseline = "alphabetic"; x.strokeText(c.dataset.giant, pad + m.actualBoundingBoxLeft, r.height * .91); };
+    // the X posts' bubble figure (Praj 2026-12-02 11:40pm): extra bold, tight, a thick round rim drawn as a wide stroke with the letters' own fill cut out, so no inner contour ever shows
+    const gx = pad + m.actualBoundingBoxLeft, gy = r.height * .91, T = Math.max(3, px * .022); x.textBaseline = "alphabetic"; x.lineJoin = "round"; x.lineWidth = T * 2; x.strokeStyle = "rgba(" + c.dataset.stroke + ",.95)";
+    x.strokeText(c.dataset.giant, gx, gy); x.globalCompositeOperation = "destination-out"; x.fillText(c.dataset.giant, gx, gy); x.globalCompositeOperation = "source-over"; c.classList.add("dg-bub"); };
   const all = () => cs.forEach(draw); all(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
   let lw = innerWidth; addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; all(); } }); })();
 

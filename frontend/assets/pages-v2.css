@@ -146,3 +146,7 @@ html.sx-on section.sx.sx-in{opacity:1;transform:none}
 :root:root:root:root:root:root:root:root .pg-spec.bp-card::before,:root:root:root:root:root:root:root:root .pg-spec.bp-card::after{border-color:rgba(23,48,99,.45)!important}
 /* the robot on the white spec card is the solid picture, so it reads against the grid (Praj 11:25pm) */
 :root:root:root:root:root:root:root:root .pg-spec.bp-card img{filter:drop-shadow(0 10px 14px rgba(12,35,56,.22)) contrast(1.02)!important;opacity:1!important}
+/* the bubble figure catches a slow sweep of light, like a lamp passing over it */
+canvas.dg-bub{-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.62) 42%,#000 50%,rgba(0,0,0,.62) 58%,rgba(0,0,0,.62) 100%);mask-image:linear-gradient(100deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.62) 42%,#000 50%,rgba(0,0,0,.62) 58%,rgba(0,0,0,.62) 100%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:dg-sweep 5.5s ease-in-out infinite}
+@keyframes dg-sweep{0%{-webkit-mask-position:100% 0;mask-position:100% 0}60%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
+@media (prefers-reduced-motion:reduce){canvas.dg-bub{animation:none;-webkit-mask-image:none;mask-image:none}}

@@ -1,4 +1,4 @@
-/* Robot Index page (pages/robot_index.py, assets/p-index.js?v=bc8401594e): the opening and the lookup. The sections under them are assets/p-index-show.css.
+/* Robot Index page (pages/robot_index.py, assets/p-index.js?v=31f831830b): the opening and the lookup. The sections under them are assets/p-index-show.css.
    2026-11-29 (Praj): the page's pixel and cell look is gone. White and fog grounds, cobalt first, Inter figures, the site's own dot robots in true cobalt (assets/dotbot.js,
    data-tone="cobalt"), and plain charts: small solid dots of one size, one thin leader to a label. Signal orange is no longer used on this page. */
 
@@ -97,7 +97,7 @@ h1 .tt-g{color:var(--grey)}
 .ri-open{padding-bottom:clamp(24px,3vw,40px)}
 
 /* ================================================================ round 2 follow-up: the hero as a centred data stage (HERO-REFS.md, after Linear Insights). The site's one centred hero:
-   on the fuchsia card the headline and the live index level (a big figure that counts up once, assets/p-index.js?v=bc8401594e) sit centred, and every price is drawn large and dimmed
+   on the fuchsia card the headline and the live index level (a big figure that counts up once, assets/p-index.js?v=31f831830b) sit centred, and every price is drawn large and dimmed
    across the card's foot, edge to edge, so the figure stands on its own data */
 .ri-lvl{display:flex;flex-direction:column;align-items:center;gap:6px;margin:clamp(24px,3vw,36px) 0 0}
 .page .ri-big{font:600 var(--t-title)/1 var(--serif);letter-spacing:-.03em;color:#fff;font-variant-numeric:lining-nums tabular-nums}
