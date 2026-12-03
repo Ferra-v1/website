@@ -378,3 +378,7 @@ html body .h-s5f .fl-chip.on rect{fill:#173063!important}
 html body .h-s5f .fl-chip.on text{fill:#fff!important}
 html body .h-s5f .fl-d image{filter:brightness(0) invert(16%) sepia(48%) saturate(2600%) hue-rotate(214deg) brightness(.9)}
 html body .h-s5f .fl-m image{filter:brightness(0) invert(16%) sepia(48%) saturate(2600%) hue-rotate(214deg) brightness(.9)}
+
+/* phones (2026-12-03): the sources carousel ran past the right edge and made phones zoom the whole page out */
+html body section.h-src{overflow-x:clip}
+html,body{overflow-x:clip}

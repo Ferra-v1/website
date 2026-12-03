@@ -338,3 +338,6 @@ footer.foot > :not(.ff-cv){position:relative;z-index:1}
 .page[data-page="fleets.html"] #bx-hero .bx-st::before{content:"Price";top:10%;color:#4F5A6B}
 .page[data-page="fleets.html"] #bx-hero .bx-st::after{content:"70% lent";top:50%;color:#2140BE}
 .page[data-page="fleets.html"] #bx-l36{display:none!important}
+
+/* phones (2026-12-03): nothing may run past the right edge, or the phone zooms the whole page out */
+html,body{overflow-x:clip}
