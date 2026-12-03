@@ -300,11 +300,13 @@ const ons = on.toFixed(2); if (ons !== PG.on) { PG.on = ons; prow.style.visibili
         if (!rowHold) { PG.mx = (PG.mx + dt * .045) % PG.loop; ptrack.style.transform = 'translate3d(' + (-PG.mx).toFixed(1) + 'px,0,0)'; } rowRaf = requestAnimationFrame(rowStep); };
       const runRow = () => { if (!RM && !rowRaf) rowRaf = requestAnimationFrame(rowStep); };
       // on the page the hero's pictures are taken again on the first frames and now and then while the stack still sits on the hero (its clip and its plate may land late)
+      const soft2 = x => x * x * (3 - 2 * x);
       const draw = t => { if (HERO && !busy) { busy = true; if (fresh > 0) { fresh--; lastT = t; fit(); busy = false; return; } if (t < .05 && ++calls % 24 === 0) pull(); busy = false; } render(t); };
       fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
       let lw = W, lh = H; return { frame: t => { t = t >= 1 ? 1 : t < 0 ? 0 : t; LATE.length && LATE.splice(0).forEach(f => f()); /* 2026-12-02 (Praj: no flicker back to the first robot): the stack ends on its third robot, the forklift, and fades out there; the fourth stop and the flight home are gone */ rowFrame(t); const r = draw(t * .5);
         // the end (2026-12-02): the words leave, the forklift and its sheets hold full strength, and the stack tells the floor where the forklift stands so the floor can open from it
         const wo = (1 - seg(t, .93, .985)).toFixed(3); blocks.forEach(B => { if (B.view.style.opacity !== wo) B.view.style.opacity = wo; }); tg.style.opacity = wo;
+        { const eo = 1 - soft2(seg(t, .9, .992)), fo = eo < .999 ? 'opacity(' + eo.toFixed(3) + ')' : ''; if (fo !== rig._fo) { rig._fo = fo; [...rig.children].forEach(c => { if (c !== S[2]) c.style.filter = fo; }); [...S[2].children].forEach(c => { if (c !== slot) c.style.filter = fo; }); } }   /* the drawing and the photo card dissolve before the floor comes, so only the forklift is left to travel (Praj 2026-12-03 3:17pm) */
         if (t > .8 && t < .9 && PG) { const b = bots[2] && bots[2].getBoundingClientRect(), sr = stage.getBoundingClientRect(); if (b && b.width) { PG.fp = [b.left + b.width / 2 - sr.left, b.top + b.height * .55 - sr.top]; PG.fsc = PG.scNow; PG.fdy = PG.dyNow; window.__ixFocus = PG.fp; } }
         if (t < .999 && window.__ixLand && window.__ixLand.style.visibility !== 'hidden') window.__ixLand.style.visibility = 'hidden';
         if (t < .995 && bots[2] && bots[2].style.visibility === 'hidden') bots[2].style.visibility = '';   /* scrolling back up from the floor: the forklift comes back (Praj 2026-12-03) */

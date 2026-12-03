@@ -720,3 +720,35 @@ a.l-a-tag b{font:700 clamp(22px,2vw,28px)/1.15 var(--head,var(--serif));letter-s
 .page[data-page="lender-questions.html"] .qx-fail .aq-fk i.k{background:#2140BE}
 .page[data-page="lender-questions.html"] .qx-fail .aq-fk{color:#0C2338}
 @media (min-width:901px){.vs-hero .ph-in{grid-template-columns:minmax(0,6fr) minmax(0,6fr)!important}}
+/* failure chart as a navy blueprint card: 100 square cells, the two numbers beside them (Praj 2026-12-03) */
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx{position:relative;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center;gap:clamp(24px,3vw,44px);padding:clamp(28px,3vw,44px);background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/28px 28px,#1C346C;color:#fff;border-radius:0}
+.aq-fail.aqx .reg{position:absolute;width:14px;height:14px;border:0 solid rgba(255,255,255,.7)}
+.aq-fail.aqx .reg.tl{left:12px;top:12px;border-left-width:1.5px;border-top-width:1.5px}.aq-fail.aqx .reg.tr{right:12px;top:12px;border-right-width:1.5px;border-top-width:1.5px}
+.aq-fail.aqx .reg.bl{left:12px;bottom:12px;border-left-width:1.5px;border-bottom-width:1.5px}.aq-fail.aqx .reg.br{right:12px;bottom:12px;border-right-width:1.5px;border-bottom-width:1.5px}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fg{max-width:220px;width:100%}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fg rect{fill:#fff;opacity:.14;transform-box:fill-box;transform-origin:50% 50%;transform:scale(clamp(0,calc(var(--k,1) * 2.2 - var(--i) * .012),1))}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fg rect.f{opacity:1;fill:#fff}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fg rect.k{opacity:1;fill:#7F9BFF}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fk{margin:0;display:flex;flex-direction:column;gap:22px;color:#fff}
+.aq-fail.aqx .aq-fk li{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.aq-fail.aqx .aq-fk b{font:600 clamp(44px,4.4vw,64px)/1 var(--serif);letter-spacing:-.03em;color:#fff}
+.aq-fail.aqx .aq-fk b small{font:500 var(--t-body)/1 var(--sans);letter-spacing:0;color:rgba(255,255,255,.72)}
+.aq-fail.aqx .aq-fk span{display:flex;align-items:center;gap:10px;font:500 var(--t-body)/1.3 var(--sans);color:rgba(255,255,255,.88)}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fk i{width:12px;height:12px;border-radius:0;flex:none;box-shadow:none}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fk i.f{background:#fff}.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fk i.k{background:#7F9BFF}
+@media (max-width:560px){.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.aq-fail.aqx .aq-fg rect{transform:none!important}}
+/* cards size their big numbers to the card, and buttons wrap instead of spilling their arrow (Praj 2026-12-03) */
+.page :is(.qx-doc,.q-fc){container-type:inline-size;min-width:0}
+.page .qx-doc .dv-fig .fig-44{font-size:min(var(--t-section),14cqw)!important;white-space:nowrap}
+.page .q-fc.lq-hol .num{font-size:min(124px,36cqw)!important}
+.page .q-fc .lq-tag .num{font-size:min(44px,17cqw)!important}
+.page :is(.qx-doc,.q-fc) .qx-lk{white-space:normal!important;max-width:100%;align-self:flex-start;box-sizing:border-box}
+.page .qx-doc .dv{margin-bottom:22px}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx{grid-template-columns:minmax(0,1fr);gap:26px;max-width:460px}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fk{flex-direction:row;gap:28px}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fk li{flex:1 1 0;min-width:0}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fg{max-width:none}
+.page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fg svg{width:100%;height:auto;display:block}
+.aq-fail.aqx .aq-fk span{align-items:flex-start}.aq-fail.aqx .aq-fk span i{margin-top:5px}
+.page :is(.qx-doc,.q-fc) .qx-lk{font-size:clamp(15px,6.6cqw,17px)!important;gap:8px!important;padding-inline:14px!important}
