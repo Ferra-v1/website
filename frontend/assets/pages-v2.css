@@ -236,3 +236,50 @@ canvas.dg-bub{-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.62) 0%,rgba(
 :root:root:root:root:root:root:root canvas.dotbot{box-shadow:0 0 0 1px rgba(23,48,99,.14)}
 :root:root:root:root:root:root:root:root .ri-stage:has(canvas.dotbot){background:#fff!important;background-image:none!important;padding:0!important;box-shadow:0 0 0 1px rgba(23,48,99,.14)!important}
 :root:root:root:root:root:root:root:root .ri-stage:has(canvas.dotbot)::before,:root:root:root:root:root:root:root:root .ri-stage:has(canvas.dotbot)::after{display:none!important}
+
+/* price tool charts (Praj 2026-12-03 2:05am: "still pretty basic"): both charts sit on a navy drafting sheet in the card canvas style, drawn in white ink, mono axis labels,
+   corner marks; the label plates take the sheet's colour so nothing shows as a box. Styles only: p-price.js stays frozen. */
+:root:root:root:root:root:root:root :is(figure.pp-scw,figure.pp-cov){position:relative;padding:clamp(22px,2.6vw,36px) clamp(18px,2.4vw,32px) clamp(16px,2vw,26px)!important;
+  background:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(135deg,#203A80 0%,#1C346C 60%,#173063 100%)!important;
+  box-shadow:0 30px 50px -30px rgba(6,14,40,.5)!important;border:0!important;border-radius:0!important}
+:root:root:root:root:root:root:root :is(figure.pp-scw,figure.pp-cov)::before,:root:root:root:root:root:root:root :is(figure.pp-scw,figure.pp-cov)::after{content:"";position:absolute;width:16px;height:16px;border:0 solid rgba(220,228,247,.7);pointer-events:none}
+:root:root:root:root:root:root:root :is(figure.pp-scw,figure.pp-cov)::before{left:12px;top:12px;border-width:1px 0 0 1px}
+:root:root:root:root:root:root:root :is(figure.pp-scw,figure.pp-cov)::after{right:12px;bottom:12px;border-width:0 1px 1px 0}
+:root:root:root:root:root:root:root :is(.pp-scs,.pp-covs) line.gl{stroke:rgba(255,255,255,.14)!important}
+:root:root:root:root:root:root:root :is(.pp-scs,.pp-covs) text.ax{fill:rgba(220,228,247,.78)!important;font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace!important;letter-spacing:.01em}
+:root:root:root:root:root:root:root :is(.pp-scs,.pp-covs) rect.pp-pl{fill:#1C346C!important;stroke:none!important;opacity:.92}
+:root:root:root:root:root:root:root .pp-scs polygon.band{fill:rgba(255,255,255,.10)!important;stroke:rgba(255,255,255,.28)!important;stroke-width:1px;stroke-dasharray:4 5}
+:root:root:root:root:root:root:root .pp-scs polyline.med{stroke:#fff!important;stroke-width:2.6px!important}
+:root:root:root:root:root:root:root .pp-scs circle.pt{fill:rgba(255,255,255,.45)!important;stroke:none!important}
+:root:root:root:root:root:root:root .pp-scs circle.pt.nf{fill:none!important;stroke:rgba(255,255,255,.7)!important;stroke-width:1.2px}
+:root:root:root:root:root:root:root .pp-scs circle.pt.me{fill:#fff!important}
+:root:root:root:root:root:root:root .pp-scs circle.pt.cut{fill:none!important;stroke:#fff!important}
+:root:root:root:root:root:root:root .pp-scs :is(text.lab,text.uv,g.ul text){fill:#fff!important}
+:root:root:root:root:root:root:root .pp-scs :is(line.ub){stroke:#fff!important}
+:root:root:root:root:root:root:root .pp-scs circle.uo{fill:#173063!important;stroke:#fff!important}
+:root:root:root:root:root:root:root .pp-scs circle.ui{fill:#fff!important}
+:root:root:root:root:root:root:root .pp-scs g.ul rect{fill:#1C346C!important;stroke:none!important}
+:root:root:root:root:root:root:root .pp-covs polygon.cush{fill:rgba(255,255,255,.13)!important}
+:root:root:root:root:root:root:root .pp-covs polyline.arm{stroke:#fff!important;stroke-width:2.6px!important}
+:root:root:root:root:root:root:root .pp-covs polyline.bal{stroke:#DCE4F7!important;stroke-width:2px!important;stroke-dasharray:6 5}
+:root:root:root:root:root:root:root .pp-covs polyline.p50{stroke:rgba(255,255,255,.45)!important}
+:root:root:root:root:root:root:root .pp-covs rect.after{fill:rgba(255,255,255,.05)!important}
+:root:root:root:root:root:root:root .pp-covs rect.bar{fill:rgba(255,255,255,.22)!important}
+:root:root:root:root:root:root:root .pp-covs text.bl{fill:#fff!important}
+:root:root:root:root:root:root:root .pp-covs text.ax.gl2,:root:root:root:root:root:root:root .pp-covs text.ax.aft{fill:rgba(220,228,247,.78)!important}
+:root:root:root:root:root:root:root:root :is(.pp-scs,.pp-covs) rect.pp-pl{opacity:0!important}
+:root:root:root:root:root:root:root:root :is(.pp-scs,.pp-covs) :is(text.lab,text.bl,text.uv){paint-order:stroke;stroke:#1C346C!important;stroke-width:6px!important;stroke-linejoin:round}
+:root:root:root:root:root:root:root:root .pp-covs polyline.p50{stroke:#fff!important;stroke-width:2.6px!important;opacity:1!important}
+:root:root:root:root:root:root:root:root figure.pp-scw :is(p,span,small,figcaption):not(button *){color:rgba(220,228,247,.85)!important}
+:root:root:root:root:root:root:root:root figure.pp-scw button{color:#fff!important;border-color:rgba(255,255,255,.6)!important;background:transparent!important}
+:root:root:root:root:root:root:root:root figure.pp-scw .pp-seg{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)!important;border:0!important}
+:root:root:root:root:root:root:root:root figure.pp-scw .pp-seg button[aria-checked=true]{background:#fff!important;color:#173063!important}
+/* calmer (Praj 2:07am "still a tad messy"): one set of lines only (the chart's own), a plain navy sheet, the band a soft fill with no dashed edge, the far dots quieter */
+:root:root:root:root:root:root:root:root:root :is(figure.pp-scw,figure.pp-cov){background:linear-gradient(135deg,#203A80 0%,#1C346C 60%,#173063 100%)!important}
+:root:root:root:root:root:root:root:root:root :is(.pp-scs,.pp-covs) line.gl{stroke:rgba(255,255,255,.09)!important}
+:root:root:root:root:root:root:root:root:root .pp-scs polygon.band{fill:rgba(255,255,255,.11)!important;stroke:none!important}
+:root:root:root:root:root:root:root:root:root .pp-scs circle.pt{fill:rgba(255,255,255,.28)!important}
+:root:root:root:root:root:root:root:root:root .pp-scs circle.pt.nf{fill:none!important;stroke:rgba(255,255,255,.4)!important}
+:root:root:root:root:root:root:root:root:root .pp-scs circle.pt.me{fill:#fff!important}
+:root:root:root:root:root:root:root:root:root .pp-scs text.lab:not(.ttl){fill:rgba(220,228,247,.85)!important}
+:root:root:root:root:root:root:root:root:root :is(.pp-scs,.pp-covs) :is(text.lab,text.bl,text.uv){stroke:#1E3672!important}
