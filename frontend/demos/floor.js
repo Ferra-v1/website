@@ -59,7 +59,7 @@
       const cards = [];
       { const bag = []; [[0, 16], [1, 17], [2, 17], [3, 18], [4, 18], [5, 18]].forEach(([k, n]) => { for (let i = 0; i < n; i++) bag.push(k); });
         for (let i = bag.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [bag[i], bag[j]] = [bag[j], bag[i]]; }
-        let q = 0; for (let r = 0; r < NR; r++) for (let c = CMIN; c <= CMAX; c++) { const hero = c === 0 && r < 4; cards.push({ c, r, hero, kind: hero ? [0, 0, 1, 2][r] : bag[q++], cx: c * PX, cz: -r * PZ - PH / 2 }); }
+        let q = 0; for (let r = 0; r < NR; r++) for (let c = CMIN; c <= CMAX; c++) { const hero = c === 0 && r < 4; cards.push({ c, r, hero, kind: hero ? [5, 5, 1, 2][r] : bag[q++], cx: c * PX, cz: -r * PZ - PH / 2 }); }
         for (let pass = 0; pass < 3; pass++) for (let i = 1; i < cards.length; i++) { const a = cards[i], b = cards[i - 1]; if (a.hero || a.c === CMIN || a.kind !== b.kind) continue;
           for (let j = i + 1; j < cards.length; j++) { const o = cards[j]; if (!o.hero && o.kind !== a.kind && o.kind !== b.kind) { [a.kind, o.kind] = [o.kind, a.kind]; break; } } } }
       cards.forEach(cd => { const { r, c } = cd, ac = Math.abs(c);
@@ -68,7 +68,7 @@
         cd.g0 = S(7.55 + .07 * r + .012 * ac); cd.gd = S(.5); });
       const heroCard = r => cards.find(cd => cd.c === 0 && cd.r === r);
       const bots = cards.map((cd, i) => { const K = KINDS[cd.kind], A = FX.art(K[0]); return { cd, i, k: cd.kind, h: K[1], w: K[1] * A.aspect, hov: K[2], cell: cd.kind, extra: false, feet: [cd.cx, 0, cd.cz + PH / 2 - FOOT], now: [0, 0, 0], al: 0 }; });
-      const HB = bots.find(b => b.cd.c === 0 && b.cd.r === 1); HB.cell = 6; HB.feet = [0, 0, -PZ - FOOT];
+      const HB = bots.find(b => b.cd.c === 0 && b.cd.r === 1); HB.feet = [0, 0, -PZ - FOOT];
       const DB = bots.find(b => b.cd.c === 0 && b.cd.r === 0);
       const NFLOOR = bots.length;
       // the army: each kind's block. The floor's own robots take the front ranks; the rest march in from beyond the edges.
@@ -80,7 +80,7 @@
       const NB = bots.length;
       const placeArmy = () => { const G = NARROW ? 700 : 1150, lines = NARROW ? [PRICE.slice(0, 3), PRICE.slice(3)] : [PRICE], xs = [], zs = [];
         const P = Math.max(...PRICE.map(k => FORM[k].wid)) + G * .75;   // block centres evenly spaced (2026-12-02) so the industry cards, prices and blocks share one grid
-        lines.forEach((ln, li) => { const zF = -3200 - (lines.length - 1 - li) * (AR * ARZ + 5600); ln.forEach((k, m) => { xs[k] = (m - (ln.length - 1) / 2) * P - FORM[k].wid / 2; zs[k] = zF; FORM[k].line = li; }); });
+        lines.forEach((ln, li) => { const zF = -3200 - (lines.length - 1 - li) * (AR * ARZ + 9000); ln.forEach((k, m) => { xs[k] = (m - (ln.length - 1) / 2) * P - FORM[k].wid / 2; zs[k] = zF; FORM[k].line = li; }); });
         PRICE.forEach((k, q) => { const F = FORM[k]; let x = xs[k]; const zF = zs[k]; F.cx = x + F.wid / 2; F.zF = zF; F.cz = zF + 60 - F.dep / 2; F.x0 = F.cx - F.wid / 2; F.x1 = F.cx + F.wid / 2; F.q = q;
           F.list.forEach(b => { b.slot = [F.cx + (b.file - (AB - 1) / 2) * F.sx, k === 3 ? 150 + 160 * (b.rank % 2) : 0, zF - 120 - b.rank * F.rz];
             if (b.extra) { const side = q < 3 ? -1 : 1; b.from = [b.slot[0] + side * 7000, 0, b.slot[2] - 7000]; b.m0 = S(7.95 + .19 * (b.rank - 4) + .03 * b.file + .04 * (q % 3)); b.md = S(.55); }
@@ -341,30 +341,35 @@
       // ---- the places (Praj 2026-12-02): one real photograph per kind of robot, each a link. As each block of the army forms its card flies in big, then settles into a deck on the
       // left, the cards overlapping; hovering (or tapping) a card pulls it fully out, and scrolling through the last rest reveals them one after another.
       const ENV = { 0: ['lab', 'Labs', 'Humanoids'], 1: ['greenhouse', 'Greenhouses', 'Robot arms'], 2: ['solar', 'Solar farms', 'Four-legged robots'], 3: ['farm', 'Farms', 'Drones'], 4: ['street', 'City streets', 'Delivery robots'], 5: ['airport', 'Airports', 'Robot forklifts'] };
-      const indEls = KINDS.map((K, k) => { const el = document.createElement('a'); el.className = 'env-c'; el.href = 'price-book.html'; el.style.visibility = 'hidden'; el.setAttribute('aria-label', ENV[k][1] + ': ' + ENV[k][2] + ', typical price ' + K[3]);
+      const indEls = KINDS.map((K, k) => { const el = document.createElement('a'); el.className = 'env-c'; el.href = 'place-' + { lab: 'labs', greenhouse: 'greenhouses', solar: 'solar-farms', farm: 'farms', street: 'city-streets', airport: 'airports' }[ENV[k][0]] + '.html'; el.style.visibility = 'hidden'; el.setAttribute('aria-label', ENV[k][1] + ': ' + ENV[k][2] + ', typical price ' + K[3]);
         el.innerHTML = '<img src="' + ENVPIC[ENV[k][0]] + '" alt="" decoding="async" loading="lazy"><span class="env-g"><span class="env-t"><b>' + ENV[k][1] + '</b><small>' + ENV[k][2] + ', ' + K[3] + '</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>';
         ov.appendChild(el); return el; });
       ov.style.pointerEvents = 'none';
       let WB = 0;   // bottom of the last rest's words, measured in placeWords (a phone stacks words, deck, army)
-      const deckGeo = () => { const n = PRICE.length, CW = NARROW ? Math.min(W * .62, 250, Math.max(150, (Hh * .9 - Math.max(Hh * .26, WB + 18) - Hh * .34) * 1.5 / 1.5)) : clamp(W * .24, 260, 380), CH = CW * 2 / 3, DX = NARROW ? W * .045 : CW * .085, DY = CH * .1;
-        const X0 = NARROW ? (W - CW - DX * (n - 1)) / 2 : Math.max(20, W * .083), Y0 = NARROW ? Math.max(Hh * .26, WB + 18) : Hh * .42; return { n, CW, CH, DX, DY, X0, Y0, bottom: Y0 + CH + DY * (n - 1) }; };
+      const deckGeo = () => { const n = PRICE.length, CW = NARROW ? Math.min(W * .62, 250, Math.max(150, (Hh * .9 - Math.max(Hh * .26, WB + 18) - Hh * .34) * 1.5 / 1.5)) : clamp(W * .24, 260, 380), CH = CW * 2 / 3, DX = 0, DY = CH * .13;
+        const X0 = NARROW ? (W - CW) / 2 : Math.max(20, W * .083), Y0 = NARROW ? Math.max(Hh * .26, WB + 18) : Hh * .2; return { n, CW, CH, DX, DY, X0, Y0, bottom: Y0 + CH + DY * (n - 1) }; };
       const placeInd = t => { const n = PRICE.length;
         const { CW, CH, DX, DY, X0, Y0 } = deckGeo();
         const BW = NARROW ? W * .84 : Math.min(W * .36, 560), BH = BW * 2 / 3, BX = NARROW ? W / 2 : W * .3, BY = NARROW ? Hh * .36 : Hh * .5;
-        const done = t >= S(10.15), rv = done ? Math.min(n - 1, Math.floor(seg(t, S(10.2), S(10.82)) * n)) : -1;
+        // the deck is a top to bottom carousel (Praj 2026-12-02): the cards stand in a column, the ones behind peeking above; scrolling through the last rest
+        // brings the top card down to the front while the front card drops away and comes back in at the top
+        const c = io(seg(t, S(10.12), .985)) * (n - 1);
         PRICE.forEach((k, q) => { const el = indEls[k], a0 = S(7.45 + .43 * q), a1 = a0 + S(.16), b0 = a1 + S(.2), b1 = b0 + S(.26);
           if (t < a0) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; } el.style.visibility = 'visible';
           const ui = seg(t, a0, a1), v = ui - 1, pop = 1 + 2.4 * v * v * v + 1.4 * v * v, f = io(seg(t, b0, b1));
-          const sx = X0 + DX * q + CW / 2, sy = Y0 + DY * q + CH / 2, w = lerp(BW, CW, f), h = lerp(BH, CH, f), cx = lerp(BX, sx, f), cy = lerp(BY + 40 * (1 - ui), sy, f), sc = lerp(.86 + .14 * pop, 1, f);
-          el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px'; el.style.opacity = clamp(ui * 1.8).toFixed(3); el.style.zIndex = f < 1 ? 20 + q : 10 + q;
+          let sp = (q + c) % n, leave = 0, enter = 1; if (sp > n - 1) { leave = sp - (n - 1); sp = n - 1; } if (sp < 1 && c > 0 && q + c >= n) enter = clamp(sp * 1.6);
+          const ks = 1 - .055 * (n - 1 - sp), sx = X0 + CW / 2, sy = Y0 + DY * sp + CH / 2 + leave * CH * .3;
+          const w = lerp(BW, CW, f), h = lerp(BH, CH, f), cx = lerp(BX, sx, f), cy = lerp(BY + 40 * (1 - ui), sy, f), sc = lerp(.86 + .14 * pop, 1, f) * lerp(1, ks, f);
+          el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px'; el.style.opacity = (clamp(ui * 1.8) * clamp(1 - leave * 1.8) * enter).toFixed(3);
+          el.style.zIndex = f < 1 ? 20 + q : 10 + Math.round(sp * 3);
           el.style.transform = 'translate3d(' + (cx - w / 2).toFixed(1) + 'px,' + (cy - h / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
-          const live = f >= 1; el.style.pointerEvents = live ? 'auto' : 'none'; el.tabIndex = live ? 0 : -1; el.classList.toggle('on', live && q === rv); });
+          const live = f >= 1 && leave < .5; el.style.pointerEvents = live ? 'auto' : 'none'; el.tabIndex = live ? 0 : -1; el.classList.remove('on'); });
         };
       const placeWords = () => { const s = W / 1280, hs = Math.max(26, Math.min(52, 44 * s)), ps = Math.max(15, Math.min(21, 19 * s)), left = Math.max(20, W * .083);
         for (const g of groups) { g.h.style.fontSize = hs.toFixed(1) + 'px'; g.p.style.fontSize = ps.toFixed(1) + 'px'; g.p.style.marginTop = (hs * .36).toFixed(1) + 'px';
           if (g.b) { g.b.style.marginTop = (hs * .62).toFixed(1) + 'px'; g.b.style.fontSize = Math.max(14, Math.min(17, 16 * s)).toFixed(1) + 'px'; g.b.style.padding = NARROW ? '11px 16px' : (11 * Math.max(.9, s)).toFixed(0) + 'px ' + (18 * Math.max(.9, s)).toFixed(0) + 'px'; }
           if (NARROW) { g.col.style.left = left + 'px'; g.col.style.right = left + 'px'; g.col.style.width = ''; g.col.style.top = Math.max(84, Hh * .11).toFixed(0) + 'px'; g.p.style.maxWidth = '30em';  if (g.b) { const vis = g.col.style.visibility; g.col.style.visibility = 'hidden'; WB = Math.max(84, Hh * .11) + g.col.offsetHeight; g.col.style.visibility = vis; } }
-          else { g.col.style.left = left.toFixed(0) + 'px'; g.col.style.width = (W * .3).toFixed(0) + 'px'; g.col.style.right = ''; g.col.style.top = (g.b ? Hh * .13 : Hh * .5 - (hs * 2.3 + ps * 3.2) / 2).toFixed(0) + 'px'; g.p.style.maxWidth = '24em'; } } };
+          else { g.col.style.left = (g.b ? W * .56 : left).toFixed(0) + 'px'; g.col.style.width = (W * (g.b ? .36 : .3)).toFixed(0) + 'px'; g.col.style.right = ''; g.col.style.top = (g.b ? Hh * .13 : Hh * .5 - (hs * 2.3 + ps * 3.2) / 2).toFixed(0) + 'px'; g.p.style.maxWidth = '24em'; } } };
       const rollWords = t => { for (const g of groups) { const { a, b } = g.w, R = S(.12), u = io(seg(t, a, a + R)) * (1 - io(seg(t, b - R, b))), on = u > 0.001;
         if (on !== (g.o > 0)) g.col.style.visibility = on ? 'visible' : 'hidden'; if (Math.abs(u - g.o) < 1e-4) continue; g.o = u;
         g.col.style.opacity = u.toFixed(3); g.col.style.transform = 'translate3d(0,' + (16 * (1 - u)).toFixed(1) + 'px,0)'; if (g.b) g.b.style.pointerEvents = u > .9 ? 'auto' : 'none'; } };
@@ -391,7 +396,7 @@
           H.Lf = sub(br, hq[1].b); H.RW = len(sub(bx[1], bx[0])); H.RH = len(sub(bx[0], bx[3]));
           const rsig = P.robot.canvas.width + 'x' + P.robot.canvas.height + ':' + reup + ':' + H.RW.toFixed(1) + ',' + H.RH.toFixed(1), rnew = hr.sig !== rsig || hr.cv !== P.robot.canvas; hr.sig = rsig;
           if (rnew) { if (hr.cv !== P.robot.canvas) { if (hr.tx) hr.tx.dispose(); hr.cv = P.robot.canvas; hr.tx = texOf(hr.cv, false); hr.mat.map = hr.tx; hr.mat.needsUpdate = true; } hr.tx.needsUpdate = true; upload(hr.tx); }
-          heroBotCv = P.robot.canvas; HB.w = H.RW; HB.h = H.RH; HR = cellR(6, H.RW, H.RH); DB.w = H.RW; DB.h = H.RH; DB.feet = [H.Lf[0], 0, -Math.max(0, H.Lf[1])]; if (rnew) { paintHero(); PHO.tex.needsUpdate = true; upload(PHO.tex); } }
+          heroBotCv = P.robot.canvas; HR = cellR(6, H.RW, H.RH); DB.w = H.RW; DB.h = H.RH; DB.feet = [H.Lf[0], 0, -Math.max(0, H.Lf[1])]; if (rnew) { paintHero(); PHO.tex.needsUpdate = true; upload(PHO.tex); } }
         H.marks = (P.marks || []).map(mk => ({ from: sub(F(mk.from), hq[0].b), to: sub(F(mk.to), hq[3].b), stops: [sub(F(mk.stops[0]), hq[3].b), sub(F(mk.stops[1]), hq[2].b), sub(F(mk.stops[2]), hq[0].b)] }));
         LB.sc = NARROW ? .7 : Math.max(.82, Math.min(1.1, W / 1280)); TG.sc = Math.max(.82, Math.min(1.12, W / 1280)); paintTags(); paintLabels(); placeWords(); placeArmy();
         // ---- the rests, fitted: the overview and the high wide view hold the whole floor right of the words (under them on a tall stage); the army likewise
@@ -403,7 +408,7 @@
         K.HIGH = fit({ T: [0, 0, -5000], yaw: (NARROW ? 14 : 26) * PI / 180, p: (NARROW ? 52 : 46) * PI / 180, D: 16000, fov: 32, sx: 0, sy: 0 }, field, [], 0, box);
         { const pts = [], lab = []; for (const k of PRICE) { const Fm = FORM[k]; pts.push([Fm.x0, 0, Fm.zF + 260], [Fm.x1, 0, Fm.zF + 260], [Fm.x0, 0, Fm.zF - Fm.dep], [Fm.x1, 0, Fm.zF - Fm.dep]);
             for (const b of Fm.list) if (b.rank === 0 || b.rank === AR - 1) pts.push([b.slot[0], b.slot[1] + b.h, b.slot[2]]); lab.push([Fm.cx, ATOP(), Fm.zF - Fm.dep + 200, LB.W]); }
-          const abox = NARROW ? [.06 * W, Math.min(.72 * Hh, deckGeo().bottom + 30), .94 * W, .97 * Hh] : [.47 * W, .34 * Hh, .96 * W, .9 * Hh];
+          const abox = NARROW ? [.06 * W, Math.min(.72 * Hh, deckGeo().bottom + 30), .94 * W, .97 * Hh] : [.5 * W, .46 * Hh, .96 * W, .92 * Hh];
           const AO = { T: [0, 0, -5000], yaw: (NARROW ? -8 : -9) * PI / 180, p: (NARROW ? 26 : 17) * PI / 180, D: 20000, fov: 30, sx: 0, sy: 0 }; K.ARMY = fit(AO, pts, lab, LB.H + 30, abox);
           K.ACLOSE = orbitTo(Object.assign({}, AO, { D: AO.D * .6, yaw: AO.yaw + .28, p: AO.p - .06, sx: AO.sx * .4, sy: AO.sy * .4 }), ST()); }
         // ---- the walk: down into the aisle beside the hero column, on between the robots, round into a cross aisle, then up and back
@@ -446,7 +451,10 @@
       const onSheet = (j, l, out) => { const t = th[j], c = Math.cos(t), s = Math.sin(t); out[0] = sp[j][0] + l[0]; out[1] = sp[j][1] + l[1] * c + l[2] * s; out[2] = sp[j][2] - l[1] * s + l[2] * c; return out; };
       const fogA = (x, y, z) => 1 - soft(clamp((Math.hypot(x - camera.position.x, y - camera.position.y, z - camera.position.z) - uFog.value.x) / (uFog.value.y - uFog.value.x)));
       const PA = [0, 0, 0], PB = [0, 0, 0], PQ = [0, 0, 0];
-      const frame = t => { t = clamp(t); lastT = t; frames++; setCam(t); uCam.value.copy(camera.position); uSw.value = sweepZ(t);
+      const stEl = canvas.parentElement;
+      const frame = t => { t = clamp(t); lastT = t; { const u = io(seg(t, 0, .075)); if (u >= 1) { if (stEl.style.clipPath) stEl.style.clipPath = ''; } else { const F = window.__ixFocus || [W * .3, Hh * .55], R = Math.hypot(Math.max(F[0], W - F[0]), Math.max(F[1], Hh - F[1])) * 1.02; stEl.style.clipPath = 'circle(' + (R * u).toFixed(1) + 'px at ' + F[0].toFixed(0) + 'px ' + F[1].toFixed(0) + 'px)'; } stEl.style.opacity = ''; }
+        t = S(1.75) + t * (1 - S(1.75));   // starts on the finished floor, every robot already standing on its card (2026-12-02), so the first thing the opening shows is the whole floor; the floor opens as a growing circle from where the stack's forklift stands (2026-12-02), over the stack, which stays on screen beneath it   // starts on the built floor: the hand-over from the hero is skipped (2026-12-02), it fades in over the stack's fade-out
+ frames++; setCam(t); uCam.value.copy(camera.position); uSw.value = sweepZ(t);
         { const fw = soft(seg(t, S(7.0), S(7.6))), ai = soft(seg(t, S(2.3), S(2.85))) * (1 - soft(seg(t, S(5.15), S(5.7)))), fn = lerp(32000, 9000, ai), ff = lerp(60000, 21000, ai); uFog.value.set(lerp(fn, 600000, fw), lerp(ff, 1200000, fw)); uGFog.value.set(lerp(30000, 3500, ai), lerp(60000, 8500, ai)); }
         uBack.value = soft(seg(t, S(.2), S(.55)));
         back.material.uniforms.uInv.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert(); back.visible = t > S(.2);

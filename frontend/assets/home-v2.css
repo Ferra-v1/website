@@ -6,19 +6,6 @@
 /* no all-caps labels */
 .page[data-page="index.html"] :is(.h-pc small,.h-fd small,.h-ix small,.h-pct,.h-au small){text-transform:none!important;letter-spacing:.01em!important}
 
-/* real places: a navy drafting band, six photos with a thin white edge, the place named under each */
-.h-real{position:relative;padding:clamp(72px,9vw,128px) 0;color:#fff;
-  background-color:#173063;
-  background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,#173063 0%,#1C346C 50%,#22397F 100%);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px,100% 100%}
-.h-real .h-h2{color:#fff;margin:0 0 clamp(28px,4vw,48px);max-width:18ch}
-.real-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
-.real-c{margin:0}
-.real-c img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;outline:1.5px solid rgba(255,255,255,.9);outline-offset:0;
-  box-shadow:0 26px 44px -26px rgba(3,9,28,.8);filter:contrast(.97) saturate(1.03)}
-.real-c figcaption{margin-top:14px;font:500 16px/1.3 Geist,system-ui,sans-serif;color:rgba(255,255,255,.9)}
-@media (max-width:760px){.real-g{grid-template-columns:repeat(2,minmax(0,1fr))}.real-c figcaption{font-size:14px;margin-top:10px}}
-
 /* the four question cards: the cloud pictures give way to a blueprint ground, the white panel floats on it */
 .page[data-page="index.html"] .soft .sb picture{display:none!important}
 .page[data-page="index.html"] .soft .sb{background-color:#173063!important;
@@ -30,3 +17,43 @@ html body .page[data-page="index.html"] :is(section.h-s5f,section.h-pr,footer.f2
 html body .page[data-page="index.html"] .h-sw{background:linear-gradient(135deg,#1C346C 0%,#2B449A 100%)!important}
 html body .page[data-page="index.html"] .h-ap{background:linear-gradient(90deg,#1C346C 0%,#26408F 100%)!important}
 html body .page[data-page="index.html"] :is(.h-tag-on,.h-sn,i.on){background-color:#2B449A!important}
+
+/* the footer wordmark as a blueprint drawing (Praj 2026-12-02: "make this be like blueprinty"): white hairline outlines on a drafting grid, cap and baseline marked */
+.foot2 .f2-stage{background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px;padding:clamp(18px,2.4vw,34px) 0}
+.foot2 .f2-word{position:relative}
+.foot2 .f2-word::before,.foot2 .f2-word::after{content:"";position:absolute;left:-2vw;right:-2vw;height:0;border-top:1px dashed rgba(255,255,255,.38);pointer-events:none}
+.foot2 .f2-word::before{top:0}.foot2 .f2-word::after{bottom:0}
+.foot2 .f2-svg{fill:rgba(255,255,255,.04)!important;filter:none!important}
+.foot2 .f2-svg :is(rect,text){stroke:rgba(255,255,255,.88);stroke-width:1.4px;vector-effect:non-scaling-stroke;paint-order:stroke}
+.foot2 .f2-svg.f2-ol{fill:#fff!important}.foot2 .f2-svg.f2-ol :is(rect,text){stroke:none}
+
+/* footer round 2 (Praj 2026-12-02 6:20pm): the word alone, no logo, no dashed lines, a clean e; the drafting grid runs faintly across the whole footer */
+.foot2 .f2-word::before,.foot2 .f2-word::after{display:none!important}
+.foot2 .f2-svg g{display:none}
+.foot2 .f2-stage{background:none!important;padding:clamp(8px,1.4vw,20px) 0 0!important}
+footer.foot2{position:relative;isolation:isolate}
+footer.foot2::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/120px 120px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%);mask-image:linear-gradient(180deg,transparent 0,#000 38%)}
+.foot2 .f2-stage{margin-top:clamp(28px,3.4vw,52px)!important}.foot2 .f2-svg{margin-left:-3px;width:calc(100% + 6px)}
+
+/* footer with the Places column (2026-12-02): five columns */
+@media (min-width:601px){.foot2 .fcols.fc5{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:32px}}
+.np-l.np-l6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+
+/* the Places dropdown: a wider two-column list and the airport photo with a blueprint grid in its card */
+.np-p[data-np="places"] .np-l{grid-column:1 / 8!important}
+:root:root:root:root:root .np-p[data-np="places"] .np-card{border-radius:0!important;grid-column:8 / -1!important;background:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(180deg,rgba(23,48,99,0) 40%,rgba(23,48,99,.55)),url(../img/env/airport.webp) center/cover!important}
+
+:root .np-p[data-np="places"] .np-card canvas{display:none!important}
+:root:root .np-card{border-radius:0!important}
+
+/* footer round 3 (Praj 2026-12-02 7:23pm): no grid, and smaller */
+footer.foot2::before{display:none!important}
+.foot2 .f2-svg{width:min(100%,clamp(260px,46vw,640px))!important;margin-left:-2px}
+.foot2 .f2-stage{margin-top:clamp(36px,4vw,56px)!important}
+footer.foot2{padding-top:clamp(40px,4.4vw,64px)!important;padding-bottom:clamp(24px,2.6vw,36px)!important}
+.foot2 .flegal{margin-top:clamp(20px,2.2vw,32px)!important}
+
+/* the old bright run gone at the root too (2026-12-02 sweep) */
+:root:root,:root:root .page,:root:root .page *{--c:#2B449A;--deep:#1C346C;--ans:#2B449A;--ans-d:#203A80;--cobalt:#2B449A;--cobalt-d:#173063;--violet:#2B449A;--violet-d:#173063;--teal:#2B449A;--teal-d:#173063;--fair:#2B449A}

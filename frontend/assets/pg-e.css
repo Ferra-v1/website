@@ -1,0 +1,225 @@
+/* Group E (guides.html and the seven guide pages), whole-site round 2026-12-02. On top of pages-v2.css: banner blues only, square corners,
+   blueprint cards with a thin white edge and corner marks, charts that trace on, bars that grow, numbers that count. Built from pg-e.src.css; :root:root:root:root:root body .page[data-page^="guide"] = the guide pages. */
+:root:root:root:root:root body .page[data-page^="guide"]{--pe-ease:cubic-bezier(.2,.7,.2,1);--pe-grid:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px) -1px -1px/96px 96px,linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px) -1px -1px/96px 96px,linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) -1px -1px/24px 24px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) -1px -1px/24px 24px;
+  --cobalt:#2B449A;--violet:#2B449A;--violet-d:#173063;--fuchsia:#2F48A4;--fuchsia-d:#203A80;--sale:#8E9CC8;--mark:#173063;--on-2:#AFC0EE;--on-3:#fff;--alt:#173063}
+:root:root:root:root:root body .page[data-page^="guide"] main :is(div,a,article,li,figure,picture,img,button,input,select,textarea,form,ul,ol,label,section,span,canvas,svg,details,summary,table){border-radius:0!important}
+:root:root:root:root:root body .page[data-page^="guide"] main svg rect{rx:0;ry:0}
+
+/* hero: the robot's sheet in banner blues */
+:root:root:root:root:root body .page[data-page^="guide"] .bp-mid .bp-sh{background:linear-gradient(90deg,#173063 0%,#1C346C 45%,#2B449A 100%)!important}
+:root:root:root:root:root body .page[data-page^="guide"] .bp-hero .btn:not(.btn-o){background:#173063;border-color:#173063}
+:root:root:root:root:root body .page[data-page^="guide"] .bp-hero .btn:not(.btn-o):hover{background:#203A80;border-color:#203A80}
+
+/* the chart under the hero: a fog sheet with corner marks, navy line work */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-hchart .gd-hp{position:relative;background:#F4F5F7!important;box-shadow:none!important;border:0!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-hchart .gd-hp::before,:root:root:root:root:root body .page[data-page^="guide"] .gd-hchart .gd-hp::after,:root:root:root:root:root body .page[data-page^="guide"] .pe-reg::before,:root:root:root:root:root body .page[data-page^="guide"] .pe-reg::after{content:"";position:absolute;width:12px;height:12px;border:0 solid rgba(12,35,56,.35);pointer-events:none;z-index:2}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-hchart .gd-hp::before,:root:root:root:root:root body .page[data-page^="guide"] .pe-reg::before{left:12px;top:12px;border-width:1px 0 0 1px}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-hchart .gd-hp::after,:root:root:root:root:root body .page[data-page^="guide"] .pe-reg::after{right:12px;bottom:12px;border-width:0 1px 1px 0}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-cvar .gd-lm{background:#173063!important;color:#fff!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-dots circle{fill:#5A6FB5;stroke:#fff}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ln,:root:root:root:root:root body .page[data-page^="guide"] .gd-k-line{stroke:#173063}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-band,:root:root:root:root:root body .page[data-page^="guide"] .gd-k-band{fill:rgba(43,68,154,.14)}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-mk circle{fill:#173063}
+
+/* blueprint card: navy drafting grid, thin white edge, corner marks */
+:root:root:root:root:root body .page[data-page^="guide"] :is(.gd-g4a,.gd-tp,.gd-ixl,.cb2 .cb-g,.pe-bp){position:relative;color:#fff;background:var(--pe-grid),#173063!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;box-shadow:none!important;border:0!important}
+:root:root:root:root:root body .page[data-page^="guide"] :is(.gd-g4a,.gd-tp,.gd-ixl,.pe-bp)::before,:root:root:root:root:root body .page[data-page^="guide"] :is(.gd-g4a,.gd-tp,.gd-ixl,.pe-bp)::after,:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g > .pe-c1,:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g > .pe-c2{content:"";position:absolute;width:12px;height:12px;border:0 solid rgba(255,255,255,.55);pointer-events:none;z-index:2}
+:root:root:root:root:root body .page[data-page^="guide"] :is(.gd-g4a,.gd-tp,.gd-ixl,.pe-bp)::before,:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g > .pe-c1{left:12px;top:12px;border-width:1px 0 0 1px}
+:root:root:root:root:root body .page[data-page^="guide"] :is(.gd-g4a,.gd-tp,.gd-ixl,.pe-bp)::after,:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g > .pe-c2{right:12px;bottom:12px;border-width:0 1px 1px 0}
+
+/* four numbers: one blueprint sheet, four cells */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a{padding:clamp(28px,3vw,44px);transition:transform .45s var(--pe-ease),box-shadow .45s var(--pe-ease)}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a:hover{transform:translateY(-4px);box-shadow:0 30px 50px -28px rgba(6,14,40,.55)!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:none!important;padding:0!important;box-shadow:none!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-hr{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:6px 24px 4px;border-left:1px solid rgba(255,255,255,.22);min-width:0}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-hr:first-child{border-left:0;padding-left:0}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-hv{order:1;font:600 clamp(30px,3vw,46px)/1 Inter,system-ui,sans-serif!important;letter-spacing:-.035em;color:#fff!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-hv.pe-lg{font-size:clamp(22px,2vw,30px)!important;white-space:normal;line-height:1.1!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-hl{order:2;font:400 15px/1.4 Geist,system-ui,sans-serif;color:rgba(255,255,255,.78)!important;min-height:2.8em}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-htk{order:3;width:100%;height:3px!important;background:rgba(255,255,255,.18)!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-htk i{background:#fff!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-htk .k-c{background:#AFC0EE!important}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-go{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(22px,2.4vw,32px);font:600 15px/1.2 Geist,system-ui,sans-serif;color:#fff}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-go svg{width:16px;height:16px;transition:transform .3s ease}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a:hover .pe-go svg{transform:translateX(3px)}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+
+/* bars on white and fog: banner blues, a thin track */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-htk{height:10px!important;background:#E6E9EE!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-fog .gd-htk,:root:root:root:root:root body .page[data-page^="guide"] .g-fog .gd-htk{background:#fff!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-htk i{background:#2B449A!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-htk .k-ans{background:#173063!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-htk .k-sale{background:#8E9CC8!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-htk .k-mark{background:#5A6FB5!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-htk .k-c{background:#2B449A!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-hv{color:#173063}
+
+/* the coloured bands: a blueprint flood, the reading sheet in white on it */
+/* one blueprint band per page (the navy band and the checklist); the cobalt band calms to fog so navy never stacks on navy */
+:root:root:root:root:root body .page[data-page^="guide"] :is(.band-n,.gd-fl-d.band-n,.gd-chk.band-c){background:var(--pe-grid),linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important}
+:root:root:root:root:root body .page[data-page^="guide"] :is(.band-n,.gd-chk) :is(h2,.gd-hh){color:#fff!important}
+:root:root:root:root:root body .page[data-page^="guide"] .band-c:not(.gd-chk){background:#F4F5F7!important}
+:root:root:root:root:root body .page[data-page^="guide"] .band-c:not(.gd-chk) :is(h2,.gd-hh){color:#0C2338!important}
+:root:root:root:root:root body .page[data-page^="guide"] :is(.band-c,.band-n) .gd-fcard{box-shadow:none!important;border:0!important}
+
+/* tables: navy rules, no fills */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-tbl thead th{border-bottom:1.5px solid #173063!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-tbl tbody tr{transition:background-color .2s ease}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-tbl tbody tr:hover{background:#F4F5F7}
+
+/* the cell drawing: a blueprint, the arm in navy, the set-up dashed */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-draw svg > rect:first-child{fill:transparent}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-draw svg rect[fill="#2B449A"]{fill:#173063}
+
+/* questions: square toggles */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-pm{border-radius:0!important;background:#fff!important;border:1px solid rgba(12,35,56,.25)}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-qa{transition:background-color .2s ease}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-qa summary:hover h3{color:#2B449A}
+
+/* the price picker at the end */
+:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g{padding:clamp(36px,4vw,56px) clamp(24px,4vw,56px)!important}
+:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g::before{content:none!important}
+:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g .cb-h{color:#fff!important}
+:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g select{border-radius:0!important;border:1px solid rgba(255,255,255,.4)!important;background-color:rgba(255,255,255,.08)!important;color:#fff!important}
+:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g select option,:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g select optgroup{color:#0C2338;background:#fff}
+:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g .btn{background:#fff!important;color:#173063!important;border-color:#fff!important}
+:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g .btn:hover{background:#E9EDFC!important}
+
+/* ---- guides.html */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-tabs button[aria-selected="true"]{border-top-color:#173063!important;box-shadow:inset 0 2px 0 #173063!important;color:#173063!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-tabs button{transition:color .25s ease,border-color .25s ease}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-tp{padding:clamp(28px,3.4vw,48px)}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-tp .btn.btn-o{border-radius:0}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-tp:not([hidden]){animation:pe-tab .5s var(--pe-ease)}
+@keyframes pe-tab{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* the lead guide: the number fills its card, hollow */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ixl{transition:transform .45s var(--pe-ease),box-shadow .45s var(--pe-ease)}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ixl:hover{transform:translateY(-4px);box-shadow:0 30px 50px -28px rgba(6,14,40,.55)!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ixl .gd-ixb{background:transparent!important;outline:0}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ixl .gd-ixb > b{font:600 clamp(64px,8vw,128px)/.92 Inter,system-ui,sans-serif!important;letter-spacing:-.05em;color:transparent!important;-webkit-text-stroke:2px #fff;white-space:nowrap;transition:color .4s ease}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ixl:hover .gd-ixb > b{color:rgba(255,255,255,.08)!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ixl .ck-l{stroke:#fff}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ixl .ck-d{fill:#fff;opacity:.4}
+/* six guide tiles: fog sheets, navy line work, a lift on hover */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ix li a{text-decoration:none}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ix .gd-ixb{background:#F4F5F7!important;box-shadow:none!important;transition:transform .45s var(--pe-ease),box-shadow .45s var(--pe-ease)}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ix .gd-ixb > b{color:#173063!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ix li a:hover .gd-ixb{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(6,14,40,.35)!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ix li a:hover h3{color:#2B449A}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ix .ck-l{stroke:#173063}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-ix :is(.ck-d){fill:#2B449A}
+/* the checklist band: the arm drawn in white */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-chk .gd-ckb{border:0!important;padding:0!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-chk .gd-ckb img{width:auto;max-width:100%;height:100%;max-height:380px;object-fit:contain}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-chk .gd-ckl li{border-top-color:rgba(255,255,255,.22)!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-chk .gd-ckn{color:#fff!important;-webkit-text-stroke:0}
+/* maker cards: fog sheets that lift */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-mkc li a{background:#F4F5F7!important;box-shadow:none!important;border:0!important;transition:transform .45s var(--pe-ease),box-shadow .45s var(--pe-ease)}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-mkc li a:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(6,14,40,.35)!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-mkc .m-v{color:#173063!important}
+
+/* ---- motion (assets/pg-e.js): chart wipes, bars grow, pieces rise. Transform and opacity only, once. */
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] [data-pe]{opacity:0;transform:translateY(16px);transition:opacity .7s var(--pe-ease) var(--d,0ms),transform .7s var(--pe-ease) var(--d,0ms)}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] [data-pe].pe-in{opacity:1;transform:none}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-wipe{transform:scaleX(0);transform-origin:0 0;transition:transform 1.5s cubic-bezier(.4,.1,.2,1) var(--d,120ms)}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-in .pe-wipe,html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-wipe.pe-in{transform:scaleX(1)}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-bars .gd-htk i{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--pe-ease) var(--d,0ms)}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-bars.pe-in .gd-htk i{transform:none}
+@media (prefers-reduced-motion:reduce){html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] [data-pe]{opacity:1;transform:none;transition:none}html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-wipe,html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-bars .gd-htk i{transform:none;transition:none}
+  :root:root:root:root:root body .page[data-page^="guide"] :is(.gd-g4a,.gd-ixl .gd-ixb,.gd-ix .gd-ixb,.gd-mkc li a){transition:none}:root:root:root:root:root body .page[data-page^="guide"] .gd-tp:not([hidden]){animation:none}}
+
+@media (max-width:900px){
+  :root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+  :root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-hr:nth-child(3){border-left:0;padding-left:0}
+  :root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-hr{padding:4px 14px}
+  :root:root:root:root:root body .page[data-page^="guide"] .gd-ixl .gd-ixb > b{font-size:clamp(56px,16vw,88px)!important}
+}
+
+/* ---- round 2026-12-02 6:24pm: grounds rotate (white, fog, photo band, blueprint band), never two the same side by side; hairline where two light sections meet */
+:root:root:root:root:root body .page[data-page^="guide"] main > section:is(.gd-hero,.gd-sec,.cb):not(.band-n):not(.gd-chk):not(.pe-shot):not(.pe-places){box-shadow:inset 0 1px 0 rgba(12,35,56,.09)!important}
+:root:root:root:root:root body .page[data-page^="guide"] main section.g-fog:not(.band-n){background:#F4F5F7!important}
+:root:root:root:root:root body .page[data-page^="guide"] main section.g-white.g-white.g-white,:root:root:root:root:root body .page[data-page^="guide"] main section.gd-g4s.gd-g4s.gd-g4s,:root:root:root:root:root body .page[data-page^="guide"] main section.gd-idx.gd-idx.gd-idx,:root:root:root:root:root body .page[data-page^="guide"] main section.gd-gapsec.gd-gapsec.gd-gapsec{background:#fff!important}
+:root:root:root:root:root body .page[data-page^="guide"] main section.gd-hchart.gd-hchart.gd-hchart.gd-hchart,:root:root:root:root:root body .page[data-page^="guide"] main section.gd-mk-s.gd-mk-s.gd-mk-s.gd-mk-s{background:#F4F5F7!important}
+:root:root:root:root:root body .page[data-page^="guide"] .gd-hchart .gd-hp{background:#fff!important}
+:root:root:root:root:root body .page[data-page^="guide"] main section.gd-mk-s .gd-mkc li a{background:#fff!important}
+
+/* the photo band: a blueprint band in the second banner blue, the welding line framed with corner marks, a frosted caption strip, a cover that slides off */
+:root:root:root:root:root body .page[data-page^="guide"] .pe-shot{position:relative;color:#fff;background:var(--pe-grid),#203A80!important;padding:clamp(72px,8vw,120px) 0!important}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-shot-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,5.5vw,88px);align-items:center}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-ph{position:relative;margin:0;aspect-ratio:5/5.6;overflow:hidden;background:#173063;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) -1px -1px/48px 48px,linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) -1px -1px/48px 48px;-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 55%);mask-image:linear-gradient(180deg,#000 0,transparent 55%)}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-k{position:absolute;z-index:3;width:16px;height:16px;border:0 solid rgba(255,255,255,.9);pointer-events:none}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-k1{left:14px;top:14px;border-width:1.5px 0 0 1.5px}:root:root:root:root:root body .page[data-page^="guide"] .pe-k2{right:14px;top:14px;border-width:1.5px 1.5px 0 0}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-cap{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:18px 22px;background:linear-gradient(180deg,rgba(12,24,60,.42),rgba(12,24,60,.72));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.42)}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-cap b{font:600 16px/1.25 Geist,system-ui,sans-serif;color:#fff}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-cap span{font:400 14px/1.4 Geist,system-ui,sans-serif;color:rgba(255,255,255,.78)}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-cv{position:absolute;inset:0;z-index:4;background:#203A80;transform:scaleX(0);transform-origin:100% 50%;pointer-events:none}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-tx h2{color:#fff!important;margin:0 0 20px}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-tx > p{max-width:46ch;margin:0 0 14px;font:400 17px/1.6 Geist,system-ui,sans-serif;color:rgba(255,255,255,.82)}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-tx > p.pe-sm{margin:30px 0 14px;font-size:15px;color:rgba(255,255,255,.66)}
+:root:root:root:root:root body .page[data-page^="guide"] :is(.pe-pl,.pe-pg){list-style:none;margin:0;padding:0;display:grid;gap:16px}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pl{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pc{aspect-ratio:3/2.15;outline:1px solid rgba(255,255,255,.55);outline-offset:-1px;box-shadow:none}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pc:hover{box-shadow:0 28px 46px -26px rgba(3,8,26,.7)}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pc .ph-g{padding:12px 16px}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-ct{display:flex;flex-direction:column;gap:2px;min-width:0}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-ct b{font:600 15px/1.25 Geist,system-ui,sans-serif;color:#fff}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-ct span{font:400 13px/1.35 Geist,system-ui,sans-serif;color:rgba(255,255,255,.78)}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pc .arw{flex:none;width:16px;height:16px;transition:transform .3s ease}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pc:hover .arw{transform:translateX(3px)}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pc:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* guides.html: the places band, six photo cards as entry points */
+:root:root:root:root:root body .page[data-page^="guide"] .pe-places{position:relative;color:#fff;background:var(--pe-grid),#203A80!important;padding:clamp(72px,8vw,120px) 0!important}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-ph-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-ph-head h2{color:#fff!important;margin:0}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-ph-head p{margin:0;max-width:44ch;font:400 17px/1.6 Geist,system-ui,sans-serif;color:rgba(255,255,255,.8)}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pg{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pg .pe-pc{aspect-ratio:3/2.05}
+:root:root:root:root:root body .page[data-page^="guide"] .pe-pg .pe-ct b{font-size:17px}
+
+/* motion for the photo pieces: the cover slides off, the photo settles; cards rise in turn */
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-rv .pe-cv{transform:scaleX(1);transition:transform 1.1s cubic-bezier(.7,0,.2,1) .1s}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-rv.pe-in .pe-cv{transform:scaleX(0)}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-rv img{transform:scale(1.14);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .1s}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-rv.pe-in img{transform:none}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-rv .pe-cap{opacity:0;transform:translateY(100%);transition:opacity .6s ease .9s,transform .7s cubic-bezier(.2,.7,.2,1) .9s}
+html.pe-anim :root:root:root:root:root body .page[data-page^="guide"] .pe-rv.pe-in .pe-cap{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){:root:root:root:root:root body .page[data-page^="guide"] .pe-cv{display:none}:root:root:root:root:root body .page[data-page^="guide"] .pe-pc,:root:root:root:root:root body .page[data-page^="guide"] .pe-pc img,:root:root:root:root:root body .page[data-page^="guide"] .pe-pc .arw{transition:none}}
+
+@media (max-width:900px){
+  :root:root:root:root:root body .page[data-page^="guide"] .pe-shot-in{grid-template-columns:1fr;gap:32px}
+  :root:root:root:root:root body .page[data-page^="guide"] .pe-ph{aspect-ratio:4/3.4}
+  :root:root:root:root:root body .page[data-page^="guide"] .pe-ph-head{grid-template-columns:1fr;gap:14px}
+  :root:root:root:root:root body .page[data-page^="guide"] .pe-pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media (max-width:560px){
+  :root:root:root:root:root body .page[data-page^="guide"] .pe-pl{grid-template-columns:1fr 1fr;gap:10px}
+  :root:root:root:root:root body .page[data-page^="guide"] .pe-pg{grid-template-columns:1fr 1fr;gap:10px}
+  :root:root:root:root:root body .page[data-page^="guide"] .pe-pc .ph-g{padding:10px 12px}
+  :root:root:root:root:root body .page[data-page^="guide"] .pe-ct span{display:none}
+  :root:root:root:root:root body .page[data-page^="guide"] .pe-ct b{font-size:14px!important}
+}
+
+/* review pass 1 (2026-12-02): last traces of the old bright blue, chart second lines and the "more" toggles in banner blues */
+:root:root:root:root:root body .page[data-page^="guide"] main :is(.gd-hp,.gd-hpi) :is(.gd-ln2,.gd-k-line2,.gd-ln3,.gd-k-line3){stroke:#2F48A4}
+:root:root:root:root:root body .page[data-page^="guide"] main .gd-more summary{color:#173063;border-color:#173063;outline-color:#173063}
+:root:root:root:root:root body .page[data-page^="guide"] main svg [stroke="#2B449A"]{stroke:#173063}
+:root:root:root:root:root body .page[data-page^="guide"] main svg circle[fill="#2B449A"]{fill:#173063}
+/* four numbers: every figure starts on the same left edge, the range included */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-g4a .gd-vb-card .gd-hv{text-align:left!important;align-self:flex-start}
+/* closing picker on a phone: each choice gets the full width so names are not cut */
+@media (max-width:600px){
+  :root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g .tb{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+  :root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g .tb label,:root:root:root:root:root body .page[data-page^="guide"] .cb2 .cb-g .tb select{width:100%!important;max-width:none!important}
+}
+/* the model-name drawing sits under the figures in the right column, so neither column runs on alone */
+:root:root:root:root:root body .page[data-page^="guide"] .gd-s > .gd-draw.pe-dr{margin:36px 0 0;max-width:360px}
+/* bar fills square at the ends too */
+:root:root:root:root:root body .page[data-page^="guide"] main i:not(.pe-cv){border-radius:0!important}
+/* plain lists: no bullet dots; each point sits under a thin rule instead */
+:root:root:root:root:root body .page[data-page^="guide"] main .gd-ul{list-style:none!important;padding-left:0!important;margin-left:0!important}
+:root:root:root:root:root body .page[data-page^="guide"] main .gd-ul > li{list-style:none!important;padding:12px 0 0!important;margin:12px 0 0!important;border-top:1px solid rgba(12,35,56,.14)}
+:root:root:root:root:root body .page[data-page^="guide"] main .gd-ul > li::before,:root:root:root:root:root body .page[data-page^="guide"] main .gd-ul > li::marker{content:none!important;display:none!important}
+:root:root:root:root:root body .page[data-page^="guide"] main .band-nv .gd-ul > li,:root:root:root:root:root body .page[data-page^="guide"] main .gd-fl-nv .gd-fcard .gd-ul > li{border-top-color:rgba(12,35,56,.14)}

@@ -103,3 +103,11 @@ html.js-anim .page[data-page="index.html"] :is(.q-c,.src-c).is-in:hover{transfor
 .page[data-page="index.html"] section.h-ask::after{content:"";position:absolute;right:max(4vw,calc((100vw - 1200px) / 2));top:50%;width:clamp(220px,24vw,340px);aspect-ratio:1/1.15;transform:translateY(-50%);
   background:url(../img/arm-linew-512.png) center/contain no-repeat;opacity:.85;pointer-events:none}
 @media (max-width:860px){.page[data-page="index.html"] section.h-ask::after{display:none}}
+/* the closing band stands on its own (Praj 2026-12-02: "this cannot be attached to the footer"): an inset blueprint panel with white above and below it */
+.page[data-page="index.html"] section.h-ask{margin:clamp(24px,3vw,48px) max(16px,calc(var(--gl) - 48px)) clamp(72px,8vw,120px)!important;
+  background:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/24px 24px,#173063!important;
+  outline:1.5px solid rgba(12,35,56,.12);outline-offset:0}
+@media (max-width:760px){.page[data-page="index.html"] section.h-ask{margin:16px 12px 56px!important}}
+/* the panel's own inner margin, so its words start near its left edge (Praj 2026-12-02: text more to the left) */
+.page[data-page="index.html"] section.h-ask > .in{padding-left:clamp(28px,4.4vw,72px)!important;padding-right:clamp(28px,4.4vw,72px)!important}
+.page[data-page="index.html"] section.h-ask::after{right:clamp(28px,4.4vw,72px)!important}

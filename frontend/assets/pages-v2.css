@@ -1,0 +1,98 @@
+/* The shared look for every page other than Home (2026-12-02 whole-site round). Same rules as the homepage: banner blues, square corners, sentence case,
+   blueprint grounds, real place photos. Page groups add their own file (assets/pg-<group>.css) on top; never edit site.css for one page. */
+.page:not([data-page="index.html"]){--c:#2B449A;--deep:#1C346C;--ans:#2B449A;--ans-d:#203A80;--cobalt:#2B449A;--cobalt-d:#173063;--violet:#2B449A;--violet-d:#173063;--teal:#2B449A;--teal-d:#173063;--fair:#2B449A;
+  --bp0:#173063;--bp1:#1C346C;--bp2:#203A80;--bp3:#2B449A;--bp4:#2F48A4;--fog:#F4F5F7;--ink:#0C2338;
+  --bp-grid:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/24px 24px;
+  --bp-flood:linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)}
+/* square corners on everything inside the page body */
+.page:not([data-page="index.html"]) main :is(div,a,article,li,figure,picture,img,button,input,select,textarea,form,ul,ol,label,section,span,canvas,svg){border-radius:0!important}
+/* sentence case everywhere: no all-caps labels */
+.page:not([data-page="index.html"]) main *{text-transform:none!important}
+/* reusable pieces */
+.bp-band{position:relative;color:#fff;background:var(--bp-grid),var(--bp-flood)}
+.bp-card{position:relative;color:#fff;background:var(--bp-grid),#173063;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px}
+.bp-card::before,.bp-card::after{content:"";position:absolute;width:12px;height:12px;border:1px solid rgba(255,255,255,.55);pointer-events:none}
+.bp-card::before{left:12px;top:12px;border-right:0;border-bottom:0}.bp-card::after{right:12px;bottom:12px;border-left:0;border-top:0}
+.ph-card{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none;background:#173063;box-shadow:0 0 0 1px rgba(12,35,56,.1),0 22px 40px -24px rgba(6,14,40,.45);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.ph-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph-card .ph-g{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:linear-gradient(180deg,rgba(12,24,60,.34),rgba(12,24,60,.66));border-top:1px solid rgba(255,255,255,.42)}
+.ph-card:hover{transform:translateY(-5px)}.ph-card:hover img{transform:scale(1.04)}
+/* entrances (assets/pages-anim.js): rise and fade once, drawings draw on; reduced motion shows everything */
+html.pg-anim [data-pa]{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+html.pg-anim [data-pa].is-in{opacity:1;transform:none}
+html.pg-anim [data-pdraw] :is(path,line,polyline,circle,rect){stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.4s cubic-bezier(.3,.6,.2,1) var(--d,0ms)}
+html.pg-anim [data-pdraw].is-in :is(path,line,polyline,circle,rect){stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){html.pg-anim [data-pa]{opacity:1;transform:none;transition:none}html.pg-anim [data-pdraw] *{stroke-dashoffset:0!important;transition:none}.ph-card,.ph-card img{transition:none}}
+
+/* the footer wordmark as a blueprint drawing (Praj 2026-12-02: "make this be like blueprinty"): white hairline outlines on a drafting grid, cap and baseline marked */
+.foot2 .f2-stage{background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px;padding:clamp(18px,2.4vw,34px) 0}
+.foot2 .f2-word{position:relative}
+.foot2 .f2-word::before,.foot2 .f2-word::after{content:"";position:absolute;left:-2vw;right:-2vw;height:0;border-top:1px dashed rgba(255,255,255,.38);pointer-events:none}
+.foot2 .f2-word::before{top:0}.foot2 .f2-word::after{bottom:0}
+.foot2 .f2-svg{fill:rgba(255,255,255,.04)!important;filter:none!important}
+.foot2 .f2-svg :is(rect,text){stroke:rgba(255,255,255,.88);stroke-width:1.4px;vector-effect:non-scaling-stroke;paint-order:stroke}
+.foot2 .f2-svg.f2-ol{fill:#fff!important}.foot2 .f2-svg.f2-ol :is(rect,text){stroke:none}
+
+/* footer round 2 (Praj 2026-12-02 6:20pm): the word alone, no logo, no dashed lines, a clean e; the drafting grid runs faintly across the whole footer */
+.foot2 .f2-word::before,.foot2 .f2-word::after{display:none!important}
+.foot2 .f2-svg g{display:none}
+.foot2 .f2-stage{background:none!important;padding:clamp(8px,1.4vw,20px) 0 0!important}
+footer.foot2{position:relative;isolation:isolate}
+footer.foot2::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/120px 120px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%);mask-image:linear-gradient(180deg,transparent 0,#000 38%)}
+.foot2 .f2-stage{margin-top:clamp(28px,3.4vw,52px)!important}.foot2 .f2-svg{margin-left:-3px;width:calc(100% + 6px)}
+
+/* footer with the Places column (2026-12-02): five columns */
+@media (min-width:601px){.foot2 .fcols.fc5{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:32px}}
+.np-l.np-l6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+
+/* header, phone menu, dropdown cards and footer on every page in the banner blues (2026-12-02: the inner pages still showed the old bright run) */
+:root:root:root:root{--hdr:#1A3168;--hdr-edge:rgba(255,255,255,.10)}
+:root:root:root:root :is(.nav,.fbar,.nav.on-dark,.nav.np-on,.fbar.np-on,.nav.over){background:linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important}
+:root:root:root:root .mn{background:#173063!important}
+:root:root:root:root .np-card{background:linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important}
+:root:root:root:root footer.foot2.f2-blue{background-color:#173063!important;background-image:linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important}
+
+/* the Places dropdown: a wider two-column list and the airport photo with a blueprint grid in its card */
+.np-p[data-np="places"] .np-l{grid-column:1 / 8!important}
+:root:root:root:root:root .np-p[data-np="places"] .np-card{border-radius:0!important;grid-column:8 / -1!important;background:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(180deg,rgba(23,48,99,0) 40%,rgba(23,48,99,.55)),url(../img/env/airport.webp) center/cover!important}
+
+:root .np-p[data-np="places"] .np-card canvas{display:none!important}
+:root:root .np-card{border-radius:0!important}
+
+/* footer round 3 (Praj 2026-12-02 7:23pm): no grid, and smaller */
+footer.foot2::before{display:none!important}
+.foot2 .f2-svg{width:min(100%,clamp(260px,46vw,640px))!important;margin-left:-2px}
+.foot2 .f2-stage{margin-top:clamp(36px,4vw,56px)!important}
+footer.foot2{padding-top:clamp(40px,4.4vw,64px)!important;padding-bottom:clamp(24px,2.6vw,36px)!important}
+.foot2 .flegal{margin-top:clamp(20px,2.2vw,32px)!important}
+
+/* the old bright run gone at the root too (2026-12-02 sweep: ticks, more-buttons and homepage links still showed #2847ce) */
+:root:root,:root:root .page,:root:root .page *{--c:#2B449A;--deep:#1C346C;--ans:#2B449A;--ans-d:#203A80;--cobalt:#2B449A;--cobalt-d:#173063;--violet:#2B449A;--violet-d:#173063;--teal:#2B449A;--teal-d:#173063;--fair:#2B449A}
+
+/* no white cards on light grounds (Praj 2026-12-02 7:46pm) */
+/* robot model pages: the listings sit in a navy blueprint panel, each listing a white-edged cell */
+.page:not([data-page="index.html"]) [data-product]:has(> table.r-tbl[data-listings]){background:var(--bp-grid),#173063!important;border-color:transparent!important;box-shadow:none!important;color:#fff}
+.page:not([data-page="index.html"]) [data-product]:has(> table.r-tbl[data-listings]) *{color:rgba(255,255,255,.86)!important}
+.page:not([data-page="index.html"]) table.r-tbl[data-listings] tbody tr{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:none!important}
+.page:not([data-page="index.html"]) table.r-tbl[data-listings] .r-tp{color:#fff!important}
+.page:not([data-page="index.html"]) table.r-tbl[data-listings] a{color:#D6E0FA!important}
+.page:not([data-page="index.html"]) table.r-tbl[data-listings] tbody tr:hover{background:rgba(255,255,255,.1)!important}
+/* place pages: the "more on" tiles stand on a navy blueprint band; the use cards turn navy; the price chart sits straight on white */
+.page section.pg-next{background:var(--bp-grid),var(--bp-flood)!important}
+.page section.pg-next .pg-hd h2{color:#fff!important}
+.page section.pg-price{background:#fff!important}
+.page section.pg-price .pg-chart{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding-left:0!important;padding-right:0!important}
+.page .pg-uc{background:var(--bp-grid),#173063!important;border:0!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;box-shadow:none!important}
+.page .pg-uc,.page .pg-uc *:not(svg):not(svg *){color:#fff!important}
+.page .pg-uc :is(p,span,small){color:rgba(255,255,255,.82)!important}
+/* the one-off boxes elsewhere: the white box comes off, the content sits on its section under a hairline */
+.page:not([data-page="index.html"]) :is(.gd-s,.r-lot,.vr-r,.vr-big,.sv-col,.qx-fr,.q-lc,.q-fr,.q-fc,.pnl-f,.lx-rr,.lx-cc,.hw-ma,.gd-ixb,.fq-row,.f-o2,.f-mcol,.d-sec,.d-ri-f,.cx-tile,.cx-line,.ctx-t,.ctx-card,.bx-sh,.r-c-go){background:transparent!important;box-shadow:none!important;border:0!important;outline:0!important;border-top:1px solid rgba(12,35,56,.16)!important}
+.page:not([data-page="index.html"]) table.r-tbl[data-listings] :is(th,td,tr){background-color:transparent!important}
+.page:not([data-page="index.html"]) table.r-tbl[data-listings] tbody tr{background-color:rgba(255,255,255,.045)!important}
+.page .pg-uc .pg-rt{background:rgba(255,255,255,.16)!important}
+.page .pg-uc .pg-rt > i{background:rgba(255,255,255,.62)!important}
+.page .pg-uc .is-me .pg-rt > i{background:#fff!important}
+html:root body .page table.r-tbl[data-listings] tbody tr,html:root body .page table.r-tbl[data-listings] tbody tr[class]{background:rgba(255,255,255,.045)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important}
+html:root body .page table.r-tbl[data-listings] tbody tr:hover{background:rgba(255,255,255,.1)!important}

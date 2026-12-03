@@ -21,5 +21,32 @@
 .env-c:hover .env-g svg,.env-c:focus-visible .env-g svg{transform:translateX(3px)}
 .env-c:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:760px){.env-g{padding:9px 12px}.env-t b{font-size:14px}.env-t small{font-size:11px}
-  .env-c:hover,.env-c:focus-visible,.env-c.on{translate:0 -34px}}
+  .env-c:hover,.env-c:focus-visible{translate:0 -34px}.env-c.on{translate:0 0}}
 @media (prefers-reduced-motion:reduce){.env-c,.env-c img{transition:none}}
+
+/* The places row inside the stack (Praj 2026-12-02, after the get-exo use-case row, bigger): real place photos in square cards, a frosted strip naming the place, the robot and its price. */
+.pl-h{font:700 28px/1.1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;color:#0C2338}
+.pl-p{margin-top:.6em;font:400 15px/1.45 Geist,system-ui,sans-serif;color:rgba(12,35,56,.72)}
+.pl-c{position:relative;flex:none;display:block;overflow:hidden;color:#fff;text-decoration:none;background:#173063;
+  box-shadow:0 0 0 1px rgba(12,35,56,.1),0 22px 40px -24px rgba(6,14,40,.45);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.pl-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:contrast(.97) saturate(1.04);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pl-c::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 30%)}
+.pl-g{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;
+  background:linear-gradient(180deg,rgba(12,24,60,.34),rgba(12,24,60,.62));border-top:1px solid rgba(255,255,255,.42)}
+.pl-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pl-t b{font:600 19px/1.15 "Space Grotesk",system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(6,14,40,.35)}
+.pl-t small{font:500 13px/1.2 Geist,system-ui,sans-serif;color:rgba(255,255,255,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-g svg{flex:none;width:17px;height:17px;color:#fff;transition:transform .3s ease}
+.pl-c:hover,.pl-c:focus-visible{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(12,35,56,.12),0 30px 50px -24px rgba(6,14,40,.55)}
+.pl-c:hover img,.pl-c:focus-visible img{transform:scale(1.05)}
+.pl-c:hover .pl-g svg{transform:translateX(3px)}
+.pl-c:focus-visible{outline:2px solid #0C2338;outline-offset:3px}
+@media (max-width:760px){.pl-h{font-size:22px}.pl-p{font-size:13.5px}.pl-g{padding:10px 13px}.pl-t b{font-size:15px}.pl-t small{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.pl-c,.pl-c img{transition:none}}
+.pl-v{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.pl-v i{font:700 26px/1 "Space Grotesk",system-ui,sans-serif;font-style:normal;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 2px rgba(6,14,40,.35)}
+.pl-v em{font:500 11.5px/1 Geist,system-ui,sans-serif;font-style:normal;color:rgba(255,255,255,.78)}
+.pl-c:hover .pl-v i{transform:translateY(-1px)}
+@media (max-width:760px){.pl-v i{font-size:20px}.pl-v em{font-size:10px}}
+.pl-arr{flex:none;width:20px;height:20px;color:#fff;transition:transform .3s ease}
+.pl-c:hover .pl-arr,.pl-c:focus-visible .pl-arr{transform:translate(2px,-2px)}

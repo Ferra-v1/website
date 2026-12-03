@@ -1,0 +1,306 @@
+/* Group F (2026-12-02 whole-site round): robots.html and the twenty robots-* family and model pages, in the homepage's blueprint system.
+   Banner blues only, white, fog, ink; square corners; navy drafting-grid bands with white line work; blueprint cards with a thin white edge and corner marks.
+   Loads after p-robots.css and pages-v2.css; motion hooks are set by assets/pg-f.js. */
+:root{--fb0:#173063;--fb1:#1C346C;--fb2:#203A80;--fb3:#2B449A;--fb4:#2F48A4;--fog:#F4F5F7;--fink:#0C2338;--fease:cubic-bezier(.2,.7,.2,1);
+  --fgrid:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/24px 24px}
+
+/* ---------- hero: the drafting sheet turns banner navy, the price figure follows */
+:root:root .page[data-page^="robots"] .bp-mid .bp-sh{background:linear-gradient(90deg,#173063 0%,#1C346C 52%,#2B449A 100%)!important}
+:root:root .page[data-page^="robots"] .bp-sh{border-radius:0!important}
+:root:root .page[data-page^="robots"] section.bp-hero .bp-copy .r-ptag b{color:var(--fb3)}
+:root:root .page[data-page^="robots"] section.bp-hero .bp-copy .bp-kind{color:#3B4A63}
+
+/* ---------- the arrow link: the quiet second action next to one solid button */
+:root:root .page[data-page^="robots"] main a.f-arw{display:inline-flex;align-items:center;gap:8px;padding:10px 2px;background:none!important;border:0!important;box-shadow:none!important;
+  font:600 16px/1.2 var(--sans);color:var(--fink);text-decoration:none}
+:root:root .page[data-page^="robots"] main a.f-arw .arw{width:16px;height:16px;flex:0 0 auto;transition:transform .3s var(--fease)}
+:root:root .page[data-page^="robots"] main a.f-arw:hover .arw{transform:translateX(4px)}
+:root:root .page[data-page^="robots"] main a.f-arw:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+:root:root .page[data-page^="robots"] main :is(.band-c,.f-bp) a.f-arw{color:#fff}
+:root:root .page[data-page^="robots"] section.bp-hero .ph-act{align-items:center;column-gap:20px}
+
+/* ---------- buttons on white: ink solid, outlined banner blue */
+:root:root .page[data-page^="robots"] main section:not(.band-c):not(.bp-hero) .btn.btn-o{background:#fff;color:var(--fink);border-color:rgba(12,35,56,.28)}
+:root:root .page[data-page^="robots"] main section:not(.band-c):not(.bp-hero) .btn.btn-o:hover{background:var(--fog);border-color:rgba(12,35,56,.5)}
+:root:root .page[data-page^="robots"] main .btn .arw{transition:transform .3s var(--fease)}
+:root:root .page[data-page^="robots"] main .btn:hover .arw{transform:translateX(3px)}
+
+/* ---------- the bands: banner navy with the drafting grid (the old navy-into-bright-blue flood retires) */
+:root:root .page[data-page^="robots"] main section.band-c{background:var(--fgrid),linear-gradient(90deg,#173063 0%,#1C346C 45%,#26408F 100%)!important;background-color:#173063!important}
+:root:root .page[data-page^="robots"] main section.band-c .r-wc{position:relative;background:#fff!important;border-radius:0!important;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 30px 60px -34px rgba(4,10,30,.7)!important}
+/* corner marks on the band, as on a drawing */
+:root:root .page[data-page^="robots"] main section.band-c > .in{position:relative}
+:root:root .page[data-page^="robots"] main section.band-c::before,:root:root .page[data-page^="robots"] main section.band-c::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(255,255,255,.5);pointer-events:none;z-index:1}
+:root:root .page[data-page^="robots"] main section.band-c::before{left:18px;top:18px;border-right:0;border-bottom:0}
+:root:root .page[data-page^="robots"] main section.band-c::after{right:18px;bottom:18px;border-left:0;border-top:0}
+:root:root .page[data-page^="robots"] main section.band-c .btn:not(.btn-o){color:var(--fb0)}
+
+/* ---------- chart colours: banner blues only */
+:root:root .page[data-page^="robots"] main .r-wc .r-br.on .r-br-n,:root:root .page[data-page^="robots"] main .r-wc .r-br.on .r-br-v{color:var(--fb3)}
+:root:root .page[data-page^="robots"] main .w2-hb.on .w2-hv{color:var(--fb3)}
+:root:root .page[data-page^="robots"] main .w2-ht i{background:var(--fb3)}
+
+/* ---------- comparison rows: square, the page's own row a blueprint strip, linked rows lift */
+:root:root .page[data-page^="robots"] main .r-cmp .r-br:not(.r-br-x){border-radius:0!important;transition:transform .3s var(--fease),background-color .3s ease,box-shadow .3s ease}
+:root:root .page[data-page^="robots"] main .r-cmp a.r-br:hover{transform:translateY(-2px);background-color:#fff!important;box-shadow:0 0 0 1px rgba(12,35,56,.14),0 12px 22px -16px rgba(6,14,40,.45)}
+:root:root .page[data-page^="robots"] main .r-cmp .r-br.on{background:var(--fgrid),#173063!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.85)}
+:root:root .page[data-page^="robots"] main .r-cmp .r-br.on :is(.r-br-n,.r-br-v){color:#fff!important}
+:root:root .page[data-page^="robots"] main .r-cmp .r-br.on .r-br-m{background:#fff!important}
+:root:root .page[data-page^="robots"] main .r-cmp .r-br.on .r-br-r{background:rgba(255,255,255,.45)!important}
+:root:root .page[data-page^="robots"] main .r-cmp .r-br-m{background:var(--fb3)}
+
+/* ---------- hub: the two lead cards. The first becomes a blueprint card, the second a white card with a hairline */
+:root:root .page[data-page="robots.html"] .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms) > .r-c-go{position:relative;border-radius:0!important;transition:transform .4s var(--fease),box-shadow .4s var(--fease)}
+:root:root .page[data-page="robots.html"] .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms):first-child > .r-c-go{background:var(--fgrid),#173063!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)!important}
+:root:root .page[data-page="robots.html"] .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms):not(:first-child) > .r-c-go{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(12,35,56,.16)!important}
+:root:root .page[data-page="robots.html"] .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms) > .r-c-go:hover{transform:translateY(-5px)}
+:root:root .page[data-page="robots.html"] .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms):not(:first-child) > .r-c-go:hover{box-shadow:inset 0 0 0 1px rgba(12,35,56,.3),0 24px 40px -26px rgba(6,14,40,.45)!important}
+:root:root .page[data-page="robots.html"] .r-shelf .r-cs .r-cells > .r-cell:not(.r-fc):not(.r-morearms):first-child > .r-c-go:hover{box-shadow:inset 0 0 0 1.5px #fff,0 28px 44px -26px rgba(6,14,40,.6)!important}
+:root:root .page[data-page="robots.html"] .r-c-go::before,:root:root .page[data-page="robots.html"] .r-c-go::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none;border:1px solid rgba(12,35,56,.3)}
+:root:root .page[data-page="robots.html"] .r-cells > .r-cell:first-child .r-c-go::before,:root:root .page[data-page="robots.html"] .r-cells > .r-cell:first-child .r-c-go::after{border-color:rgba(255,255,255,.55)}
+:root:root .page[data-page="robots.html"] .r-c-go::before{left:12px;top:12px;border-right:0;border-bottom:0}
+:root:root .page[data-page="robots.html"] .r-c-go::after{right:12px;bottom:12px;border-left:0;border-top:0}
+:root:root .page[data-page="robots.html"] .r-cs .r-cells > .r-cell:not(.r-fc):not(:first-child) .r-c-pr{color:var(--fb3)!important}
+:root:root .page[data-page="robots.html"] .r-c-bot img{transition:transform .6s var(--fease)}
+:root:root .page[data-page="robots.html"] .r-c-go:hover .r-c-bot img{transform:translateY(-4px) scale(1.03)}
+/* the small family tiles under them: lift on hover, lines in banner blue */
+:root:root .page[data-page="robots.html"] .r-fc-go{transition:transform .35s var(--fease)}
+:root:root .page[data-page="robots.html"] .r-fc-go:hover{transform:translateY(-3px)}
+:root:root .page[data-page="robots.html"] .r-fc-ln{stroke:var(--fb3)}
+:root:root .page[data-page="robots.html"] .r-fc-b .r-fc-m{background:var(--fb0)}
+:root:root .page[data-page="robots.html"] .r-mrow{border-radius:0!important;transition:transform .3s var(--fease),box-shadow .3s ease}
+:root:root .page[data-page="robots.html"] .r-mrow:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(12,35,56,.16),0 16px 26px -18px rgba(6,14,40,.45)}
+
+/* ---------- model chips: square tiles with a hairline that lift */
+:root:root .page[data-page^="robots"] main .r-mt{border-radius:0!important;box-shadow:inset 0 0 0 1px rgba(12,35,56,.12);transition:transform .35s var(--fease),box-shadow .35s ease}
+:root:root .page[data-page^="robots"] main .r-mt:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(12,35,56,.28),0 18px 30px -20px rgba(6,14,40,.45)}
+:root:root .page[data-page^="robots"] main .r-mt-v{color:var(--fb3)}
+:root:root .page[data-page^="robots"] main .r-mt-sp polyline,:root:root .page[data-page^="robots"] main .r-mt-sp path{stroke:var(--fb3)}
+:root:root .page[data-page^="robots"] main .r-mt-sp circle{fill:var(--fb0)}
+
+/* ---------- how far to trust it (family pages): three blueprint cards on a navy band */
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf{background:none!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);border:0!important;padding:0!important}
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:clamp(26px,2.6vw,36px)!important;text-align:left;border:0!important;
+  background:var(--fgrid),#173063;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9);transition:transform .4s var(--fease)}
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf li:hover{transform:translateY(-5px)}
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf li::before,:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf li::after{content:"";position:absolute;width:12px;height:12px;border:1px solid rgba(255,255,255,.55);pointer-events:none}
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf li::before{left:12px;top:12px;border-right:0;border-bottom:0}
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf li::after{right:12px;bottom:12px;border-left:0;border-top:0}
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf .fnum{order:0;color:transparent!important;-webkit-text-stroke:1.4px #fff;font-size:clamp(64px,7vw,104px)!important;line-height:.95!important;letter-spacing:-.04em}
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf .r-tm{order:1;display:block;width:100%;height:4px;background:rgba(255,255,255,.18)!important;border-radius:0!important;overflow:hidden}
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf .r-tm i{display:block;height:100%;background:#fff!important;border-radius:0!important}
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf .fl{order:2;margin:0!important;max-width:none;color:rgba(255,255,255,.82)!important;font-size:16px}
+/* hub: the maker-by-maker index stays a white list, bars in banner blue */
+:root:root .page[data-page="robots.html"] main .r-trn-s .r-trs{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(12,35,56,.12)!important;border-radius:0!important}
+:root:root .page[data-page="robots.html"] main .r-trn-s .r-tr-b i{background:var(--fb3)!important}
+:root:root .page[data-page="robots.html"] main .r-trn-s a.r-tr{transition:background-color .25s ease}
+:root:root .page[data-page="robots.html"] main .r-trn-s a.r-tr:hover{background:var(--fog)}
+
+/* ---------- three figures (asking, private sale, auction) */
+:root:root .page[data-page^="robots"] main .r-ch-f li{border-left-color:var(--fb0)!important}
+:root:root .page[data-page^="robots"] main .r-ch-f .fnum{color:var(--fink)}
+
+/* ---------- the listings: square cards with a hairline that lift */
+:root:root .page[data-page^="robots"] .r-lsx .r-tbl[data-listings] tbody tr{border-radius:0!important;background:rgba(255,255,255,.045)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important;transition:transform .35s var(--fease),box-shadow .35s ease}
+:root:root .page[data-page^="robots"] .r-lsx .r-tbl[data-listings] tbody tr:hover{background:#fff!important;transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--fb3),0 18px 30px -20px rgba(6,14,40,.45)!important}
+:root:root .page[data-page^="robots"] .r-lsx .r-tbl th a{color:var(--fb3)}
+:root:root .page[data-page^="robots"] .r-lst .r-li-p{color:var(--fb3)}
+
+/* ---------- closing band: a blueprint card with corner marks; the price tag drawing in white line work */
+:root:root .page[data-page^="robots"] main .cb2 .cb-g{background:var(--fgrid),#173063!important;border-radius:0!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 30px 60px -36px rgba(6,14,40,.6)!important}
+:root:root .page[data-page^="robots"] main .cb2 .cb-g::before{content:"";position:absolute;inset:auto;left:14px;top:14px;width:14px;height:14px;border:1px solid rgba(255,255,255,.55);border-right:0;border-bottom:0;background:none!important;z-index:1;pointer-events:none}
+:root:root .page[data-page^="robots"] main .cb2 .cb-g::after{content:"";position:absolute;right:14px;bottom:14px;width:14px;height:14px;border:1px solid rgba(255,255,255,.55);border-left:0;border-top:0;pointer-events:none}
+:root:root .page[data-page^="robots"] main .cb2 .cb-g :is(select,.btn){border-radius:0!important}
+:root:root .page[data-page^="robots"] main .cb2 .cb-g .btn{color:var(--fb0)}
+:root:root .page[data-page^="robots"] .cb2 .cb-art .w2-tg{fill:none!important;stroke:#fff!important}
+:root:root .page[data-page^="robots"] .cb2 .cb-art .w2-tgl{stroke:rgba(255,255,255,.5)!important}
+:root:root .page[data-page^="robots"] .cb2 .cb-art .w2-tgc{stroke:#fff!important}
+
+/* ---------- motion: entrances set by pg-f.js (on top of assets/pages-anim.js) */
+/* old reveal class keeps headings shown; let the shared entrance run on them */
+html.pg-anim .page[data-page^="robots"] [data-pa].rv:not(.is-in){opacity:0!important;transform:translateY(18px)!important}
+html.pg-anim .page[data-page^="robots"] [data-pa].rv{transition:opacity .7s var(--fease) var(--d,0ms),transform .7s var(--fease) var(--d,0ms)!important}
+/* bars grow from their left end, once */
+html.f-anim .page[data-page^="robots"] [data-fgrow]{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--fease) var(--fd,0ms)}
+html.f-anim .page[data-page^="robots"] [data-fgrow].f-in{transform:none}
+/* range rows: the band and marks fade in, row by row */
+html.f-anim .page[data-page^="robots"] [data-frow]{opacity:0;transform:translateX(-10px);transition:opacity .6s var(--fease) var(--fd,0ms),transform .6s var(--fease) var(--fd,0ms)}
+html.f-anim .page[data-page^="robots"] [data-frow].f-in{opacity:1;transform:none}
+/* chart lines trace from left to right (pg-f.js measures each in screen pixels) */
+html.f-anim .page[data-page^="robots"] .f-tr{stroke-dasharray:var(--fl) var(--fl);stroke-dashoffset:var(--fl);transition:stroke-dashoffset 1.6s cubic-bezier(.3,.6,.2,1) var(--fd,0ms)}
+html.f-anim .page[data-page^="robots"] .f-tr.f-in{stroke-dashoffset:0}
+html.f-anim .page[data-page^="robots"] .f-fade{opacity:0;transition:opacity .9s ease var(--fd,0ms)}
+html.f-anim .page[data-page^="robots"] .f-fade.f-in{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  html.f-anim .page[data-page^="robots"] :is([data-fgrow],[data-frow],.f-tr,.f-fade){transform:none!important;opacity:1!important;stroke-dashoffset:0!important;transition:none!important}
+  :root:root .page[data-page^="robots"] main :is(.r-mt,.r-br,.r-mrow,.r-fc-go,.r-c-go,.r-tf li,tr){transition:none!important}
+}
+
+/* ---------- phone */
+@media (max-width:767px){
+  :root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf{grid-template-columns:minmax(0,1fr)}
+  :root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf .fnum{font-size:72px!important}
+  :root:root .page[data-page^="robots"] main section.band-c::before{left:10px;top:10px}
+  :root:root .page[data-page^="robots"] main section.band-c::after{right:10px;bottom:10px}
+}
+
+/* ---------- pass 2 */
+/* range bands and chart fills: one soft tint of banner blue */
+:root:root .page[data-page^="robots"] main :is(.r-br-r,.r-fc-r){background:rgba(43,68,154,.2)!important;opacity:1!important}
+:root:root .page[data-page^="robots"] main .r-pla .b{fill:#2B449A!important;fill-opacity:.09!important}
+:root:root .page[data-page^="robots"] main .r-key .k-band{background:rgba(43,68,154,.2)!important}
+:root:root .page[data-page^="robots"] main .r-cmp .r-br.on .r-br-r{background:rgba(255,255,255,.4)!important}
+/* the trust cards use the full width */
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) .r-tf{max-width:none!important;width:100%}
+/* the closing band's drawing comes back on wide screens, in white line work */
+@media (min-width:1100px){
+  :root:root .page[data-page^="robots"] main .cb.cb2.cb-k-pick.cb-art-on .cb-art{display:block;grid-column:9 / 13;grid-row:1 / 3;align-self:center;justify-self:end;width:100%;max-width:260px;margin-right:clamp(8px,2vw,32px)}
+  :root:root .page[data-page^="robots"] main .cb.cb2.cb-k-pick.cb-art-on .cb-l{grid-column:1 / 9}
+  :root:root .page[data-page^="robots"] main .cb.cb2.cb-k-pick.cb-art-on .cb-r{grid-column:1 / 9;grid-row:2}
+}
+:root:root .page[data-page^="robots"] .cb2 .cb-art .w2-tg{stroke-width:1.6}
+:root:root .page[data-page^="robots"] .cb2 .cb-art circle.w2-tg{fill:none!important}
+
+/* ---------- pass 3 (6:24pm rules): grounds rotate, a hairline where two light grounds meet */
+:root:root .page[data-page^="robots"] main section.f-gw{background:#fff!important;border-top:1px solid rgba(12,35,56,.09)}
+:root:root .page[data-page^="robots"] main section.f-gf{background:var(--fog)!important;border-top:1px solid rgba(12,35,56,.09);border-bottom:1px solid rgba(12,35,56,.09)}
+:root:root .page[data-page^="robots"] main section:is(.f-gw,.f-gf) .sec-panel{background:transparent!important;box-shadow:none!important;border:0!important;margin:0!important;max-width:none!important;padding-block:0!important}
+:root:root .page[data-page^="robots"] main section:is(.f-gw,.f-gf) .sec-panel > :is(.in,.x-in){padding-left:max(var(--gl),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gl),env(safe-area-inset-right,0px))!important;max-width:var(--w)!important;margin:0 auto!important}
+:root:root .page[data-page^="robots"] main section:is(.f-gw,.f-gf)::before{display:none}
+:root:root .page[data-page^="robots"] main section.f-gf .r-wc{background:#fff}
+/* trust section on a light ground: the three cards stay blueprint navy */
+:root:root .page[data-page^="robots"] main section.r-trn:not(.r-trn-s) h2{color:var(--fink)}
+
+/* ---------- corner marks, used on photo cards */
+.f-cn{position:absolute;inset:12px;pointer-events:none;z-index:2}
+.f-cn i{position:absolute;width:14px;height:14px;border:1.5px solid rgba(255,255,255,.85)}
+.f-cn i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.f-cn i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.f-cn i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;display:none}.f-cn i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;display:none}
+.f-pc-grid{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.25) 55%,transparent 80%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.25) 55%,transparent 80%)}
+
+/* ---------- where it works: a blueprint band, the price-by-age drawing beside a framed place photo (Samsara / Flock: product proof next to the real place) */
+:root:root .page[data-page^="robots"] main section.f-ph,:root:root .page[data-page^="robots"] main section.f-pl{position:relative;color:#fff;padding-block:clamp(72px,8vw,112px);
+  background:var(--fgrid),linear-gradient(90deg,#203A80 0%,#2B449A 60%,#2F48A4 100%)!important;background-color:#203A80!important;border:0}
+:root:root .page[data-page^="robots"] main section:is(.f-ph,.f-pl) .f-ph-h{color:#fff!important;margin:0 0 clamp(32px,3.4vw,48px);max-width:22ch}
+.f-ph-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2vw,28px);align-items:stretch}
+/* the drawing card */
+.f-cv.bp-card{display:flex;flex-direction:column;padding:clamp(24px,2.4vw,34px) clamp(22px,2.4vw,34px) clamp(22px,2.2vw,30px);background:var(--fgrid),#173063;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px}
+.f-cv-t{margin:0 0 22px;font:600 17px/1.3 var(--sans);color:#fff;letter-spacing:0}
+.f-cv-p{position:relative;flex:1 1 auto;min-height:220px;margin:0 0 0 44px}
+.f-cv-p svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.f-cv-gr{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1;vector-effect:non-scaling-stroke}
+.f-cv-a{fill:#fff;fill-opacity:.08;stroke:none}
+.f-cv-l{fill:none;stroke:#fff;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.f-cv-y{position:absolute;left:-44px;transform:translateY(-50%);font:500 12px/1 var(--sans);color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}
+.f-cv-p::after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.55)}
+.f-cv-d{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;background:#173063;border:1.6px solid #fff;z-index:1}
+.f-cv-d.on{width:14px;height:14px;margin:-7px 0 0 -7px;background:#fff}
+.f-cv-pl{position:absolute;z-index:2;transform:translate(10px,-140%);white-space:nowrap;padding:6px 10px;background:#fff;color:var(--fink);font:500 13px/1.2 var(--sans)}
+.f-cv-pl b{font:700 15px/1 var(--head,var(--sans));font-variant-numeric:tabular-nums;margin-right:4px}
+.f-cv-x{position:relative;height:22px;margin:8px 0 0 44px;font:500 12px/1 var(--sans);color:rgba(255,255,255,.62)}
+.f-cv-x span{position:absolute;top:0;transform:translateX(-50%)}
+.f-cv-x span:first-child{transform:none}
+.f-cv-xt{display:block;margin:2px 0 0 44px;font:500 12px/1.2 var(--sans);color:rgba(255,255,255,.5)}
+.f-cv-f{list-style:none;margin:22px 0 0;padding:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid rgba(255,255,255,.28)}
+.f-cv-f li{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f-cv-f b{font:700 clamp(26px,2.4vw,34px)/1 var(--head,var(--sans));color:#fff;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.f-cv-f span{font:400 14px/1.35 var(--sans);color:rgba(255,255,255,.75)}
+/* the framed photo */
+.f-pc.ph-card{position:relative;display:block;margin:0;min-height:440px;background:#173063;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 30px 60px -34px rgba(4,10,30,.7)}
+.f-pc.ph-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f-pc-g.ph-g{z-index:3;padding:16px 20px;align-items:center}
+.f-pc-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f-pc-t b{font:700 19px/1.15 var(--head,var(--sans));color:#fff}
+.f-pc-t small{font:400 14px/1.3 var(--sans);color:rgba(255,255,255,.82)}
+.f-pc-a{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;font:600 15px/1 var(--sans);color:#fff;white-space:nowrap}
+.f-pc-a .arw,.f-plc .ph-g > .arw{width:16px;height:16px;flex:0 0 auto;transition:transform .3s var(--fease)}
+a.f-pc:hover .f-pc-a .arw,.f-plc:hover .ph-g > .arw{transform:translateX(4px)}
+a.f-pc:focus-visible,.f-plc:focus-visible{outline:2px solid #fff;outline-offset:4px}
+/* hub: the place row */
+.f-pl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.f-plc.ph-card{aspect-ratio:4/3.4;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 30px 60px -34px rgba(4,10,30,.7)}
+.f-plc.ph-card img{position:absolute;inset:0}
+.f-plc .ph-g{z-index:3;padding:16px 20px}
+.f-plc .ph-g > .arw{color:#fff}
+
+/* signature: the photo slides in as the price line draws across the card (pg-f.js adds f-go once, when the band is a third on screen) */
+html.f-anim section:is(.f-ph,.f-pl) .f-ph-h{opacity:0;transform:translateY(18px);transition:opacity .7s var(--fease),transform .7s var(--fease)}
+html.f-anim section.f-ph .f-cv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--fease) .1s,transform .7s var(--fease) .1s}
+html.f-anim section.f-ph .f-pc{opacity:0;transform:translateX(56px);transition:opacity .9s var(--fease) .2s,transform 1.2s var(--fease) .2s}
+html.f-anim section.f-ph .f-pc img{transform:scale(1.12);transition:transform 1.8s var(--fease) .2s}
+html.f-anim section.f-ph .f-cv-l{stroke-dasharray:var(--fl,2000) var(--fl,2000);stroke-dashoffset:var(--fl,2000);transition:stroke-dashoffset 1.7s cubic-bezier(.3,.6,.2,1) .55s}
+html.f-anim section.f-ph :is(.f-cv-a,.f-cv-pl){opacity:0;transition:opacity .7s ease 2s}
+html.f-anim section.f-ph .f-cv-d{opacity:0;transform:scale(.4);transition:opacity .35s ease,transform .35s var(--fease);transition-delay:calc(.6s + var(--i) * 170ms)}
+html.f-anim section.f-pl .f-plc{opacity:0;transform:translateY(40px);transition:opacity .8s var(--fease) calc(.12s + var(--i) * 110ms),transform .9s var(--fease) calc(.12s + var(--i) * 110ms),box-shadow .35s ease}
+html.f-anim section.f-pl .f-plc img{transform:scale(1.1);transition:transform 1.6s var(--fease) calc(.12s + var(--i) * 110ms)}
+html.f-anim section:is(.f-ph,.f-pl).f-go :is(.f-ph-h,.f-cv,.f-pc,.f-pc img,.f-plc,.f-cv-a,.f-cv-pl,.f-cv-d){opacity:1;transform:none}
+html.f-anim section.f-ph.f-go .f-cv-l{stroke-dashoffset:0}
+html.f-anim section.f-pl.f-go .f-plc:hover{transform:translateY(-5px);transition:transform .35s var(--fease)}
+html.f-anim section.f-pl.f-go .f-plc:hover img{transform:scale(1.04);transition:transform .6s var(--fease)}
+html.f-anim section.f-ph.f-go a.f-pc:hover img{transform:scale(1.04);transition:transform .6s var(--fease)}
+@media (prefers-reduced-motion:reduce){.f-pc img,.f-plc,.f-plc img,.f-pc-a .arw{transition:none!important}}
+
+@media (max-width:900px){
+  .f-ph-g{grid-template-columns:minmax(0,1fr)}
+  .f-pc.ph-card{order:-1;min-height:0;aspect-ratio:760/456}
+  .f-pl-g{grid-template-columns:minmax(0,1fr)}
+  .f-plc.ph-card{aspect-ratio:16/10.5}
+  .f-cv-p{min-height:200px}
+}
+@media (max-width:480px){
+  .f-pc-t b{font-size:17px}.f-pc-t small,.f-pc-a{font-size:13px}
+  .f-pc-g.ph-g,.f-plc .ph-g{padding:12px 14px}
+  .f-cv-f b{font-size:26px}
+}
+/* listing and sale pair (older family pages): sans, square, a plain label instead of the paper tab */
+:root:root .page[data-page^="robots"] main .r-pair .r-lot{font-family:var(--sans)!important;filter:none!important;box-shadow:inset 0 0 0 1px rgba(12,35,56,.14);padding-top:22px;transition:transform .35s var(--fease),box-shadow .35s ease}
+:root:root .page[data-page^="robots"] main .r-pair .r-lot:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(12,35,56,.28),0 18px 30px -20px rgba(6,14,40,.45)}
+:root:root .page[data-page^="robots"] main .r-pair .r-tab{position:static;height:auto;display:block;padding:0;margin:0 0 6px;background:none;clip-path:none;font:500 14px/1.3 var(--sans)!important;color:#5A6478}
+:root:root .page[data-page^="robots"] main .r-pair .r-stamp{font-family:var(--head,var(--sans))!important;color:var(--fb3)}
+:root:root .page[data-page^="robots"] main .r-pair .r-stamp.a{color:var(--fink)}
+:root:root .page[data-page^="robots"] main .r-pair .r-lot :is(span,b,a){font-family:var(--sans)}
+:root:root .page[data-page^="robots"] main .r-pair{margin-top:12px!important}
+/* the photo band's figures: one line each */
+.f-cv-f b{white-space:nowrap;font-size:clamp(24px,2.2vw,32px)}
+.f-cv-p{min-height:250px}
+@media (max-width:480px){.f-cv-x span:nth-child(even){display:none}.f-cv-pl{font-size:12px;padding:5px 8px}.f-cv-pl b{font-size:14px}}
+.f-cv-pl.l{transform:translate(calc(-100% - 10px),-140%)}
+:root:root .page[data-page^="robots"] main section:is(.f-ph,.f-pl) .f-ph-h{max-width:32ch}
+@media (max-width:767px){
+  :root:root .page[data-page^="robots"] .r-lsx .r-tbl[data-listings] tbody tr > :is(th,td){padding-left:14px!important;margin-left:0!important;text-indent:0}
+  :root:root .page[data-page^="robots"] .r-lsx .r-tbl[data-listings] tbody tr > :is(th,td) > *{margin-left:0!important;padding-left:0!important}
+}
+
+/* ---------- review pass 1 (2026-12-02): retire every old bright blue that still showed through shared variables, square the last round corners */
+:root:root .page[data-page^="robots"]{--cobalt:#2B449A;--cobalt-d:#203A80;--deep:#203A80;--violet:#2B449A;--violet-d:#203A80;--teal:#2B449A;--teal-d:#203A80;--fuchsia:#2B449A;--fuchsia-d:#203A80;--ans:#2B449A;--ans-d:#203A80;--on-3:#2B449A;--f2:#203A80;--cat:rgba(43,68,154,.55);--blue-mid:rgba(43,68,154,.55)}
+:root:root .page[data-page^="robots"] main,:root:root .page[data-page^="robots"] main :is(section.band-wide,.band-n,.band-c) :is(.pp-fcard,.vr-wc,.fx-bx,.fx-wc,.lx-wc,.qx-wc,.r-wc,.r-lot,.rs-note){--c:#2B449A}
+:root:root .page[data-page^="robots"] main .r-bf li.k-auc{border-left-color:rgba(43,68,154,.55)}
+:root:root .page[data-page^="robots"] main .r-br2 .r-pla .l.fl{stroke:rgba(43,68,154,.55)}
+:root:root .page[data-page^="robots"] main .r-br2 .r-key .k-navy{background:rgba(43,68,154,.55)}
+:root:root .page[data-page^="robots"] main :is(.r-trn2 .r-tf .r-tm i,.r-trn2 .r-tr-b i,.r-tr-b > i,.r-tm > i){background:linear-gradient(90deg,#173063,#2F48A4)!important;border-radius:0!important}
+:root:root .page[data-page^="robots"] main :is(.r-br-r,.k-tick,.r-fc-r,.r-tr-b,ul.r-tf,nav.r-mtw,summary.btn,.r-lsx tr,.r-lsx table,.r-morearms){border-radius:0!important}
+
+/* Fresh-eyes pass 1 (2026-12-02 evening) */
+/* the labs place card: a blueprint line drawing of the arm on banner navy (no lab photo shows an arm) */
+.f-plc.f-plc-lw.ph-card{background:linear-gradient(160deg,#203A80,#173063)}
+.f-plc.f-plc-lw.ph-card img{inset:8% 14% 26%;width:72%;height:66%;object-fit:contain;object-position:center bottom}
+.f-plc.f-plc-lw .f-pc-grid{background:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/32px 32px}
+html.f-anim section.f-pl.f-go .f-plc.f-plc-lw:hover img{transform:scale(1.03)}
+/* the hub's smaller families hang as paper price tags (FamA): notched paper, a metal eyelet and its string, each at its own small tilt */
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid{gap:20px;padding-top:28px}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow{position:relative;isolation:isolate;background:none!important;border:0!important;box-shadow:none!important;padding:46px 20px 20px;min-height:170px;
+  transform:rotate(var(--tr,-2deg));transform-origin:50% 0;filter:drop-shadow(0 10px 12px rgba(12,35,56,.16)) drop-shadow(0 2px 2px rgba(12,35,56,.14));transition:transform .35s var(--fease)}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(170deg,#FFFFFF 0%,#F4F5F7 58%,#DCE4F7 100%);clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%,0 22px)}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow::after{content:"";position:absolute;left:calc(50% - 9px);top:11px;width:18px;height:18px;box-sizing:border-box;border:4px solid transparent;
+  background:linear-gradient(#F4F5F7,#F4F5F7) padding-box,linear-gradient(145deg,#FFFFFF,#9AA8C8 55%,#DCE4F7) border-box;box-shadow:0 1px 1px rgba(23,48,99,.35),inset 0 1px 2px rgba(0,0,0,.35)}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow > .r-mrow-n::before{content:"";position:absolute;left:50%;top:-26px;width:1.5px;height:44px;background:#203A80;transform:rotate(calc(var(--tr,-2deg) * -1));transform-origin:50% 100%}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow:nth-child(5n+1){--tr:-2.2deg}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow:nth-child(5n+2){--tr:1.6deg}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow:nth-child(5n+3){--tr:-1.2deg}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow:nth-child(5n+4){--tr:2.2deg}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow:nth-child(5n){--tr:-1.6deg}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow:hover{transform:rotate(0deg) translateY(-3px)}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow .r-mrow-n b{color:#173063;font-family:var(--head,var(--sans))}
+:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow .r-c-pr{color:#173063;border-top:1px solid rgba(23,48,99,.24);padding-top:12px}
+@media (prefers-reduced-motion:reduce){:root:root .page[data-page="robots.html"] .r-cs .r-fgrid .r-mrow{transition:none}}

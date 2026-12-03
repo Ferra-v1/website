@@ -1,0 +1,300 @@
+/* Group D (price, price-report, robot-index), whole-site round 2026-12-02. Same blueprint system as the homepage, on top of pages-v2.css.
+   Scope: main.pgd only. engine.js and p-price.js stay frozen; everything here is paint, layout polish and motion hooks. */
+main.pgd{--pd-navy:#173063;--pd-deep:#1C346C;--pd-mid:#203A80;--pd-cob:#2B449A;--pd-hi:#2F48A4;--pd-ink:#0C2338;--pd-fog:#F4F5F7;--pd-ease:cubic-bezier(.2,.7,.2,1);
+  --pd-grid:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px) -1px -1px/96px 96px,linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px) -1px -1px/96px 96px,linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) -1px -1px/24px 24px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) -1px -1px/24px 24px;
+  --c:#2B449A;--deep:#173063;--ans:#203A80;--ans-d:#173063;--cobalt:#2B449A;--cobalt-d:#173063;--cat:#2F48A4;--cat-d:#203A80;--cobalt-m:#C9D0E6;--mark:#B9C0CB}
+
+/* ---------- buttons: one navy solid, outlines in navy; white on the blueprint grounds */
+:root:root main.pgd .btn:not(.btn-o){background:var(--pd-navy);border-color:var(--pd-navy);color:#fff}
+:root:root main.pgd .btn:not(.btn-o):hover{background:var(--pd-mid);border-color:var(--pd-mid)}
+:root:root main.pgd .btn.btn-o{background:transparent;color:var(--pd-navy);border-color:rgba(23,48,99,.45)}
+:root:root main.pgd .btn.btn-o:hover{border-color:var(--pd-navy);background:rgba(23,48,99,.04)}
+main.pgd .btn .arw{transition:transform .3s var(--pd-ease)}
+main.pgd .btn:hover .arw{transform:translateX(3px)}
+:root:root main.pgd :is(.pd-dark,.band-c,.band-n,.cb) .btn:not(.btn-o){background:#fff;border-color:#fff;color:var(--pd-navy)}
+:root:root main.pgd :is(.pd-dark,.band-c,.band-n,.cb) .btn:not(.btn-o):hover{background:#E8ECF6;border-color:#E8ECF6}
+:root:root main.pgd :is(.pd-dark,.band-c,.band-n,.cb) .btn.btn-o{color:#fff;border-color:rgba(255,255,255,.6);background:transparent}
+:root:root main.pgd :is(.pd-dark,.band-c,.band-n,.cb) .btn.btn-o:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+/* the arrow link that sits beside the one solid button */
+main.pgd .pd-arl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 16px/1.25 var(--sans);color:var(--pd-navy);text-decoration:none}
+main.pgd .pd-arl .arw{width:16px;height:16px;transition:transform .3s var(--pd-ease)}
+main.pgd .pd-arl:hover .arw{transform:translateX(3px)}
+main.pgd :is(.pd-dark,.band-c,.band-n) .pd-arl{color:#fff}
+
+/* ---------- blueprint grounds: every old bright band becomes the navy drawing grid */
+:root:root .page main.pgd :is(section.band-c,section.band-n,section.band-wide,.pd-dark){background:var(--pd-grid),linear-gradient(90deg,#173063 0%,#1C346C 45%,#203A80 100%)!important;background-color:#173063!important;--ck-ground:#173063;--alt:rgba(255,255,255,.06);--on-2:#C9D0E6;--mark:#C9D0E6;--cat:#C9D0E6}
+:root:root .page main.pgd :is(section.band-c,section.band-n) .ck-d{fill:#C9D0E6}
+/* white panels on fog: square, a hairline, no float */
+:root:root main.pgd .sec-panel{border-radius:0!important;box-shadow:none!important;border:1px solid rgba(12,35,56,.09)!important;background:#fff}
+main.pgd section.g-fog{background:var(--pd-fog)}
+
+/* card treatment shared by the deep cards on these pages: navy grid, thin white edge, corner marks */
+main.pgd .pd-card{position:relative;color:#fff;background:var(--pd-grid),#173063!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;box-shadow:0 26px 46px -30px rgba(6,14,40,.6)!important;border:0!important;border-radius:0!important}
+main.pgd .pd-card > .pd-cm{position:absolute;inset:0;pointer-events:none}
+main.pgd .pd-cm::before,main.pgd .pd-cm::after{content:"";position:absolute;width:12px;height:12px;border:1px solid rgba(255,255,255,.55)}
+main.pgd .pd-cm::before{left:12px;top:12px;border-right:0;border-bottom:0}
+main.pgd .pd-cm::after{right:12px;bottom:12px;border-left:0;border-top:0}
+
+/* closing form band (all three pages): blueprint band, white words, white form */
+:root:root .page main.pgd section.cb.cb2{background:var(--pd-grid),linear-gradient(90deg,#173063 0%,#1C346C 45%,#203A80 100%)!important;padding-block:clamp(72px,8vw,112px)!important;margin:0!important;color:#fff;position:relative;overflow:hidden}
+:root:root .page main.pgd section.cb.cb2 .cb-g{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+:root:root .page main.pgd section.cb.cb2 .cb-g::before{display:none!important}
+:root:root .page main.pgd section.cb.cb2 :is(.cb-h,h2){color:#fff!important;max-width:22ch}
+:root:root .page main.pgd section.cb.cb2 :is(.fl span,.cb-steps,.cb-steps span,.cb-steps b,label){color:rgba(255,255,255,.82)!important}
+:root:root .page main.pgd section.cb.cb2 .cb-steps li{border-color:rgba(255,255,255,.25)!important}
+:root:root .page main.pgd section.cb.cb2 :is(input,select,textarea){background-color:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.42)!important;color:#fff!important}
+:root:root .page main.pgd section.cb.cb2 select option{color:var(--pd-ink)}
+:root:root .page main.pgd section.cb.cb2 :is(input,textarea)::placeholder{color:rgba(255,255,255,.58)}
+:root:root .page main.pgd section.cb.cb2 .btn:not(.btn-o){background:#fff!important;color:var(--pd-navy)!important;border-color:#fff!important}
+:root:root .page main.pgd section.cb.cb2 :is(.ldone,.ldone *){color:#fff!important}
+main.pgd section.cb.cb2 .in{position:relative;z-index:1}
+
+/* ======================= price.html ======================= */
+/* hero: the navy drawing sheet with the tool laid on it */
+:root:root .page main.pgd section.pp-hero{background:var(--pd-grid),linear-gradient(90deg,#173063 0%,#1C346C 45%,#203A80 100%)!important;color:#fff;--ck-ground:#173063}
+:root:root .page main.pgd section.pp-hero h1{color:#fff!important}
+:root:root .page main.pgd section.pp-hero .pp-hl{color:rgba(255,255,255,.8)!important}
+:root:root .page main.pgd section.pp-hero .pp-hl a{color:#fff!important;text-decoration-color:rgba(255,255,255,.5)}
+main.pgd .pp-win{border-radius:0!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:0;box-shadow:0 40px 70px -40px rgba(2,8,30,.75)!important;background:#fff}
+main.pgd .pp-win .pp-bar{background:var(--pd-fog)!important;color:#4F5767}
+:root:root main.pgd .pp-win .pp-ans{background:var(--pd-grid),#173063!important;color:#fff}
+:root:root main.pgd .pp-win .pp-ans :is(.pp-al,.pp-ac){color:rgba(255,255,255,.78)!important}
+:root:root main.pgd .pp-win .pp-ans .pp-av{color:#fff!important}
+:root:root main.pgd .pp-win .pp-ans .pp-a + .pp-a{border-top-color:rgba(255,255,255,.22)!important}
+:root:root main.pgd .pp-hero .pp-chip{background:#fff!important;color:var(--pd-navy)!important;border-radius:0!important;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)!important}
+:root:root main.pgd .pp-hero .pp-awl{color:#fff}
+:root:root main.pgd .pp-hero .pp-awl :is(path,line,polyline){stroke:rgba(255,255,255,.85)!important}
+:root:root main.pgd .pp-hero .pp-awl circle{fill:#fff!important;stroke:#fff!important}
+main.pgd .pp-win :is(.pf,input,select){border-radius:0!important}
+main.pgd .pp-seg button[aria-checked="true"],main.pgd .pp-seg button[aria-pressed="true"],main.pgd .pp-ft button[aria-selected="true"]{background:var(--pd-navy)!important;border-color:var(--pd-navy)!important;color:#fff!important}
+/* resale: figures in ink, the hot one in navy */
+main.pgd .pp-rung{border-top:0!important;border-left:1px solid rgba(12,35,56,.18)!important;padding:2px 0 0 14px!important}
+main.pgd .pp-rung > b{color:var(--pd-ink)}
+main.pgd .pp-rung.hi > b{color:var(--pd-mid)}
+/* families band: the chart card becomes a white sheet with square corners */
+:root:root main.pgd .pp-fams .pp-fcard{border-radius:0!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;box-shadow:0 36px 60px -36px rgba(2,8,30,.7)!important}
+:root:root main.pgd .pp-fams .pp-fcard .pp-rd b{color:var(--pd-navy)!important}
+/* value: the coverage card */
+main.pgd .pp-vcard{border-radius:0!important}
+main.pgd .pp-vtop .pp-av{color:var(--pd-navy)!important}
+/* new cobot prices: the arm as a line drawing on a blueprint tile */
+main.pgd .pp-npic{display:block;position:relative;background:var(--pd-grid),#173063;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;transition:transform .45s var(--pd-ease),box-shadow .45s var(--pd-ease);box-shadow:0 26px 46px -30px rgba(6,14,40,.55)}
+main.pgd .pp-npic:hover{transform:translateY(-4px);box-shadow:0 34px 56px -30px rgba(6,14,40,.65)}
+main.pgd .pp-npic .pp-nbot{display:none!important}
+main.pgd .pp-npic .pd-line{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;padding:10%;box-sizing:border-box}
+main.pgd .pp-npic .pd-cm{position:absolute;inset:0;pointer-events:none}
+main.pgd .pp-nfig :is(rect,.bar){shape-rendering:crispEdges}
+
+/* ======================= price-report.html ======================= */
+:root:root .page main.pgd section.vr-hero{background:var(--pd-grid),linear-gradient(90deg,#173063 0%,#1C346C 45%,#203A80 100%)!important;color:#fff}
+main.pgd section.vr-hero.bx-hero::before{display:none}
+:root:root main.pgd section.vr-hero :is(h1,.h1){color:#fff!important}
+:root:root main.pgd section.vr-hero .vr-hl{color:rgba(255,255,255,.8)!important}
+:root:root main.pgd section.vr-hero .vr-hl a{color:#fff!important;text-decoration-color:rgba(255,255,255,.5)!important}
+main.pgd .bx-cover{background:var(--pd-grid),#173063!important}
+main.pgd .bx-cover::before{display:none}
+main.pgd .bx-sh{border-radius:0!important}
+/* the deep stat cards */
+:root:root .page main.pgd :is(.vr-deep,.vr-huge){background:var(--pd-grid),#173063!important;border-radius:0!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;box-shadow:0 26px 46px -30px rgba(6,14,40,.55)!important;position:relative}
+main.pgd .vr-cardl{display:block;transition:transform .45s var(--pd-ease)}
+main.pgd .vr-cardl:hover{transform:translateY(-4px)}
+:root:root .page main.pgd .vr-big .big-num{color:var(--pd-navy)!important;-webkit-text-fill-color:var(--pd-navy)!important}
+main.pgd .vr-tbl .vr-lk,main.pgd .vr-tip a{color:var(--pd-mid)!important;-webkit-text-fill-color:var(--pd-mid)!important}
+main.pgd .vr-wc,main.pgd .vr-pnlw{border-radius:0!important}
+/* rent tiles: square, fog, the lead figure in navy */
+main.pgd .vr-c3 :is(.vr-rt,.vr-rk,[class*="tile"]){border-radius:0!important}
+/* closing: index card with a line-drawn arm instead of the render */
+main.pgd .vr-look{border-radius:0!important;background:var(--pd-grid),#173063!important;color:#fff;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;box-shadow:0 26px 46px -30px rgba(6,14,40,.55)}
+main.pgd .vr-look .rs-vox{object-fit:contain}
+main.pgd .vr-look :is(.vr-look-f b,.vr-look-f span,.vr-look-x){color:#fff!important;-webkit-text-fill-color:#fff!important}
+main.pgd .vr-look .vr-look-f span{color:rgba(255,255,255,.75)!important;-webkit-text-fill-color:rgba(255,255,255,.75)!important}
+main.pgd .vr-look .rs-base{border-color:rgba(255,255,255,.35)!important;background:transparent!important}
+main.pgd .vr-look svg :is(path,line,polyline){stroke:#fff}
+main.pgd .vr-look .vr-look-m{background:#fff!important;border-color:#fff!important}
+main.pgd .vr-look .vr-look-m b{color:var(--pd-navy)!important}
+
+/* ======================= robot-index.html ======================= */
+/* hero: dark sheet, every price a white dot (the index keeps its terminal look) */
+:root:root .page main.pgd section.ri-open{background:var(--pd-grid),linear-gradient(90deg,#173063 0%,#1C346C 45%,#203A80 100%)!important;color:#fff}
+:root:root main.pgd section.ri-open :is(h1,.ri-big,.ri-lvl b){color:#fff!important;-webkit-text-fill-color:#fff!important}
+:root:root main.pgd section.ri-open :is(.ri-sub,.ri-lvl span,.ri-spot,.ri-ax,.ri-ax *,.ri-lgd,.ri-lgd span){color:rgba(255,255,255,.78)!important}
+:root:root main.pgd .ri-stage0 .ri-sky{--ri-sale:#FFFFFF;--ri-ask:rgba(201,208,230,.42);--ri-floor:rgba(255,255,255,.3);--ri-lead:#FFFFFF}
+:root:root main.pgd .ri-stage0 .ri-lgd .s i{background:#fff!important}
+:root:root main.pgd .ri-stage0 .ri-lgd .a i{background:rgba(201,208,230,.5)!important}
+/* lookup: the robot stands on a blueprint tile */
+:root:root main.pgd .ri-stage{background:var(--pd-grid),#173063!important;border-radius:0!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;box-shadow:0 26px 46px -30px rgba(6,14,40,.55)}
+main.pgd .ri-ans{color:var(--pd-navy)!important;-webkit-text-fill-color:var(--pd-navy)!important}
+main.pgd .ri-bar i{background:var(--pd-navy)!important}
+main.pgd .ri-bar{background:#E4E7EE!important;border-radius:0!important}
+main.pgd #ri-age{accent-color:var(--pd-navy)}
+/* auction: the share card */
+:root:root main.pgd .rs-ap{background:var(--pd-grid),#173063!important;border-radius:0!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;box-shadow:0 26px 46px -30px rgba(6,14,40,.55)}
+main.pgd .rs-ap .rs-b{border-radius:0!important}
+/* the valuation note keeps its paper, inks go navy */
+:root:root main.pgd .rs-note{--c:#203A80;--deep:#173063;border-radius:0!important}
+:root:root main.pgd .rs-note :is(.sn-st tr.tot td:last-child,.sn-st tr.rng td:last-child,.sn-yt tbody tr:first-child td,.sn-ct tr.thin td,.sn-stamp,.sn-stamp b){color:#203A80!important;-webkit-text-fill-color:#203A80!important}
+/* family rows: each robot on a small navy tile */
+main.pgd .rs-rows .rs-bw{background:var(--pd-grid),#173063;outline:1px solid rgba(255,255,255,.85);outline-offset:-1px}
+main.pgd .rs-rows .rs-dg{color:var(--pd-ink)!important}
+/* readings: the deep card */
+:root:root main.pgd .rr-deep{background:var(--pd-grid),#173063!important;border-radius:0!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px}
+/* thin data tiles */
+:root:root main.pgd .rs-thin .rs-tw{background:var(--pd-grid),#173063!important;border-radius:0!important;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-1.5px;transition:transform .45s var(--pd-ease),box-shadow .45s var(--pd-ease)}
+main.pgd .rs-thin li:hover .rs-tw{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(6,14,40,.6)}
+/* accuracy band: the dots in white */
+:root:root main.pgd .rs-drop .rs-dsv circle{fill:#fff}
+:root:root main.pgd .rs-drop .rs-dsv circle[fill="#B9C0CB"]{fill:#C9D0E6;fill-opacity:.45}
+
+/* ---------- motion polish: hover lifts and chart tracing (transform and opacity only) */
+main.pgd :is(.pd-card,.rs-ap,.rr-deep,.vr-huge,.vr-look){transition:transform .45s var(--pd-ease),box-shadow .45s var(--pd-ease)}
+main.pgd :is(.rs-ap,.rr-deep,.vr-huge,.vr-look):hover{transform:translateY(-4px)}
+html.pg-anim main.pgd .pd-trace{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.3,.6,.2,1) .15s}
+html.pg-anim main.pgd .pd-trace.is-in{clip-path:inset(0 0 0 0)}
+html.pg-anim main.pgd .pd-grow{transform:scaleX(0);transform-origin:left center;transition:transform 1.1s var(--pd-ease) var(--d,0ms)}
+html.pg-anim main.pgd .is-in .pd-grow,html.pg-anim main.pgd .pd-grow.is-in{transform:none}
+@media (prefers-reduced-motion:reduce){html.pg-anim main.pgd .pd-trace{clip-path:none;transition:none}html.pg-anim main.pgd .pd-grow{transform:none;transition:none}main.pgd *{transition-duration:0s!important}}
+
+/* ======================= round 2 (Praj 6:21pm and 6:24pm): grounds rotate, photos carry design, a signature moment per page ======================= */
+/* grounds: fog is really fog, white is white; the second flood on a page is the brighter banner blue, never navy twice */
+:root:root .page main.pgd section.g-fog{background-color:#F4F5F7!important}
+:root:root .page main.pgd section.g-fog > .sec-panel{background:#fff}
+:root:root .page main.pgd section.pd-blue{background:var(--pd-grid),linear-gradient(90deg,#203A80 0%,#2B449A 55%,#2F48A4 100%)!important;background-color:#2B449A!important;--ck-ground:#2B449A}
+/* a full-width hairline where two light sections meet */
+main.pgd :is(#resale,#new,#auctions,#fleets,#places,#readings,#thin,#accuracy,#lookup + #auction,.vr-close2){border-top:1px solid rgba(12,35,56,.1)}
+main.pgd #auction{border-top:1px solid rgba(12,35,56,.1)}
+
+/* ---------- photo band: a real place, a blueprint grid over its left side, corner marks, and a strip of real figures */
+main.pgd .pd-pb{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#173063;min-height:clamp(500px,44vw,620px);display:flex}
+main.pgd .pd-pb-ph{position:absolute;left:0;right:0;top:-8%;bottom:-8%;z-index:-2;will-change:transform;transform:translate3d(0,var(--py,0px),0)}
+main.pgd .pd-pb-ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+html.pg-anim main.pgd .pd-pb:not(.is-in) .pd-pb-ph img{transform:scale(1.12)}
+main.pgd .pd-pb::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(23,48,99,.94) 0%,rgba(23,48,99,.86) 30%,rgba(28,52,108,.45) 58%,rgba(28,52,108,.08) 82%),linear-gradient(0deg,rgba(12,24,60,.55) 0%,rgba(12,24,60,0) 38%)}
+main.pgd .pd-pb::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--pd-grid);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 36%,transparent 72%);mask-image:linear-gradient(90deg,#000 0%,#000 36%,transparent 72%);opacity:1;transition:opacity 1.2s ease .2s}
+html.pg-anim main.pgd .pd-pb:not(.is-in)::after{opacity:0}
+main.pgd .pd-pb-cm{position:absolute;inset:24px;pointer-events:none;z-index:0}
+main.pgd .pd-pb-cm::before,main.pgd .pd-pb-cm::after{content:"";position:absolute;width:16px;height:16px;border:1px solid rgba(255,255,255,.7)}
+main.pgd .pd-pb-cm::before{left:0;top:0;border-right:0;border-bottom:0}
+main.pgd .pd-pb-cm::after{right:0;top:0;border-left:0;border-bottom:0}
+main.pgd .pd-pb-in{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:48px;width:100%;padding-top:clamp(64px,7vw,104px);padding-bottom:0}
+main.pgd .pd-pb-tx{max-width:540px}
+main.pgd .pd-pb-tx h2{color:#fff!important;margin:0 0 18px;max-width:20ch}
+main.pgd .pd-pb-tx p{color:rgba(255,255,255,.84);font:400 18px/1.55 var(--sans);margin:0 0 22px;max-width:44ch}
+main.pgd .pd-pb .pd-arl{color:#fff}
+main.pgd .pd-pb-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 clamp(28px,3vw,40px);background:rgba(12,24,60,.52);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);border-top:1px solid rgba(255,255,255,.5);outline:1px solid rgba(255,255,255,.16);outline-offset:-1px}
+main.pgd .pd-pb-st > div{padding:20px 24px 22px;display:flex;flex-direction:column;gap:6px;min-width:0}
+main.pgd .pd-pb-st > div + div{border-left:1px solid rgba(255,255,255,.2)}
+main.pgd .pd-pb-st dd{margin:0;font:500 clamp(34px,3.4vw,48px)/1 var(--head);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+main.pgd .pd-pb-st dt{font:400 15px/1.4 var(--sans);color:rgba(255,255,255,.8)}
+@media (max-width:760px){
+  main.pgd .pd-pb{min-height:0}
+  main.pgd .pd-pb::before{background:linear-gradient(180deg,rgba(23,48,99,.92) 0%,rgba(23,48,99,.78) 48%,rgba(23,48,99,.5) 70%,rgba(12,24,60,.8) 100%)}
+  main.pgd .pd-pb::after{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 80%);mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 80%)}
+  main.pgd .pd-pb-cm{inset:14px}
+  main.pgd .pd-pb-in{padding-top:64px;gap:120px}
+  main.pgd .pd-pb-tx p{font-size:16px}
+  main.pgd .pd-pb-st{grid-template-columns:1fr;margin-bottom:20px}
+  main.pgd .pd-pb-st > div{flex-direction:row;align-items:baseline;gap:14px;padding:14px 16px}
+  main.pgd .pd-pb-st > div + div{border-left:0;border-top:1px solid rgba(255,255,255,.2)}
+  main.pgd .pd-pb-st dd{font-size:30px;min-width:3.2ch}
+}
+
+/* ---------- photo cards: the place, corner marks, a frosted caption with the price */
+main.pgd .pd-ph{aspect-ratio:3/2;height:auto}
+main.pgd .pd-ph > img{position:absolute;inset:0}
+main.pgd .pd-ph .pd-cm{position:absolute;inset:0;pointer-events:none;z-index:1}
+main.pgd .pd-ph .ph-g{z-index:1;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+main.pgd .pd-phn{display:flex;flex-direction:column;gap:2px;min-width:0}
+main.pgd .pd-phn b{font:500 17px/1.25 var(--head);color:#fff}
+main.pgd .pd-phn span{font:400 14px/1.35 var(--sans);color:rgba(255,255,255,.82)}
+main.pgd .pd-ph .arw{width:16px;height:16px;flex:none;color:#fff;transition:transform .3s var(--pd-ease)}
+main.pgd a.pd-ph:hover .arw{transform:translateX(3px)}
+main.pgd .pd-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,24,60,0) 50%,rgba(12,24,60,.3) 100%);pointer-events:none}
+
+/* places strip (price report) */
+main.pgd .pd-places .pd-lead{font:400 18px/1.55 var(--sans);color:#4F5767;margin:12px 0 0;max-width:52ch}
+main.pgd .pd-pg{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:760px){main.pgd .pd-pg{grid-template-columns:1fr 1fr;gap:12px}main.pgd .pd-pg .pd-ph{aspect-ratio:4/5}main.pgd .pd-pg .ph-g{padding:10px 12px}main.pgd .pd-pg .pd-phn b{font-size:15px}main.pgd .pd-pg .pd-phn span{font-size:13px}main.pgd .pd-pg .ph-g .arw{display:none}}
+
+/* thin data (robot index): the four kinds as photo cards with their price on the caption */
+:root:root main.pgd .rs-tg.pd-thin{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+main.pgd .rs-tg.pd-thin > li{display:block;margin:0}
+main.pgd .rs-tg.pd-thin .pd-ph{aspect-ratio:4/5}
+main.pgd .rs-tg.pd-thin .pd-ph img{object-position:50% 50%}
+main.pgd .rs-tg.pd-thin li:nth-child(1) .pd-ph img{object-position:38% 50%}
+@media (max-width:900px){:root:root main.pgd .rs-tg.pd-thin{grid-template-columns:1fr 1fr;gap:12px}main.pgd .rs-tg.pd-thin .ph-g{padding:10px 12px}main.pgd .rs-tg.pd-thin .pd-phn b{font-size:15px}main.pgd .rs-tg.pd-thin .pd-phn span{font-size:13px}main.pgd .rs-tg.pd-thin .ph-g .arw{display:none}}
+
+/* accuracy (robot index) on fog: dots in navy, the band of good estimates in white */
+:root:root main.pgd #accuracy .rs-dsv rect{fill:#fff}
+:root:root main.pgd #accuracy .rs-dsv line{stroke:#B9C0CB}
+:root:root main.pgd #accuracy .rs-dsv circle[fill="#2847ce"]{fill:#203A80}
+:root:root main.pgd #accuracy .rs-dsv circle[fill="#B9C0CB"]{fill:#B9C0CB;fill-opacity:1}
+:root:root main.pgd #accuracy :is(.rs-fig b,#rs-drop-ok){color:#173063!important;-webkit-text-fill-color:#173063!important}
+
+/* signature moments: the edge of the value chart as it is drawn, the dots of figure 6 filling in, the months of the index laid out */
+main.pgd .pp-cov{position:relative}
+main.pgd .pd-edge{position:absolute;top:0;bottom:0;left:0;width:0;border-left:1px dashed rgba(23,48,99,.55);pointer-events:none;transform:translate3d(var(--ex,0px),0,0);opacity:var(--eo,0);transition:opacity .3s}
+main.pgd .vr-units circle.vr-uon{transition:fill-opacity .25s ease}
+main.pgd .vr-units circle.vr-uon.pd-off{fill-opacity:.12}
+main.pgd .rr-c .rr-o,main.pgd .rr-c .ck-ax{transition:opacity .3s ease}
+main.pgd .rr-c .pd-off{opacity:0}
+main.pgd .pd-pb-st{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media (max-width:760px){main.pgd .pd-pb-st{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr}main.pgd .pd-pb-st dd{white-space:nowrap}}
+/* rent (report): the cleaning robot's place beside the chart, held while the chart scrolls */
+main.pgd .pd-rentph{margin:0 0 24px}
+main.pgd .pd-rentph .pd-ph{aspect-ratio:4/5}
+main.pgd .pd-rentph .pd-ph img{object-position:42% 50%}
+@media (min-width:901px){main.pgd #rent .vr-l.vr-stick{position:sticky;top:104px;align-self:start}}
+/* traces: the reveal box reaches past the chart so axis labels that sit outside it are never cut */
+html.pg-anim main.pgd .pd-trace{clip-path:inset(-40px 100% -40px -80px)}
+html.pg-anim main.pgd .pd-trace.is-in{clip-path:inset(-40px -80px -40px -80px)}
+/* phone: the "loan left to pay" label clears the $0 axis figure */
+@media (max-width:760px){main.pgd #pp-cov text.bl:not(.rs):not(.cu){transform:translate(16px,-4px)}}
+@media (max-width:760px){main.pgd .pd-pb-st > div{flex-direction:column;align-items:flex-start;gap:4px}main.pgd .pd-pb-st dd{white-space:normal;min-width:0}}
+/* panel edge drawn inside, so text inside a panel lines up with the logo to the pixel */
+:root:root main.pgd .sec-panel{border:0!important;box-shadow:inset 0 0 0 1px rgba(12,35,56,.09)!important}
+/* the old bright cobalt (#2847ce) gone from every chart, key and figure: banner blue #203A80 in its place */
+:root:root main.pgd,:root:root main.pgd *{--c:#203A80;--ans:#203A80;--ans-d:#173063;--cobalt:#203A80;--f2:#203A80;--on-3:#203A80;--violet:#203A80;--teal:#203A80;--fuchsia:#203A80}
+:root:root main.pgd :is([fill="#2847ce"],[fill="#2847CE"],.ck-b,circle.vr-kd,circle.uo){fill:#203A80!important}
+:root:root main.pgd :is([stroke="#2847ce"],[stroke="#2847CE"],path.ln){stroke:#203A80!important}
+:root:root main.pgd :is(.vr-ksb,.vr-dt,i.vr-kd){background-color:#203A80!important}
+:root:root main.pgd .pp-rung b.num{color:#173063;border-top-color:currentColor}
+:root:root main.pgd .pp-rung.hi b.num{color:#203A80}
+
+/* ======================= review pass 1 (2026-12-02): closing panel off the footer, families on fog, no hairline boxes ======================= */
+/* closing form: a framed blueprint panel on white, so the footer keeps its own band */
+:root:root .page main.pgd section.cb.cb2{background:#fff!important;padding-block:clamp(56px,6vw,96px)!important;overflow:visible}
+:root:root .page main.pgd section.cb.cb2 .cb-g{position:relative;background:var(--pd-grid),linear-gradient(90deg,#173063 0%,#1C346C 50%,#203A80 100%)!important;outline:1.5px solid rgba(255,255,255,.85)!important;outline-offset:-8px;padding:clamp(36px,4.4vw,64px)!important;box-shadow:0 30px 60px -34px rgba(6,14,40,.55)!important;border-radius:0!important}
+:root:root .page main.pgd section.cb.cb2 .cb-g::before,:root:root .page main.pgd section.cb.cb2 .cb-g::after{content:""!important;display:block!important;position:absolute;width:14px;height:14px;border:1px solid rgba(255,255,255,.6);pointer-events:none;background:none!important}
+:root:root .page main.pgd section.cb.cb2 .cb-g::before{left:18px;top:18px;right:auto;bottom:auto;border-right:0;border-bottom:0}
+:root:root .page main.pgd section.cb.cb2 .cb-g::after{right:18px;bottom:18px;left:auto;top:auto;border-left:0;border-top:0}
+:root:root .page main.pgd section.cb.cb2 .cb-g :is(.cb-h,h2){margin-top:0}
+@media (max-width:760px){:root:root .page main.pgd section.cb.cb2 .cb-g{outline-offset:-6px;padding:32px 22px!important}
+ :root:root .page main.pgd section.cb.cb2 .cb-g::before{left:14px;top:14px}
+ :root:root .page main.pgd section.cb.cb2 .cb-g::after{right:14px;bottom:14px}}
+
+/* price: the family chart now sits on fog between the navy photo band and the white value section */
+:root:root .page main.pgd section.pp-fams{background:#F4F5F7!important;border-top:0}
+:root:root .page main.pgd section.pp-fams :is(h2,.h2){color:var(--pd-ink)!important}
+:root:root main.pgd .pp-fams .pp-fcard{outline:0!important;box-shadow:none!important}
+
+/* white panels: no hairline box; on fog they stay a plain white sheet, on white they disappear into the ground */
+:root:root main.pgd .sec-panel{border:0!important}
+
+/* price: the new-cobot panel no longer has a box, so its words start on the grid with the heading */
+:root:root main.pgd .pp-new .pp-npnl{padding-left:0!important;padding-right:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+/* price on a phone: the value chart's axis labels stay inside the reveal, and the loan label clears the line and the $0 tick */
+@media (max-width:760px){
+ main.pgd .pp-covc svg.pp-covs{transform:scale(.92)}
+ main.pgd .pp-covs text.bl:not(.rs):not(.cu){font-size:13px;transform:translate(0,-6px)!important}
+}
+/* robot index: the hollow 100.0 sits whole inside its card instead of being cut by the card's bottom edge */
+:root:root main.pgd .rr-deep .rr-dg{bottom:0!important}
+@media (max-width:900px){:root:root main.pgd .rr-deep{padding-bottom:150px!important}}
+@media (max-width:900px){:root:root main.pgd .rr-deep .rr-dg{width:calc(100% - 44px)!important}}
+/* price report close: the words sit under the heading instead of floating mid-card */
+:root:root main.pgd .vr-close2 .vr-clg .vr-cl{align-self:start!important;margin-top:0!important;padding-top:8px}
+@media (max-width:760px){:root:root .page main.pgd section.cb.cb2 .cb-r{margin-top:24px}}
+html:root:root body .page main.pgd section .sec-panel{box-shadow:none!important;border:0!important}
+:root:root .page main.pgd section.cb.cb2{padding-top:clamp(36px,3.4vw,52px)!important}

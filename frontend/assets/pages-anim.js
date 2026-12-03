@@ -1,0 +1,26 @@
+// footer wordmark outline (2026-12-02): an svg filter draws the letters as one clean hairline outline, so overlapping glyph contours never show as stray lines
+(() => { document.querySelectorAll(".foot2 .f2-svg").forEach(s => { if (s.querySelector("#f2-ol")) return; const NS = "http://www.w3.org/2000/svg", d = s.querySelector("defs") || s.insertBefore(document.createElementNS(NS, "defs"), s.firstChild);
+  const f = document.createElementNS(NS, "filter"); f.id = "f2-ol"; f.setAttribute("x", "-2%"); f.setAttribute("y", "-2%"); f.setAttribute("width", "104%"); f.setAttribute("height", "104%");
+  f.innerHTML = "<feMorphology in=\"SourceAlpha\" operator=\"erode\" radius=\"4\" result=\"in\"/><feComposite in=\"SourceAlpha\" in2=\"in\" operator=\"out\" result=\"rim\"/><feFlood flood-color=\"#fff\" flood-opacity=\".88\"/><feComposite in2=\"rim\" operator=\"in\" result=\"line\"/><feFlood flood-color=\"#fff\" flood-opacity=\".05\"/><feComposite in2=\"SourceAlpha\" operator=\"in\" result=\"tint\"/><feMerge><feMergeNode in=\"tint\"/><feMergeNode in=\"line\"/></feMerge>";
+  d.appendChild(f); s.querySelectorAll("text").forEach(n => n.setAttribute("filter", "url(#f2-ol)")); s.classList.add("f2-ol");
+  const fit = () => { try { const t = s.querySelector("text"), c = document.createElement("canvas").getContext("2d"); c.font = "600 1000px Inter"; const m = c.measureText("Ferra"); if (!m.actualBoundingBoxRight) return; const x = +t.getAttribute("x"), y = +t.getAttribute("y"), L = x - m.actualBoundingBoxLeft, sw = 8; s.setAttribute("viewBox", (L - sw) + " " + (y - m.actualBoundingBoxAscent - sw) + " " + (m.actualBoundingBoxLeft + m.actualBoundingBoxRight + 2 * sw) + " " + (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent + 2 * sw)); const vw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight + 2 * sw, px = s.getBoundingClientRect().width; if (px > 0) f.querySelector("feMorphology").setAttribute("radius", (vw / px * 1.25).toFixed(2)); } catch (e) {} };   // the outline stays about 1.25px wide at any size   // frame the ink of the word exactly, so its left edge meets the column   // the word alone: frame the text, not the logo
+  const again = () => requestAnimationFrame(() => { fit(); setTimeout(fit, 400); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again); again(); addEventListener("resize", again); }); })();
+
+// Entrances for every page other than Home (2026-12-02): headings, cards, figures and rows rise in once as they reach the screen, siblings 80ms apart;
+// any svg marked data-pdraw draws on; any element with data-pn counts up to its number once (keeps the text around the digits). Transform and opacity only.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const page = document.querySelector('.page:not([data-page="index.html"])'); if (!page) return;
+  const main = page.querySelector('main') || page;
+  const auto = 'h1,h2,h3,.pa-i,figure,table,[class*="card"]:not([class*="card"] [class*="card"]),[class*="-c "],li[class]';
+  const seen = new Set(); let n = 0;
+  main.querySelectorAll(auto).forEach(el => { if (el.closest('[data-pa-skip],header,nav,.np')) return; if ([...seen].some(s => s.contains(el))) return; seen.add(el);
+    const r = el.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) return;   // what is on the first screen stays put
+    if (!el.hasAttribute('data-pa')) el.setAttribute('data-pa', ''); const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0; el.style.setProperty('--d', ((sib % 4) * 80) + 'ms'); n++; });
+  main.querySelectorAll('[data-pdraw]').forEach(svg => svg.querySelectorAll('path,line,polyline,circle,rect').forEach(s => { try { s.style.setProperty('--len', Math.ceil(s.getTotalLength())); } catch (e) {} }));
+  document.documentElement.classList.add('pg-anim');
+  const count = el => { const end = +el.dataset.pn, txt = el.textContent, pre = txt.match(/^[^0-9]*/)[0], post = txt.match(/[^0-9]*$/)[0], dec = (String(el.dataset.pn).split('.')[1] || '').length, t0 = performance.now(), D = 900;
+    const step = now => { const u = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - u, 3), v = end * e; el.textContent = pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + post; if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const io = new IntersectionObserver(es => { for (const e of es) { if (!e.isIntersecting) continue; const el = e.target; el.classList.add('is-in'); io.unobserve(el); el.querySelectorAll('[data-pn]').forEach(count); if (el.dataset.pn) count(el); } }, { rootMargin: '0px 0px -10% 0px', threshold: .1 });
+  main.querySelectorAll('[data-pa],[data-pdraw]').forEach(el => io.observe(el));
+})();

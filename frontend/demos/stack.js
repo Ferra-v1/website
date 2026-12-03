@@ -46,7 +46,7 @@
   const SPEC_L = [
     { th: -29, rx: 0, fan: 1.15, box: [.05, .1, .5, .9], smax: 1.2, dth: 2, wx: [.565, .917], wy: 'mid' },
     { th: 31, rx: 0, fan: 2, box: [.46, .08, .97, .92], smax: 1.12, dth: -2, wx: [.083, .4], wy: 'mid' },
-    { th: 21, rx: 11, fan: 1.25, box: [.41, .06, .965, .95], smax: 1.24, dth: 2, wx: [.083, .37], wy: 'top' },
+    { th: -21, rx: 11, fan: 1.25, box: [.035, .06, .59, .95], smax: 1.24, dth: -2, wx: [.62, .92], wy: 'mid' },   // the forklift goes left, words right (Praj 2026-12-02: no two steps on the same side)
     { th: -24, rx: 0, fan: .42, box: [.06, .12, .5, .88], smax: 1.15, dth: -2, wx: [.565, .917], wy: 'mid' } ];
   const SPEC_P = [
     { th: -29, rx: 0, fan: 1.15, box: [.05, .07, .95, .5], smax: 1.2, dth: 9 },
@@ -255,8 +255,56 @@
         rig.style.left = f2(cx) + 'px'; rig.style.top = f2(cy) + 'px'; scene.style.perspective = f2(eyeU * k) + 'px'; scene.style.perspectiveOrigin = `${f2(cx)}px ${f2(cy)}px`;
         for (const [p, w] of strokes) p.setAttribute('stroke-width', f2(w / k));
         fanNow = -1; rig._t = null; ov._cc = -1; ground._t = null; dash._d = ''; cpp._d = ''; if (HERO) pull(); render(lastT); };
+      // ---- the places row (Praj 2026-12-02): a big horizontal row of the real places these robots work, sliding sideways under the stack as you scroll; each card opens the price book
+      const PLACES = [['img/env/lab.webp?v=1d94e41267', 'Labs', 'Humanoids', '$13,500'], ['img/env/greenhouse.webp?v=d459df1757', 'Greenhouses', 'Robot arms', '$17,400'], ['img/env/solar.webp?v=93a38f7427', 'Solar farms', 'Four-legged robots', '$2,700'],
+        ['img/env/farm.webp?v=8dffd09a43', 'Farms', 'Drones', '$5,100'], ['img/env/street.webp?v=6478e073d9', 'City streets', 'Delivery robots', '$12,000'], ['img/env/airport.webp?v=180420e595', 'Airports', 'Robot forklifts', '$33,400']];
+      const prow = el('div', 'position:absolute;left:0;top:0;width:100%;opacity:0;visibility:hidden;pointer-events:auto'); prow.className = 'pl-row';
+      const plab = el('div', 'position:absolute;left:0;top:0'); plab.className = 'pl-lab'; plab.innerHTML = '<div class="pl-h" role="heading" aria-level="3">Where they work</div><div class="pl-p">Real places, with used prices</div>';
+      const pclip = el('div', 'position:absolute;top:0;overflow:hidden'), ptrack = el('div', 'position:absolute;left:0;top:0;display:flex;will-change:transform'); pclip.className = 'pl-clip'; pclip.appendChild(ptrack); prow.append(plab, pclip);
+      const PLACEURL = { Labs: 'place-labs.html', Greenhouses: 'place-greenhouses.html', 'Solar farms': 'place-solar-farms.html', Farms: 'place-farms.html', 'City streets': 'place-city-streets.html', Airports: 'place-airports.html' };
+      const pcards = PLACES.map(([src, name, line, price]) => { const a = el('a'); a.className = 'pl-c'; a.href = PLACEURL[name];
+        const im = el('img'); im.alt = ''; im.decoding = 'async'; LATE.push(() => { im.src = src; });
+        const g = el('span'); g.className = 'pl-g'; g.innerHTML = '<span class="pl-t"><b></b><small></small></span><svg class="pl-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>';
+        g.querySelector('b').textContent = name; g.querySelector('small').textContent = line; a.setAttribute('aria-label', name + ': ' + line + ', typical used price ' + price); a.append(im, g); ptrack.appendChild(a); return a; });
+      pcards.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; ptrack.appendChild(k); });   // a second set, so the loop never shows a gap
+      ov.appendChild(prow);
+      const tg = sv('g', {}); while (top.firstChild) tg.appendChild(top.firstChild); top.appendChild(tg);   // the lines' layer, so the row can shrink it with the stack
+      let PG = null; const placeRow = () => { const w = stage.clientWidth || 960, h = stage.clientHeight || 540, tall = h > w * 1.05 && w < 900;
+        const ch = tall ? Math.min(w * .56, h * .25) : Math.max(200, Math.min(h * .28, 300)), cw = ch * 1.5, gap = tall ? 14 : 20, pad = tall ? 20 : Math.max(24, w * .044), labW = 0;
+        const top = tall ? h * .7 : h * .675, cy = top, clipL = 0;
+        prow.style.height = h + 'px'; plab.style.display = 'none'; plab.style.left = pad + 'px'; plab.style.top = (tall ? top : top + 8) + 'px'; plab.style.width = (tall ? w - 2 * pad : labW) + 'px';
+        pclip.style.left = clipL + 'px'; pclip.style.top = (cy - 10) + 'px'; pclip.style.width = (w - clipL) + 'px'; pclip.style.height = (ch + 40) + 'px'; ptrack.style.top = '10px'; ptrack.style.left = pad + 'px'; ptrack.style.gap = gap + 'px';
+        pcards.forEach(a => { a.style.width = cw + 'px'; a.style.height = ch + 'px'; });
+        PG = { w, h, tall, loop: PLACES.length * (cw + gap), mx: PG ? PG.mx : 0, top, ch }; };
+      addEventListener('resize', () => { PG = null; });
+      const rowFrame = t => { if (!PG || PG.w !== stage.clientWidth || PG.h !== stage.clientHeight) placeRow();
+        // the forklift step (Praj 2026-12-02): the scene scrolls on, the places row rises to the top and keeps running there, the stack lands below it
+        const tall = PG.tall, inn = tall ? seg(t, .28, .36) : seg(t, .07, .15), out = io(seg(t, .93, .985)), on = inn * (1 - out), mv = io(seg(t, .7, .85));
+        const sc0 = tall ? 1 - .25 * io(seg(t, .14, .3)) : 1 - .32 * io(seg(t, .02, .14)), sc = lerp(sc0, tall ? .66 : .6, mv);
+        const top1 = Math.max(84, PG.h * .1), rowDy = (top1 - PG.top) * mv, dy = (top1 + PG.ch + (tall ? 18 : 26) - PG.h * .04) * mv;
+        PG.scNow = sc; PG.dyNow = dy;
+        // the end (2026-12-02): once the row and words have gone, the forklift glides to the middle of the screen and grows, and the floor opens from it
+        const gl = io(seg(t, .9, .995)); let tx = 0, sc2 = sc, dy2 = dy;
+        if (gl > 0 && PG.fp) { const O = [PG.w / 2, PG.h * .04], Pp = PG.fp, k = lerp(1, tall ? 1.18 : 1.32, gl); sc2 = PG.fsc * k; const C = [PG.w / 2, PG.h * (tall ? .46 : .5)], T = [lerp(Pp[0], C[0], gl), lerp(Pp[1], C[1], gl)];
+          tx = T[0] - O[0] - k * (Pp[0] - O[0]); dy2 = T[1] - O[1] - k * (Pp[1] - O[1] - PG.fdy); window.__ixFocus = T; }
+        const tf = sc2 < .999 || dy2 > .5 || Math.abs(tx) > .5 ? 'translate(' + tx.toFixed(1) + 'px,' + dy2.toFixed(1) + 'px) scale(' + sc2.toFixed(3) + ')' : '';
+        if (tf !== PG.tf) { PG.tf = tf; const ox = PG.w / 2, oy = PG.h * .04; scene.style.transformOrigin = '50% 4%'; scene.style.transform = tf;
+          tg.setAttribute('transform', tf ? 'translate(' + tx.toFixed(1) + ' ' + dy2.toFixed(1) + ') translate(' + ox.toFixed(1) + ' ' + oy.toFixed(1) + ') scale(' + sc2.toFixed(3) + ') translate(' + (-ox).toFixed(1) + ' ' + (-oy).toFixed(1) + ')' : '');
+          blocks.forEach(B => { B.view.style.transformOrigin = (ox - (parseFloat(B.view.style.left) || 0)).toFixed(1) + 'px ' + (oy - (parseFloat(B.view.style.top) || 0)).toFixed(1) + 'px'; B.view.style.transform = tf; }); }
+const ons = on.toFixed(2); if (ons !== PG.on) { PG.on = ons; prow.style.visibility = on > 0 ? 'visible' : 'hidden'; prow.style.opacity = ons; }
+         const ys = ((1 - inn) * 46 + rowDy - out * 40).toFixed(0); if (ys !== PG.y) { PG.y = ys; pclip.style.transform = 'translate3d(0,' + ys + 'px,0)'; } PG.live = on > 0; if (PG.live) runRow(); };
+      // the row runs on its own (Praj 2026-12-02): a slow sideways loop while it is on screen, paused under the pointer or keyboard focus, still with reduced motion
+      let rowRaf = 0, rowT = 0, rowHold = false; const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      prow.addEventListener('pointerenter', () => { rowHold = true; }); prow.addEventListener('pointerleave', () => { rowHold = false; }); prow.addEventListener('focusin', () => { rowHold = true; }); prow.addEventListener('focusout', () => { rowHold = false; });
+      const rowStep = now => { rowRaf = 0; if (!PG || !PG.live || document.hidden) { rowT = 0; return; } const dt = rowT ? Math.min(64, now - rowT) : 0; rowT = now;
+        if (!rowHold) { PG.mx = (PG.mx + dt * .045) % PG.loop; ptrack.style.transform = 'translate3d(' + (-PG.mx).toFixed(1) + 'px,0,0)'; } rowRaf = requestAnimationFrame(rowStep); };
+      const runRow = () => { if (!RM && !rowRaf) rowRaf = requestAnimationFrame(rowStep); };
       // on the page the hero's pictures are taken again on the first frames and now and then while the stack still sits on the hero (its clip and its plate may land late)
       const draw = t => { if (HERO && !busy) { busy = true; if (fresh > 0) { fresh--; lastT = t; fit(); busy = false; return; } if (t < .05 && ++calls % 24 === 0) pull(); busy = false; } render(t); };
       fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-      let lw = W, lh = H; return { frame: t => (LATE.length && LATE.splice(0).forEach(f => f()), draw(t >= 1 ? 1 : t < 0 ? 0 : t)), fit: () => { const w = stage.clientWidth, h = stage.clientHeight; if (w === lw && Math.abs(h - lh) < 120 && fresh <= 0) return; lw = w; lh = h; fresh = Math.max(fresh, 2); fit(); } }; } });
+      let lw = W, lh = H; return { frame: t => { t = t >= 1 ? 1 : t < 0 ? 0 : t; LATE.length && LATE.splice(0).forEach(f => f()); /* 2026-12-02 (Praj: no flicker back to the first robot): the stack ends on its third robot, the forklift, and fades out there; the fourth stop and the flight home are gone */ rowFrame(t); const r = draw(t * .705);
+        // the end (2026-12-02): the words leave, the forklift and its sheets hold full strength, and the stack tells the floor where the forklift stands so the floor can open from it
+        const wo = (1 - seg(t, .93, .985)).toFixed(3); blocks.forEach(B => { if (B.view.style.opacity !== wo) B.view.style.opacity = wo; }); tg.style.opacity = wo;
+        if (t > .8 && t < .9 && PG) { const b = bots[2] && bots[2].getBoundingClientRect(), sr = stage.getBoundingClientRect(); if (b && b.width) { PG.fp = [b.left + b.width / 2 - sr.left, b.top + b.height * .55 - sr.top]; PG.fsc = PG.scNow; PG.fdy = PG.dyNow; window.__ixFocus = PG.fp; } }
+        return r; }, fit: () => { const w = stage.clientWidth, h = stage.clientHeight; if (w === lw && Math.abs(h - lh) < 120 && fresh <= 0) return; lw = w; lh = h; fresh = Math.max(fresh, 2); fit(); } }; } });
 })();

@@ -1,12 +1,12 @@
 {
  "name": "Ferra",
  "short_name": "Ferra",
- "description": "Fair prices and loans for robots.",
+ "description": "What used robots are worth: asking and auction prices from real listings and sales.",
  "start_url": "/",
  "scope": "/",
  "display": "minimal-ui",
- "theme_color": "#2847ce",
- "background_color": "#ffffff",
+ "theme_color": "#173063",
+ "background_color": "#173063",
  "icons": [
   {
    "src": "/icon-192.png",
