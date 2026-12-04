@@ -164,5 +164,7 @@ svg.ck-n{display:none!important}
 .cx-card{container-type:inline-size}
 .cx-card .cx-stat{padding:9cqw 8cqw 0}
 .cx-card .cx-sk{font-size:clamp(11px,5.2cqw,16px);max-width:none}
-:root:root .page main .cx-card .cx-stat .cx-sv.fnum{font-size:16.5cqw!important;white-space:nowrap;-webkit-text-stroke:max(1.4px,.7cqw) #fff}
+:root:root .page main .cx-card .cx-stat .cx-sv.fnum{font-size:16.5cqw!important;white-space:nowrap;-webkit-text-stroke:max(2.8px,1.4cqw) #fff!important}
 .cx-card .cx-sn{font-size:clamp(10px,4.6cqw,14px)}
+.cx-robot img{filter:drop-shadow(0 26px 34px rgba(12,35,56,.2))}
+.cx-r-hum{max-height:62%!important;right:14%}

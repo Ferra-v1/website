@@ -24,7 +24,7 @@
     const measure = () => {
       W = pin.clientWidth; H = pin.clientHeight; phone = W < 900;
       tw = tiles[0].offsetWidth; th = tiles[0].offsetHeight;
-      const ar = 839 / 1136;
+      const ar = 953 / 1280;
       if (!phone) { const gl = copy.parentElement.getBoundingClientRect().left + parseFloat(getComputedStyle(copy.parentElement).paddingLeft); const rw = Math.min(W * .4, H * .52 / ar, 600); R = { x: Math.max(12, gl - rw * .04), y: H * .56 - rw * ar * .5, w: rw, h: rw * ar }; }
       else { const cb = copy.offsetTop + copy.offsetHeight; const rw = Math.min(W * .8, 380), rh = rw * ar; R = { x: (W - rw) / 2, y: Math.max(cb + 40 + th * 1.1, H * .56), w: rw, h: rh }; }
       robot.style.width = f1(R.w) + 'px';

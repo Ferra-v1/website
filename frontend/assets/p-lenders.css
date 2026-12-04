@@ -756,3 +756,9 @@ a.l-a-tag b{font:700 clamp(22px,2vw,28px)/1.15 var(--head,var(--serif));letter-s
 /* 2026-12-03: the 24% sizes itself to its card, so it can never run past the edge whatever the screen width */
 .page .lx-resale .lx-one{container-type:inline-size}
 .page .lx-resale .lx-one b{font-size:clamp(72px,min(10vw,46cqw),140px)}
+
+/* 2026-12-03 (Praj): the button sits inside the blue card; the hollow 24% is drawn stroke first, then filled with the card's own colour, so the lines where the font's shapes overlap (the nick inside the 4) are covered */
+:root .page[data-page="lenders.html"] .lx-resale .lx-one b{color:#173063!important;-webkit-text-stroke:clamp(3.6px,.4vw,5.2px) #fff!important;paint-order:stroke fill}
+.page .lx-resale .lx-one .lx-go{margin-top:clamp(14px,1.6vw,22px)}
+.page .lx-resale .lx-one .lx-go .btn{background:#fff!important;border-color:#fff!important;color:#173063!important}
+.page .lx-resale .lx-rl{gap:0}

@@ -402,4 +402,4 @@ html.pg-anim .pg-a .v-hl[data-pdraw].is-in .v-sp{opacity:1}
 /* 2026-12-03: every small card in the Company hero is a blue blueprint card with white on it (the ground is white) */
 .pg-a .cx-hero .cx-t{background:var(--bpa-grid),#173063;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),0 18px 30px -22px rgba(6,14,40,.45)}
 .pg-a .cx-hero .cx-tk{color:#fff}
-.pg-a .cx-card .cx-stat .cx-sv{color:transparent!important}
+.pg-a .cx-card .cx-stat .cx-sv{color:#19326B!important;paint-order:stroke fill}
