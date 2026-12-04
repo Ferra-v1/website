@@ -904,3 +904,24 @@ html:root:root:root:root:root:root body .page svg.pp-covs text.bl:not(.rs){trans
 /* model pages: the chart's readout stays inside the chart instead of running off the right edge */
 .f-cv-p .f-cv-pl{left:auto!important;right:4px!important}
 }
+
+/* 2026-12-04 phone pass, part three: model and family pages (every sheet viewed at 390 wide) */
+@media (max-width:699px){
+/* a listing's name: an even box with the words centred, clear of the price under it */
+html:root:root:root:root:root:root:root:root body .page main table.r-tbl th > a{display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:4px 10px!important;margin:0 0 6px!important;line-height:1.25!important}
+/* real sales: one column per sale, so a long model name gets the full width; air around and between the rows */
+html:root:root:root:root:root:root:root:root body .page main table.r-tbl-a tr{grid-template-columns:minmax(0,1fr)!important;padding:12px!important;margin-bottom:8px!important;row-gap:6px!important}
+html:root:root:root:root:root:root:root:root body .page main table.r-tbl-a th{width:auto!important}
+html:root:root:root:root:root:root:root:root body .page main table.r-tbl-a th{grid-column:1 / -1!important;grid-row:1!important}
+html:root:root:root:root:root:root:root:root body .page main table.r-tbl-a td.r-au-p,html:root:root:root:root:root:root:root:root body .page main table.r-tbl-a tbody tr:first-child td.r-au-p{grid-column:1 / -1!important;grid-row:2!important;text-align:left!important;align-self:start!important}
+html:root:root:root:root:root:root:root:root body .page main table.r-tbl-a td.r-au-m,html:root:root:root:root:root:root:root:root body .page main table.r-tbl-a tbody tr:first-child td.r-au-m{grid-row:3!important}
+/* "would likely bring at sale": the three figures stack, each with its caption beside it at full width */
+html:root:root:root:root:root:root:root:root body .page main .r-ch-l{grid-template-columns:minmax(0,1fr)!important}
+html:root:root:root:root:root:root:root:root body .page main .r-ch-l .r-au-b{margin-top:8px}
+/* the two pickers in a closing card stack, so the chosen name is never cut mid-letter */
+html:root:root:root:root:root:root:root:root body .page main .cb-pick .tb{flex-wrap:wrap!important;gap:10px!important}
+html:root:root:root:root:root:root:root:root body .page main .cb-pick .tb > label{flex:1 1 100%!important;width:100%!important;max-width:none!important}
+html:root:root:root:root:root:root:root:root body .page main .cb-pick .tb > label select{width:100%!important}
+}
+/* square corners on the real-sales rows, like every other card (hard rule) */
+html body .page main table.r-tbl-a tr{border-radius:0!important}
