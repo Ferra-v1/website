@@ -889,3 +889,18 @@ body::before{background:var(--tA)}
 :root:root:root:root footer.foot2 .fcols a{height:auto!important;min-height:44px!important;padding:0 0 21px!important}
 .page[data-page="lenders.html"] main .cb-g > .cb-r{margin-top:28px}
 }
+
+/* 2026-12-04 phone pass, part two (every page viewed at 390 wide) */
+@media (max-width:899px){
+.page main .cb-g > .cb-l:has(ol) + .cb-r{margin-top:28px}
+}
+@media (max-width:699px){
+/* Fleets: the two bar labels wrap inside the narrow column beside the bars; they used to run off the screen */
+html body .page[data-page="fleets.html"] #bx-month .bx-mk-t,html body .page[data-page="fleets.html"] #bx-month .bx-mk-b{left:81%!important;width:19%!important;white-space:normal!important;font-size:12px!important;line-height:1.15!important}
+/* price tool: the dashed line's label sits clear of the axis words under it */
+html:root:root:root:root:root:root body .page svg.pp-covs text.bl:not(.rs){transform:translate(-10px,-24px)!important}
+/* Vision: the source button under a two-line label no longer rides up onto the label */
+.page[data-page="vision.html"] .v-rw > a{margin-top:8px!important}
+/* model pages: the chart's readout stays inside the chart instead of running off the right edge */
+.f-cv-p .f-cv-pl{left:auto!important;right:4px!important}
+}

@@ -70,7 +70,7 @@
     for (const k in N) { N[k].classList.toggle('on', k === c.pay); N[k].classList.toggle('to', k === c.to); N[k].classList.toggle('off', k === c.off); }
     for (const k in Pth) { const on = !!(c.show && c.show.includes(k)), gh = !!(c.ghost && c.ghost.includes(k)); Pth[k].classList.toggle('on', on); Hd[k].classList.toggle('on', on); Pth[k].classList.toggle('ghost', gh); Hd[k].classList.toggle('ghost', gh); }
     for (const k in Lab) Lab[k].classList.toggle('on', !!(c.say && c.say.includes(k)));
-    way = c.way && held() ? c.way.reduce((all, k) => { const q = R[k]; return all.concat(all.length ? q : q); }, []) : null; t0 = performance.now(); mv.classList.toggle('info', !!c.info);
+    way = c.way && (held() || playing) ? c.way.reduce((all, k) => { const q = R[k]; return q ? all.concat(q) : all; }, []) : null; if (way && way.length < 2) way = null; t0 = performance.now(); mv.classList.toggle('info', !!c.info);
     if (!way) mv.style.visibility = 'hidden';
   }
   function targets() {
@@ -126,7 +126,7 @@
   }
   function refresh() {
     const h = held(); root.classList.toggle('hw-on', h); layout(); run.style.setProperty('--hw-sh', stage.offsetHeight + 'px'); measure();
-    if (!h) { still(); return; }
+    if (!h) { if (!playing) still(); else { const p = phase; phase = null; if (p != null) setPhase(p); } return; }
     phase = phase === 'all' ? null : phase; const p = phase; phase = null; if (p != null) setPhase(p); onScroll();
   }
   function start() {
@@ -134,11 +134,23 @@
     if (tick) { show(T.o, T.p); tick = null; }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
   }
+  // ---- 2026-12-04 (Praj: "idk if this is working"): the section no longer scrolls through its steps (the hero does that), so the diagram plays the five steps by itself
+  // when it comes into view, lighting each step as it goes, and rests on the finished loan. A step can be picked by hand (hover, tap or keyboard): it plays that step.
+  let playing = false, pT0 = 0, pRaf = 0, pFrom = 0, pOnly = -1, seen = false, pEnd = 0; const DUR = [2000, 2000, 3000, 2600, 5200];
+  function stepAt(i, t) { let ph = i + 1; if (ph === 3 && t >= .5) ph = 35; if (ph === 5) { month = Math.min(D.term, 1 + Math.floor(t / .86 * D.term)); if (month >= D.term) ph = 6; }
+    setPhase(ph); readTargets(); steps.forEach((el, k) => el.classList.toggle('hw-live', k === i)); wake(); }
+  function pTick(now) { pRaf = 0; let e = now - pT0, i = pFrom; while (i < DUR.length - 1 && pOnly < 0 && e >= DUR[i]) { e -= DUR[i]; i++; }
+    const t = clamp(e / DUR[i]); stepAt(i, t); if (t < 1 || (pOnly < 0 && i < DUR.length - 1)) { if (inView) pRaf = requestAnimationFrame(pTick); } else if (pOnly < 0) { clearTimeout(pEnd); pEnd = setTimeout(() => { if (!pRaf) steps.forEach(el => el.classList.remove('hw-live')); }, 1800); } }   /* the run is over: every step reads at full strength again */
+  function play(from, only) { if (reduce) return; playing = true; run.classList.add('hw-play'); clearTimeout(pEnd); pFrom = from; pOnly = only ? from : -1; if (!only) { tick = null; shownO = 0; shownP = 0; T.o = -1; T.p = -1; }   /* the run starts from zero at once; it never counts down from the finished loan */ pT0 = performance.now(); cancelAnimationFrame(pRaf); pRaf = requestAnimationFrame(pTick); }
+  steps.forEach((el, i) => { el.tabIndex = 0; el.setAttribute('role', 'button');
+    const pick = () => play(i, true); el.addEventListener('mouseenter', pick); el.addEventListener('click', pick); el.addEventListener('focus', pick);
+    el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } }); });
+  if ('IntersectionObserver' in window && !reduce) new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !seen) { seen = true; play(0, false); } else if (!on && es[0].intersectionRatio === 0) seen = false; }, { threshold: [0, .45] }).observe(stage);
   let rt, lw = innerWidth, lh = innerHeight;
   addEventListener('resize', () => { if (innerWidth === lw && Math.abs(innerHeight - lh) < 140) return; lw = innerWidth; lh = innerHeight; clearTimeout(rt); rt = setTimeout(refresh, 120); });
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('load', refresh);
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && held()) wake(); }).observe(stage);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && (held() || playing)) { wake(); if (!pRaf && playing) pRaf = requestAnimationFrame(pTick); } }).observe(stage);
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
 

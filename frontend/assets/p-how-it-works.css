@@ -637,3 +637,11 @@ svg.ck-n{display:none!important}
 .hw-mgs .hw-wr.on i{height:22px}
 .hw-mgs .hw-wr.on u{background:#fff}
 @media (max-width:760px){.hw-mgs .hw-w{grid-template-columns:1fr}.hw-mgs .hw-wc{max-width:260px}}
+
+/* 2026-12-04: the step the diagram is showing is lit; the steps can be picked by hand */
+.hw-play .hw-ch{cursor:pointer;outline-offset:6px}
+.hw-play .hw-ch .hw-cw{transition:border-color .25s ease}
+.hw-play .hw-ch :is(.hw-n,.hw-t,.hw-tx){transition:color .25s ease,opacity .25s ease}
+.hw-play:has(.hw-ch.hw-live) .hw-ch:not(.hw-live) :is(.hw-t,.hw-tx,.hw-n){opacity:.5}
+.hw-play .hw-ch.hw-live .hw-cw{border-left-color:#2B449A!important}
+.hw-play .hw-ch.hw-live .hw-n{color:#2B449A!important}
