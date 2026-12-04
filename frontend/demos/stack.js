@@ -236,7 +236,7 @@
           const ty = `translateY(${f1(Bk.pad + y)}px)`; if (put(Bk.b, '_t', ty)) Bk.b.style.transform = ty; if (put(Bk.b, '_op', f2(op))) Bk.b.style.opacity = f2(op);
           const n = Bk.words.length; for (let j = 0; j < n; j++) { const f = f2(lerp(.4, 1, soft(seg(fill, .1 + .6 * j / n, .1 + .6 * (j + 1) / n + .2)))); if (put(Bk.words[j], '_o', f)) Bk.words[j].style.opacity = f; } } };
       // ---- sizes and spots come from the stage, worked out once per real size change; nothing here runs while scrolling
-      const fit = () => { W = stage.clientWidth || 960; H = stage.clientHeight || W * 9 / 16; portrait = H > W * 1.05 && W < 900; const s = W / 1280, posed = HERO && sync();
+      const fit = () => { W = stage.clientWidth || 960; H = stage.clientHeight || W * 9 / 16; portrait = H > W * 1.05 && W < 900; window.__ixWords = { views: blocks.map(B => B.view), under: portrait };   /* the floor's hand-off fades the words on a phone, where they sit under the stack and would pass behind the forklift */ const s = W / 1280, posed = HERO && sync();
         if (!posed) { // the viewer: the stack's home is the hero's place on this stage (the right side, or the top on an upright stage)
           eyeU = EYE; cx = W / 2; cy = H / 2; k = 1; const hb = portrait ? [.06, .06, .94, .5] : [.46, .08, .96, .92];
           for (let n = 0; n < 2; n++) { const h = placeSpot({ th: TH0, rx: 0, fan: 1, box: hb, smax: 99, dth: 0 }, 0); k *= h.s; }
