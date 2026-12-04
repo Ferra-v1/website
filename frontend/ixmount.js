@@ -31,18 +31,22 @@
     return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   // the hero: live while t is 0; the moment the reader scrolls it is held still, its own canvases hide, and the chain's first demo shows exactly the same picture
   const heroFrame = (it, t) => { const go = t > .0015;
-    if (go !== H.on) { H.on = go; if (go) { if (window.__skHold) window.__skHold(true); for (const p of it.parts) if (p.run && p.run.fit) p.run.fit(); for (const p of it.parts) p.last = -1; } else if (window.__skHold) window.__skHold(false); H.sk.classList.toggle('ix-gone', go); it.sec.classList.toggle('ix-live', go); }
+    if (go !== H.on) { H.on = go; if (go) { if (window.__skHold) window.__skHold(true); for (const p of it.parts) { p.stale = 1; p.last = -1; } it.active = -1;   /* only the scene on stage is measured in this frame; the others are measured in a quiet moment (below), never in the first frame of the scroll */ } else if (window.__skHold) window.__skHold(false); H.sk.classList.toggle('ix-gone', go); it.sec.classList.toggle('ix-live', go); }
     // the hero's words and price strip scroll away with the page (nothing fades); only the stack stays, in the pinned layer
     // which demo has the stage: the last one whose range has begun (the first one before its own start, so it sits on the hero's stack); the next one is started early so it is ready
     let k = 0; for (let i = 0; i < it.parts.length; i++) if (t >= it.parts[i].a && (i === 0 || it.parts[i].run)) k = i;   // a lazy part not yet loaded leaves the stage to the one before
-    for (let i = 0; i < it.parts.length; i++) if (i <= k + 1 && (go || i === 0)) boot(it.parts[i]);
-    if (k !== it.active) { it.active = k; it.parts.forEach((p, i) => { p.stage.classList.toggle('on', i === k); if (i === k) { if (p.run && p.run.fit) p.run.fit(); p.last = -1; } }); }
+    // a scene the reader is in is built now; the NEXT one is built ahead in a quiet moment (2026-12-04, smooth on a weak laptop: building the floor used to land inside the first frame of the first scroll)
+    for (let i = 0; i <= k && i < it.parts.length; i++) if (go || i === 0) boot(it.parts[i]);
+    { const nx = it.parts[k + 1]; if (nx && !nx.run && !nx.dead && (nx.d || D(nx.id))) { if (go && seg(t, it.parts[k].a, it.parts[k].b) > .9) boot(nx);   /* about to be needed: no more waiting */
+        else if (!it.ib) { it.ib = 1; const q = window.requestIdleCallback ? f => window.requestIdleCallback(f, { timeout: go ? 400 : 4000 }) : f => setTimeout(f, 120); q(() => { it.ib = 0; boot(nx); nx.stale = 1; nx.last = -1; kick(); }); } } }
+    if (k !== it.active) { it.active = k; it.parts.forEach((p, i) => { p.stage.classList.toggle('on', i === k); if (i === k) { if (p.run && p.run.fit && p.stale !== 0) { p.run.fit(); p.stale = 0; } p.last = -1; } }); }
+    if (go && !it.ifit && it.parts.some((p, i) => i !== k && p.run && p.run.fit && p.stale)) { it.ifit = 1; const q = window.requestIdleCallback ? f => window.requestIdleCallback(f, { timeout: 500 }) : f => setTimeout(f, 150); q(() => { it.ifit = 0; const p = it.parts.find((p, i) => i !== it.active && p.run && p.run.fit && p.stale); if (p && H.on) { try { p.run.fit(); p.stale = 0; p.last = -1; } catch (e) {} kick(); } }); }
     // the scene before stays on screen under the next one while the next one opens over it (2026-12-02: the floor floods in from the forklift, no blank frame)
     if (k > 0) { const keep = seg(t, it.parts[k].a, it.parts[k].b) < .14, prev = it.parts[k - 1].stage; if (prev.classList.contains('on') !== keep) prev.classList.toggle('on', keep); }
     const p = it.parts[k]; if (!go || !p.run || p.dead) return; const u = seg(t, p.a, p.b);
     if (u !== p.last || it.warm < 200) { p.last = u; try { p.run.frame(u); } catch (e) { console.error(p.id, e); p.dead = true; } } };
   const ahead = () => { const H2 = innerHeight * AHEAD;
-    for (const it of items) { if (it.kind === 'hero') { const r = it.sec.getBoundingClientRect(), R_ = Math.max(1, r.height - innerHeight); for (const p of it.parts) if (!p.d && -r.top >= p.a * R_ - H2) want(p.id); }
+    for (const it of items) { if (it.kind === 'hero') { const r = it.sec.getBoundingClientRect(), R_ = Math.max(1, r.height - innerHeight); for (const p of it.parts) if (!p.d && -r.top > 4 && -r.top >= p.a * R_ - H2) want(p.id); }   /* only once the reader has moved: at rest at the top the page fetches it itself after it has loaded (hero-extras), never alongside the first screen */
       else if (it.d.lazy && it.sec.getBoundingClientRect().top < innerHeight + H2) want(it.id); } };
   let raf = 0; const tick = () => { raf = 0; let live = false;
     for (const it of items) { if (!it.near) continue; live = true; const t = T(it);
@@ -54,7 +58,7 @@
   const io = new IntersectionObserver(es => { for (const e of es) { const it = items.find(i => i.sec === e.target); if (it) it.near = e.isIntersecting; } kick(); }, { rootMargin: '500px 0px' });
   items.forEach(it => io.observe(it.sec)); ahead();
   addEventListener('scroll', () => { ahead(); for (const it of items) it.warm = Math.min(it.warm, 190); kick(); }, { passive: true });
-  addEventListener('resize', () => { for (const it of items) { for (const p of it.parts || [it]) { if (p.run && p.run.fit) p.run.fit(); p.last = -1; } it.warm = 0; } kick(); });
+  addEventListener('resize', () => { for (const it of items) { for (const p of it.parts || [it]) { if (p.run && p.run.fit) { p.run.fit(); p.stale = 0; } p.last = -1; } it.warm = 0; } kick(); });
   window.__ix = () => items.map(it => ({ id: it.d.id, kind: it.kind, t: it.last, top: Math.round(it.sec.getBoundingClientRect().top + scrollY), h: it.sec.offsetHeight, range: it.kind === 'hero' ? it.sec.offsetHeight - innerHeight : undefined,
     parts: it.parts && it.parts.map(p => ({ id: p.id, a: p.a, b: p.b, t: p.last, ready: !!p.run, dead: p.dead })) }));
 })();

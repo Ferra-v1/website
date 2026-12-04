@@ -257,7 +257,7 @@ html body .page[data-page="index.html"] .h-s4 .h-sw .h-swm .h-sn{background:#fff
 :root:root:root:root:root:root:root .np-p[data-np="prices"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/factory.webp?v=f0f4c11c33) 30% 60%/cover no-repeat,#173063!important}
 :root:root:root:root:root:root:root .np-p[data-np="companies"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/warehouse.webp?v=e43315368b) 50% 50%/cover no-repeat,#173063!important}
 :root:root:root:root:root:root:root .np-p[data-np="lenders"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/port.webp?v=0801df2cc5) 50% 60%/cover no-repeat,#173063!important}
-:root:root:root:root:root:root:root .np-p[data-np="company"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/env/lab-v2.webp?v=1facf0f18b) 50% 40%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p[data-np="company"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/env/lab-v2.webp?v=e9b1951c8f) 50% 40%/cover no-repeat,#173063!important}
 :root:root:root:root:root:root:root .np-p:not([data-np="places"]) .np-card{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)!important}
 .sx-h{font:700 18px/1 "Space Grotesk",system-ui,sans-serif;fill:#fff;stroke:none!important}
 .sx-sm{font:700 13px/1 Inter,system-ui,sans-serif;fill:#fff;stroke:none!important}
@@ -464,3 +464,11 @@ html body .h-s5f .fl-chip text{font-size:12px}
 .h-src .xr-t{flex:1 1 auto}
 .h-src .xr-g{background:linear-gradient(180deg,rgba(14,28,78,0),rgba(14,28,78,.7) 34%,rgba(12,22,64,.94))}
 @media (max-width:820px){.h-src .xr-i:not(.on) .xr-g svg.xr-v{display:none}.h-src .xr-g svg.xr-v{width:min(260px,100%)}}
+
+/* 2026-12-04 phone pass: on a phone a question card's two-line title rose over the small chart labels. The drawing and the words now stack, so nothing ever sits on text. */
+@media (max-width:699px){
+html body .page[data-page="index.html"] .q-c{aspect-ratio:auto!important;display:flex!important;flex-direction:column}
+html body .page[data-page="index.html"] .q-c .qv{position:relative;inset:auto;flex:none;width:100%;height:auto;aspect-ratio:600/380;margin-bottom:-17%}
+html body .page[data-page="index.html"] .q-c .q-t{position:relative;left:auto;right:auto;bottom:auto;padding:0 20px 30px}
+html body .page[data-page="index.html"] .q-c::after{display:none!important}
+}

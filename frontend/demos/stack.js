@@ -117,14 +117,14 @@
       const LATE = [];   // the steps' own pictures are fetched on the first scroll frame, never with the first screen (slow-phone gate, 2026-12-02)
       const slot = el('div', `position:absolute;left:-400px;top:-700px;width:${PW + 800}px;height:${PH + 700}px;overflow:hidden`); S[2].appendChild(slot);
       const bots = BOT.map((b, i) => { const hero = HERO && i === 0, im = el(hero ? 'canvas' : 'img', `position:absolute;left:${f1(b.x + 400)}px;top:${f1(b.y + 700)}px;width:${f1(b.w)}px;height:${f1(b.h)}px;display:block;opacity:0;will-change:transform,opacity`);
-        if (!hero) { im.alt = ''; LATE.push(() => { im.src = b.src; im.decode && im.decode().catch(() => {}); }); } slot.appendChild(im); return im; });
+        if (!hero) { im.alt = ''; LATE.push(() => { im.fetchPriority = 'high'; im.src = b.src; im.decode && im.decode().catch(() => {}); }); } slot.appendChild(im); return im; });
       // four invisible corner marks that ride with the forklift, so the floor can read exactly where its picture's corners land on screen (Praj 2026-12-03: an invisible swap)
       const fkM = el('div', `position:absolute;left:${f1(BOT[2].x + 400)}px;top:${f1(BOT[2].y + 700)}px;width:${f1(BOT[2].w)}px;height:${f1(BOT[2].h)}px;pointer-events:none;visibility:hidden`);
       [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([u, v]) => fkM.appendChild(el('i', `position:absolute;width:1px;height:1px;left:${f1(u * BOT[2].w - .5)}px;top:${f1(v * BOT[2].h - .5)}px`))); slot.appendChild(fkM);
       // the drawing sheet: one layer per robot's drawing (on the page the first is the hero's own drawing sheet, whole), then this file's own hairline, centre line and measures
       const lines = BOT.map((b, i) => { if (HERO && i === 0) { const c = heroSheet(3); c.style.visibility = 'hidden'; nc[3].style.visibility = 'hidden'; return { el: c, tw: nc[3], top: -300, h: 669, a: 1 }; }
         const im = el('img', `position:absolute;left:${f1(b.lx)}px;top:${f1(b.ly)}px;width:${f1(b.lw)}px;height:${f1(b.lh)}px;display:block;visibility:hidden`); im.alt = ''; S[3].appendChild(im);
-        const tw = im.cloneNode(); tw.style.filter = NAVF; tw.style.opacity = '0'; S[3].appendChild(tw); LATE.push(() => { im.src = tw.src = b.line; im.decode && im.decode().catch(() => {}); tw.decode && tw.decode().catch(() => {}); }); return { el: im, tw, top: b.ly, h: b.lh, a: .94 }; });
+        const tw = im.cloneNode(); tw.style.filter = NAVF; tw.style.opacity = '0'; S[3].appendChild(tw); LATE.push(() => { im.fetchPriority = tw.fetchPriority = 'high'; im.src = tw.src = b.line; im.decode && im.decode().catch(() => {}); tw.decode && tw.decode().catch(() => {}); }); return { el: im, tw, top: b.ly, h: b.lh, a: .94 }; });
       const grp = { el: el('div', 'position:absolute;left:-300px;top:-340px;width:1120px;height:760px'), top: -340, h: 760, a: 1 }; S[3].appendChild(grp.el);
       const gin = el('div', 'position:absolute;left:300px;top:340px;width:0;height:0'); grp.el.appendChild(gin); const dsvg = svg(gin); frame(dsvg, .78);
       const centre = path(dsvg, '', 1, .42, { 'stroke-dasharray': '14 4 2 4' }), meas = path(dsvg, '', 1, .6);
@@ -259,7 +259,7 @@
         for (const [p, w] of strokes) p.setAttribute('stroke-width', f2(w / k));
         fanNow = -1; rig._t = null; ov._cc = -1; ground._t = null; dash._d = ''; cpp._d = ''; if (HERO) pull(); render(lastT); };
       // ---- the places row (Praj 2026-12-02): a big horizontal row of the real places these robots work, sliding sideways under the stack as you scroll; each card opens the price book
-      const PLACES = [['img/env/lab-v2.webp?v=1facf0f18b', 'Labs', 'Humanoids', '$13,500'], ['img/env/greenhouse.webp?v=d459df1757', 'Greenhouses', 'Robot arms', '$17,400'], ['img/env/solar.webp?v=93a38f7427', 'Solar farms', 'Four-legged robots', '$2,700'],
+      const PLACES = [['img/env/lab-v2.webp?v=e9b1951c8f', 'Labs', 'Humanoids', '$13,500'], ['img/env/greenhouse.webp?v=d459df1757', 'Greenhouses', 'Robot arms', '$17,400'], ['img/env/solar.webp?v=93a38f7427', 'Solar farms', 'Four-legged robots', '$2,700'],
         ['img/env/farm.webp?v=8dffd09a43', 'Farms', 'Drones', '$5,100'], ['img/env/street.webp?v=6478e073d9', 'City streets', 'Delivery robots', '$12,000'], ['img/env/airport.webp?v=180420e595', 'Airports', 'Robot forklifts', '$33,400']];
       const prow = el('div', 'position:absolute;left:0;top:0;width:100%;opacity:0;visibility:hidden;pointer-events:auto'); prow.className = 'pl-row';
       const plab = el('div', 'position:absolute;left:0;top:0'); plab.className = 'pl-lab'; plab.innerHTML = '<div class="pl-h" role="heading" aria-level="3">Where they work</div><div class="pl-p">Real places, with used prices</div>';
@@ -307,6 +307,7 @@ const ons = on.toFixed(2); if (ons !== PG.on) { PG.on = ons; prow.style.visibili
       const soft2 = x => x * x * (3 - 2 * x);
       const draw = t => { if (HERO && !busy) { busy = true; if (fresh > 0) { fresh--; lastT = t; fit(); busy = false; return; } if (t < .05 && ++calls % 24 === 0) pull(); busy = false; } render(t); };
       fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.__ixLate = () => { LATE.length && LATE.splice(0).forEach(f => f()); };   /* the page asks for the step pictures once it has loaded and gone quiet, so on slow wifi they are there before the reader scrolls (2026-12-04) */
       let lw = W, lh = H; return { frame: t => { t = t >= 1 ? 1 : t < 0 ? 0 : t; t = t < .47354 ? t * .718 : t < .60724 ? .34 + (t - .47354) * 1.795 : t < .87187 ? .58 + (t - .60724) * .718 : .77 + (t - .87187) * 1.795;   /* the two rests (arm, forklift) take 40% of the scroll they used to, so the page never feels stuck; the moves keep their pace (Praj 2026-12-04) */ if (t > 1) t = 1; LATE.length && LATE.splice(0).forEach(f => f()); /* 2026-12-02 (Praj: no flicker back to the first robot): the stack ends on its third robot, the forklift, and fades out there; the fourth stop and the flight home are gone */ rowFrame(t); const r = draw(t * .5);
         // the end (2026-12-02): the words leave, the forklift and its sheets hold full strength, and the stack tells the floor where the forklift stands so the floor can open from it
         const wo = '1';   /* everything stays; only the forklift leaves (Praj 2026-12-03 3:53pm) */ blocks.forEach(B => { if (B.view.style.opacity !== wo) B.view.style.opacity = wo; }); tg.style.opacity = wo;

@@ -168,3 +168,8 @@ svg.ck-n{display:none!important}
 .cx-card .cx-sn{font-size:clamp(10px,4.6cqw,14px)}
 .cx-robot img{filter:drop-shadow(0 26px 34px rgba(12,35,56,.2))}
 .cx-r-hum{max-height:62%!important;right:14%}
+
+/* the hero robot floats a touch, so it never looks pinned in place (Praj 2026-12-04 2:48am). Transform only, so it costs the page nothing. */
+@keyframes cx-float{from{transform:translate3d(0,-5px,0) rotate(-.5deg)}to{transform:translate3d(0,5px,0) rotate(.5deg)}}
+.cx-robot img{animation:cx-float 2.6s ease-in-out infinite alternate;will-change:transform}
+@media (prefers-reduced-motion:reduce){.cx-robot img{animation:none}}

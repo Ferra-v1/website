@@ -20,7 +20,7 @@
     const pin = hero.querySelector('.cx-pin'), scene = hero.querySelector('.cx-scene'), card = hero.querySelector('.cx-card'), robot = hero.querySelector('.cx-robot'), copy = hero.querySelector('.cx-copy');
     const mq = hero.querySelector('.cx-mq'), mqt = hero.querySelector('.cx-mqt'), tiles = [...hero.querySelectorAll('.cx-t')];
     const ZD = [10, 22, 34, 46, 58, 70], COLS = 2, ROWS = 3;
-    let W = 0, H = 0, phone = false, R, B, S = 1, ring, tw, th, mqW = 0, ready = false, lastW = -1, lastP = -1, PO0 = [0, 0];
+    let W = 0, H = 0, phone = false, R, B, S = 1, ring, tw, th, mqW = 0, mqEnd = 0, mqRest = 0, ready = false, lastW = -1, lastP = -1, PO0 = [0, 0];
     const measure = () => {
       W = pin.clientWidth; H = pin.clientHeight; phone = W < 900;
       tw = tiles[0].offsetWidth; th = tiles[0].offsetHeight;
@@ -37,7 +37,12 @@
       else { const cx = R.x + R.w * .5; ring = { cx, cy: R.y + R.h * 1.0, a: Math.min(R.w * .62, (copyL - 14 - tw * .62 - cx) / .94, (cx - 8 - tw * .62) / .94), b: R.h * 1.0 + th * .62 }; }   // the cards arc over the robot's head and down to its hands, never across its face
       PO0 = [ring.cx, ring.cy - ring.b];
       const room = H - (B.y + B.h); mq.style.top = f1(B.y + B.h + room * .12) + 'px'; mqt.style.fontSize = f1(Math.min(W * (phone ? .2 : .12), room * .62)) + 'px';
-      mqW = mqt.scrollWidth; lastP = -1;
+      mqW = mqt.scrollWidth; mqEnd = -(mqW - W * .9);
+      // on a phone the sentence comes to rest with a whole word at the page margin, never a letter cut by the screen edge (2026-12-04)
+      if (phone) { if (!mqt._w) { const tx = mqt.textContent.split(' '); mqt.textContent = ''; mqt._w = tx.map((w, i) => { const sp = document.createElement('span'); sp.textContent = w + (i < tx.length - 1 ? ' ' : ''); sp.style.whiteSpace = 'pre'; mqt.appendChild(sp); return sp; }); mqW = mqt.scrollWidth; }
+        const M = 20, ws = mqt._w, k3 = ws[Math.max(0, ws.length - 3)], need = mqW - k3.offsetLeft; if (need > W - 2 * M) { mqt.style.fontSize = f1(parseFloat(mqt.style.fontSize) * (W - 2 * M) / need * .99) + 'px'; mqW = mqt.scrollWidth; }   /* the last three words always fit the screen */
+        mqRest = 0; for (let i = 0; i < ws.length; i++) { if (mqW - ws[i].offsetLeft <= W - 2 * M + 1) { mqEnd = M - ws[i].offsetLeft; mqRest = i; break; } } } else mqRest = 0;
+      lastP = -1;
     };
     const pose = p => {
       const n = tiles.length, travel = seg(p, .1, .46), stitch = eo(seg(p, .46, .53)), flip = io(seg(p, .56, .78)), th180 = 180 * flip, gap = (1 - stitch) * (phone ? 5 : 9);
@@ -56,7 +61,7 @@
       // the big card is the back of the block
       card.style.visibility = th180 > 0 ? 'visible' : 'hidden'; card.style.transform = `rotateY(${f1(th180 - 180)}deg)`;
       const cu = io(seg(p, .04, .26)); copy.style.opacity = ''; copy.style.transform = `translateY(${f1(-cu * (copy.offsetTop + copy.offsetHeight + 40))}px)`; copy.style.visibility = cu > .999 ? 'hidden' : '';
-      const mv = seg(p, .74, 1); mq.style.opacity = mv > 0 ? '1' : '0'; mqt.style.transform = `translate(${f1(lerp(W, -(mqW - W * .9), mv))}px,0)`;
+      const mv = seg(p, .74, 1); mq.style.opacity = mv > 0 ? '1' : '0'; mqt.style.transform = `translate(${f1(lerp(W, mqEnd, mv))}px,0)`; if (mqt._w && mqRest) { const o = (1 - seg(mv, .78, .98)).toFixed(2); if (mqt._o !== o) { mqt._o = o; for (let i = 0; i < mqRest; i++) mqt._w[i].style.opacity = o; } }   /* the words before the resting ones are gone by the time it stops, so no letter is left cut at the edge */
     };
     const tick = () => {
       if (!ready) return;

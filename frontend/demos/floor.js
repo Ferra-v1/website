@@ -15,7 +15,7 @@
 (() => {
   const { clamp, seg, lerp, ease } = FX, PI = Math.PI, io = ease.io, soft = ease.soft;
   const PIC512 = { humanoid: ['img/humanoid-512.webp?v=7ae9914297', 'img/humanoid-linew-512.png?v=b3d5756555'], arm: ['img/arm-512.webp?v=2bee552a65', 'img/arm-linew-512.png?v=132eb133e2'], dog: ['img/dog-512.webp?v=fb6ebc74d6', 'img/dog-linew-512.png?v=ccbb4ab4d6'], drone: ['img/drone-512.webp?v=6032466136', 'img/drone-linew-512.png?v=aa69a24a24'], rover: ['img/rover-512.webp?v=3cec630d85', 'img/rover-linew-512.png?v=c5b0fff2d1'], forklift: ['img/forklift-512.webp?v=fe39b91eff', 'img/forklift-linew-512.png?v=7358b598ae'] };   // written out in full so the release tools see and fingerprint every file
-  const ENVPIC = { farm: 'img/env/farm.webp?v=8dffd09a43', greenhouse: 'img/env/greenhouse.webp?v=d459df1757', street: 'img/env/street.webp?v=6478e073d9', solar: 'img/env/solar.webp?v=93a38f7427', airport: 'img/env/airport.webp?v=180420e595', lab: 'img/env/lab-v2.webp?v=1facf0f18b' };
+  const ENVPIC = { farm: 'img/env/farm.webp?v=8dffd09a43', greenhouse: 'img/env/greenhouse.webp?v=d459df1757', street: 'img/env/street.webp?v=6478e073d9', solar: 'img/env/solar.webp?v=93a38f7427', airport: 'img/env/airport.webp?v=180420e595', lab: 'img/env/lab-v2.webp?v=e9b1951c8f' };
   const NS = 10.88, S = x => x / NS;                                    // screens of scroll to t
   const PW = 520, PH = 325, PX = 860, PZ = 900, CMIN = -4, CMAX = 4, NR = 12, FOOT = 40, TH = 18, NEAR = 10, FAR = 120000;
   const NAVY = [12 / 255, 35 / 255, 56 / 255], NAVYS = NAVY.join(',');
@@ -82,7 +82,7 @@
         const wmax = K[1] * A.aspect, sx = Math.max(250, wmax + 70); FORM[k] = { k, list: L, sx, rz: ARZ, wid: AB * sx + 120, dep: AR * ARZ + 120, top: K[2] + K[1] + (k === 3 ? 160 : 0) };
         L.forEach((b, i) => { b.rank = (i / AB) | 0; b.file = i % AB; b.slotI = i; }); FORM[k].leadCd = L.find(b => b.cd && !b.cd.hero).cd; });
       const NB = bots.length;
-      const placeArmy = () => { const G = NARROW ? 700 : 1150, lines = [PRICE.slice(0, 3), PRICE.slice(3)], xs = [], zs = [];   // two rows of three on every screen (Praj 2026-12-02 11:20pm: more ambitious than one row of six)
+      const placeArmy = () => { const G = NARROW ? 3600 : 1150,   /* phones: the groups stand wide apart so each price label has room (no label ever sits on another, 2026-12-04) */ lines = [PRICE.slice(0, 3), PRICE.slice(3)], xs = [], zs = [];   // two rows of three on every screen (Praj 2026-12-02 11:20pm: more ambitious than one row of six)
         const P = Math.max(...PRICE.map(k => FORM[k].wid)) + G * .75;   // block centres evenly spaced (2026-12-02) so the industry cards, prices and blocks share one grid
         lines.forEach((ln, li) => { const zF = -3200 - (lines.length - 1 - li) * (AR * ARZ + 15000); ln.forEach((k, m) => { xs[k] = (m - (ln.length - 1) / 2) * P - FORM[k].wid / 2; zs[k] = zF; FORM[k].line = li; }); });
         PRICE.forEach((k, q) => { const F = FORM[k]; let x = xs[k]; const zF = zs[k]; F.cx = x + F.wid / 2; F.zF = zF; F.cz = zF + 60 - F.dep / 2; F.x0 = F.cx - F.wid / 2; F.x1 = F.cx + F.wid / 2; F.q = q;

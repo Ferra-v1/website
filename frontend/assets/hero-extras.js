@@ -22,7 +22,7 @@
   addEventListener('touchstart', () => { touching = true; if (busy) stopAnim(); }, { passive: true });
   addEventListener('touchend', () => { touching = false; clearTimeout(idle); idle = setTimeout(settle, 220); }, { passive: true });
   // fetch the floor scene once the page has loaded and gone quiet, so a quick flick on a phone never reaches it before it is ready
-  const early = () => { const c = navigator.connection; if (c && c.saveData) return; if (window.__ixWant) window.__ixWant('floor'); };
+  const early = () => { const c = navigator.connection; if (c && c.saveData) return; if (window.__ixLate) window.__ixLate();   /* the step pictures first, they are needed first */ setTimeout(() => { if (window.__ixWant) window.__ixWant('floor'); }, 400); };
   const onIdle = window.requestIdleCallback || (f => setTimeout(f, 1));
   if (document.readyState === 'complete') setTimeout(() => onIdle(early), 1500); else addEventListener('load', () => setTimeout(() => onIdle(early), 1500), { once: true });
 })();

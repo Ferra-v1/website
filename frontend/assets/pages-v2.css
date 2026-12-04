@@ -129,7 +129,7 @@ html.sx-on section.sx.sx-in{opacity:1;transform:none}
 :root:root:root:root:root:root:root .np-p[data-np="prices"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/factory.webp?v=f0f4c11c33) 30% 60%/cover no-repeat,#173063!important}
 :root:root:root:root:root:root:root .np-p[data-np="companies"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/warehouse.webp?v=e43315368b) 50% 50%/cover no-repeat,#173063!important}
 :root:root:root:root:root:root:root .np-p[data-np="lenders"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/ind/port.webp?v=0801df2cc5) 50% 60%/cover no-repeat,#173063!important}
-:root:root:root:root:root:root:root .np-p[data-np="company"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/env/lab-v2.webp?v=1facf0f18b) 50% 40%/cover no-repeat,#173063!important}
+:root:root:root:root:root:root:root .np-p[data-np="company"] .np-card{background:linear-gradient(90deg,rgba(18,38,86,.9) 0%,rgba(23,48,99,.8) 55%,rgba(30,56,120,.62) 100%),url(/img/env/lab-v2.webp?v=e9b1951c8f) 50% 40%/cover no-repeat,#173063!important}
 :root:root:root:root:root:root:root .np-p:not([data-np="places"]) .np-card{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)!important}
 
 /* the closing band stands apart from the footer on every page (Praj 2026-12-02 11:19pm, as on Home): an inset panel with white above and below it */

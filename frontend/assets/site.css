@@ -883,3 +883,9 @@ body::before{background:var(--tA)}
 .rstage .rs-bot img.rs-vox{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}
 /* 2026-12-01: on a closing card that holds the two pickers, the tag drawing stood across the year picker; that card carries no drawing */
 :root:root .page .cb.cb2.cb-k-pick.cb-art-on .cb-art{display:none}
+
+/* 2026-12-04 phone pass: a footer link that wraps to two lines keeps clear air above and below it, and the form under a list of steps does not touch the last step */
+@media (max-width:899px){
+.foot2 .fcols a{padding-block:11px}
+.page[data-page="lenders.html"] main .cb-g > .cb-r{margin-top:28px}
+}
