@@ -659,3 +659,61 @@ circle.vr-c-sale{fill:var(--sale)}
 .vr-close2 .vr-lkw::before{content:none}
 .vr-close2 .vr-lkw{padding:0}
 .vr-close2 .vr-lkw .vr-pic{background:#F4F5F7;border-radius:14px}
+/* ===== the bond reports, redrawn 2026-12-04: one figure, 0 of 17, beside the seventeen reports drawn as sheets whose machine box stands empty.
+   The figure and the sheets share a top edge, the survey button and the sheets share a bottom edge, and on a wide screen each sheet sits on one column of the page grid. */
+.vr-c5 > .in > h2{margin-bottom:clamp(32px,3.9vw,56px)}
+.vr-c5 .br-g{grid-template-rows:auto 1fr auto;align-items:start;row-gap:0}
+/* the figure is drawn in an svg whose top edge is the top of the 0, so it lands on the same pixel row as the sheets at every width */
+.br-n{grid-column:1 / 6;grid-row:1;margin:0;font-size:clamp(100px,13.2vw,190px);line-height:0}
+.br-n svg{display:block;width:auto;height:.7373em;overflow:visible}
+.br-n text{font:700 100px var(--serif);font-variant-numeric:lining-nums;fill:#fff}
+.br-n tspan{font-size:30px}
+.vr-c5 .br-a{grid-column:1 / 5;grid-row:2;align-self:end}
+.br-sheets{--g:var(--gut);--run:44px;grid-column:6 / 13;grid-row:1 / 3;position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--g);min-width:0}
+.br-s{display:block;width:100%;height:auto;overflow:visible}
+.br-s > *{fill:none;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.br-s .br-o{stroke-opacity:.7}
+.br-s .br-t{stroke-opacity:.36}
+.br-s .br-b{stroke-width:2}
+/* the one label: a leader runs from the last sheet's empty box to its name */
+.br-co{--lx:calc(var(--g) + (100% - 3 * var(--g)) * .03205);grid-column:4 / 8;position:relative;margin:0;min-width:0}
+.br-co::before{content:"";position:absolute;left:calc(-1 * var(--lx));top:calc(83 / 102 * 100% - 1px);width:calc(var(--lx) + var(--run));height:2px;background:#fff;transform-origin:0 50%}
+.br-co b{position:absolute;left:calc(var(--run) + 12px);top:calc(83 / 102 * 100%);transform:translateY(calc(-50% + 1px));font:500 16px/1 var(--sans);color:#fff;white-space:nowrap}
+.page .vr-c5.band-nv .br-src{grid-column:6 / 13;grid-row:3;margin:20px 0 0;max-width:none;font-size:14px;line-height:1.5;color:#D3DAF2;text-wrap:balance}
+/* a narrower screen: the sheets take eight columns and the figure eases down, so the survey still ends on the sheets' bottom edge */
+@media screen and (max-width:1279px){
+ .br-n{font-size:11.4vw}
+ .br-sheets,.page .vr-c5.band-nv .br-src{grid-column:5 / 13}
+ .br-sheets{--g:20px;--run:32px}
+ .vr-c5 .br-a .vr-ask{margin-top:20px;padding-top:20px}
+}
+@media screen and (max-width:959px){
+ .vr-c5 .br-g{grid-template-rows:none}
+ .br-n,.vr-c5 .br-a,.br-sheets,.page .vr-c5.band-nv .br-src{grid-column:1 / -1;grid-row:auto}
+ .br-n{font-size:clamp(100px,26vw,150px)}
+ .br-sheets{--g:clamp(8px,2.4vw,18px);--run:14px;margin-top:32px}
+ .br-s .br-b{stroke-width:1.5}
+ .br-co::before{top:calc(83 / 102 * 100% - .75px);height:1.5px}
+ .vr-c5 .br-a{order:1;align-self:start}
+ .vr-c5 .br-a .vr-ask{margin-top:28px;padding-top:24px}
+ .br-co b{font-size:15px}
+}
+@media screen and (max-width:350px){.br-co b{font-size:14px}}
+/* the sheets file in one by one, then the label draws on; shown at once with scripts off or reduced motion */
+@media (prefers-reduced-motion:no-preference){
+ html.sx-on .vr-c5.sx:not(.sx-in) .br-s{opacity:0;transform:translateY(10px)}
+ html.sx-on .vr-c5.sx:not(.sx-in) .br-co::before{transform:scaleX(0)}
+ html.sx-on .vr-c5.sx:not(.sx-in) .br-co b{opacity:0}
+ html.sx-on .vr-c5.sx-in .br-s{transition:opacity .5s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 45ms + 250ms),transform .5s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 45ms + 250ms)}
+ html.sx-on .vr-c5.sx-in .br-co::before{transition:transform .45s cubic-bezier(.2,.7,.2,1) 1.2s}
+ html.sx-on .vr-c5.sx-in .br-co b{transition:opacity .4s ease 1.5s}
+}
+/* on paper: white ground, ink lines, the figure in cobalt */
+@media print{
+ :root:root .page main.pgd section.vr-c5.pd-blue{background:none!important}
+ .page .br-n{margin:0 0 8pt!important;font-size:34pt!important;line-height:0!important}
+ .page .br-n text{fill:#2847ce}
+ .page .br-sheets{--g:8px;--run:14px;max-width:300px;margin-top:12pt}
+ .page .br-s > *{stroke:#0C2338}
+ .page .br-co::before{background:#0C2338!important}
+}
