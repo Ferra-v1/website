@@ -53,7 +53,7 @@
         gd.style.cssText = 'position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px);background-size:24px 24px'; gb.appendChild(gd); canvas.parentElement.insertBefore(gb, canvas); }
       const m4 = new THREE.Matrix4(), v3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), ZAX = new THREE.Vector3(0, 0, 1), qR = new THREE.Quaternion();
       let W = 960, Hh = 540, asp = 16 / 9, dpr = 1, wide = 1, lastT = 0, drawn = false, frames = 0, NARROW = false;
-      const uRes = { value: new THREE.Vector2(960, 540) }, uDpr = { value: 1 }, uSw = { value: -400000 }, uCam = { value: new THREE.Vector3() }, uFog = { value: new THREE.Vector2(9000, 21000) }, uBack = { value: 0 };
+      const uRes = { value: new THREE.Vector2(960, 540) }, uDpr = { value: 1 }, uSw = { value: -400000 }, uCam = { value: new THREE.Vector3() }, uFog = { value: new THREE.Vector2(9000, 21000) }, uBack = { value: 0 }, uHz = { value: 0 };
 
       // ================= the cast =================
       const cards = [];
@@ -173,26 +173,31 @@
         im.onload = () => { if (im.decode) im.decode().then(go, go); else go(); };   // decoded off the main thread first, then painted and uploaded one queued task at a time
         im.src = 'img/floor-up.webp?v=0fa25d0a11'; return tex; })();
       const rg = new THREE.InstancedBufferGeometry();
-      rg.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-.5, 0, 0, .5, 0, 0, .5, 1, 0, -.5, 1, 0, -.5, 0, 1, .5, 0, 1, .5, 1, 1, -.5, 1, 1]), 3)); rg.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]);
+      rg.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-.5, 0, 0, .5, 0, 0, .5, 1, 0, -.5, 1, 0, -.5, 0, 1, .5, 0, 1, .5, 1, 1, -.5, 1, 1, -.5, 0, 2, .5, 0, 2, .5, .5, 2, -.5, .5, 2]), 3)); rg.setIndex([8, 9, 10, 8, 10, 11, 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]);   // z 2: the robot mirrored in the floor, drawn first so its own body covers it
       const rF = new Float32Array(NB * 3), rS = new Float32Array(NB * 2), rU = new Float32Array(NB * 4), rU2 = new Float32Array(NB * 4), rL = new Float32Array(NB * 3);
       const rFa = new THREE.InstancedBufferAttribute(rF, 3), rSa = new THREE.InstancedBufferAttribute(rS, 2), rUa = new THREE.InstancedBufferAttribute(rU, 4), rU2a = new THREE.InstancedBufferAttribute(rU2, 4), rLa = new THREE.InstancedBufferAttribute(rL, 3);
       [rFa, rSa, rUa, rU2a, rLa].forEach(a => a.setUsage(THREE.DynamicDrawUsage));
       rg.setAttribute('iFeet', rFa); rg.setAttribute('iSize', rSa); rg.setAttribute('iRect', rUa); rg.setAttribute('iRect2', rU2a); rg.setAttribute('iAl', rLa); rg.instanceCount = NB;
-      const robMesh = new THREE.Mesh(rg, MAT('attribute vec3 iFeet;\nattribute vec2 iSize;\nattribute vec4 iRect;\nattribute vec4 iRect2;\nattribute vec3 iAl;\nuniform vec3 uCam;\nuniform vec2 uFog;\nuniform vec4 uUp[12];\nuniform vec3 uBand;\nvarying vec2 vUv;\nvarying vec2 vUv2;\nvarying float vY;\nvarying float vA;\nvarying float vB;\nvarying float vS;\n' +
+      const robMesh = new THREE.Mesh(rg, MAT(SW_GLSL + 'attribute vec3 iFeet;\nattribute vec2 iSize;\nattribute vec4 iRect;\nattribute vec4 iRect2;\nattribute vec3 iAl;\nuniform vec3 uCam;\nuniform vec2 uFog;\nuniform vec4 uUp[12];\nuniform vec3 uBand;\nuniform float uHz;\nvarying vec2 vUv;\nvarying vec2 vUv2;\nvarying float vY;\nvarying float vA;\nvarying float vB;\nvarying float vS;\nvarying float vQy;\nvarying float vHz;\nvarying float vRf;\n' +
         'void main() { vec3 tc = uCam - iFeet; vec3 fh = normalize(vec3(tc.x, 0.0, tc.z) + vec3(0.0, 0.0, 1e-4)); vec3 rt = vec3(fh.z, 0.0, -fh.x);\n' +
         ' float u = smoothstep(uBand.x, uBand.y, uCam.y) * uBand.z, fade = 1.0 - u; vec4 R = iRect, R2 = iRect2; vec2 q = vec2(position.x + 0.5, position.y);\n' +
-        ' vec3 w = iFeet + rt * (position.x * iSize.x) + vec3(0.0, position.y * iSize.y, 0.0);\n' +
-        ' if (position.z > 0.5) { int k = int(iAl.z + 0.5); R = uUp[k]; R2 = uUp[k + 6]; float hb = iSize.x * R.w * ' + UTH.toFixed(1) + ' / (R.z * ' + UTW.toFixed(1) + '); vec3 upv = normalize(cross(normalize(tc), rt)); w = iFeet + rt * (position.x * iSize.x) + upv * (position.y * hb); fade = u; }\n' +
-        ' vUv = R.xy + q * R.zw; vUv2 = R2.xy + q * R2.zw; vY = w.y; vB = iAl.y; vS = position.z;\n' +
+        ' vec3 w = iFeet + rt * (position.x * iSize.x) + vec3(0.0, position.y * iSize.y, 0.0); float yy = w.y; vRf = step(1.5, position.z);\n' +
+        ' if (vRf > 0.5) { w.y = -w.y; fade *= (1.0 - wz(w.z)) * step(distance(iFeet, uCam), 6500.0) * step(uCam.y, 1500.0); } else if (position.z > 0.5) { int k = int(iAl.z + 0.5); R = uUp[k]; R2 = uUp[k + 6]; float hb = iSize.x * R.w * ' + UTH.toFixed(1) + ' / (R.z * ' + UTW.toFixed(1) + '); vec3 upv = normalize(cross(normalize(tc), rt)); w = iFeet + rt * (position.x * iSize.x) + upv * (position.y * hb); fade = u; yy = w.y; }\n' +
+        ' vUv = R.xy + q * R.zw; vUv2 = R2.xy + q * R2.zw; vY = yy; vB = iAl.y; vS = position.z > 0.5 && position.z < 1.5 ? 1.0 : 0.0; vQy = position.y;\n' +
+        ' vHz = smoothstep(1400.0, 8200.0, distance(w, uCam)) * (1.0 - wz(w.z)) * uHz;\n' +
         ' vA = iAl.x * fade * (1.0 - smoothstep(uFog.x, uFog.y, distance(w, uCam))); gl_Position = vA > 0.001 ? projectionMatrix * viewMatrix * vec4(w, 1.0) : vec4(2.0, 2.0, 2.0, 1.0); }',
-        'uniform sampler2D uMap;\nuniform sampler2D uLine;\nuniform sampler2D uUpT;\nvarying vec2 vUv;\nvarying vec2 vUv2;\nvarying float vY;\nvarying float vA;\nvarying float vB;\nvarying float vS;\nvoid main() { if (vY < -0.5 || vA < 0.002) discard;\n' +
-        ' vec4 c = mix(texture2D(uMap, vUv), texture2D(uUpT, vUv), vS), l = mix(texture2D(uLine, vUv2), texture2D(uUpT, vUv2), vS); vec4 o = mix(c, vec4(l.a), vB) * vA; if (o.a < 0.002) discard; gl_FragColor = o; }',
-        { uMap: { value: PHO.tex }, uLine: { value: LIN.tex }, uUpT: { value: UPT }, uUp: { value: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(upR) }, uBand, uCam, uFog }));
+        'uniform sampler2D uMap;\nuniform sampler2D uLine;\nuniform sampler2D uUpT;\nvarying vec2 vUv;\nvarying vec2 vUv2;\nvarying float vY;\nvarying float vA;\nvarying float vB;\nvarying float vS;\nvarying float vQy;\nvarying float vHz;\nvarying float vRf;\nvoid main() { if (vY < -0.5 || vA < 0.002) discard;\n' +
+        ' float bi = vHz * 1.1; vec4 c = mix(texture2D(uMap, vUv, bi), texture2D(uUpT, vUv, bi), vS), l = mix(texture2D(uLine, vUv2), texture2D(uUpT, vUv2), vS);\n' +
+        ' c.rgb *= mix(0.66, 1.0, smoothstep(0.0, 0.3, vQy));\n' +   // darker toward the floor, where less light reaches
+        ' c.rgb = mix(c.rgb, vec3(0.094, 0.172, 0.384) * c.a, vHz * 0.5);\n' +   // far rows take on the colour of the room
+        ' vec4 o = mix(c, vec4(l.a), vB) * vA; if (vRf > 0.5) o *= 0.2 * (1.0 - smoothstep(0.0, 0.5, vQy)) * (1.0 - vB); if (o.a < 0.002) discard; gl_FragColor = o; }',
+        { uMap: { value: PHO.tex }, uLine: { value: LIN.tex }, uUpT: { value: UPT }, uUp: { value: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(upR) }, uBand, uCam, uFog, uSw, uHz }));
       robMesh.frustumCulled = false; robMesh.renderOrder = 9; scene.add(robMesh);
       const shgR = new THREE.InstancedBufferGeometry(); shgR.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1]), 3)); shgR.setIndex([0, 1, 2, 0, 2, 3]);
       const hP = new Float32Array(NB * 4), hPa = new THREE.InstancedBufferAttribute(hP, 4); hPa.setUsage(THREE.DynamicDrawUsage); shgR.setAttribute('iS', hPa); shgR.instanceCount = NB;
-      const shMesh = new THREE.Mesh(shgR, MAT('attribute vec4 iS;\nvarying vec2 vQ;\nvarying float vA;\nvoid main() { vQ = position.xz; vA = iS.w; vec3 w = vec3(iS.x, 0.5, iS.z) + position * vec3(iS.y, 0.0, iS.y * 0.36); gl_Position = vA > 0.001 ? projectionMatrix * viewMatrix * vec4(w, 1.0) : vec4(2.0, 2.0, 2.0, 1.0); }',
-        'varying vec2 vQ;\nvarying float vA;\nvoid main() { float r = length(vQ), a = vA * 0.22 * exp(-r * r * 3.2) * (1.0 - smoothstep(0.85, 1.0, r)); if (a < 0.002) discard; gl_FragColor = vec4(vec3(' + NAVYS + ') * a, a); }', {}));
+      const shMesh = new THREE.Mesh(shgR, MAT(SW_GLSL + 'attribute vec4 iS;\nvarying vec2 vQ;\nvarying float vA;\nvarying float vW;\nvoid main() { vQ = position.xz; vA = iS.w; vW = wz(iS.z); vec3 w = vec3(iS.x, 0.5, iS.z) + position * vec3(iS.y * 1.5, 0.0, iS.y * 1.0); gl_Position = vA > 0.001 ? projectionMatrix * viewMatrix * vec4(w, 1.0) : vec4(2.0, 2.0, 2.0, 1.0); }',
+        'varying vec2 vQ;\nvarying float vA;\nvarying float vW;\nvoid main() { float r = length(vQ), r2 = length(vQ - vec2(0.13, -0.15)), core = 1.0 - smoothstep(0.16, 0.62, r), wide = exp(-r2 * r2 * 3.0);\n' +
+        ' float a = vA * mix(0.52 * core + 0.3 * wide, 0.14 * core + 0.16 * wide, vW) * (1.0 - smoothstep(0.7, 1.0, r)); if (a < 0.002) discard; gl_FragColor = vec4(mix(vec3(0.0, 0.006, 0.045), vec3(' + NAVYS + '), vW) * a, a); }', { uSw }));
       shMesh.frustumCulled = false; shMesh.renderOrder = 8; scene.add(shMesh);
 
       // ================= thin lines in screen pixels, small triangles, screen-sized sprites =================
@@ -457,24 +462,32 @@
       LAND.style.cssText = 'position:fixed;left:0;top:0;z-index:30;pointer-events:none;transform-origin:0 0;will-change:transform,opacity;opacity:0;visibility:hidden;filter:drop-shadow(0 14px 18px rgba(6,14,40,.22))';
       document.body.appendChild(LAND); window.__ixLand = LAND; const LV = new THREE.Vector3();
       const landBot = () => bots.find(b => b.cd.hero && b.cd.r === 0);
-      const landAt = t => { const F = window.__ixFk, u = seg(t, 0, .1); const fkEl = F && F.el; if (fkEl) { const hv = u >= .13 ? 'hidden' : '';   /* stays until the travelling picture fully covers it */ if (fkEl.style.visibility !== hv) fkEl.style.visibility = hv; }
+      const landAt = t => { const F = window.__ixFk, u = seg(t, 0, .06); const fkEl = F && F.el; if (fkEl) { const hv = t >= .012 ? 'hidden' : '';   /* stays until the travelling picture fully covers it */ if (fkEl.style.visibility !== hv) fkEl.style.visibility = hv; }
         if (F && LAND.getAttribute('src') !== F.src) { LAND.src = F.src; if (LAND.decode) LAND.decode().catch(() => {}); }   /* loaded before it is needed, so it never blinks (Praj 2026-12-03) */
         if (!F || u <= 0 || u >= 1) { if (LAND.style.visibility !== 'hidden') LAND.style.visibility = 'hidden'; return; }
         if (LAND.getAttribute('src') !== F.src) LAND.src = F.src; const b = landBot(); if (!b) return; const r = stEl.getBoundingClientRect();
         LV.set(b.feet[0], 0, b.feet[2]).project(camera); const fx = r.left + (LV.x + 1) / 2 * W, fy = r.top + (1 - LV.y) / 2 * Hh;
         LV.set(b.feet[0], b.h + (b.hov || 0), b.feet[2]).project(camera); const ty = r.top + (1 - LV.y) / 2 * Hh, th = Math.max(4, fy - ty), tw = th * F.w / F.h;
-        const e = io(seg(u, .14, 1)), op = soft(seg(u, 0, .12)) * (1 - soft(seg(u, .82, 1))), tx = fx - tw / 2, tyy = fy - th;
+        const e = io(seg(t, .012, .05)), op = soft(seg(t, 0, .011)) * (1 - soft(seg(t, .05, .06))), tx = fx - tw / 2, tyy = fy - th;
         const Q0 = F.q && F.q.length === 4 ? F.q : [[F.x, F.y], [F.x + F.w, F.y], [F.x + F.w, F.y + F.h], [F.x, F.y + F.h]], Q1 = [[tx, tyy], [tx + tw, tyy], [tx + tw, fy], [tx, fy]];
         const P = Q0.map((p, i) => [lerp(p[0], Q1[i][0], e), lerp(p[1], Q1[i][1], e)]);   // the picture starts on the stack's own tilted corners, so the swap cannot be seen, and squares up as it comes down
         const dx1 = P[1][0] - P[2][0], dx2 = P[3][0] - P[2][0], sx = P[0][0] - P[1][0] + P[2][0] - P[3][0], dy1 = P[1][1] - P[2][1], dy2 = P[3][1] - P[2][1], sy = P[0][1] - P[1][1] + P[2][1] - P[3][1], den = dx1 * dy2 - dx2 * dy1 || 1e-6;
         const g = (sx * dy2 - dx2 * sy) / den, h = (dx1 * sy - sx * dy1) / den, a = P[1][0] - P[0][0] + g * P[1][0], b2 = P[3][0] - P[0][0] + h * P[3][0], d = P[1][1] - P[0][1] + g * P[1][1], e2 = P[3][1] - P[0][1] + h * P[3][1], W0 = F.w, H0 = F.h;
         LAND.style.visibility = 'visible'; LAND.style.width = W0.toFixed(1) + 'px'; LAND.style.height = H0.toFixed(1) + 'px'; LAND.style.opacity = op.toFixed(3);
         LAND.style.transform = 'matrix3d(' + [a / W0, d / W0, 0, g / W0, b2 / H0, e2 / H0, 0, h / H0, 0, 0, 1, 0, P[0][0], P[0][1], 0, 1].map(v => +v.toFixed(7)).join(',') + ')'; };
-      const frame = t => { t = clamp(t); lastT = t; { const u0 = seg(t, 0, .1), u = io(u0); if (u >= 1) { if (stEl.style.clipPath || stEl.style.maskImage) { stEl.style.clipPath = ''; stEl.style.maskImage = stEl.style.webkitMaskImage = ''; } } else { const F = Hh * .5, e = (Hh + F) * (1 - u), mk = 'linear-gradient(180deg,transparent ' + (e - F).toFixed(1) + 'px,#000 ' + e.toFixed(1) + 'px)'; stEl.style.clipPath = ''; stEl.style.maskImage = stEl.style.webkitMaskImage = mk; } stEl.style.opacity = '';   /* a soft edge, not a hard line (Praj 2026-12-03 3:33am) */
-          { const SK = window.__ixStackEl || (window.__ixStackEl = document.querySelector('#h-mf .ix-part')); if (SK && SK !== stEl && !SK.contains(stEl)) { const k = seg(t, 0, .1), tf = '';   /* the stack holds still; the floor rises over it (Praj 2026-12-03 3:53pm) */ if (SK.style.transform !== tf) SK.style.transform = tf; const so = k > 0 && k < 1 ? '' : (k >= 1 ? '0' : ''); if (SK.style.opacity !== so) SK.style.opacity = so; } }   /* the stack sinks as the floor comes up, as if the page goes down into it (Praj 2026-12-03) */ }   // Praj 2026-12-02 10:52pm: the blue rises from below, under the forklift as it comes down
+      const LK = { key: '', s: null }, LS = ST(), LAND_A = .05, LAND_B = .125;
+      const landCam = t0 => { const F = window.__ixFk; if (!F || t0 >= LAND_B) return; const b = landBot(); if (!b) return; const r = stEl.getBoundingClientRect();
+        const key = W + ',' + Hh; if (LK.key !== key || (t0 < .004 && LK.f !== Math.round(F.y - r.top))) { LK.key = key; LK.f = Math.round(F.y - r.top);
+          const q = F.q && F.q.length === 4 ? F.q : [[F.x, F.y], [F.x + F.w, F.y + F.h]]; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const c of q) { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); y0 = Math.min(y0, c[1]); y1 = Math.max(y1, c[1]); }
+          const dy = Math.max(0, Math.min(.22 * Hh, Hh - 20 - (y1 - r.top))), yaw = (NARROW ? -12 : -24) * PI / 180, rx = Math.cos(yaw) * b.w / 2, rz = -Math.sin(yaw) * b.w / 2, fx = b.feet[0], fz = b.feet[2];
+          LK.s = fit({ T: [fx, b.h * .5, fz], yaw, p: 7 * PI / 180, D: 3000, fov: 32, sx: 0, sy: 0 }, [[fx - rx, 0, fz - rz], [fx + rx, 0, fz + rz], [fx - rx, b.h, fz - rz], [fx + rx, b.h, fz + rz]], [], 0, [x0 - r.left, y0 - r.top + dy, x1 - r.left, y1 - r.top + dy]);
+          applyState(LK.s, 1); const hp = [0, 0, 0]; toPx(fx - Math.sin(yaw) * 4e5, 0, fz - Math.cos(yaw) * 4e5, hp); LK.hy = clamp(hp[1] / Hh, .4, .72); }   /* the low view puts the floor's horizon on the edge between the two sections, so no robot is cut by it */
+        const e = io(seg(t0, LAND_A, LAND_B)); for (let i = 0; i < 10; i++) LS[i] = lerp(LK.s[i], CUR[i], e); applyState(LS, 1); };
+      const frame = t => { t = clamp(t); lastT = t; { const u = seg(t, 0, LAND_B); if (u >= 1) { if (stEl.style.clipPath || stEl.style.maskImage) { stEl.style.clipPath = ''; stEl.style.maskImage = stEl.style.webkitMaskImage = ''; } } else { const F = Math.max(18, Hh * .035), e = t < LAND_A ? lerp(Hh + F, Hh * (LK.hy || .6), io(seg(t, 0, LAND_A))) : lerp(Hh * (LK.hy || .6), 0, io(seg(t, LAND_A, LAND_B))), mk =   /* a clean edge between the two sections, no mist (Praj 2026-12-03 6:50pm) */ 'linear-gradient(180deg,transparent ' + (e - F).toFixed(1) + 'px,#000 ' + e.toFixed(1) + 'px)'; stEl.style.clipPath = ''; stEl.style.maskImage = stEl.style.webkitMaskImage = mk; } stEl.style.opacity = '';   /* a soft edge, not a hard line (Praj 2026-12-03 3:33am) */
+          { const SK = window.__ixStackEl || (window.__ixStackEl = document.querySelector('#h-mf .ix-part')); if (SK && SK !== stEl && !SK.contains(stEl)) { const k = seg(t, 0, LAND_B), tf = '';   /* the stack holds still; the floor rises over it (Praj 2026-12-03 3:53pm) */ if (SK.style.transform !== tf) SK.style.transform = tf; const so = k > 0 && k < 1 ? '' : (k >= 1 ? '0' : ''); if (SK.style.opacity !== so) SK.style.opacity = so; } }   /* the stack sinks as the floor comes up, as if the page goes down into it (Praj 2026-12-03) */ }   // Praj 2026-12-02 10:52pm: the blue rises from below, under the forklift as it comes down
         const t0 = t; { const u = t * 7.675; t = S(u < 4.7 ? 1.3 + u : u < 5.15 ? 6 + (u - 4.7) * 2 : u < 5.25 ? 6.9 + (u - 5.15) : 7 + (u - 5.25) * 1.6); }   /* quiet stretch at double pace, the white march at 1.6x (Praj 2026-12-03 4:06pm) */   /* the quiet stretch after the second words runs at double pace, so the scroll always shows progress (Praj 2026-12-03 3:55pm) */   // 2026-12-02 10:50pm: starts as the overview settles, so the forklift lands, then the words roll in   // starts on the finished floor, every robot already standing on its card (2026-12-02), so the first thing the opening shows is the whole floor; the floor opens as a growing circle from where the stack's forklift stands (2026-12-02), over the stack, which stays on screen beneath it   // starts on the built floor: the hand-over from the hero is skipped (2026-12-02), it fades in over the stack's fade-out
- frames++; setCam(t); landAt(t0); uCam.value.copy(camera.position); uSw.value = sweepZ(t);
-        { const fw = soft(seg(t, S(7.0), S(7.6))), ai = soft(seg(t, S(2.3), S(2.85))) * (1 - soft(seg(t, S(5.15), S(5.7)))), fn = lerp(32000, 9000, ai), ff = lerp(60000, 21000, ai); uFog.value.set(lerp(fn, 600000, fw), lerp(ff, 1200000, fw)); uGFog.value.set(lerp(30000, 3500, ai), lerp(60000, 8500, ai)); }
+ frames++; setCam(t); landCam(t0); landAt(t0); uCam.value.copy(camera.position); uSw.value = sweepZ(t);
+        { const fw = soft(seg(t, S(7.0), S(7.6))), ai = soft(seg(t, S(2.3), S(2.85))) * (1 - soft(seg(t, S(5.15), S(5.7)))), fn = lerp(32000, 9000, ai), ff = lerp(60000, 21000, ai); uFog.value.set(lerp(fn, 600000, fw), lerp(ff, 1200000, fw)); uGFog.value.set(lerp(30000, 3500, ai), lerp(60000, 8500, ai)); uHz.value = ai; }
         uBack.value = soft(seg(t, S(.2), S(.55)));
         back.material.uniforms.uInv.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert(); back.visible = t > S(.2);
         camera.getWorldDirection(camF); const eCam = io(seg(t, 0, HAND));
@@ -502,15 +515,17 @@
         cPa.needsUpdate = cAa.needsUpdate = cSa.needsUpdate = cFa.needsUpdate = sPa.needsUpdate = sSa.needsUpdate = true;
         // ---- the robots
         const shOn = seg(t, S(7.1), S(7.6)), bpOut = 1 - seg(t, S(6.9), S(7.15)); bp.begin();
+        const LB0 = landBot();
         for (let i = 0; i < NB; i++) { const b = bots[i], f = b.now; let al = 1, lift = 0, risen = 0;
           if (b.extra) { const u = io(seg(t, b.m0, b.m0 + b.md)); al = u > 0 ? seg(u, 0, .15) : 0; f[0] = lerp(b.from[0], b.slot[0], u); f[1] = b.slot[1]; f[2] = lerp(b.from[2], b.slot[2], u); if (b.k === 0 || b.k === 2) f[1] += 26 * Math.abs(Math.sin(u * PI * 9)) * (1 - u); }
-          else { if (b === HB) { f[0] = 0; f[1] = 0; f[2] = -PZ - FOOT; al = t >= SWAP ? 1 : 0; risen = al; } else { const e = io(seg(t, b.cd.ri0, b.cd.ri0 + S(.28))); f[0] = b.feet[0]; f[1] = b.hov - (b.hov + b.h + 8) * (1 - e); f[2] = b.feet[2]; al = e > 0 ? 1 : 0; risen = e; }
+          else { if (b === HB) { f[0] = 0; f[1] = 0; f[2] = -PZ - FOOT; al = t >= SWAP ? 1 : 0; if (window.__ixFk) al *= soft(seg(t0, .07, .11));   /* its twin right behind the landing spot comes in as the view pulls back */ risen = al; } else { const e = io(seg(t, b.cd.ri0, b.cd.ri0 + S(.28))); f[0] = b.feet[0]; f[1] = b.hov - (b.hov + b.h + 8) * (1 - e); f[2] = b.feet[2]; al = e > 0 ? 1 : 0; risen = e; }
             const g = io(seg(t, b.m0, b.m0 + b.md)); if (g > 0) { lift = Math.sin(PI * g); f[0] = lerp(f[0], b.slot[0], g); f[1] = lerp(f[1], b.slot[1], g) + 150 * lift; f[2] = lerp(f[2], b.slot[2], g); }
             // the blueprint on the floor: a dashed centre line down to the card and a small cross where it stands
             const ba = risen * bpOut * fogA(f[0], 0, f[2]); if (ba > .01 && g <= 0) { const top = b.hov + b.h + 70; bp.add(f[0], top, f[2], f[0], 0, f[2], .32 * ba, .32 * ba, 1); bp.add(f[0] - 70, 1, f[2], f[0] + 70, 1, f[2], .5 * ba, .5 * ba, 0); bp.add(f[0], 1, f[2] - 70, f[0], 1, f[2] + 70, .5 * ba, .5 * ba, 0); } }
+          let sOv = -1; if (b === LB0 && t0 < .06 && window.__ixFk) { if (t0 < .05) { al = 0; sOv = soft(seg(t0, .02, .05)); } }
           b.al = al; b.bp = b.extra ? 0 : wave(f[2]);
           depth[i] = (f[0] - camera.position.x) * camF.x + (f[1] + b.h / 2 - camera.position.y) * camF.y + (f[2] - camera.position.z) * camF.z;
-          const wA = whiteAt(f[2], t), sa = al * Math.max(shOn * wA, (b.extra ? 0 : risen) * (1 - wA)) * (1 - .55 * lift) * (b.k === 3 ? .4 : 1); hP[i * 4] = f[0]; hP[i * 4 + 1] = Math.max(120, b.w * .62); hP[i * 4 + 2] = f[2]; hP[i * 4 + 3] = sa; }
+          const wA = whiteAt(f[2], t), sa = sOv >= 0 ? sOv : al * Math.max(shOn * wA, (b.extra ? 0 : risen) * (1 - wA)) * (1 - .55 * lift) * (b.k === 3 ? .4 : 1); hP[i * 4] = f[0]; hP[i * 4 + 1] = Math.max(120, b.w * .62); hP[i * 4 + 2] = f[2]; hP[i * 4 + 3] = sa; }
         ordA.sort(byDepth);
         for (let k = 0; k < NB; k++) { const b = bots[ordA[k]], R = b.cell === 6 ? HR : KR[b.cell], R2 = KR[b.k]; rF[k * 3] = b.now[0]; rF[k * 3 + 1] = b.now[1]; rF[k * 3 + 2] = b.now[2]; rS[k * 2] = b.w; rS[k * 2 + 1] = b.h;
           rU[k * 4] = R.uv[0]; rU[k * 4 + 1] = R.uv[1]; rU[k * 4 + 2] = R.uv[2]; rU[k * 4 + 3] = R.uv[3]; rU2[k * 4] = R2.uv[0]; rU2[k * 4 + 1] = R2.uv[1]; rU2[k * 4 + 2] = R2.uv[2]; rU2[k * 4 + 3] = R2.uv[3]; rL[k * 3] = b.al; rL[k * 3 + 1] = b.bp; rL[k * 3 + 2] = b.k; }
@@ -522,7 +537,7 @@
         for (const wz0 of [waveA]) { const wa = (wz0 < 1900 && wz0 > -17400 ? 1 : 0) * .85; if (wa > 0) { const N = 12, x0 = (CMIN - .7) * PX, x1 = (CMAX + .7) * PX; for (let q = 0; q < N; q++) { const xa = lerp(x0, x1, q / N), xb = lerp(x0, x1, (q + 1) / N), ea = Math.sin(PI * q / N), eb = Math.sin(PI * (q + 1) / N); bp.add(xa, 2, wz0, xb, 2, wz0, wa * ea, wa * eb, 0); } } }
         bp.end();
         // ---- the dashed lines: through the stack, then along the ground; gone before the march
-        marks.begin(); const lw = seg(t, S(.4), S(.55)), lineOut = 1 - seg(t, S(7.2), S(7.6)); marksA.material.uniforms.uMul.value = lw * lineOut; marksB.material.uniforms.uMul.value = 1 - lw; triA.material.uniforms.uMul.value = lw * lineOut; triB.material.uniforms.uMul.value = 1 - lw;
+        marks.begin(); const lw = seg(t, S(.4), S(.55)), lineOut = 1 - seg(t, S(2.2), S(2.5));   /* gone before the walk: from head height one of them cut diagonally past the robots (Praj 2026-12-03 6:52pm) */ marksA.material.uniforms.uMul.value = lw * lineOut; marksB.material.uniforms.uMul.value = 1 - lw; triA.material.uniforms.uMul.value = lw * lineOut; triB.material.uniforms.uMul.value = 1 - lw;
         const e2 = io(seg(t, S(.25), S(.55)));
         for (let m = 0; m < H.marks.length; m++) { const mk = H.marks[m], gx = GAPX[m % 3]; onSheet(0, mk.from, PA); onSheet(3, mk.to, PB);
           const ax = lerp(PA[0], gx, e2), ay = lerp(PA[1], .5, e2), az = lerp(PA[2], 500, e2), bx = lerp(PB[0], gx, e2), by = lerp(PB[1], .5, e2), bz = lerp(PB[2], -(NR + 8) * PZ, e2), N = e2 > 0 ? 40 : 1;
