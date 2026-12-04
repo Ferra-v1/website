@@ -31,7 +31,7 @@
     return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   // the hero: live while t is 0; the moment the reader scrolls it is held still, its own canvases hide, and the chain's first demo shows exactly the same picture
   const heroFrame = (it, t) => { const go = t > .0015;
-    if (go !== H.on) { H.on = go; if (go) { if (window.__skHold) window.__skHold(true); for (const p of it.parts) { p.stale = 1; p.last = -1; } it.active = -1;   /* only the scene on stage is measured in this frame; the others are measured in a quiet moment (below), never in the first frame of the scroll */ } else if (window.__skHold) window.__skHold(false); H.sk.classList.toggle('ix-gone', go); it.sec.classList.toggle('ix-live', go); }
+    if (go !== H.on) { H.on = go; if (go) { if (window.__skHold) window.__skHold(true); for (const p of it.parts) { p.stale = 1; p.last = -1; } it.active = -1;   /* only the scene on stage is measured in this frame; the others are measured in a quiet moment (below), never in the first frame of the scroll */ } else { for (const q of it.parts) if (q.run && !q.dead && q.last > 0) { try { q.run.frame(0); } catch (e) {} q.last = 0; }   /* back at the very top after a fast scroll: every scene returns to its first frame, so nothing of the steps is left over the hero */ if (window.__skHold) window.__skHold(false); } H.sk.classList.toggle('ix-gone', go); it.sec.classList.toggle('ix-live', go); }
     // the hero's words and price strip scroll away with the page (nothing fades); only the stack stays, in the pinned layer
     // which demo has the stage: the last one whose range has begun (the first one before its own start, so it sits on the hero's stack); the next one is started early so it is ready
     let k = 0; for (let i = 0; i < it.parts.length; i++) if (t >= it.parts[i].a && (i === 0 || it.parts[i].run)) k = i;   // a lazy part not yet loaded leaves the stage to the one before
@@ -39,7 +39,10 @@
     for (let i = 0; i <= k && i < it.parts.length; i++) if (go || i === 0) boot(it.parts[i]);
     { const nx = it.parts[k + 1]; if (nx && !nx.run && !nx.dead && (nx.d || D(nx.id))) { if (go && seg(t, it.parts[k].a, it.parts[k].b) > .9) boot(nx);   /* about to be needed: no more waiting */
         else if (!it.ib) { it.ib = 1; const q = window.requestIdleCallback ? f => window.requestIdleCallback(f, { timeout: go ? 400 : 4000 }) : f => setTimeout(f, 120); q(() => { it.ib = 0; boot(nx); nx.stale = 1; nx.last = -1; kick(); }); } } }
-    if (k !== it.active) { it.active = k; it.parts.forEach((p, i) => { p.stage.classList.toggle('on', i === k); if (i === k) { if (p.run && p.run.fit && p.stale !== 0) { p.run.fit(); p.stale = 0; } p.last = -1; } }); }
+    if (k !== it.active) { it.active = k;
+      // a later scene the reader has left by scrolling back up is put back to its first frame at once: it may have moved or hidden the scene before it (the floor slides the steps away), and a fast scroll can skip its own last frames (bug 2026-12-04: steps left shifted up)
+      for (let i = k + 1; i < it.parts.length; i++) { const q = it.parts[i]; if (q.run && !q.dead && q.last !== 0) { try { q.run.frame(0); } catch (e) {} q.last = 0; } }
+      it.parts.forEach((p, i) => { p.stage.classList.toggle('on', i === k); if (i === k) { if (p.run && p.run.fit && p.stale !== 0) { p.run.fit(); p.stale = 0; } p.last = -1; } }); }
     if (go && !it.ifit && it.parts.some((p, i) => i !== k && p.run && p.run.fit && p.stale)) { it.ifit = 1; const q = window.requestIdleCallback ? f => window.requestIdleCallback(f, { timeout: 500 }) : f => setTimeout(f, 150); q(() => { it.ifit = 0; const p = it.parts.find((p, i) => i !== it.active && p.run && p.run.fit && p.stale); if (p && H.on) { try { p.run.fit(); p.stale = 0; p.last = -1; } catch (e) {} kick(); } }); }
     // the scene before stays on screen under the next one while the next one opens over it (2026-12-02: the floor floods in from the forklift, no blank frame)
     if (k > 0) { const keep = seg(t, it.parts[k].a, it.parts[k].b) < .14, prev = it.parts[k - 1].stage; if (prev.classList.contains('on') !== keep) prev.classList.toggle('on', keep); }
