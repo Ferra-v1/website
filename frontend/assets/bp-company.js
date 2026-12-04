@@ -1,6 +1,6 @@
 // Company page and price report heroes, in the blueprint look (2026-12-02). Scroll drives every motion and reverses cleanly; transform and opacity only.
-//  - Company ([data-cx]): a giant humanoid in one cobalt tone with an arc of robot tiles circling it in real CSS perspective. Scrolling swings the arc away, shrinks the robot into one
-//    tall tile in the centre with the page's headline figure at its top, and slides a giant navy sentence behind it as a marquee.
+//  - Company ([data-cx]): the banner robot with an arc of blue robot cards round it. Scrolling drops the robot out of the frame, gathers the cards into one block that turns over
+//    into the big card with the page's headline figure, and runs a navy sentence along under that card.
 //  - Price report ([data-deck]): the report as a deck of drafted sheets turned about 29 degrees, the factory arm standing on the blue front sheet; the deck fans open as the hero scrolls away.
 //  - Tiles ([data-rise]) rise and settle as they scroll in.
 (() => {
@@ -15,43 +15,48 @@
   // ---------------------------------------------------------------- company hero
   const hero = document.querySelector('[data-cx]');
   if (hero) {
-    const pin = hero.querySelector('.cx-pin'), scene = hero.querySelector('.cx-scene'), card = hero.querySelector('.cx-card'), bg = hero.querySelector('.cx-cbg'), fig = hero.querySelector('.cx-fig'), copy = hero.querySelector('.cx-copy');
-    const stat = hero.querySelector('.cx-stat'), mq = hero.querySelector('.cx-mq'), mqt = hero.querySelector('.cx-mqt'), tiles = [...hero.querySelectorAll('.cx-t')];
-    const ZD = [10, 22, 34, 46, 58, 70];   // all in front of the figure, each a little nearer than the one before so a neighbour never covers a name   // every tile stands in front of the figure, alternately nearer
-    let W = 0, H = 0, phone = false, F, I, R, S0, tx0, ty0, ring, tw, th, mqW = 0, ready = false, lastW = -1, lastP = -1;
+    // 2026-12-03 (Praj): the banner robot stands in the middle of an arc of blue cards. Scrolling sends the robot down out of the frame while the cards fly in to one spot, close up edge to edge
+    // into a block exactly the size of the big card, and the block turns over as one piece: its back is the big card. The sentence then runs along under the card. Nothing fades.
+    const pin = hero.querySelector('.cx-pin'), scene = hero.querySelector('.cx-scene'), card = hero.querySelector('.cx-card'), robot = hero.querySelector('.cx-robot'), copy = hero.querySelector('.cx-copy');
+    const mq = hero.querySelector('.cx-mq'), mqt = hero.querySelector('.cx-mqt'), tiles = [...hero.querySelectorAll('.cx-t')];
+    const ZD = [10, 22, 34, 46, 58, 70], COLS = 2, ROWS = 3;
+    let W = 0, H = 0, phone = false, R, B, S = 1, ring, tw, th, mqW = 0, ready = false, lastW = -1, lastP = -1, PO0 = [0, 0];
     const measure = () => {
       W = pin.clientWidth; H = pin.clientHeight; phone = W < 900;
-      F = { x: card.offsetLeft, y: card.offsetTop, w: card.offsetWidth, h: card.offsetHeight };
-      I = { x: fig.offsetLeft, y: fig.offsetTop, w: fig.offsetWidth, h: fig.offsetHeight };
-      const ar = I.h / I.w;
-      if (!phone) { const gl = copy.parentElement.getBoundingClientRect().left + parseFloat(getComputedStyle(copy.parentElement).paddingLeft); let rw = Math.min(W * .4, H * .7, 560); R = { x: Math.max(16, gl - rw * .04), y: H * .13, w: rw, h: rw * ar }; }
-      else { const cb = copy.offsetTop + copy.offsetHeight; const rw = Math.min(W * .84, 380), rh = rw * ar; R = { x: (W - rw) / 2, y: Math.max(cb + 34, H * .4), w: rw, h: rh }; }
-      S0 = Math.max((R.w + 48) / F.w, (H + 48 - (R.y - 24)) / F.h);
-      tx0 = R.x + R.w / 2 - S0 * F.w / 2 - F.x; ty0 = R.y - 24 - F.y;
       tw = tiles[0].offsetWidth; th = tiles[0].offsetHeight;
-      // the arc: part of an ellipse under the figure, from lower left, over the chest, out to the right edge of the art area; evenly spaced by angle
+      const ar = 839 / 1136;
+      if (!phone) { const gl = copy.parentElement.getBoundingClientRect().left + parseFloat(getComputedStyle(copy.parentElement).paddingLeft); const rw = Math.min(W * .4, H * .52 / ar, 600); R = { x: Math.max(12, gl - rw * .04), y: H * .56 - rw * ar * .5, w: rw, h: rw * ar }; }
+      else { const cb = copy.offsetTop + copy.offsetHeight; const rw = Math.min(W * .8, 380), rh = rw * ar; R = { x: (W - rw) / 2, y: Math.max(cb + 40 + th * 1.1, H * .56), w: rw, h: rh }; }
+      robot.style.width = f1(R.w) + 'px';
+      // the block the cards stitch into, and so the big card: two cards wide, three tall, with room under it for the sentence
+      S = Math.min((phone ? W * .62 : Math.min(W * .3, 400)) / (COLS * tw), H * (phone ? .5 : .58) / (ROWS * th));
+      B = { w: COLS * tw * S, h: ROWS * th * S }; B.x = (W - B.w) / 2; B.y = H * (phone ? .44 : .43) - B.h / 2; B.cx = B.x + B.w / 2; B.cy = B.y + B.h / 2;
+      card.style.width = f1(B.w) + 'px'; card.style.height = f1(B.h) + 'px'; card.style.left = f1(B.x) + 'px'; card.style.top = f1(B.y) + 'px';
       const copyL = phone ? W : copy.getBoundingClientRect().left - pin.getBoundingClientRect().left;
-      if (phone) { const cx = W / 2; ring = { cx, cy: H * .8, a: Math.min(W * .46, cx - tw * .5 - 2), b: H * .296 }; }
-      else { const cx = R.x + R.w * .48; ring = { cx, cy: H * .9, a: Math.min(W * .3, (copyL - 18 - tw * .62 - cx) / .94, (cx - 10 - tw * .62) / .94), b: H * .5 }; }
-      scene.style.perspectiveOrigin = `${f1(ring.cx)}px ${f1(ring.cy - ring.b)}px`;
+      if (phone) { const cx = W / 2; ring = { cx, cy: R.y + R.h * 1.02, a: Math.min(W * .47, cx - tw * .5 - 2), b: R.h * 1.02 + th * .6 }; }
+      else { const cx = R.x + R.w * .5; ring = { cx, cy: R.y + R.h * 1.0, a: Math.min(R.w * .62, (copyL - 14 - tw * .62 - cx) / .94, (cx - 8 - tw * .62) / .94), b: R.h * 1.0 + th * .62 }; }   // the cards arc over the robot's head and down to its hands, never across its face
+      PO0 = [ring.cx, ring.cy - ring.b];
+      const room = H - (B.y + B.h); mq.style.top = f1(B.y + B.h + room * .12) + 'px'; mqt.style.fontSize = f1(Math.min(W * (phone ? .2 : .12), room * .62)) + 'px';
       mqW = mqt.scrollWidth; lastP = -1;
     };
     const pose = p => {
-      const a = seg(p, 0, .36), m = io(seg(p, .04, .42));
-      const S = lerp(S0, 1, m), tx = lerp(tx0, 0, m), ty = lerp(ty0, 0, m);
-      card.style.transform = `translate3d(${f1(tx)}px,${f1(ty)}px,0) scale(${S.toFixed(4)})`;
-      const ax = lerp(R.x, F.x + I.x, m), ay = lerp(R.y, F.y + I.y, m), aw = lerp(R.w, I.w, m), k = aw / (S * I.w);
-      fig.style.transform = `translate(${f1((ax - F.x - tx) / S - I.x)}px,${f1((ay - F.y - ty) / S - I.y)}px) scale(${k.toFixed(4)})`;
-      const gv = eo(seg(m, .78, 1)); bg.style.opacity = gv > 0 ? '1' : '0'; bg.style.transform = `scaleY(${gv.toFixed(4)})`;   // the card's ground rises solid behind the robot, never see-through
-      const sw = eo(a), op = 1, n = tiles.length,   /* the tiles leave by flying out past the edges, never by fading (Praj 2026-12-03) */ A0 = phone ? 170 : 165, A1 = phone ? 10 : 15;
-      tiles.forEach((t, i) => { const d = A0 + (A1 - A0) * i / (n - 1), dd = d + (d - 90) * 1.1 * sw, r = (dd) * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), k = 1 + 2.4 * sw * sw;
-        const x = ring.cx + ring.a * k * c, y = ring.cy - ring.b * k * s + (s < .5 ? sw * sw * H * 1.2 : 0), rz = -(90 - dd) * (phone ? .12 : .16);
-        t.style.transform = `translate3d(${f1(x - tw / 2)}px,${f1(y - th / 2)}px,${f1(ZD[i % 6] * (1 - sw))}px) rotateY(${f1(-c * 10)}deg) rotateZ(${f1(rz)}deg)`;
-        t.style.opacity = f3(op); t.style.visibility = op < .01 ? 'hidden' : ''; });
-      const cu = io(seg(p, .06, .3)); copy.style.opacity = ''; copy.style.transform = `translateY(${f1(-cu * (copy.offsetTop + copy.offsetHeight + 40))}px)`; copy.style.visibility = cu > .999 ? 'hidden' : '';   /* the words slide up off the screen */
-      stat.style.opacity = gv > 0 ? '1' : '0'; stat.style.transform = ''; stat.style.clipPath = `inset(${f1((1 - gv) * 100)}% 0 0 0)`;   /* the figure wipes up with the card's ground */
-      mq.style.opacity = p > .43 ? '1' : '0';
-      mqt.style.transform = `translate(${f1(lerp(W, -(mqW - W * .92), seg(p, .43, 1)))}px,-52%)`;
+      const n = tiles.length, travel = seg(p, .1, .46), stitch = eo(seg(p, .46, .53)), flip = io(seg(p, .56, .78)), th180 = 180 * flip, gap = (1 - stitch) * (phone ? 5 : 9);
+      const gAll = io(travel);
+      scene.style.perspectiveOrigin = `${f1(lerp(PO0[0], B.cx, gAll))}px ${f1(lerp(PO0[1], B.cy, gAll))}px`;
+      // the robot goes down out of the frame, whole
+      const rb = io(seg(p, .04, .4)); robot.style.transform = `translate3d(${f1(R.x + R.w * .06 * rb)}px,${f1(R.y + rb * (H - R.y + 30))}px,0) scale(${(1 - .12 * rb).toFixed(4)})`;
+      const sw = tw * S, sh = th * S, A0 = phone ? 170 : 165, A1 = phone ? 10 : 15;
+      tiles.forEach((t, i) => {
+        const g = io(clamp(travel * (1 + .06 * (n - 1)) - i * .06)), d = A0 + (A1 - A0) * i / (n - 1), r = d * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+        const x0 = ring.cx + ring.a * c, y0 = ring.cy - ring.b * s, col = i % COLS, row = (i / COLS) | 0;
+        const x1 = B.cx + (col - (COLS - 1) / 2) * (sw + gap), y1 = B.cy + (row - (ROWS - 1) / 2) * (sh + gap);
+        const x = lerp(x0, x1, g), y = lerp(y0, y1, g) - Math.sin(Math.PI * g) * H * .05, z = ZD[i % 6] * (1 - g), ry = -c * 10 * (1 - g), rz = -(90 - d) * (phone ? .12 : .16) * (1 - g), sc = lerp(1, S, g);
+        t.style.transform = `translate3d(${f1(B.cx)}px,${f1(B.cy)}px,0) rotateY(${f1(th180)}deg) translate3d(${f1(x - B.cx)}px,${f1(y - B.cy)}px,${f1(z)}px) rotateY(${f1(ry)}deg) rotateZ(${f1(rz)}deg) scale(${sc.toFixed(4)}) translate(${f1(-tw / 2)}px,${f1(-th / 2)}px)`;
+        t.style.opacity = ''; t.style.visibility = th180 >= 179.9 ? 'hidden' : ''; });
+      // the big card is the back of the block
+      card.style.visibility = th180 > 0 ? 'visible' : 'hidden'; card.style.transform = `rotateY(${f1(th180 - 180)}deg)`;
+      const cu = io(seg(p, .04, .26)); copy.style.opacity = ''; copy.style.transform = `translateY(${f1(-cu * (copy.offsetTop + copy.offsetHeight + 40))}px)`; copy.style.visibility = cu > .999 ? 'hidden' : '';
+      const mv = seg(p, .74, 1); mq.style.opacity = mv > 0 ? '1' : '0'; mqt.style.transform = `translate(${f1(lerp(W, -(mqW - W * .9), mv))}px,0)`;
     };
     const tick = () => {
       if (!ready) return;

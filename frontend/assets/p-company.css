@@ -150,3 +150,19 @@ svg.ck-n{display:none!important}
 :root .page main .cx-board .cx-a0 .cx-v.fnum{font-size:clamp(44px,4.6vw,64px)!important}
 @media (max-width:899px){:root .page main .cx-stat .cx-sv.fnum{font-size:46px!important}}
 @media (max-width:700px){:root .page main .cx-board .cx-v.fnum{font-size:28px!important}:root .page main .cx-board .cx-a0 .cx-v.fnum{font-size:44px!important}}
+
+/* 2026-12-03 (Praj): the hero's robot is the banner robot; the small cards are blue; they come together, stitch into one block and flip over into the big card; the sentence runs under the card */
+.cx-robot{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;z-index:0}
+.cx-robot img{display:block;width:100%;height:auto}
+.cx-card{left:0;top:0;overflow:hidden;transform-origin:50% 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;visibility:hidden;border-radius:0}
+.cx-card .cx-cbg{opacity:1;transform:none}
+.cx-card .cx-stat{position:absolute;left:0;top:0;width:100%;opacity:1}
+.cx-barm{position:absolute;left:50%;bottom:0;width:84%;height:auto;max-height:58%;object-fit:contain;object-position:50% 100%;transform:translateX(-50%);filter:drop-shadow(0 20px 26px rgba(6,14,40,.45))}
+.cx-t{transform-origin:0 0;-webkit-backface-visibility:hidden;border-radius:0}
+.cx-mq{transform:none;height:auto}
+.cx-mqt{transform:translate(100vw,0)}
+.cx-card{container-type:inline-size}
+.cx-card .cx-stat{padding:9cqw 8cqw 0}
+.cx-card .cx-sk{font-size:clamp(11px,5.2cqw,16px);max-width:none}
+:root:root .page main .cx-card .cx-stat .cx-sv.fnum{font-size:16.5cqw!important;white-space:nowrap;-webkit-text-stroke:max(1.4px,.7cqw) #fff}
+.cx-card .cx-sn{font-size:clamp(10px,4.6cqw,14px)}
