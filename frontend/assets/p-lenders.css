@@ -640,7 +640,7 @@ a.l-a-tag b{font:700 clamp(22px,2vw,28px)/1.15 var(--head,var(--serif));letter-s
 .page[data-page^="lender"]{--tile:#F4F5F7;--tnavy:#1C346C;--tslate:#4F5A6B;--tflood:linear-gradient(135deg,#173063 0%,#203A80 38%,#2944A1 74%,#2D48A3 100%);--tfig:"Inter","Inter Fallback",system-ui,sans-serif}
 /* grounds: the sections that held a bordered panel stand on plain white, so grey tiles read */
 .page[data-page^="lender"] section.g-fog{background:#fff!important;background-image:none!important;border:0!important}
-.page[data-page^="lender"] section.g-fog .sec-panel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.page[data-page^="lender"] section.g-fog .sec-panel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important}
 :root .page[data-page^="lender"] section.g-fog .sec-panel > .in{max-width:var(--w)!important;margin:0 auto;padding-left:max(var(--gl),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gl),env(safe-area-inset-right,0px))!important}
 .page[data-page^="lender"] section.g-fog .sec-panel::before,.page[data-page^="lender"] section.g-fog .sec-panel::after{content:none!important}
 /* the auction section: the headline figure as the page's one blue tile, the chart in a grey tile beside it */
@@ -752,3 +752,7 @@ a.l-a-tag b{font:700 clamp(22px,2vw,28px)/1.15 var(--head,var(--serif));letter-s
 .page[data-page="lender-questions.html"] .qx-fail .aq-fail.aqx .aq-fg svg{width:100%;height:auto;display:block}
 .aq-fail.aqx .aq-fk span{align-items:flex-start}.aq-fail.aqx .aq-fk span i{margin-top:5px}
 .page :is(.qx-doc,.q-fc) .qx-lk{font-size:clamp(15px,6.6cqw,17px)!important;gap:8px!important;padding-inline:14px!important}
+
+/* 2026-12-03: the 24% sizes itself to its card, so it can never run past the edge whatever the screen width */
+.page .lx-resale .lx-one{container-type:inline-size}
+.page .lx-resale .lx-one b{font-size:clamp(72px,min(10vw,46cqw),140px)}
