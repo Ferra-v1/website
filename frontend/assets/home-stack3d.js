@@ -74,7 +74,7 @@
       c.beginPath(); for (let x = st; x < PW; x += st) { c.moveTo(x, 0); c.lineTo(x, PH); } for (let y = st; y < PH; y += st) { c.moveTo(0, y); c.lineTo(PW, y); } c.lineWidth = .6 * lw; c.strokeStyle = 'rgba(255,255,255,.07)'; c.stroke();
       c.beginPath(); for (let x = st * 5; x < PW; x += st * 5) { c.moveTo(x, 0); c.lineTo(x, PH); } for (let y = st * 5; y < PH; y += st * 5) { c.moveTo(0, y); c.lineTo(PW, y); } c.lineWidth = .8 * lw; c.strokeStyle = 'rgba(255,255,255,.15)'; c.stroke(); c.restore();
       c.beginPath(); for (const [x, y] of [[26, 26], [PW - 26, 26], [26, PH - 26], [PW - 26, PH - 26]]) { c.moveTo(x - 7, y); c.lineTo(x + 7, y); c.moveTo(x, y - 7); c.lineTo(x, y + 7); } c.lineWidth = lw; c.strokeStyle = 'rgba(255,255,255,.5)'; c.stroke(); c.globalAlpha = 1; } };
-  const pA = [0, 0], pB = [0, 0], MARKS = [[.5, .06], [.62, .42], [.44, .78]];   // where the dashed lines pass through the robot's box: head, hands, knee
+  const pA = [0, 0], pB = [0, 0], MARKS = [[.5, .06], [.62, .42], [.44, .78]];   // where the dashed lines pass through the robot's box: head, hands, knee. The head line is not drawn (it ran off diagonally over the robot's head, Praj 2026-12-03); it stays in the list so the stack and floor keep their indexes
   const draw = () => { const e = eo(ent), lw = 1 / k; cam(); drawStatic(e);
     // the film: dimmed, with soft dark edges, so the robot and the white lines carry; the robot itself at full light, standing taller than its sheet
     { const c = begin(2); c.save(); rr(c, 0, 0, PW, PH, 26); c.clip(); if (plate.complete && plate.naturalWidth) c.drawImage(plate, FX, FY, FW, FH); else { c.fillStyle = '#8E9BC4'; c.fillRect(0, 0, PW, PH); }
@@ -92,8 +92,8 @@
         c.moveTo(x0, dy); c.lineTo(x1, dy); c.moveTo(x0, dy - tk); c.lineTo(x0, dy + tk); c.moveTo(x1, dy - tk); c.lineTo(x1, dy + tk); c.stroke(); } c.globalAlpha = 1; }                       // the measure across the feet
     // dashed lines run back through the stack from the drawing to the far sheet, with a small mark where each passes a sheet (Scale's own device)
     tx.setTransform(dpr, 0, 0, dpr, 0, 0); tx.clearRect(0, 0, top.width, top.height); const a = seg(ent, .6, 1); if (a > 0) { tx.strokeStyle = 'rgba(255,255,255,.4)'; tx.lineWidth = 1; tx.setLineDash([4, 6]); tx.globalAlpha = a; tx.beginPath();
-      for (const [u, v] of MARKS) { const x = RX + u * RW, y = RY + v * RH; proj(3, x, y, pA); proj(0, x, y, pB); tx.moveTo(pA[0], pA[1]); tx.lineTo(pB[0], pB[1]); } tx.stroke(); tx.setLineDash([]); tx.fillStyle = 'rgba(255,255,255,.85)';
-      for (const [u, v] of MARKS) for (let i = 0; i < NL; i++) { if (i === 2) continue; proj(i, RX + u * RW, RY + v * RH, pA); tx.beginPath(); tx.moveTo(pA[0] - 3.5, pA[1] - 3); tx.lineTo(pA[0] + 3.5, pA[1] - 3); tx.lineTo(pA[0], pA[1] + 3.5); tx.closePath(); tx.globalAlpha = a * (i === 3 ? 1 : .55); tx.fill(); } tx.globalAlpha = 1; } };
+      for (const [u, v] of MARKS.slice(1)) { const x = RX + u * RW, y = RY + v * RH; proj(3, x, y, pA); proj(0, x, y, pB); tx.moveTo(pA[0], pA[1]); tx.lineTo(pB[0], pB[1]); } tx.stroke(); tx.setLineDash([]); tx.fillStyle = 'rgba(255,255,255,.85)';
+      for (const [u, v] of MARKS.slice(1)) for (let i = 0; i < NL; i++) { if (i === 2) continue; proj(i, RX + u * RW, RY + v * RH, pA); tx.beginPath(); tx.moveTo(pA[0] - 3.5, pA[1] - 3); tx.lineTo(pA[0] + 3.5, pA[1] - 3); tx.lineTo(pA[0], pA[1] + 3.5); tx.closePath(); tx.globalAlpha = a * (i === 3 ? 1 : .55); tx.fill(); } tx.globalAlpha = 1; } };
   // ---- the loop: a new frame of the clip, the entrance, or the pointer easing
   const tick = now => { raf = 0; if (!vis || document.hidden || held) return; if (!t0 && gl && plate.complete) t0 = now;
     if (t0 && ent < 1) ent = clamp((now - t0) / 2000);
