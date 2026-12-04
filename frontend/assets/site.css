@@ -924,4 +924,4 @@ html:root:root:root:root:root:root:root:root body .page main .cb-pick .tb > labe
 html:root:root:root:root:root:root:root:root body .page main .cb-pick .tb > label select{width:100%!important}
 }
 /* square corners on the real-sales rows, like every other card (hard rule) */
-html body .page main table.r-tbl-a tr{border-radius:0!important}
+html:root:root:root:root:root:root:root:root body .page main table.r-tbl-a :is(tr,th,td,th > a){border-radius:0!important}
