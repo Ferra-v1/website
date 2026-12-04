@@ -376,6 +376,10 @@ html.pg-anim .pg-a .v-hl[data-pdraw].is-in .v-sp{opacity:1}
 .pg-a .ctx-ink{position:absolute;right:0;bottom:0;width:58%;height:100%;background:#2F48A4;-webkit-mask:var(--ink) right bottom/contain no-repeat;mask:var(--ink) right bottom/contain no-repeat;transition:transform .5s var(--bpa-ease)}
 .pg-a .ctx-v-ink .ctx-ink{width:100%;-webkit-mask-position:center bottom;mask-position:center bottom}
 .pg-a .ctx-t.ctx-v:hover .ctx-ink{transform:translateY(-4px)}
+/* the arm and the delivery robot are shaded in, the look of the white spec card on the place pages (Praj 2026-12-04): the render through that card's cobalt duotone
+   (#fcob, contrast 1.05) with its own line drawing over it in the card's navy at 70%, baked into one small picture each so no live colour filter runs here */
+.pg-a .ctx-ink[style*="arm-linew-512"]{background:url(/img/cob/arm-512.webp?v=d9d1a61ed2) right bottom/contain no-repeat;-webkit-mask:none;mask:none}
+.pg-a .ctx-ink[style*="rover-linew-512"]{background:url(/img/cob/rover-512.webp?v=eaad264c3a) center bottom/contain no-repeat;-webkit-mask:none;mask:none}
 .pg-a .ctx-fig{position:absolute;left:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:6px;max-width:62%}
 .pg-a .ctx-fig b{font:600 clamp(40px,3.6vw,52px)/1 Inter,var(--sans);letter-spacing:-.045em;color:#173063;font-variant-numeric:tabular-nums}
 .pg-a .ctx-fig small,.pg-a .ctx-cl{font:500 12.5px/1.35 var(--mono,ui-monospace,monospace);color:rgba(23,48,99,.72)}

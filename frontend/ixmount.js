@@ -38,7 +38,7 @@
     for (let i = 0; i < it.parts.length; i++) if (i <= k + 1 && (go || i === 0)) boot(it.parts[i]);
     if (k !== it.active) { it.active = k; it.parts.forEach((p, i) => { p.stage.classList.toggle('on', i === k); if (i === k) { if (p.run && p.run.fit) p.run.fit(); p.last = -1; } }); }
     // the scene before stays on screen under the next one while the next one opens over it (2026-12-02: the floor floods in from the forklift, no blank frame)
-    if (k > 0) { const keep = seg(t, it.parts[k].a, it.parts[k].b) < .09, prev = it.parts[k - 1].stage; if (prev.classList.contains('on') !== keep) prev.classList.toggle('on', keep); }
+    if (k > 0) { const keep = seg(t, it.parts[k].a, it.parts[k].b) < .14, prev = it.parts[k - 1].stage; if (prev.classList.contains('on') !== keep) prev.classList.toggle('on', keep); }
     const p = it.parts[k]; if (!go || !p.run || p.dead) return; const u = seg(t, p.a, p.b);
     if (u !== p.last || it.warm < 200) { p.last = u; try { p.run.frame(u); } catch (e) { console.error(p.id, e); p.dead = true; } } };
   const ahead = () => { const H2 = innerHeight * AHEAD;
