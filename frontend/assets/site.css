@@ -886,6 +886,6 @@ body::before{background:var(--tA)}
 
 /* 2026-12-04 phone pass: a footer link that wraps to two lines keeps clear air above and below it, and the form under a list of steps does not touch the last step */
 @media (max-width:899px){
-.foot2 .fcols a{padding-block:11px}
+:root:root:root:root footer.foot2 .fcols a{height:auto!important;min-height:44px!important;padding:0 0 21px!important}
 .page[data-page="lenders.html"] main .cb-g > .cb-r{margin-top:28px}
 }

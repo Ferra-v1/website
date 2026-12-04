@@ -45,3 +45,11 @@ Judge everything on a cheap phone, never on this Mac: 390 wide, processor slowed
 | `fresh` | every fingerprint matches the file served |
 
 Run the whole picture by hand before a big change ships: `node tools/lag.cjs <url> bad 4`, `node tools/evenpace.cjs <url> phone` and `desktop`, `node tools/webkit.cjs <url>`, `python3 tools/fresh.py <url>`.
+
+### Weak laptops and slow wifi (hard rule, Praj 2026-12-04)
+"Even on a shitty laptop with shitty ram or shitty wifi; this website needs to load absolutely beautifully; as clean as a youtube video; everything needs to be non laggy."
+- Test with the REAL graphics card: `chromium.launch({channel:'chromium'})` with the processor slowed 6 times (`ho/real.cjs` in the session scratchpad, or the same few lines anywhere). The headless shell draws WebGL in software and its frame times do not describe a real machine.
+- No frame over about 100ms anywhere in a scroll at 6 times slowdown; fix it before shipping, never log it as a loose end.
+- Never build a scene, measure a hidden scene or upload its pictures inside a scroll frame. Build ahead in an idle moment (`requestIdleCallback`), and only build at once when the reader is about to need it.
+- Nothing beyond the first screen is fetched with the first screen. After the page has loaded and gone quiet, fetch in the order the reader will meet things.
+- No picture more than about twice the size it is shown at on a 2x screen. `ho/imgs.cjs` lists offenders.
