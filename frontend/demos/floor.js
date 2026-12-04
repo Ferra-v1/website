@@ -96,11 +96,14 @@
       const pumpGo = () => { if (!pumping && UQ.length) { pumping = true; requestAnimationFrame(pump); } };
       const atlas = (kind, thick) => { const cv = document.createElement('canvas'); cv.width = ATW; cv.height = ATH; const c = cv.getContext('2d'), tex = texOf(cv, true), imgs = [];
         const paint = () => { c.clearRect(0, 0, ATW, ATH); c.imageSmoothingQuality = 'high'; imgs.forEach((im, q) => { if (!im.naturalWidth) return; const R = KR[q]; c.drawImage(im, R.x, R.y, R.w, R.h); if (thick) { c.drawImage(im, R.x + .8, R.y, R.w, R.h); c.drawImage(im, R.x, R.y + .8, R.w, R.h); } });
-          if (!thick) paintHero(); tex.needsUpdate = true; upload(tex); };
+          if (!thick) { paintHero(); paintLand(); } tex.needsUpdate = true; upload(tex); };
         let left = KINDS.length; KINDS.forEach(([n]) => { const im = new Image(); im.onload = im.onerror = () => { if (--left) return; UQ.push(() => { paint(); if (drawn) frame(lastT); }); pumpGo(); };
           im.src = PIC512[n][kind === 'line' ? 1 : 0]; imgs.push(im); });   // the atlas cells are 512 px, so the 512 px pictures lose nothing
         return { cv, c, tex, paint }; };
       let heroBotCv = null, PHO = null; const paintHero = () => { if (!PHO) return; const R = HR; PHO.c.clearRect(2 * CELL, CELL, CELL, CELL); if (heroBotCv && heroBotCv.width) { try { PHO.c.drawImage(heroBotCv, R.x, R.y, R.w, R.h); } catch (e) {} } };
+      // the forklift that comes down from the hero keeps its own picture on the floor (atlas cell 7), so the travelling picture and the standing robot are the same pixels and nothing swaps (Praj 2026-12-03 8:57pm: zero cuts)
+      let LR = null, LA = 1, landIm = null, landSrc = ''; const paintLand = () => { if (!PHO || !landIm || !landIm.naturalWidth) return; LR = cellR(7, landIm.naturalWidth, landIm.naturalHeight); PHO.c.clearRect(3 * CELL, CELL, CELL, CELL); try { PHO.c.drawImage(landIm, LR.x, LR.y, LR.w, LR.h); } catch (e) { LR = null; } };
+      const wantLand = F => { if (!F || !F.src || !F.h) return; LA = F.w / F.h; if (F.src === landSrc) return; landSrc = F.src; const im = new Image(); im.onload = () => { landIm = im; UQ.push(() => { paintLand(); PHO.tex.needsUpdate = true; upload(PHO.tex); if (drawn) frame(lastT); }); pumpGo(); }; im.src = F.src; };
       PHO = atlas('photo', false); const LIN = atlas('line', true);
 
       // ================= the ground: a plane with a fine drafting grid that fades into the blue, then the white ground that drains in =================
@@ -168,7 +171,7 @@
       // dive and the crane, while the camera is moving fast.
       const UPS = [[236, 512], [456, 512], [472, 512], [512, 407], [490, 512], [512, 510]], UTW = 2048, UTH = 1536;   // img/floor-up.webp: cells 0-5 photographs, 6-11 their line drawings
       const upR = q => { const w = UPS[q % 6][0], h = UPS[q % 6][1], x = (q % 4) * CELL + Math.floor((CELL - w) / 2), y = ((q / 4) | 0) * CELL + CELL - h; return new THREE.Vector4(x / UTW, 1 - (y + h) / UTH, w / UTW, h / UTH); };
-      const uBand = { value: new THREE.Vector3(1850, 2050, 0) }, UPT = (() => { const cv = document.createElement('canvas'); cv.width = UTW; cv.height = UTH; const tex = texOf(cv, true), im = new Image();
+      const uBand = { value: new THREE.Vector3(3200, 4600, 0) }, UPT = (() => { const cv = document.createElement('canvas'); cv.width = UTW; cv.height = UTH; const tex = texOf(cv, true), im = new Image();
         const go = () => { UQ.push(() => { cv.getContext('2d').drawImage(im, 0, 0); tex.needsUpdate = true; upload(tex); UQ.push(() => { uBand.value.z = 1; if (drawn) frame(lastT); }); pumpGo(); }); pumpGo(); };
         im.onload = () => { if (im.decode) im.decode().then(go, go); else go(); };   // decoded off the main thread first, then painted and uploaded one queued task at a time
         im.src = 'img/floor-up.webp?v=0fa25d0a11'; return tex; })();
@@ -180,10 +183,11 @@
       rg.setAttribute('iFeet', rFa); rg.setAttribute('iSize', rSa); rg.setAttribute('iRect', rUa); rg.setAttribute('iRect2', rU2a); rg.setAttribute('iAl', rLa); rg.instanceCount = NB;
       const robMesh = new THREE.Mesh(rg, MAT(SW_GLSL + 'attribute vec3 iFeet;\nattribute vec2 iSize;\nattribute vec4 iRect;\nattribute vec4 iRect2;\nattribute vec3 iAl;\nuniform vec3 uCam;\nuniform vec2 uFog;\nuniform vec4 uUp[12];\nuniform vec3 uBand;\nuniform float uHz;\nvarying vec2 vUv;\nvarying vec2 vUv2;\nvarying float vY;\nvarying float vA;\nvarying float vB;\nvarying float vS;\nvarying vec4 vX;\n' +
         'void main() { vec3 tc = uCam - iFeet; vec3 fh = normalize(vec3(tc.x, 0.0, tc.z) + vec3(0.0, 0.0, 1e-4)); vec3 rt = vec3(fh.z, 0.0, -fh.x);\n' +
-        ' float u = smoothstep(uBand.x, uBand.y, uCam.y) * uBand.z, fade = 1.0 - step(0.999, u); vec4 R = iRect, R2 = iRect2; vec2 q = vec2(position.x + 0.5, position.y);\n' +
-        ' vec3 w = iFeet + rt * (position.x * iSize.x) + vec3(0.0, position.y * iSize.y, 0.0); float yy = w.y, kind = position.z > 2.5 ? 2.0 : (position.z > 1.5 ? 1.0 : 0.0);\n' +
+        ' float noUp = step(50.0, iAl.z), u = smoothstep(uBand.x, uBand.y, uCam.y) * uBand.z, fade = max(noUp, 1.0 - step(0.999, u)); vec4 R = iRect, R2 = iRect2; vec2 q = vec2(position.x + 0.5, position.y);\n' +
+        ' vec3 lean = normalize(mix(vec3(0.0, 1.0, 0.0), normalize(cross(normalize(tc), rt)), u * noUp));\n' +
+        ' vec3 w = iFeet + rt * (position.x * iSize.x) + lean * (position.y * iSize.y); float yy = iFeet.y + position.y * iSize.y, kind = position.z > 2.5 ? 2.0 : (position.z > 1.5 ? 1.0 : 0.0);\n' +
         ' if (kind > 1.5) { w = vec3(iFeet.x, 1.0, iFeet.z) + rt * (position.x * iSize.x) + vec3(0.9, 0.0, -0.44) * (max(yy, 0.0) * 0.72); fade = 1.0; }\n' +
-        ' else if (kind > 0.5) { w.y = -w.y; fade *= (1.0 - wz(w.z)) * step(distance(iFeet, uCam), 6500.0) * step(uCam.y, 1500.0); } else if (position.z > 0.5) { int k = int(iAl.z + 0.5); R = uUp[k]; R2 = uUp[k + 6]; float hb = iSize.x * R.w * ' + UTH.toFixed(1) + ' / (R.z * ' + UTW.toFixed(1) + '); vec3 upv = normalize(cross(normalize(tc), rt)); w = iFeet + rt * (position.x * iSize.x) + upv * (position.y * hb); fade = u; yy = w.y; }\n' +
+        ' else if (kind > 0.5) { w.y = -w.y; fade *= (1.0 - wz(w.z)) * step(distance(iFeet, uCam), 6500.0) * step(uCam.y, 1500.0); } else if (position.z > 0.5) { int k = int(mod(iAl.z, 100.0) + 0.5); R = uUp[k]; R2 = uUp[k + 6]; float hb = iSize.x * R.w * ' + UTH.toFixed(1) + ' / (R.z * ' + UTW.toFixed(1) + '); vec3 upv = normalize(cross(normalize(tc), rt)); w = iFeet + rt * (position.x * iSize.x) + upv * (position.y * hb); fade = u * (1.0 - noUp); yy = w.y; }\n' +
         ' vUv = R.xy + q * R.zw; vUv2 = R2.xy + q * R2.zw; vY = yy; vB = iAl.y; vS = position.z > 0.5 && position.z < 1.5 ? 1.0 : 0.0;\n' +
         ' vX = vec4(position.y, smoothstep(1400.0, 8200.0, distance(w, uCam)) * (1.0 - wz(w.z)) * uHz, kind, wz(w.z));\n' +
         ' vA = iAl.x * fade * (1.0 - smoothstep(uFog.x, uFog.y, distance(w, uCam))); gl_Position = vA > 0.001 ? projectionMatrix * viewMatrix * vec4(w, 1.0) : vec4(2.0, 2.0, 2.0, 1.0); }',
@@ -480,7 +484,7 @@
       const LK = { key: '', s: null }, LS = ST(), LAND_A = .06, LAND_B = .14;
       // the edge between the white section and the floor, as a share of the stage height from the top: the page scrolls up, speeding up until the forklift lands (LAND_A), then easing to the top (LAND_B). No pause, one move.
       const edgeAt = t0 => { const hy = LK.hy || .62; if (t0 <= .012) return 1; if (t0 < LAND_A) { const x = seg(t0, .012, LAND_A); return 1 - (1 - hy) * x * x; } const d1 = LAND_A - .012, d2 = LAND_B - LAND_A, n = Math.max(1.2, 2 * (1 - hy) * d2 / (hy * d1)); return hy * Math.pow(1 - seg(t0, LAND_A, LAND_B), n); };
-      const landCam = t0 => { const F = window.__ixFk; if (!F || t0 >= LAND_B) return; const b = landBot(); if (!b) return; const r = stEl.getBoundingClientRect();
+      const landCam = t0 => { const F = window.__ixFk; wantLand(F); if (!F || t0 >= LAND_B) return; const b = landBot(); if (!b) return; const r = stEl.getBoundingClientRect();
         const key = W + ',' + Hh; if (LK.key !== key || (t0 < .004 && LK.f !== Math.round(F.y - r.top))) { LK.key = key; LK.f = Math.round(F.y - r.top);
           const q = F.q && F.q.length === 4 ? F.q : [[F.x, F.y], [F.x + F.w, F.y + F.h]]; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const c of q) { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); y0 = Math.min(y0, c[1]); y1 = Math.max(y1, c[1]); }
           const dy = Math.max(0, Math.min(.22 * Hh, Hh - 20 - (y1 - r.top))), yaw = (NARROW ? -12 : -24) * PI / 180, rx = Math.cos(yaw) * b.w / 2, rz = -Math.sin(yaw) * b.w / 2, fx = b.feet[0], fz = b.feet[2];
@@ -531,8 +535,8 @@
           depth[i] = (f[0] - camera.position.x) * camF.x + (f[1] + b.h / 2 - camera.position.y) * camF.y + (f[2] - camera.position.z) * camF.z;
           const wA = whiteAt(f[2], t), sa = sOv >= 0 ? sOv : al * Math.max(shOn * wA, (b.extra ? 0 : risen) * (1 - wA)) * (1 - .55 * lift) * (b.k === 3 ? .4 : 1); hP[i * 4] = f[0]; hP[i * 4 + 1] = Math.max(120, b.w * .62); hP[i * 4 + 2] = f[2]; hP[i * 4 + 3] = sa; }
         ordA.sort(byDepth);
-        for (let k = 0; k < NB; k++) { const b = bots[ordA[k]], R = b.cell === 6 ? HR : KR[b.cell], R2 = KR[b.k]; rF[k * 3] = b.now[0]; rF[k * 3 + 1] = b.now[1]; rF[k * 3 + 2] = b.now[2]; rS[k * 2] = b.w; rS[k * 2 + 1] = b.h;
-          rU[k * 4] = R.uv[0]; rU[k * 4 + 1] = R.uv[1]; rU[k * 4 + 2] = R.uv[2]; rU[k * 4 + 3] = R.uv[3]; rU2[k * 4] = R2.uv[0]; rU2[k * 4 + 1] = R2.uv[1]; rU2[k * 4 + 2] = R2.uv[2]; rU2[k * 4 + 3] = R2.uv[3]; rL[k * 3] = b.al; rL[k * 3 + 1] = b.bp; rL[k * 3 + 2] = b.k; }
+        for (let k = 0; k < NB; k++) { const b = bots[ordA[k]], own = b === LB0 && LR, R = own ? LR : (b.cell === 6 ? HR : KR[b.cell]), R2 = KR[b.k]; rF[k * 3] = b.now[0]; rF[k * 3 + 1] = b.now[1]; rF[k * 3 + 2] = b.now[2]; rS[k * 2] = own ? b.h * LA : b.w; rS[k * 2 + 1] = b.h;
+          rU[k * 4] = R.uv[0]; rU[k * 4 + 1] = R.uv[1]; rU[k * 4 + 2] = R.uv[2]; rU[k * 4 + 3] = R.uv[3]; rU2[k * 4] = R2.uv[0]; rU2[k * 4 + 1] = R2.uv[1]; rU2[k * 4 + 2] = R2.uv[2]; rU2[k * 4 + 3] = R2.uv[3]; rL[k * 3] = b.al; rL[k * 3 + 1] = b.bp; rL[k * 3 + 2] = b.k + (b.cell === 6 || b === LB0 ? 100 : 0); }
         rFa.needsUpdate = rSa.needsUpdate = rUa.needsUpdate = rU2a.needsUpdate = rLa.needsUpdate = hPa.needsUpdate = true;
         // ---- the floor's dimension lines draw on through the overview, the ground's drafting shows from the hand-over until the march
         const gOn = seg(t, S(.4), S(.8)) * (1 - seg(t, S(7.6), S(8.0))); groundM.material.uniforms.uMul.value = gOn; groundM.visible = gOn > 0;
