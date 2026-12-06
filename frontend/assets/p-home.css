@@ -505,3 +505,6 @@ h2.h-c{max-width:none}
 .page .h-bento.band-n.band-nv{background:#0C2338;padding-block:var(--h-sec) 40px}
 @media (max-width:760px){.page .h-bento.band-n.band-nv{padding-bottom:28px}}
 .page .h-bento.band-n .h-bc h3{color:#fff}
+/* 2026-12-06: the price range reads as a chart band, never a slider (Praj: "looks too much like a slider u can toggle"). Same language as the guides' range charts: a flat band from auction to asking, a thin mark at the likely sale. */
+html:root:root:root:root body .h-frb{height:28px;margin:12px 0 0;border-radius:0;pointer-events:none;background:linear-gradient(#E3E6EC,#E3E6EC) center/100% 12px no-repeat}
+html:root:root:root:root body .h-frb i{top:0;width:2px;height:28px;margin:0 0 0 -1px;border-radius:0;background:var(--brass-d);box-shadow:none}
