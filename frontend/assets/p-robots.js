@@ -154,7 +154,7 @@
       const count = near ? 'Read from arms for sale near this age.' : 'Worked out from other ages.';
       read.querySelector('.r-rb').textContent = thin ? `A rough figure. ${count}` : count;
       // the range under the figure: low and high asking prices at the bar's ends, the typical one marked on it (2026-11-25: a picture, not a sentence)
-      read.querySelector('.r-rlo').textContent = money(c[0]); read.querySelector('.r-rhi').textContent = money(c[2]); read.querySelector('.r-rmid').style.left = (c[2] > c[0] ? (c[1] - c[0]) / (c[2] - c[0]) * 100 : 50).toFixed(1) + '%';
+      read.querySelector('.r-rlo').textContent = money(c[0]); read.querySelector('.r-rhi').textContent = money(c[2]); { const x = (c[2] > c[0] ? (c[1] - c[0]) / (c[2] - c[0]) * 100 : 50).toFixed(1) + '%', tk = read.querySelector('.r-rtk'); read.querySelector('.r-rmid').style.left = x; if (tk) { tk.style.setProperty('--x', x); tk.querySelector('b').textContent = money(c[1]); } }
       { const rl = read.querySelector('.r-rl'); if (rl) rl.href = `/price#r=${D.id}&y=${y}`; }   // the robot and year only: the tool shows this asking price itself, and would read a price in the link as what the whole working robot cost
       range.value = sel; range.setAttribute('aria-valuetext', `${sel} years old, about ${money(c[1])}`);
       th.textContent = `\u2039 ${sel === 1 ? '1 year' : sel + ' years'} \u203a`;

@@ -1302,3 +1302,15 @@ main section[id]{scroll-margin-top:60px}
 .page .r-rank .r-br-x{background:transparent}
 .page main .r-tf .fnum,.page .r-trn2 .r-tf .fnum{color:#1C346C!important;font-family:var(--serif);font-weight:800;letter-spacing:-.035em}
 .page main .r-tf .fl{color:#4F5A6B}
+/* 2026-12-06: "Most ask between" reads as a measured scale, never a slider (Praj: "looks too much like a slider u can toggle"). Same scale as Home: a flat band from the low to the high asking price with end ticks under their figures, and the typical price as a thin mark that runs down to its own label. */
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"cap cap" "lo hi" "bar bar" "tk tk";column-gap:12px;row-gap:0;align-items:end;padding-bottom:0}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rcap{grid-area:cap;order:0;margin:0 0 4px}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg > .r-rlo{grid-area:lo;justify-self:start;min-height:0;display:block}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg > .r-rhi{grid-area:hi;justify-self:end;min-height:0;display:block}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar{grid-area:bar;position:relative;height:20px;padding:0;margin:10px 0 0;border-radius:0;background:linear-gradient(#D9DEEA,#D9DEEA) center/100% 12px no-repeat!important;background-clip:border-box!important}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar::before,html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar::after{content:"";position:absolute;top:0;width:2px;height:20px;background:var(--ink)}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar::before{left:0}html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar::after{right:0}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rmid{top:0;width:2px;height:36px;margin:0 0 0 -1px;border-radius:0;background:var(--cobalt);box-shadow:none;z-index:1}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rtk{grid-area:tk;position:relative;display:block;height:1.4em;margin-top:18px;font-size:16px;line-height:1.4}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rtk-l{position:absolute;top:0;left:clamp(64px,var(--x),calc(100% - 64px));transform:translateX(-50%);white-space:nowrap;color:var(--ink2)}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rtk-l b{font-weight:600;color:var(--cobalt);font-variant-numeric:tabular-nums}

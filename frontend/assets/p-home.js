@@ -46,7 +46,7 @@ window.FerraRoll = (el, text) => {
     // round 2b: the hero window's four prices, each bar against the larger of worth and asking, and the top bar's crumb
     if ($('h-w2')) { R($('h-w2'), usd(e.worth)); const top = Math.max(e.worth, e.ask); [['w', e.worth], ['a', e.ask], ['l', e.likely], ['u', e.floor]].forEach(([c, v]) => $('h-' + c + 'b').style.setProperty('--f', (v / top).toFixed(4))); }
     if ($('h-crumb')) $('h-crumb').textContent = rSel.options[rSel.selectedIndex].text + ', ' + y;
-    if ($('h-lm')) $('h-lm').style.left = (e.ask > e.floor ? (e.likely - e.floor) / (e.ask - e.floor) * 100 : 50).toFixed(1) + '%';
+    { const x = (e.ask > e.floor ? (e.likely - e.floor) / (e.ask - e.floor) * 100 : 50).toFixed(1) + '%'; if ($('h-lm')) $('h-lm').style.left = x; if ($('h-lk')) $('h-lk').style.setProperty('--x', x); }
     const href = `/price#r=${id}&y=${y}`;
     $('h-go').href = href;
     draw(B.x[id][5]);
