@@ -1310,7 +1310,19 @@ html:root:root:root:root:root:root:root:root body .page .r-read .r-rg > .r-rhi{g
 html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar{grid-area:bar;position:relative;height:20px;padding:0;margin:10px 0 0;border-radius:0;background:linear-gradient(#D9DEEA,#D9DEEA) center/100% 12px no-repeat!important;background-clip:border-box!important}
 html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar::before,html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar::after{content:"";position:absolute;top:0;width:2px;height:20px;background:var(--ink)}
 html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar::before{left:0}html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rbar::after{right:0}
-html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rmid{top:0;width:2px;height:36px;margin:0 0 0 -1px;border-radius:0;background:var(--cobalt);box-shadow:none;z-index:1}
-html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rtk{grid-area:tk;position:relative;display:block;height:1.4em;margin-top:18px;font-size:16px;line-height:1.4}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rmid{top:0;width:2px;height:20px;margin:0 0 0 -1px;border-radius:0;background:var(--cobalt);box-shadow:none;z-index:1}
+html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rtk{grid-area:tk;position:relative;display:block;height:1.4em;margin-top:6px;font-size:16px;line-height:1.4}
 html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rtk-l{position:absolute;top:0;left:clamp(64px,var(--x),calc(100% - 64px));transform:translateX(-50%);white-space:nowrap;color:var(--ink2)}
 html:root:root:root:root:root:root:root:root body .page .r-read .r-rg .r-rtk-l b{font-weight:600;color:var(--cobalt);font-variant-numeric:tabular-nums}
+/* 2026-12-06: every price range on the robot pages uses the Home scale, never a slider look (Praj: "make sure the other toggles look like this"). Square band, a 2px end tick at each end, the typical price a 2px mark sticking out the same 4px above and below the band, the likely sale a small filled square (was a hollow ring, which read as a knob). */
+html:root:root:root:root:root:root:root:root body .page main :is(.r-br-r,.r-fc-r){border-radius:0!important;--tk:#0C2338}
+html:root:root:root:root:root:root:root:root body .page main :is(.r-br-r,.r-fc-r)::before,html:root:root:root:root:root:root:root:root body .page main :is(.r-br-r,.r-fc-r)::after{content:"";position:absolute;top:-4px;width:2px;height:20px;background:var(--tk)}
+html:root:root:root:root:root:root:root:root body .page main :is(.r-br-r,.r-fc-r)::before{left:0}html:root:root:root:root:root:root:root:root body .page main :is(.r-br-r,.r-fc-r)::after{right:0}
+html:root:root:root:root:root:root:root:root body .page main :is(.r-band,.r-cmp .r-br.on,.r-rank .r-br.on,.pnl-v) :is(.r-br-r,.r-fc-r){--tk:#fff}
+html:root:root:root:root:root:root:root:root body .page main :is(.r-br-m,.r-fc-m){top:4px;width:2px;height:20px;margin-left:-1px;border-radius:0;z-index:1}
+html:root:root:root:root:root:root:root:root body .page main .r-br.on .r-br-m{width:3px;margin-left:-1.5px}
+html:root:root:root:root:root:root:root:root body .page main .r-br-s{top:10px;width:8px;height:8px;margin-left:-4px;border-radius:0;background:#6F8BE8;box-shadow:none;z-index:2}
+html:root:root:root:root:root:root:root:root body .page main .r-band .r-br-s{background:#D4DEFF}
+html:root:root:root:root:root:root:root:root body .page main .r-key .k-sdot{width:8px;height:8px;border-radius:0;background:#6F8BE8;box-shadow:none}
+html:root:root:root:root:root:root:root:root body .page main .r-band .r-key .k-sdot{background:#D4DEFF}
+html:root:root:root:root:root:root:root:root body .page main .r-key .k-tick{width:2px;height:16px;border-radius:0}
