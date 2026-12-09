@@ -122,7 +122,7 @@
     octx.globalAlpha = a * a * (3 - 2 * a); octx.fillStyle = '#E4EEFF'; octx.fill(p); octx.globalAlpha = 1; };
   const onScroll = () => { if (!fraf) fraf = requestAnimationFrame(flight); };
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { size(); staticDone = -1; onScroll(); kick(); }, { passive: true });
+  { let __w = innerWidth, __h = innerHeight; const realResize = () => { if (innerWidth === __w && Math.abs(innerHeight - __h) <= __h * .25) return false; __w = innerWidth; __h = innerHeight; return true; };   /* 2026-12-08: a phone address bar showing or hiding is not a resize */ addEventListener('resize', () => { if (!realResize()) return; size(); staticDone = -1; onScroll(); kick(); }, { passive: true }); }
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) kick(); }).observe(host);
   document.addEventListener('visibilitychange', kick);
   window.__skdbg = () => ({ mediaT, ent, hand, k, R });

@@ -26,9 +26,11 @@
   const H = hero && { box: hero.sec.querySelector('.h-hero'), words: hero.sec.querySelector('.rh-in > h1'), copy: hero.sec.querySelector('.rh-copy'), tick: hero.sec.querySelector('.rh-tick'), sk: hero.sec.querySelector('.rh-bot.sk'), on: false, lead: hero ? hero.parts[0].a : 0 };
   const boot = p => { if (p.run || p.dead) return; if (!p.d) { p.d = D(p.id) || null; if (!p.d) return; }   /* a lazy demo is fetched by ahead(), two screens early */ try { p.run = p.d.init(p.cv, pose); } catch (e) { console.error(p.id, e); p.dead = true; } };
   const start = it => { if (it.run || it.dead) return; if (it.d.lazy) { const d = D(it.id); if (!d) { want(it.id); return; } it.d = d; } try { it.run = it.d.init(it.cv, {}); } catch (e) { console.error(it.d.id, e); it.dead = true; } };
+  // a steady screen height (2026-12-08): a phone's address bar showing or hiding changes innerHeight by about 10%, which used to nudge every scene; it is taken again only when the width changes or the height moves more than a quarter
+  let SH = innerHeight, SW = innerWidth; addEventListener('resize', () => { if (innerWidth !== SW || Math.abs(innerHeight - SH) > SH * .25) { SH = innerHeight; SW = innerWidth; } }, { passive: true });
   const T = it => { const r = it.sec.getBoundingClientRect();
     if (it.kind === 'reveal') { if (it.t0 == null) { if (r.top < innerHeight * .62 && r.bottom > innerHeight * .3) it.t0 = now(); else return 0; } return clamp((now() - it.t0) / 1000 / (it.d.dur || 9)); }
-    return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+    return clamp(-(r.top + (window.__syOff ? window.__syOff() : 0)) / Math.max(1, r.height - SH)); };   // the smoothed scroll (site.js), so the scene glides
   // the hero: live while t is 0; the moment the reader scrolls it is held still, its own canvases hide, and the chain's first demo shows exactly the same picture
   const heroFrame = (it, t) => { const go = t > .0015;
     if (go !== H.on) { H.on = go; if (go) { if (window.__skHold) window.__skHold(true); for (const p of it.parts) { p.stale = 1; p.last = -1; } it.active = -1;   /* only the scene on stage is measured in this frame; the others are measured in a quiet moment (below), never in the first frame of the scroll */ } else { for (const q of it.parts) if (q.run && !q.dead && q.last > 0) { try { q.run.frame(0); } catch (e) {} q.last = 0; }   /* back at the very top after a fast scroll: every scene returns to its first frame, so nothing of the steps is left over the hero */ if (window.__skHold) window.__skHold(false); } H.sk.classList.toggle('ix-gone', go); it.sec.classList.toggle('ix-live', go); }
@@ -60,8 +62,10 @@
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
   const io = new IntersectionObserver(es => { for (const e of es) { const it = items.find(i => i.sec === e.target); if (it) it.near = e.isIntersecting; } kick(); }, { rootMargin: '500px 0px' });
   items.forEach(it => io.observe(it.sec)); ahead();
+  if (window.__onSy) window.__onSy(kick);
   addEventListener('scroll', () => { ahead(); for (const it of items) it.warm = Math.min(it.warm, 190); kick(); }, { passive: true });
-  addEventListener('resize', () => { for (const it of items) { for (const p of it.parts || [it]) { if (p.run && p.run.fit) { p.run.fit(); p.stale = 0; } p.last = -1; } it.warm = 0; } kick(); });
+  let FW = innerWidth, FH = innerHeight;
+  addEventListener('resize', () => { if (innerWidth === FW && Math.abs(innerHeight - FH) <= FH * .25) return; FW = innerWidth; FH = innerHeight;   /* a phone address bar is not a resize: no refit mid-scroll */ for (const it of items) { for (const p of it.parts || [it]) { if (p.run && p.run.fit) { p.run.fit(); p.stale = 0; } p.last = -1; } it.warm = 0; } kick(); });
   window.__ix = () => items.map(it => ({ id: it.d.id, kind: it.kind, t: it.last, top: Math.round(it.sec.getBoundingClientRect().top + scrollY), h: it.sec.offsetHeight, range: it.kind === 'hero' ? it.sec.offsetHeight - innerHeight : undefined,
     parts: it.parts && it.parts.map(p => ({ id: p.id, a: p.a, b: p.b, t: p.last, ready: !!p.run, dead: p.dead })) }));
 })();

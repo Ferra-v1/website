@@ -57,7 +57,7 @@
       gW.setAttribute('transform', `translate(0 ${d})`); eW.setAttribute('transform', `translate(0 ${H}) scale(1 ${((m2 + 4 + d) / (m2 + 4)).toFixed(4)}) translate(0 ${-H})`);
     };
     const tick = now => { raf = 0; if (!ready) return; if (e < 1) { if (!t0) t0 = now; e = clamp((now - t0) / 900); }
-      const r = hero.getBoundingClientRect(), span = innerHeight * (innerWidth < 700 ? .55 : .65); p = clamp(-r.top / span);
+      const r = hero.getBoundingClientRect(), span = innerHeight * (innerWidth < 700 ? .55 : .65); p = clamp(-(r.top + (window.__syOff ? window.__syOff() : 0)) / span);
       pose(); if (e < 1) raf = requestAnimationFrame(tick); };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
     // the entrance starts once the robot, its drawing and the warehouse have decoded
@@ -66,7 +66,7 @@
     pose();
     let vis = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) kick(); }).observe(art);
-    addEventListener('scroll', () => { if (vis) kick(); }, { passive: true });
+    addEventListener('scroll', () => { if (vis) kick(); }, { passive: true }); if (window.__onSy) window.__onSy(() => { if (vis) kick(); });
     addEventListener('resize', () => { const w = art.clientWidth; if (w === lastW) return; lastW = w; cq = w / 100; kick(); }, { passive: true });
   }
 })();

@@ -15,7 +15,7 @@ window.FX = (() => {
   const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   // one 3D scene on one canvas. The canvas is clear: the blueprint ground (the banner's blue gradient and thin grid) is painted behind it by the page, so never fill the background.
   // For depth, fade things toward FX.C.fog (the ground's middle blue), for example scene.fog = new THREE.Fog(FX.C.fog, near, far).
-  const stage = (canvas, o = {}) => { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); r.setClearColor(0x000000, 0); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const stage = (canvas, o = {}) => { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); r.setClearColor(0x000000, 0); r.setPixelRatio(Math.min(innerWidth < 700 ? 1.5 : 2, window.devicePixelRatio || 1));
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(o.fov || 32, 16 / 9, o.near || .1, o.far || 6000);
     const fit = () => { const w = canvas.clientWidth || 960, h = canvas.clientHeight || 540; r.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
     fit(); return { renderer: r, scene, camera, fit, draw: () => r.render(scene, camera) }; };

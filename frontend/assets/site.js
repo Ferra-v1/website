@@ -1,3 +1,13 @@
+/* 2026-12-08 scroll feel (design-loop/scroll-feel-2026-12-08/PLAN.md): one smoothed scroll position that every scroll-linked scene reads, so a mouse-wheel click or a trackpad
+   jitter becomes an even glide. The page itself always scrolls natively; only the scenes follow it, covering 10% of the gap each 60th of a second (worked out from real time,
+   so a slow laptop feels the same). A jump over 1.5 screens (a link, the Home key, a hard flick) lands at once; reduced motion follows the scroll exactly. */
+(() => { if (window.__sy) return; const rm = matchMedia('(prefers-reduced-motion: reduce)'), subs = new Set(); let sy = scrollY, raf = 0, last = 0;
+  const step = now => { raf = 0; const dt = last ? Math.min(64, now - last) : 16.667; last = now; const y = scrollY, gap = y - sy;
+    if (rm.matches || Math.abs(gap) > innerHeight * 1.5 || Math.abs(gap) < 2) sy = y; else sy += gap * (1 - Math.pow(.9, dt / 16.667));
+    subs.forEach(f => { try { f(); } catch (e) {} }); if (sy !== y) raf = requestAnimationFrame(step); else last = 0; };
+  const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+  addEventListener('scroll', go, { passive: true }); addEventListener('resize', () => { sy = scrollY; go(); }, { passive: true });
+  window.__sy = () => sy; window.__syOff = () => scrollY - sy; window.__onSy = f => { subs.add(f); }; })();
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');

@@ -51,12 +51,12 @@
     cards.forEach((c, i) => { c.style.minHeight = h + 'px'; c.style.top = i * GAP + 'px'; }); wins.style.height = h + pile + 'px';
     pinTop = Math.round(hdr + Math.max(24, (innerHeight - hdr - pin.offsetHeight) / 2)); how.style.setProperty('--pin-top', pinTop + 'px');
     step = Math.round(innerHeight * .45); how.style.height = pin.offsetHeight + (cards.length - 1) * step + 'px'; };
-  const go = () => { raf = 0; if (!wide.matches) return; const wr = wins.getBoundingClientRect(), hr = how.getBoundingClientRect(), sc = Math.max(0, pinTop - hr.top); let top = 0; const ps = cards.map((c, i) => i ? Math.max(0, Math.min(1, (sc - (i - 1) * step) / step)) : 1);
+  const go = () => { raf = 0; if (!wide.matches) return; const wr = wins.getBoundingClientRect(), hr = how.getBoundingClientRect(), sc = Math.max(0, pinTop - hr.top - (window.__syOff ? window.__syOff() : 0)); let top = 0; const ps = cards.map((c, i) => i ? Math.max(0, Math.min(1, (sc - (i - 1) * step) / step)) : 1);
     ps.forEach((p, i) => { if (p >= .55) top = i; });
     cards.forEach((c, i) => { const p = ps[i], depth = Math.max(0, top - i), from = Math.max(0, innerHeight - wr.top - i * GAP) + 24;
       c.style.transform = p >= 1 ? (depth ? `scale(${(1 - depth * .035).toFixed(3)})` : '') : `translate3d(0,${((1 - ease(p)) * from).toFixed(1)}px,0)`; c.style.visibility = p > 0 ? 'visible' : 'hidden'; c.style.filter = depth ? `brightness(${(1 - depth * .05).toFixed(3)})` : ''; });
     steps.forEach((s2, k) => s2.classList.toggle('on', k === top)); };
   const kick = () => { if (!raf) raf = requestAnimationFrame(go); };
   lay(); addEventListener('load', () => { lw = 0; lay(); kick(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lw = 0; lay(); kick(); });
-  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', () => { lay(); kick(); }); go();
+  addEventListener('scroll', kick, { passive: true }); if (window.__onSy) window.__onSy(kick); { let __w = innerWidth, __h = innerHeight; const realResize = () => { if (innerWidth === __w && Math.abs(innerHeight - __h) <= __h * .25) return false; __w = innerWidth; __h = innerHeight; return true; };   /* 2026-12-08: a phone address bar showing or hiding is not a resize */ addEventListener('resize', () => { if (!realResize()) return; lay(); kick(); }); } go();
 })();

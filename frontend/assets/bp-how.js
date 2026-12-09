@@ -89,7 +89,7 @@
       words.forEach((w, i) => { const e0 = i === 0 ? 1 : io(seg(s, i - .04, i + .04)), e1 = i === 4 ? 0 : io(seg(s, i + 1 - .04, i + 1 + .04)), o = list ? lerp(.24, 1, e0) - .5 * e1 : Math.min(e0, 1 - e1);
         put(w, 'opacity', f2(o)); put(w, 'transform', list ? 'none' : `translateY(${f2((1 - e0) * 22 - e1 * 22)}px)`); put(w, 'visibility', o > 0 ? 'visible' : 'hidden'); });
     };
-    return { room, render, imgs, len: (W, H) => (W < 700 ? .66 : .64) * H * 5 };
+    return { room, render, imgs, len: (W, H) => .5 * H * 5 };   // 2026-12-08: half a screen per step (scroll-feel PLAN.md rule 4), was about two thirds
   };
 
   // =========================================================== Methodology: the drafted sheet
@@ -136,9 +136,9 @@
     rig.style.left = f2(cx) + 'px'; rig.style.top = f2(cy) + 'px'; scene.style.perspective = f2(EYE * k) + 'px'; scene.style.perspectiveOrigin = `${f2(cx)}px ${f2(cy)}px`;
     scene.style.setProperty('--lw', f2(1.25 / k) + 'px'); scene.style.setProperty('--fs', f2(Math.max(15, 12.5 / k)) + 'px'); scene.style.setProperty('--fb', f2(Math.max(22, 14 / k)) + 'px');
     top0 = host.getBoundingClientRect().top + scrollY; end = top0 + Math.max(1, host.offsetHeight - stick.offsetHeight); lastP = -1; tick(); };   // the pin ends when the hero's last part leaves; the motion runs right to it
-  const prog = () => reduce ? 1 : clamp(scrollY / end);
+  const prog = () => reduce ? 1 : clamp((window.__sy ? window.__sy() : scrollY) / end);
   let raf = 0; const tick = () => { raf = 0; const p = prog(); if (p !== lastP) { lastP = p; B.render(p); } };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true }); if (window.__onSy) window.__onSy(() => { if (!raf) raf = requestAnimationFrame(tick); });
   addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = -1; fit(); } }, { passive: true });
   fit();
   // the pictures are decoded before the stack shows, so nothing pops in mid-motion

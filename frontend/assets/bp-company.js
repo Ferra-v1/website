@@ -67,7 +67,7 @@
       if (!ready) return;
       if (pin.clientWidth !== lastW) { lastW = pin.clientWidth; measure(); }
       const r = hero.getBoundingClientRect(), span = hero.offsetHeight - H;
-      let p = span > 0 ? clamp(-r.top / span) : 0; if (reduce) p = p < .45 ? 0 : 1;
+      let p = span > 0 ? clamp(-(r.top + (window.__syOff ? window.__syOff() : 0)) / span) : 0; if (reduce) p = p < .45 ? 0 : 1;
       if (Math.abs(p - lastP) < 1e-4) return; lastP = p; pose(p);
     };
     jobs.push(tick);
@@ -88,7 +88,7 @@
     };
     const tick = () => { if (!ready) return; if (art.clientWidth !== lastW) { lastW = art.clientWidth; cq = lastW / 100; lastK = ''; }
       if (e < 1) { const now = performance.now(); if (!t0) t0 = now; e = clamp((now - t0) / 800); if (e < 1) requestAnimationFrame(tick); }
-      const r = sec.getBoundingClientRect(), p = clamp(-r.top / (innerHeight * (innerWidth < 700 ? .55 : .65))), k = f3(p) + '|' + f3(e);
+      const r = sec.getBoundingClientRect(), p = clamp(-(r.top + (window.__syOff ? window.__syOff() : 0)) / (innerHeight * (innerWidth < 700 ? .55 : .65))), k = f3(p) + '|' + f3(e);
       if (k === lastK) return; lastK = k; pose(p); };
     jobs.push(tick);
     Promise.all(imgs.map(dec)).then(() => { ready = true; pose(0); art.classList.add('bx-on'); tick(); });
@@ -104,7 +104,7 @@
         e.style.transform = v >= 1 ? '' : `translateY(${f1((1 - v) * 28)}px)`; e.style.opacity = v >= 1 ? '' : f3(.15 + .85 * v); }); } });
   }
 
-  addEventListener('scroll', kick, { passive: true });
+  addEventListener('scroll', kick, { passive: true }); if (window.__onSy) window.__onSy(kick);
   let lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; kick(); }, { passive: true });
   kick();
 })();

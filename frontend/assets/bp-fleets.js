@@ -21,7 +21,7 @@
   const jobs = [];
   let raf = 0; const run = () => { raf = 0; for (const j of jobs) if (j.near) j.draw(); };
   const ask = () => { if (!raf) raf = requestAnimationFrame(run); };
-  addEventListener('scroll', ask, { passive: true });
+  addEventListener('scroll', ask, { passive: true }); if (window.__onSy) window.__onSy(ask);
   let rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; jobs.forEach(j => j.fit()); ask(); });
   const watch = (el, j) => { j.near = true; jobs.push(j); new IntersectionObserver(es => { j.near = es.some(e => e.isIntersecting); if (j.near) ask(); }, { rootMargin: '300px 0px' }).observe(el); };
 
@@ -53,7 +53,7 @@
       pinned = getComputedStyle(form).position === 'sticky';
       draw(); };
     const draw = () => { const k = v.k; if (!k) return; const H = innerHeight;
-      let p; if (pinned) p = clamp(scrollY / (H * .6 + 60)); else { const r = art.getBoundingClientRect(); p = clamp((H * .9 - r.top) / (H * .55)); }
+      let p; if (pinned) p = clamp((window.__sy ? window.__sy() : scrollY) / (H * .6 + 60)); else { const r = art.getBoundingClientRect(); p = clamp((H * .9 - r.top - (window.__syOff ? window.__syOff() : 0)) / (H * .55)); }
       if (still) p = 1;
       const e = io(seg(p, 0, .55));
       v.cam({ cx: (host.clientWidth < 520 ? 470 : 410) - (host.clientWidth < 520 ? 170 : 190) * e, cy: 330, d: 1380, ry: -29 });
@@ -96,7 +96,7 @@
         s1.style.transform = `translate(${x1}px,${Math.round(drop ? Math.max(a1[1], a0[1]) + 12 + drop : a1[1] + 12)}px)`; }
       if (pl) { const q = v.pt(v.at(-30, -H, 0), 0, 0); pl.style.transform = `translate(${Math.round(Math.max(0, q[0] - 8))}px,${Math.round(q[1] - pl.offsetHeight - 30)}px)`; }
       draw(); };
-    const draw = () => { const k = v.k; if (!k) return; const r = rc.getBoundingClientRect(), vh = innerHeight; let t = clamp((vh - r.top) / (vh * .65)); if (still) t = 1;
+    const draw = () => { const k = v.k; if (!k) return; const r = rc.getBoundingClientRect(), vh = innerHeight; let t = clamp((vh - r.top - (window.__syOff ? window.__syOff() : 0)) / (vh * .65)); if (still) t = 1;
       const f = t * M;   // the same pace as the rent figure beside it (p-fleets.js)
       sh.forEach((s, i) => { const q = clamp(f - i), h = hOf(i + 1); s.style.opacity = q; s.style.transform = v.at(X0 + i * GAP, -h + (1 - q) * 18, 0).rotateAxisAngle(0, 1, 0, 90).toString(); });
       lev.style.opacity = .35 + .65 * seg(t, .9, 1); };
@@ -119,7 +119,7 @@
       for (let i = 0; i < term; i++) { px(lo[i], D * k, H * P * k); px(hi[i], D * k, H * (1 - P) * k); lo[i].style.transform = v.at(i * GAP, -H * P, 0).rotateAxisAngle(0, 1, 0, 90); lo[i].style.opacity = 1 - .7 * i / term; }
       px(mv, 1, H * P * k); mv.style.transform = v.at(-26, -H * P, 0);
       px(mv2, 1, H * (1 - P) * k); draw(); };
-    const draw = () => { const k = v.k; if (!k) return; const r = host.getBoundingClientRect(), vh = innerHeight; let t = clamp((vh * .95 - r.top) / (vh * .6)); if (still) t = 1;
+    const draw = () => { const k = v.k; if (!k) return; const r = host.getBoundingClientRect(), vh = innerHeight; let t = clamp((vh * .95 - r.top - (window.__syOff ? window.__syOff() : 0)) / (vh * .6)); if (still) t = 1;
       for (let i = 0; i < term; i++) { const a = i / term * .45, q = io(seg(t, a, a + .55)); hi[i].style.transform = v.at(i * GAP, -H - LIFT * q, 0).rotateAxisAngle(0, 1, 0, 90).toString(); hi[i].style.opacity = 1 - .7 * i / term; }
       mv2.style.transform = v.at(-26, -H - LIFT * io(seg(t, 0, .55)), 0).toString(); };
     watch(host, { fit, draw });

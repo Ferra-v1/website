@@ -459,7 +459,7 @@
         ground.end();
         frames = 0;
         if (!compiled) { compiled = true; UQ.push(() => { const fv = fadeQ.visible; try { setCam(lastT); fadeQ.visible = true;   /* built ahead with the rest, so its first use costs nothing */ renderer.compile(scene, camera); } catch (er) {} fadeQ.visible = fv; }); pumpGo(); } if (drawn) frame(lastT); };
-      let reup = 0; addEventListener('resize', () => { reup++; });   // a resize redraws the hero's canvases: copy them again
+      let reup = 0; { let __w = innerWidth, __h = innerHeight; const realResize = () => { if (innerWidth === __w && Math.abs(innerHeight - __h) <= __h * .25) return false; __w = innerWidth; __h = innerHeight; return true; };   /* 2026-12-08: a phone address bar showing or hiding is not a resize */ addEventListener('resize', () => { if (realResize()) reup++; }); }   // a resize redraws the hero's canvases: copy them again
       const ATOP = () => Math.max(...PRICE.map(k => FORM[k].top)) + 260;
 
       // ================= one frame =================

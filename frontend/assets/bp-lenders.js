@@ -11,7 +11,7 @@
   const tasks = []; let raf = 0;
   const run = () => { raf = 0; for (const f of tasks) f(); };
   const kick = () => { if (!raf) raf = requestAnimationFrame(run); };
-  addEventListener('scroll', kick, { passive: true });
+  addEventListener('scroll', kick, { passive: true }); if (window.__onSy) window.__onSy(kick);
   let lastW = innerWidth; const sizers = [];
   addEventListener('load', () => { for (const f of sizers) f(); kick(); });
   addEventListener('resize', () => { if (innerWidth === lastW && sizers.length) { kick(); return; } lastW = innerWidth; for (const f of sizers) f(); kick(); }, { passive: true });
@@ -44,7 +44,7 @@
     const tick = (p, ang, len) => { const dx = Math.cos(ang) * len, dy = Math.sin(ang) * len; cx.moveTo(p[0] - dx, p[1] - dy); cx.lineTo(p[0] + dx, p[1] + dy); };
     const draw = () => {
       if (!W) return;
-      const p = reduce ? 1 : clamp((scrollY - y0) / runLen);
+      const p = reduce ? 1 : clamp(((window.__sy ? window.__sy() : scrollY) - y0) / runLen);
       const e2 = io(seg(p, 0, .5)), e3 = io(seg(p, .3, 1)), lift = io(seg(p, .04, .7)), m = io(seg(p, .1, 1));
       const z2 = -(G0 + (G - G0) * e2), z3 = z2 - (G0 + (G - G0) * e3), Z = [0, z2, z3], zb = .6 + 9.4 * lift;
       s2.style.transform = `translate3d(0,0,${(z2 * k).toFixed(2)}px)`; s3.style.transform = `translate3d(0,0,${(z3 * k).toFixed(2)}px)`;
@@ -93,13 +93,13 @@
     const draw = () => {
       const vh = innerHeight;
       if (row) {
-        const t = dTop - scrollY, p = seg(vh - t, vh * .08, vh * .62);
+        const t = dTop - (window.__sy ? window.__sy() : scrollY), p = seg(vh - t, vh * .08, vh * .62);
         cards.forEach((c, i) => {
           const e = io(seg(p, [0, .12, .24][i] || 0, [.7, .85, 1][i] || 1)), q = 1 - e;
           c.style.transform = q < .001 ? '' : `translate3d(${((1 - i) * dx * q).toFixed(1)}px,${(i * -10 * q).toFixed(1)}px,${(-i * 70 * q).toFixed(1)}px) rotateY(${(-29 * q).toFixed(2)}deg)`;
         });
       } else {
-        cards.forEach((c, i) => { const t = cTop[i] - scrollY, e = io(seg(vh - t, vh * .02, vh * .45)), q = 1 - e;
+        cards.forEach((c, i) => { const t = cTop[i] - (window.__sy ? window.__sy() : scrollY), e = io(seg(vh - t, vh * .02, vh * .45)), q = 1 - e;
           c.style.transform = q < .001 ? '' : `translate3d(${(-24 * q).toFixed(1)}px,${(30 * q).toFixed(1)}px,0) rotateY(${(-24 * q).toFixed(2)}deg)`; });
       }
     };
