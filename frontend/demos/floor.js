@@ -359,13 +359,15 @@
       // left, the cards overlapping; hovering (or tapping) a card pulls it fully out, and scrolling through the last rest reveals them one after another.
       const ENV = { 0: ['lab', 'Labs', 'Humanoids'], 1: ['greenhouse', 'Greenhouses', 'Robot arms'], 2: ['solar', 'Solar farms', 'Four-legged robots'], 3: ['farm', 'Farms', 'Drones'], 4: ['street', 'City streets', 'Delivery robots'], 5: ['airport', 'Airports', 'Robot forklifts'] };
       const indEls = KINDS.map((K, k) => { const el = document.createElement('a'); el.className = 'env-c'; el.href = 'place-' + { lab: 'labs', greenhouse: 'greenhouses', solar: 'solar-farms', farm: 'farms', street: 'city-streets', airport: 'airports' }[ENV[k][0]] + '.html'; el.style.visibility = 'hidden'; el.setAttribute('aria-label', ENV[k][1] + ': ' + ENV[k][2] + ', typical price ' + K[3]);
-        el.innerHTML = '<img src="' + ENVPIC[ENV[k][0]] + '" alt="" decoding="async" loading="lazy"><span class="env-g"><span class="env-t"><b>' + ENV[k][1] + '</b><small>' + ENV[k][2] + ', ' + K[3] + '</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>';
+        el.innerHTML = '<img src="' + ENVPIC[ENV[k][0]] + '" alt="" decoding="async" fetchpriority="low"><span class="env-g"><span class="env-t"><b>' + ENV[k][1] + '</b><small>' + ENV[k][2] + ', ' + K[3] + '</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>';
         ov.appendChild(el); return el; });
       ov.style.pointerEvents = 'none';
       let WB = 0;   // bottom of the last rest's words, measured in placeWords (a phone stacks words, deck, army)
       // the places deck (Praj 2026-12-03): an accordion. The cards stand top to bottom as strips; the one last hovered (or focused) is open to its full picture and
       // stays open after the pointer leaves, until another is hovered. It comes in once, all together, and never reshuffles.
       let deckAct = 0, deckT = 0;
+      // the six place photos load as soon as the floor is built and decode in a quiet moment, never in the scroll frame that shows them (2026-12-08: they used to wait for the screen and arrived late on phones)
+      (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => indEls.forEach(el => { const im = el.querySelector('img'); if (im && im.decode) im.decode().catch(() => {}); }));
       const deckGeo = () => { const n = PRICE.length, GAP = NARROW ? 6 : 8, HS = NARROW ? 40 : 56;
         const CW = NARROW ? Math.min(W * .84, 360) : clamp(W * .34, 340, 540), X0 = NARROW ? (W - CW) / 2 : Math.max(20, W * .083);
         const Y0 = NARROW ? Math.max(Hh * .26, WB + 18) : Hh * .14, TOT = NARROW ? Math.min(Hh * .44, CW * .66 + (n - 1) * (HS + GAP)) : Math.min(Hh * .74, 680);
@@ -507,7 +509,7 @@
         const g = (sx * dy2 - dx2 * sy) / den, h = (dx1 * sy - sx * dy1) / den, a = P[1][0] - P[0][0] + g * P[1][0], b2 = P[3][0] - P[0][0] + h * P[3][0], d = P[1][1] - P[0][1] + g * P[1][1], e2 = P[3][1] - P[0][1] + h * P[3][1], W0 = F.w, H0 = F.h;
         LAND.style.visibility = 'visible'; LAND.style.width = W0.toFixed(1) + 'px'; LAND.style.height = H0.toFixed(1) + 'px'; LAND.style.opacity = op.toFixed(3);
         LAND.style.transform = 'matrix3d(' + [a / W0, d / W0, 0, g / W0, b2 / H0, e2 / H0, 0, h / H0, 0, 0, 1, 0, P[0][0], P[0][1], 0, 1].map(v => +v.toFixed(7)).join(',') + ')'; };
-      const frame = t => { t = clamp(t); lastT = t; { const E = secTop(t), off = E + BH, live = !!GB && off > .5; OFF = live ? off : 0;
+      const frame = t => { t = Math.min(1, clamp(t) / .92); lastT = t;   /* 2026-12-08: the last scene (Every robot, priced) is complete by 92% of the scroll and holds there, so a reader sees it whole before the page moves on */ { const E = secTop(t), off = E + BH, live = !!GB && off > .5; OFF = live ? off : 0;
           { const cp = live ? 'inset(' + Math.max(0, E - 2).toFixed(1) + 'px 0 0 0)' : ''; if (stEl.style.clipPath !== cp) stEl.style.clipPath = cp; }   /* nothing of the floor shows above its band, so the browser is told not to draw that part at all (a plain clip, cheap) */ stEl.style.opacity = '';
           if (GB) { const tf = live ? 'translate3d(0,' + off.toFixed(1) + 'px,0)' : ''; if (GB.style.transform !== tf) GB.style.transform = tf; const dv = live ? '' : 'none'; if (GF.style.display !== dv) GF.style.display = dv; }   /* the blue ground travels with the picture, its soft band leading */
           fadeQ.visible = live; uE.value.set(E, BH);
