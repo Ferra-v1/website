@@ -89,7 +89,7 @@
       words.forEach((w, i) => { const e0 = i === 0 ? 1 : io(seg(s, i - .04, i + .04)), e1 = i === 4 ? 0 : io(seg(s, i + 1 - .04, i + 1 + .04)), o = list ? lerp(.24, 1, e0) - .5 * e1 : Math.min(e0, 1 - e1);
         put(w, 'opacity', f2(o)); put(w, 'transform', list ? 'none' : `translateY(${f2((1 - e0) * 22 - e1 * 22)}px)`); put(w, 'visibility', o > 0 ? 'visible' : 'hidden'); });
     };
-    return { room, render, imgs, len: (W, H) => .5 * H * 5 };   // 2026-12-08: half a screen per step (scroll-feel PLAN.md rule 4), was about two thirds
+    return { room, render, imgs, len: (W, H) => .28 * H * 5 };   // 2026-12-08: under a third of a screen per step, 1.5 screens in all (scroll-feel PLAN.md end condition), was about two thirds
   };
 
   // =========================================================== Methodology: the drafted sheet
