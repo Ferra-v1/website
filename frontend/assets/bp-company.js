@@ -67,7 +67,7 @@
       if (!ready) return;
       if (pin.clientWidth !== lastW) { lastW = pin.clientWidth; measure(); }
       const r = hero.getBoundingClientRect(), span = hero.offsetHeight - H;
-      let p = span > 0 ? clamp(-(r.top + (window.__syOff ? window.__syOff() : 0)) / span) : 0; if (reduce) p = p < .45 ? 0 : 1;
+      let p = span > 0 ? clamp(-(r.top + (window.__syOff ? window.__syOff() : 0)) / span) : 0; if (reduce) p = 0;   /* 2026-12-08: reduced motion shows the opening frame (heading, robot, cards) with no pin */
       if (Math.abs(p - lastP) < 1e-4) return; lastP = p; pose(p);
     };
     jobs.push(tick);

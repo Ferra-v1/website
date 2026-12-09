@@ -13,6 +13,7 @@
 /* the new page the stack lands on: white with a faint navy grid, a break from the hero's blue (Praj 2026-12-02); the stack recolours to navy over it */
 #h-mf.ix-hero .ix-page2{position:relative;height:550svh;background:linear-gradient(rgba(12,35,56,.05) 1px,transparent 1px) 0 0/48px 48px fixed,linear-gradient(90deg,rgba(12,35,56,.05) 1px,transparent 1px) 0 0/48px 48px fixed,#fff}
 @media (min-width:900px) and (pointer:fine){#h-mf.ix-hero .ix-page2{height:350svh}}
+@media (prefers-reduced-motion:reduce){#h-mf.ix-hero .ix-page2{height:0}}
 #h-mf.ix-hero .ix-part{position:absolute;inset:0;visibility:hidden;pointer-events:none}
 #h-mf.ix-hero.ix-live .ix-part.on{visibility:visible}
 #h-mf.ix-hero.ix-live .ix-part.on .ov a,#h-mf.ix-hero.ix-live .ix-part.on .ov button{pointer-events:auto}

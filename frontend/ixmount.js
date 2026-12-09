@@ -28,7 +28,8 @@
   const start = it => { if (it.run || it.dead) return; if (it.d.lazy) { const d = D(it.id); if (!d) { want(it.id); return; } it.d = d; } try { it.run = it.d.init(it.cv, {}); } catch (e) { console.error(it.d.id, e); it.dead = true; } };
   // a steady screen height (2026-12-08): a phone's address bar showing or hiding changes innerHeight by about 10%, which used to nudge every scene; it is taken again only when the width changes or the height moves more than a quarter
   let SH = innerHeight, SW = innerWidth; addEventListener('resize', () => { if (innerWidth !== SW || Math.abs(innerHeight - SH) > SH * .25) { SH = innerHeight; SW = innerWidth; } }, { passive: true });
-  const T = it => { const r = it.sec.getBoundingClientRect();
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;   // 2026-12-08: with reduced motion the hero is a still and the page scrolls on (scroll-feel PLAN.md rule 8)
+  const T = it => { if (RM && it.kind === 'hero') return 0; const r = it.sec.getBoundingClientRect();
     if (it.kind === 'reveal') { if (it.t0 == null) { if (r.top < innerHeight * .62 && r.bottom > innerHeight * .3) it.t0 = now(); else return 0; } return clamp((now() - it.t0) / 1000 / (it.d.dur || 9)); }
     return clamp(-(r.top + (window.__syOff ? window.__syOff() : 0)) / Math.max(1, r.height - SH)); };   // the smoothed scroll (site.js), so the scene glides
   // the hero: live while t is 0; the moment the reader scrolls it is held still, its own canvases hide, and the chain's first demo shows exactly the same picture

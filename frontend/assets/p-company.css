@@ -173,3 +173,6 @@ svg.ck-n{display:none!important}
 @keyframes cx-float{from{transform:translate3d(0,-5px,0) rotate(-.5deg)}to{transform:translate3d(0,5px,0) rotate(.5deg)}}
 .cx-robot img{animation:cx-float 2.6s ease-in-out infinite alternate;will-change:transform}
 @media (prefers-reduced-motion:reduce){.cx-robot img{animation:none}}
+
+/* 2026-12-08 scroll feel rule 8: with reduced motion the hero does not pin; it shows its opening frame (bp-company.js) */
+@media (prefers-reduced-motion:reduce){.page section.cx-hero{height:100svh!important}}
